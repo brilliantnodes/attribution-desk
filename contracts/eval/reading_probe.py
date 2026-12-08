@@ -1,5 +1,5 @@
 # { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
-"""READING PROBE built by tools/make_probe.py from contracts/attribution_desk.py (sha256 d7fe8fbecec4d879e570aaac7c66c6fc9084cf4998bf3d750caa2b1be9821084).\n\nAttribution Desk: a shared record of what governments have officially said about who was behind a cyber incident.
+"""READING PROBE built by tools/make_probe.py from contracts/attribution_desk.py (sha256 285135ad0fc84abf0d922fe56cf6c3472c239da067c99d3de1e82b6011891c14).\n\nAttribution Desk: a shared record of what governments have officially said about who was behind a cyber incident.
 
 Brilliant Nodes, December 2026. A reusable Intelligent Contract primitive. Research only: not legal or insurance
 advice. Test GEN only.

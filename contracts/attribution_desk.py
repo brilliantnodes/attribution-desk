@@ -1145,6 +1145,8 @@ class AttributionDesk(gl.Contract):
         return gl.message.sender_address.as_hex.lower()
 
     def _reg(self) -> dict:
+        """Read once per call and pass on: on Studio (8 Dec 2026) a second read of this long string in the same call
+        returned corrupted text (a control character at offset 4352), so no method reads it twice."""
         return json.loads(self.registry)
 
     def _inc(self, incident_id) -> dict:
@@ -1254,8 +1256,7 @@ class AttributionDesk(gl.Contract):
 
     # ---- the primitive (views)
 
-    def _status(self, incident_id: str, inc: dict, gov: str, as_of: int) -> dict:
-        reg = self._reg()
+    def _status(self, reg: dict, incident_id: str, inc: dict, gov: str, as_of: int) -> dict:
         pos = position(self._gov_statements(incident_id, gov), as_of)
         s_ = pos["statement"]
         out = {"incident": incident_id, "state": gov, "state_name": reg["governments"][gov]["name"],
@@ -1275,18 +1276,20 @@ class AttributionDesk(gl.Contract):
         """What the government of `state` had officially said about this incident, as recorded by UTC minute as_of
         (0 = everything recorded): reported speech, never a finding of who did it."""
         inc = self._inc(incident_id)["config"]
-        if not isinstance(state, str) or state not in self._reg()["governments"]:
+        reg = self._reg()
+        if not isinstance(state, str) or state not in reg["governments"]:
             raise gl.vm.UserError("state is the code of a government in this desk's registry")
-        return self._status(incident_id, inc, state, self._as_of(as_of))
+        return self._status(reg, incident_id, inc, state, self._as_of(as_of))
 
     @gl.public.view
     def attribution_statuses(self, incident_id: str, as_of: int) -> dict:
         """attribution_status for every state where affected computers sit, and for every other government that spoke."""
         inc = self._inc(incident_id)["config"]
         t = self._as_of(as_of)
+        reg = self._reg()
         spoke = [g for g in (self.inc_govs[incident_id].split(",") if incident_id in self.inc_govs else []) if g]
-        return {"location_states": {g: self._status(incident_id, inc, g, t) for g in inc["location_states"]},
-                "other_governments": {g: self._status(incident_id, inc, g, t) for g in spoke if g not in inc["location_states"]}}
+        return {"location_states": {g: self._status(reg, incident_id, inc, g, t) for g in inc["location_states"]},
+                "other_governments": {g: self._status(reg, incident_id, inc, g, t) for g in spoke if g not in inc["location_states"]}}
 
     @gl.public.view
     def timeline(self, incident_id: str) -> list:

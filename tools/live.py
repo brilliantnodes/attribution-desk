@@ -88,7 +88,10 @@ class Run:
                 r.update({"status": "STUDIO_STALL", "note": f"still {st} after {round(age)} s; later steps use a fresh desk", "done": utc()})
                 self.flush()
                 return r
-            res = S.result(S.wait(c, r["tx"], seconds=seconds))
+            try:
+                res = S.result(S.wait(c, r["tx"], seconds=seconds))
+            except RuntimeError:
+                res = {"status": "STUDIO_STALL", "execution": None, "result": None, "votes": {}}
             r.update(self._fields(res))
             self.flush()
             return r
@@ -156,7 +159,13 @@ def real(tag):
         r = run.row(f"read-{it['id']}")
         if r and (r["status"] == "STUDIO_STALL" or (r["status"] == "CONTRACT_ERROR" and "SENDING_REQUEST" in str(r.get("result")))):
             read(f"read-{it['id']}-retry", it)
-    run.data["views"] = {iid: S.view(addr, "attribution_statuses", [iid, 0]) for iid in sorted(set(i["incident"] for i in items))}
+    views = {}
+    for iid in sorted(set(i["incident"] for i in items)):
+        try:
+            views[iid] = S.view(addr, "attribution_statuses", [iid, 0])
+        except Exception as e:  # noqa: BLE001
+            views[iid] = {"error": str(e)[:200]}
+    run.data["views"] = views
     run.data["views_desk"] = addr
     run.data["finished"] = utc()
     run.flush()

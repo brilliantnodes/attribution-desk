@@ -1,0 +1,69 @@
+{
+ "desk_sha256": "285135ad0fc84abf0d922fe56cf6c3472c239da067c99d3de1e82b6011891c14",
+ "kind": "try",
+ "tag": "t2",
+ "started": "2026-12-08 09:23:25",
+ "contracts": {
+  "desk": {
+   "address": "0xA81233156F394286C50E4d950e44415CcA650b40",
+   "tx": "0x5bdb8ac7162accded575bf6a5c8c09ab5874c77605ad26ac6c3a3cd0badb2558",
+   "code_sha256": "285135ad0fc84abf0d922fe56cf6c3472c239da067c99d3de1e82b6011891c14",
+   "at": "2026-12-08 09:23:33"
+  }
+ },
+ "rows": [
+  {
+   "id": "create-LANTERN",
+   "fn": "create_incident",
+   "args": [
+    "LANTERN",
+    "{\"name\": \"Lantern Grid outage\", \"names\": [\"Lantern Grid outage\", \"Lantern Grid\", \"Lantern Grid Company\"], \"first_seen\": \"2026-11-03\", \"location_states\": [\"CAL\", \"OST\"], \"description\": \"Control systems of the Lantern Grid Company, a power-grid operator, went offline in Calder and at its Ostmark substations.\"}"
+   ],
+   "contract": "0xA81233156F394286C50E4d950e44415CcA650b40",
+   "tx": "0x1429049ec00aa6c831a9e1827c694ba3c6b2252d1be876b4cd0d4e3d77a15870",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 09:23:35",
+   "execution": "SUCCESS",
+   "result": {
+    "config_sha256": "4a769ac3717181161020b9fc7c29441744f0b86935cc599dc78677a4bf99defc",
+    "created_at": "2026-12-08T09:23Z",
+    "id": "LANTERN"
+   },
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "done": "2026-12-08 09:23:39"
+  },
+  {
+   "id": "create-HARBOR",
+   "fn": "create_incident",
+   "args": [
+    "HARBOR",
+    "{\"name\": \"Harbor Rail ticketing outage\", \"names\": [\"Harbor Rail\", \"Harbor Rail outage\", \"Harbor Rail Authority\"], \"first_seen\": \"2026-10-12\", \"location_states\": [\"LUM\"], \"description\": \"Ticketing and signalling servers of the Harbor Rail Authority were wiped in the Lumen Isles.\"}"
+   ],
+   "contract": "0xA81233156F394286C50E4d950e44415CcA650b40",
+   "tx": "0x3dc9be69f2348f943b283c3850d4a9871227b896a1db92246c7634e5417d41e5",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 09:23:41",
+   "execution": "SUCCESS",
+   "result": {
+    "config_sha256": "b657bf1a5eaefb1700567d3f42705aa10e178898dc07de4ffe3d27dcd12901d9",
+    "created_at": "2026-12-08T09:23Z",
+    "id": "HARBOR"
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "done": "2026-12-08 09:23:46"
+  }
+ ],
+ "finished": "2026-12-08 09:23:46"
+}

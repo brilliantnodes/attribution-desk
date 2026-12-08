@@ -16,6 +16,14 @@
    "why": "Day-1 test d1 (R01 split STATE vs STATE_DIRECTED twice) and the frozen real-set run e1 (7 of 24 UNDETERMINED; R01, R05, R18 splits on this sub-type, R19 on document type). Made after seeing e1 and held-out run h1; results after this change are reported separately and are not held out.",
    "contract_sha256": "d7fe8fbecec4d879e570aaac7c66c6fc9084cf4998bf3d750caa2b1be9821084",
    "probe_sha256": "6eed571f8f6c4bebf241e50124ccfe07a94b44f9b8e0fa5c8e95c9bfbfc07caa"
+  },
+  {
+   "n": 2,
+   "at_utc": "2026-12-08T09:05Z",
+   "prompt_changed": false,
+   "change": "The registry is read from storage once per call and passed to _status (views attribution_status and attribution_statuses). No change to the reading, the checks or the agreement rule.",
+   "why": "On Studio a second read of the long registry string in one call returned corrupted text (control character at offset 4352); the live runs l1 and l2 found it when their final views failed.",
+   "contract_sha256": "285135ad0fc84abf0d922fe56cf6c3472c239da067c99d3de1e82b6011891c14"
   }
  ]
 }

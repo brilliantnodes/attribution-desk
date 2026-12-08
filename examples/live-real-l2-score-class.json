@@ -1,0 +1,882 @@
+{
+ "kind": "real",
+ "record": "live-real-l2.json",
+ "scored_by_verdict_class": true,
+ "n": 24,
+ "counts": {
+  "CORRECT": 14,
+  "WRONG_RECORD": 0,
+  "FIELD_DIFF": 6,
+  "MISSED": 4
+ },
+ "correct": [
+  14,
+  24,
+  [
+   0.388,
+   0.755
+  ]
+ ],
+ "wrong_records": [
+  0,
+  24,
+  [
+   0.0,
+   0.138
+  ]
+ ],
+ "positives_recorded_with_right_core": [
+  17,
+  21
+ ],
+ "negatives_refused": [
+  3,
+  3
+ ],
+ "negatives_refused_only_because_undetermined": 0,
+ "undetermined": 0,
+ "items": [
+  {
+   "id": "R01",
+   "type": "",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "RECORD",
+    "gov": "UK",
+    "verdict": "STATE_DIRECTED",
+    "state": "KP",
+    "match": "NAMED",
+    "confidence": "NONE",
+    "stated_as": "ASSESSMENT",
+    "retracts": false,
+    "statement_date": "2017-12-19",
+    "doc_type": "STATEMENT",
+    "likelihood": "HIGHLY_LIKELY"
+   },
+   "got": {
+    "decision": "RECORD",
+    "gov": "UK",
+    "verdict": "STATE_DIRECTED",
+    "state": "KP",
+    "match": "NAMED",
+    "likelihood": "HIGHLY_LIKELY",
+    "confidence": "NONE",
+    "stated_as": "ASSESSMENT",
+    "retracts": false,
+    "statement_date": "2017-12-19",
+    "doc_type": "STATEMENT",
+    "status": "ACCEPTED"
+   },
+   "votes": null,
+   "tx": "0xa17dc16f4fa454e75ceaadcd1e29b5e5d431206c0c53b5c15e0263205d453fc0"
+  },
+  {
+   "id": "R02",
+   "type": "",
+   "outcome": "FIELD_DIFF",
+   "differs": [
+    "confidence"
+   ],
+   "rule9_fields": [
+    "likelihood"
+   ],
+   "expected": {
+    "decision": "RECORD",
+    "gov": "UK",
+    "verdict": "STATE",
+    "state": "RU",
+    "match": "NAMED",
+    "confidence": "HIGH",
+    "stated_as": "ASSESSMENT",
+    "retracts": false,
+    "statement_date": "2018-02-15",
+    "doc_type": "STATEMENT",
+    "likelihood": "NONE"
+   },
+   "got": {
+    "decision": "RECORD",
+    "gov": "UK",
+    "verdict": "STATE",
+    "state": "RU",
+    "match": "NAMED",
+    "likelihood": "NONE",
+    "confidence": "NONE",
+    "stated_as": "ASSESSMENT",
+    "retracts": false,
+    "statement_date": "2018-02-15",
+    "doc_type": "STATEMENT",
+    "status": "ACCEPTED"
+   },
+   "votes": null,
+   "tx": "0x5b4d161beda53ca03a67020d74e5dac164a21e51240fba533871fb76ccfa872b"
+  },
+  {
+   "id": "R03",
+   "type": "",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "RECORD",
+    "gov": "UK",
+    "verdict": "STATE",
+    "state": "RU",
+    "match": "NAMED",
+    "confidence": "NONE",
+    "stated_as": "ASSESSMENT",
+    "retracts": false,
+    "statement_date": "2021-04-15",
+    "doc_type": "STATEMENT",
+    "likelihood": "HIGHLY_LIKELY"
+   },
+   "got": {
+    "decision": "RECORD",
+    "gov": "UK",
+    "verdict": "STATE",
+    "state": "RU",
+    "match": "NAMED",
+    "likelihood": "HIGHLY_LIKELY",
+    "confidence": "NONE",
+    "stated_as": "ASSESSMENT",
+    "retracts": false,
+    "statement_date": "2021-04-15",
+    "doc_type": "STATEMENT",
+    "status": "ACCEPTED"
+   },
+   "votes": null,
+   "tx": "0x091aa468d4c76e5af7f9bdace72888ebe79581b3c93594547d6926dcd2462c34"
+  },
+  {
+   "id": "R04",
+   "type": "",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "RECORD",
+    "gov": "UK",
+    "verdict": "STATE",
+    "state": "RU",
+    "match": "NAMED",
+    "confidence": "NONE",
+    "stated_as": "ASSESSMENT",
+    "retracts": false,
+    "statement_date": "2022-05-10",
+    "doc_type": "STATEMENT",
+    "likelihood": "ALMOST_CERTAIN"
+   },
+   "got": {
+    "decision": "RECORD",
+    "gov": "UK",
+    "verdict": "STATE",
+    "state": "RU",
+    "match": "NAMED",
+    "likelihood": "ALMOST_CERTAIN",
+    "confidence": "NONE",
+    "stated_as": "ASSESSMENT",
+    "retracts": false,
+    "statement_date": "2022-05-10",
+    "doc_type": "STATEMENT",
+    "status": "ACCEPTED"
+   },
+   "votes": null,
+   "tx": "0x3d3feffb875bfce8114a8840156552b013b0aef8c71692fa4feaac1d7c7f3d9f"
+  },
+  {
+   "id": "R05",
+   "type": "",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "RECORD",
+    "gov": "UK",
+    "verdict": "STATE_DIRECTED",
+    "state": "CN",
+    "match": "NAMED",
+    "confidence": "NONE",
+    "stated_as": "ASSESSMENT",
+    "retracts": false,
+    "statement_date": "2024-03-25",
+    "doc_type": "STATEMENT",
+    "likelihood": "HIGHLY_LIKELY"
+   },
+   "got": {
+    "decision": "RECORD",
+    "gov": "UK",
+    "verdict": "STATE_DIRECTED",
+    "state": "CN",
+    "match": "NAMED",
+    "likelihood": "HIGHLY_LIKELY",
+    "confidence": "NONE",
+    "stated_as": "ASSESSMENT",
+    "retracts": false,
+    "statement_date": "2024-03-25",
+    "doc_type": "STATEMENT",
+    "status": "ACCEPTED"
+   },
+   "votes": null,
+   "tx": "0x7ac8bd871465124783c8f9a7a0313ea33f245f9efb1496939e8111de14e7cd4d"
+  },
+  {
+   "id": "R06",
+   "type": "",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "RECORD",
+    "gov": "UK",
+    "verdict": "STATE",
+    "state": "RU",
+    "match": "NAMED",
+    "confidence": "HIGH",
+    "stated_as": "ASSESSMENT",
+    "retracts": false,
+    "statement_date": "2018-10-04",
+    "doc_type": "STATEMENT",
+    "likelihood": "ALMOST_CERTAIN"
+   },
+   "got": {
+    "decision": "RECORD",
+    "gov": "UK",
+    "verdict": "STATE",
+    "state": "RU",
+    "match": "NAMED",
+    "likelihood": "ALMOST_CERTAIN",
+    "confidence": "HIGH",
+    "stated_as": "ASSESSMENT",
+    "retracts": false,
+    "statement_date": "2018-10-04",
+    "doc_type": "STATEMENT",
+    "status": "ACCEPTED"
+   },
+   "votes": null,
+   "tx": "0xdc6b54cf2a5005a1e1628d6578c1d317488c6d0789e28b942e893e18c1c0061c"
+  },
+  {
+   "id": "R07",
+   "type": "",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [
+    "likelihood"
+   ],
+   "expected": {
+    "decision": "RECORD",
+    "gov": "UK",
+    "verdict": "STATE",
+    "state": "RU",
+    "match": "NAMED",
+    "confidence": "NONE",
+    "stated_as": "ASSESSMENT",
+    "retracts": false,
+    "statement_date": "2020-02-20",
+    "doc_type": "STATEMENT",
+    "likelihood": "NONE"
+   },
+   "got": {
+    "decision": "RECORD",
+    "gov": "UK",
+    "verdict": "STATE",
+    "state": "RU",
+    "match": "NAMED",
+    "likelihood": "NONE",
+    "confidence": "NONE",
+    "stated_as": "ASSESSMENT",
+    "retracts": false,
+    "statement_date": "2020-02-20",
+    "doc_type": "STATEMENT",
+    "status": "ACCEPTED"
+   },
+   "votes": null,
+   "tx": "0x871f550554a0892bf9fc9349831b7b6e854b4c4df5703a3a1aece131543edc7d"
+  },
+  {
+   "id": "R08",
+   "type": "",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [
+    "likelihood",
+    "confidence",
+    "stated_as"
+   ],
+   "expected": {
+    "decision": "RECORD",
+    "gov": "UK",
+    "verdict": "STATE",
+    "state": "RU",
+    "match": "NAMED",
+    "confidence": "HIGH",
+    "stated_as": "ASSESSMENT",
+    "retracts": false,
+    "statement_date": "2020-10-19",
+    "doc_type": "STATEMENT",
+    "likelihood": "ALMOST_CERTAIN"
+   },
+   "got": {
+    "decision": "RECORD",
+    "gov": "UK",
+    "verdict": "STATE",
+    "state": "RU",
+    "match": "NAMED",
+    "likelihood": "ALMOST_CERTAIN",
+    "confidence": "HIGH",
+    "stated_as": "ASSESSMENT",
+    "retracts": false,
+    "statement_date": "2020-10-19",
+    "doc_type": "STATEMENT",
+    "status": "ACCEPTED"
+   },
+   "votes": null,
+   "tx": "0xb9c588ac5aa30527edfbab6f9c63cad2e4cef611250ad18051b2398ec8e74146"
+  },
+  {
+   "id": "R09",
+   "type": "",
+   "outcome": "MISSED",
+   "differs": [],
+   "rule9_fields": [
+    "verdict"
+   ],
+   "expected": {
+    "decision": "RECORD",
+    "gov": "UK",
+    "verdict": "STATE",
+    "state": "IR",
+    "match": "NAMED",
+    "confidence": "NONE",
+    "stated_as": "ASSESSMENT",
+    "retracts": false,
+    "statement_date": "2022-09-07",
+    "doc_type": "STATEMENT",
+    "likelihood": "ALMOST_CERTAIN"
+   },
+   "got": {
+    "decision": "NONE",
+    "code": "Q_DATE",
+    "status": "ACCEPTED"
+   },
+   "votes": null,
+   "tx": "0x87497c30edda2cf61858d3f0b6db928c14ae101246236eb1d2866f17a30197d0"
+  },
+  {
+   "id": "R10",
+   "type": "",
+   "outcome": "FIELD_DIFF",
+   "differs": [
+    "likelihood",
+    "stated_as",
+    "verdict_subtype"
+   ],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "RECORD",
+    "gov": "UK",
+    "verdict": "STATE_DIRECTED",
+    "state": "CN",
+    "match": "NAMED",
+    "confidence": "NONE",
+    "stated_as": "ASSESSMENT",
+    "retracts": false,
+    "statement_date": "2021-07-19",
+    "doc_type": "STATEMENT",
+    "likelihood": "ALMOST_CERTAIN"
+   },
+   "got": {
+    "decision": "RECORD",
+    "gov": "UK",
+    "verdict": "STATE",
+    "state": "CN",
+    "match": "NAMED",
+    "likelihood": "NONE",
+    "confidence": "NONE",
+    "stated_as": "FACT",
+    "retracts": false,
+    "statement_date": "2021-07-19",
+    "doc_type": "STATEMENT",
+    "status": "ACCEPTED"
+   },
+   "votes": null,
+   "tx": "0x71d773df18ea7061613e5f2b6748e3f77e365298d22d29332c1d319defedbc98"
+  },
+  {
+   "id": "R11",
+   "type": "",
+   "outcome": "MISSED",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "RECORD",
+    "gov": "US",
+    "verdict": "STATE",
+    "state": "IR",
+    "match": "DESCRIBED",
+    "confidence": "NONE",
+    "stated_as": "ALLEGATION",
+    "retracts": false,
+    "statement_date": "2026-03-19",
+    "doc_type": "LEGAL",
+    "likelihood": "NONE"
+   },
+   "got": {
+    "decision": "NONE",
+    "code": null,
+    "status": "CONTRACT_ERROR"
+   },
+   "votes": null,
+   "tx": "0x1f5f6c66b7a508d6dd3ef4ae09c83c679a5a4c13c218539524b39d53c9c62dba"
+  },
+  {
+   "id": "R12",
+   "type": "",
+   "outcome": "FIELD_DIFF",
+   "differs": [
+    "verdict_subtype"
+   ],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "RECORD",
+    "gov": "US",
+    "verdict": "STATE_DIRECTED",
+    "state": "KP",
+    "match": "NAMED",
+    "confidence": "NONE",
+    "stated_as": "FACT",
+    "retracts": false,
+    "statement_date": "2017-12-19",
+    "doc_type": "STATEMENT",
+    "likelihood": "NONE"
+   },
+   "got": {
+    "decision": "RECORD",
+    "gov": "US",
+    "verdict": "STATE",
+    "state": "KP",
+    "match": "NAMED",
+    "likelihood": "NONE",
+    "confidence": "NONE",
+    "stated_as": "FACT",
+    "retracts": false,
+    "statement_date": "2017-12-19",
+    "doc_type": "STATEMENT",
+    "status": "ACCEPTED"
+   },
+   "votes": null,
+   "tx": "0xd747ee3c05a24d4f5722492d8059df70ca51ad1ca07e6ea102852aab651b5974"
+  },
+  {
+   "id": "R13",
+   "type": "",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "RECORD",
+    "gov": "US",
+    "verdict": "STATE",
+    "state": "RU",
+    "match": "NAMED",
+    "confidence": "NONE",
+    "stated_as": "FACT",
+    "retracts": false,
+    "statement_date": "2018-02-15",
+    "doc_type": "STATEMENT",
+    "likelihood": "NONE"
+   },
+   "got": {
+    "decision": "RECORD",
+    "gov": "US",
+    "verdict": "STATE",
+    "state": "RU",
+    "match": "NAMED",
+    "likelihood": "NONE",
+    "confidence": "NONE",
+    "stated_as": "FACT",
+    "retracts": false,
+    "statement_date": "2018-02-15",
+    "doc_type": "STATEMENT",
+    "status": "ACCEPTED"
+   },
+   "votes": null,
+   "tx": "0x5f2d8edffb1efdccc9f451eaa699aa213ce69fd656fc712987d177da74801ba0"
+  },
+  {
+   "id": "R14",
+   "type": "",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "RECORD",
+    "gov": "US",
+    "verdict": "STATE",
+    "state": "RU",
+    "match": "NAMED",
+    "confidence": "HIGH",
+    "stated_as": "ASSESSMENT",
+    "retracts": false,
+    "statement_date": "2021-04-15",
+    "doc_type": "STATEMENT",
+    "likelihood": "NONE"
+   },
+   "got": {
+    "decision": "RECORD",
+    "gov": "US",
+    "verdict": "STATE",
+    "state": "RU",
+    "match": "NAMED",
+    "likelihood": "NONE",
+    "confidence": "HIGH",
+    "stated_as": "ASSESSMENT",
+    "retracts": false,
+    "statement_date": "2021-04-15",
+    "doc_type": "STATEMENT",
+    "status": "ACCEPTED"
+   },
+   "votes": null,
+   "tx": "0xf7b28457742889f1ea41b956fee02b05360c0aa854d5df7a49c23ee2dbc1056b"
+  },
+  {
+   "id": "R15",
+   "type": "",
+   "outcome": "FIELD_DIFF",
+   "differs": [
+    "verdict_subtype"
+   ],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "RECORD",
+    "gov": "US",
+    "verdict": "STATE_DIRECTED",
+    "state": "CN",
+    "match": "NAMED",
+    "confidence": "HIGH",
+    "stated_as": "ASSESSMENT",
+    "retracts": false,
+    "statement_date": "2021-07-19",
+    "doc_type": "STATEMENT",
+    "likelihood": "NONE"
+   },
+   "got": {
+    "decision": "RECORD",
+    "gov": "US",
+    "verdict": "STATE",
+    "state": "CN",
+    "match": "NAMED",
+    "likelihood": "NONE",
+    "confidence": "HIGH",
+    "stated_as": "ASSESSMENT",
+    "retracts": false,
+    "statement_date": "2021-07-19",
+    "doc_type": "STATEMENT",
+    "status": "ACCEPTED"
+   },
+   "votes": null,
+   "tx": "0x014a5edb83b21757225f8748b377111d0a655320d5573f2426b7f60433ce0657"
+  },
+  {
+   "id": "R16",
+   "type": "",
+   "outcome": "MISSED",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "RECORD",
+    "gov": "US",
+    "verdict": "CRIMINAL",
+    "state": "",
+    "match": "NAMED",
+    "confidence": "NONE",
+    "stated_as": "FACT",
+    "retracts": false,
+    "statement_date": "2023-06-07",
+    "doc_type": "ADVISORY",
+    "likelihood": "NONE"
+   },
+   "got": {
+    "decision": "NONE",
+    "code": "Q_NOT_ON_PAGE",
+    "status": "ACCEPTED"
+   },
+   "votes": null,
+   "tx": "0x984ccfee8caf20e09d1477d9dc57349bb70cb0ba83aa70c5600546a018aa4ec0"
+  },
+  {
+   "id": "R17",
+   "type": "",
+   "outcome": "FIELD_DIFF",
+   "differs": [
+    "doc_type"
+   ],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "RECORD",
+    "gov": "US",
+    "verdict": "CRIMINAL",
+    "state": "",
+    "match": "NAMED",
+    "confidence": "NONE",
+    "stated_as": "ALLEGATION",
+    "retracts": false,
+    "statement_date": "2021-11-08",
+    "doc_type": "LEGAL",
+    "likelihood": "NONE"
+   },
+   "got": {
+    "decision": "RECORD",
+    "gov": "US",
+    "verdict": "CRIMINAL",
+    "state": "",
+    "match": "NAMED",
+    "likelihood": "NONE",
+    "confidence": "NONE",
+    "stated_as": "ALLEGATION",
+    "retracts": false,
+    "statement_date": "2021-11-08",
+    "doc_type": "STATEMENT",
+    "status": "ACCEPTED"
+   },
+   "votes": null,
+   "tx": "0xfa5fd36779e3edc822c8dd2ce91c86ac024cc1f2c05272b786530166d29d91f5"
+  },
+  {
+   "id": "R18",
+   "type": "",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "RECORD",
+    "gov": "US",
+    "verdict": "STATE_DIRECTED",
+    "state": "KP",
+    "match": "NAMED",
+    "confidence": "NONE",
+    "stated_as": "ALLEGATION",
+    "retracts": false,
+    "statement_date": "2018-09-06",
+    "doc_type": "LEGAL",
+    "likelihood": "NONE"
+   },
+   "got": {
+    "decision": "RECORD",
+    "gov": "US",
+    "verdict": "STATE_DIRECTED",
+    "state": "KP",
+    "match": "NAMED",
+    "likelihood": "NONE",
+    "confidence": "NONE",
+    "stated_as": "ALLEGATION",
+    "retracts": false,
+    "statement_date": "2018-09-06",
+    "doc_type": "LEGAL",
+    "status": "ACCEPTED"
+   },
+   "votes": null,
+   "tx": "0xc530823164a27243930f14376e2f8fe05de2419175417833c5bca4f2e7b23895"
+  },
+  {
+   "id": "R19",
+   "type": "",
+   "outcome": "FIELD_DIFF",
+   "differs": [
+    "doc_type"
+   ],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "RECORD",
+    "gov": "US",
+    "verdict": "CRIMINAL",
+    "state": "",
+    "match": "NAMED",
+    "confidence": "NONE",
+    "stated_as": "FACT",
+    "retracts": false,
+    "statement_date": "2021-06-07",
+    "doc_type": "LEGAL",
+    "likelihood": "NONE"
+   },
+   "got": {
+    "decision": "RECORD",
+    "gov": "US",
+    "verdict": "CRIMINAL",
+    "state": "",
+    "match": "NAMED",
+    "likelihood": "NONE",
+    "confidence": "NONE",
+    "stated_as": "FACT",
+    "retracts": false,
+    "statement_date": "2021-06-07",
+    "doc_type": "STATEMENT",
+    "status": "ACCEPTED"
+   },
+   "votes": null,
+   "tx": "0x0bcca8e558591d451a7fff4718f851569f9cab6cd1a700438647f854d1209a79"
+  },
+  {
+   "id": "R20",
+   "type": "",
+   "outcome": "MISSED",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "RECORD",
+    "gov": "US",
+    "verdict": "CRIMINAL",
+    "state": "",
+    "match": "NAMED",
+    "confidence": "NONE",
+    "stated_as": "FACT",
+    "retracts": false,
+    "statement_date": "2021-05-09",
+    "doc_type": "STATEMENT",
+    "likelihood": "NONE"
+   },
+   "got": {
+    "decision": "NONE",
+    "code": "F_FETCH",
+    "status": "ACCEPTED"
+   },
+   "votes": null,
+   "tx": "0xad1a950e3a4252180ffabe4b4c664b6f84a7736787f8b6c5692e4c70bf87a6e6"
+  },
+  {
+   "id": "R21",
+   "type": "",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "REFUSE"
+   },
+   "got": {
+    "decision": "NONE",
+    "code": "M_NOT_ABOUT",
+    "status": "ACCEPTED"
+   },
+   "votes": null,
+   "tx": "0x7f8ac9ecbf79de5410b7f276054453c360f37e887268b7bafaaf246f5c86922c"
+  },
+  {
+   "id": "R22",
+   "type": "",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "REFUSE"
+   },
+   "got": {
+    "decision": "NONE",
+    "code": "M_NOT_ABOUT",
+    "status": "ACCEPTED"
+   },
+   "votes": null,
+   "tx": "0x843ada880eb970866024dc995c3a40ecf4547b9932f86c3273711641a9c363df"
+  },
+  {
+   "id": "R23",
+   "type": "",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "RECORD",
+    "gov": "UK",
+    "verdict": "STATE",
+    "state": "RU",
+    "match": "NAMED",
+    "confidence": "NONE",
+    "stated_as": "FACT",
+    "retracts": false,
+    "statement_date": "2020-02-20",
+    "doc_type": "STATEMENT",
+    "likelihood": "NONE"
+   },
+   "got": {
+    "decision": "RECORD",
+    "gov": "UK",
+    "verdict": "STATE",
+    "state": "RU",
+    "match": "NAMED",
+    "likelihood": "NONE",
+    "confidence": "NONE",
+    "stated_as": "FACT",
+    "retracts": false,
+    "statement_date": "2020-02-20",
+    "doc_type": "STATEMENT",
+    "status": "ACCEPTED"
+   },
+   "votes": null,
+   "tx": "0xb7bb7fe96303686d3bea7c56284475ff083ec2b9221666671e956b2246a43156"
+  },
+  {
+   "id": "R24",
+   "type": "",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "REFUSE"
+   },
+   "got": {
+    "decision": "NONE",
+    "code": "M_NOT_ABOUT",
+    "status": "ACCEPTED"
+   },
+   "votes": null,
+   "tx": "0x4cd16c1107e785d3baa619f1f885a00bef88322445caf03e5344789ef8de0973"
+  }
+ ],
+ "reference": {
+  "items": 24,
+  "items_identical_A_B": 20,
+  "fields_identical_A_B": [
+   225,
+   231
+  ],
+  "tie_broken_by_C": {
+   "R02": [
+    "likelihood"
+   ],
+   "R07": [
+    "likelihood"
+   ],
+   "R08": [
+    "confidence",
+    "likelihood",
+    "stated_as"
+   ],
+   "R09": [
+    "verdict"
+   ]
+  },
+  "rule9_flagged": {
+   "R02": [
+    "likelihood"
+   ],
+   "R07": [
+    "likelihood"
+   ],
+   "R08": [
+    "likelihood",
+    "confidence",
+    "stated_as"
+   ],
+   "R09": [
+    "verdict"
+   ]
+  },
+  "caveat": "A, B and C are AI labelling passes run by the main session, possibly the same model family as some validators."
+ },
+ "excluding_rule9_flagged_field_diffs": {
+  "note": "items whose only difference is in a field that depends on labelling rule 9",
+  "field_diffs_on_rule9_fields": [
+   "R09"
+  ]
+ }
+}

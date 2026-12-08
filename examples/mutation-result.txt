@@ -1,4 +1,4 @@
-Mutation run on contracts/attribution_desk.py sha256 d7fe8fbecec4d879e570aaac7c66c6fc9084cf4998bf3d750caa2b1be9821084 and contracts/examples/cyber_cover.py sha256 a0e009556bd220344bc855217bac8ecfc2e9e7b3781ed9ed69c0874fe0430def
+Mutation run on contracts/attribution_desk.py sha256 285135ad0fc84abf0d922fe56cf6c3472c239da067c99d3de1e82b6011891c14 and contracts/examples/cyber_cover.py sha256 a0e009556bd220344bc855217bac8ecfc2e9e7b3781ed9ed69c0874fe0430def
 
 caught    1 leap rule drops the 400-year exception
 caught    2 years outside 2000-2100 accepted

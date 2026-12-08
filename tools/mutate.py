@@ -164,7 +164,7 @@ MUTANTS = [
     ("timeline in recording order", '        return sorted(out, key=lambda s_: (s_["statement_day"], s_["seq"]))', '        return sorted(out, key=lambda s_: s_["seq"])'),
     ("status ignores as_of", '        pos = position(self._gov_statements(incident_id, gov), as_of)', '        pos = position(self._gov_statements(incident_id, gov), 0)'),
     ("days after first seen wrong", '"days_after_first_seen": r["statement_day"] - inc["first_seen_day"],', '"days_after_first_seen": r["statement_day"] - inc["first_seen_day"] + 1,'),
-    ("status for non-government state allowed", '        if not isinstance(state, str) or state not in self._reg()["governments"]:', '        if not isinstance(state, str) or state not in self._reg()["states"]:'),
+    ("status for non-government state allowed", '        if not isinstance(state, str) or state not in reg["governments"]:', '        if not isinstance(state, str) or state not in reg["states"]:'),
 ]
 
 CONSUMER_MUTANTS = [

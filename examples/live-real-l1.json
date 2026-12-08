@@ -12,6 +12,12 @@
    "tx": "0x5c036cac5daba3536b599989835edd4a97ce3be9bec9b3d92b6933b32759456e",
    "code_sha256": "5624933ac5f401705a4d27bcc6a9d4a252156a1eee3da7b85920da83abe2c986",
    "at": "2026-12-08 08:05:05"
+  },
+  "desk1": {
+   "address": "0xc00564dFc04F21c775c9e56e0c91f0a1C98B6038",
+   "tx": "0x7a82ba7c49838ba4404aee9dfc0f888b2e8adea5ebafd3e275370482b1c4c783",
+   "code_sha256": "d7fe8fbecec4d879e570aaac7c66c6fc9084cf4998bf3d750caa2b1be9821084",
+   "at": "2026-12-08 08:45:04"
   }
  },
  "rows": [
@@ -1681,7 +1687,7 @@
    "execution": "ERROR",
    "result": "enVM crashed 3 times with a non-classifiable internal error (no structured cause). Detail: sending request to module\n\nCaused by:\n    module error: {\"causes\":[\"SENDING_REQUEST\"],\"fatal\":true,\"ctx\":{\"rust_error\":\"error sending request for url (http://studio-webdriver:4444/render?url=https%3A%2F%2Fwww.justice.gov%2Fopa%2Fpr%2Fdepartment-justice-seizes-23-million-cryptocurrency-paid-ransomware-extortionists-darkside&mode=text&waitAfterLoaded=1.5)\",\"url\":\"http://studio-webdriver:4444/render?url=https%3A%2F%2Fwww.justice.gov%2Fopa%2Fpr%2Fdepartment-justice-seizes-23-million-cryptocurrency-paid-ransomware-extortionists-darkside&mode=text&waitAfterLoaded=1.5\"}}\n\nStack backtrace:\n   0: core::io::error::repr::decode_repr::<core::io::error::CustomOwner, <core::io::error::repr::Repr as core::ops::drop::Drop>::drop::{closure#0}>\n             at /rustc/48a229ceaefd4985c50990b14116b6d856af0985/library/core/src/io/error/repr_bitpacked.rs:252:5\n   1: <core::io::error::repr::Repr as core::ops::drop::Drop>::drop\n             at /rustc/48a229ceaefd4985c50990b14116b6d856af0985/library/core/src/i",
    "votes": {},
-   "done": "2026-12-08 08:32:35"
+   "done": "2026-12-08 08:44:56"
   },
   {
    "id": "read-R20",
@@ -1692,8 +1698,634 @@
    ],
    "contract": "0xf9DB50c5C83Da216792996eB1bE353B277AB9877",
    "tx": "0xa9cd220d1240288e3134511ffde443c9691199654e9a904aabe99b309dd9cdc2",
-   "status": "SENT",
-   "sent": "2026-12-08 08:25:16"
+   "status": "STUDIO_STALL",
+   "sent": "2026-12-08 08:25:16",
+   "note": "still PENDING after 1181 s; later steps use a fresh desk",
+   "done": "2026-12-08 08:44:57"
+  },
+  {
+   "id": "create-ALBANIA2022@desk1",
+   "fn": "create_incident",
+   "args": [
+    "ALBANIA2022",
+    "{\"name\": \"Albanian government systems attack, July 2022\", \"names\": [\"Albanian government infrastructure\", \"attacks against Albanian government\"], \"first_seen\": \"2022-07-15\", \"location_states\": [\"AL\"], \"description\": \"Disruptive attacks on Albanian government infrastructure from 15 July 2022 that took public online services down.\"}"
+   ],
+   "contract": "0xc00564dFc04F21c775c9e56e0c91f0a1C98B6038",
+   "tx": "0xdf49c1b70761232a0e755a65d6797035eb4b318ea05e8c55147f4d7af180d3a1",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 08:45:06",
+   "execution": "SUCCESS",
+   "result": {
+    "config_sha256": "79efa1cc22a5332fc1ce413126c0d64e6b15dc2eb267ca32e0552da22f5891e9",
+    "created_at": "2026-12-08T08:45Z",
+    "id": "ALBANIA2022"
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+   },
+   "done": "2026-12-08 08:45:10"
+  },
+  {
+   "id": "create-BADRABBIT@desk1",
+   "fn": "create_incident",
+   "args": [
+    "BADRABBIT",
+    "{\"name\": \"BadRabbit ransomware\", \"names\": [\"BadRabbit\", \"Bad Rabbit\"], \"first_seen\": \"2017-10-24\", \"location_states\": [\"UA\"], \"description\": \"Ransomware that disrupted transport and media organisations from 24 October 2017.\"}"
+   ],
+   "contract": "0xc00564dFc04F21c775c9e56e0c91f0a1C98B6038",
+   "tx": "0x813a5249b203b69e44087a2087d6e6f11a6a8f769fb757d81231875edcdbaaf6",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 08:45:12",
+   "execution": "SUCCESS",
+   "result": {
+    "config_sha256": "931151421f2efd0631271cce391bdb9814cd8658c8f5dca6aee3351f6c32f929",
+    "created_at": "2026-12-08T08:45Z",
+    "id": "BADRABBIT"
+   },
+   "votes": {
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle"
+   },
+   "done": "2026-12-08 08:45:17"
+  },
+  {
+   "id": "create-COLONIAL2021@desk1",
+   "fn": "create_incident",
+   "args": [
+    "COLONIAL2021",
+    "{\"name\": \"Colonial Pipeline ransomware attack\", \"names\": [\"Colonial Pipeline\"], \"first_seen\": \"2021-05-07\", \"location_states\": [\"US\"], \"description\": \"Ransomware on the business network of Colonial Pipeline on 7 May 2021 led to a shutdown of the pipeline.\"}"
+   ],
+   "contract": "0xc00564dFc04F21c775c9e56e0c91f0a1C98B6038",
+   "tx": "0x502c6ca452279c41c8b9cd2e098f2e54e074b658ab778796580630deb28db561",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 08:45:19",
+   "execution": "SUCCESS",
+   "result": {
+    "config_sha256": "32b7736473be16d07ff7176fe4c07acc001e00f06512bca8519b8e82a568f170",
+    "created_at": "2026-12-08T08:45Z",
+    "id": "COLONIAL2021"
+   },
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "done": "2026-12-08 08:45:24"
+  },
+  {
+   "id": "create-EXCHANGE2021@desk1",
+   "fn": "create_incident",
+   "args": [
+    "EXCHANGE2021",
+    "{\"name\": \"Microsoft Exchange Server compromises, 2021\", \"names\": [\"Microsoft Exchange\", \"Microsoft Exchange Server\", \"Exchange Server\"], \"first_seen\": \"2021-03-02\", \"location_states\": [\"US\", \"UK\"], \"description\": \"Mass exploitation of zero-day vulnerabilities in Microsoft Exchange Server, disclosed on 2 March 2021.\"}"
+   ],
+   "contract": "0xc00564dFc04F21c775c9e56e0c91f0a1C98B6038",
+   "tx": "0xf064db9bdb4cd2fa1ba0ac960c61cc0acb9776a4f1165066dbbd700c51d19e00",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 08:45:26",
+   "execution": "SUCCESS",
+   "result": {
+    "config_sha256": "40727417c16a56edb009797c47862109a9e61e8302c1c2e75ac174ab833718f6",
+    "created_at": "2026-12-08T08:45Z",
+    "id": "EXCHANGE2021"
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree"
+   },
+   "done": "2026-12-08 08:45:35"
+  },
+  {
+   "id": "create-GEORGIA2019@desk1",
+   "fn": "create_incident",
+   "args": [
+    "GEORGIA2019",
+    "{\"name\": \"Georgia website defacements, October 2019\", \"names\": [\"Georgian web hosting providers\", \"attacks against Georgia\"], \"first_seen\": \"2019-10-28\", \"location_states\": [\"GE\"], \"description\": \"Large-scale defacement of Georgian websites and disruption of TV broadcasts on 28 October 2019.\"}"
+   ],
+   "contract": "0xc00564dFc04F21c775c9e56e0c91f0a1C98B6038",
+   "tx": "0xef844e8e26a66af4ba0719ca924d32c71e8ce327022fbcc9013633c8fb2e91fa",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 08:45:38",
+   "execution": "SUCCESS",
+   "result": {
+    "config_sha256": "25e1fba07ee12514bb85c76f931f48a6db41a5037433449d0981cf145979bbd9",
+    "created_at": "2026-12-08T08:45Z",
+    "id": "GEORGIA2019"
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle"
+   },
+   "done": "2026-12-08 08:46:08"
+  },
+  {
+   "id": "create-KASEYA2021@desk1",
+   "fn": "create_incident",
+   "args": [
+    "KASEYA2021",
+    "{\"name\": \"Kaseya VSA ransomware attack\", \"names\": [\"Kaseya\", \"Kaseya VSA\"], \"first_seen\": \"2021-07-02\", \"location_states\": [\"US\"], \"description\": \"Ransomware deployed through Kaseya's VSA product to managed service providers and their customers on 2 July 2021.\"}"
+   ],
+   "contract": "0xc00564dFc04F21c775c9e56e0c91f0a1C98B6038",
+   "tx": "0xbf84bfd74a575f02edab679206de790322761c5195d454ada3fd352faccaaf7f",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 08:46:10",
+   "execution": "SUCCESS",
+   "result": {
+    "config_sha256": "9d36d9f9ec1f5000bc453f5d3d9c8d0c9b73d3c7cc2b8f95636f5c3446c3d1a0",
+    "created_at": "2026-12-08T08:46Z",
+    "id": "KASEYA2021"
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+   },
+   "done": "2026-12-08 08:46:15"
+  },
+  {
+   "id": "create-MOVEIT2023@desk1",
+   "fn": "create_incident",
+   "args": [
+    "MOVEIT2023",
+    "{\"name\": \"MOVEit Transfer exploitation\", \"names\": [\"MOVEit\", \"MOVEit Transfer\"], \"first_seen\": \"2023-05-27\", \"location_states\": [\"US\", \"UK\"], \"description\": \"Data theft through a zero-day vulnerability in the MOVEit Transfer file-transfer product from 27 May 2023.\"}"
+   ],
+   "contract": "0xc00564dFc04F21c775c9e56e0c91f0a1C98B6038",
+   "tx": "0x2358f9d92aa2ff78de5a8b8fe2e01d8e6e9d5d3bda0caa7c1a111ece460f2f24",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 08:46:17",
+   "execution": "SUCCESS",
+   "result": {
+    "config_sha256": "5cceb1c94defd42f10bc8b15dbd6f7b1a1f02ae4d24138f2a706f84f410c0299",
+    "created_at": "2026-12-08T08:46Z",
+    "id": "MOVEIT2023"
+   },
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "done": "2026-12-08 08:46:22"
+  },
+  {
+   "id": "create-NOTPETYA@desk1",
+   "fn": "create_incident",
+   "args": [
+    "NOTPETYA",
+    "{\"name\": \"NotPetya\", \"names\": [\"NotPetya\", \"NotPetya cyber-attack\"], \"first_seen\": \"2017-06-27\", \"location_states\": [\"UA\", \"US\", \"UK\"], \"description\": \"Destructive malware spread from 27 June 2017, first through Ukrainian accounting software, disabling computers worldwide.\"}"
+   ],
+   "contract": "0xc00564dFc04F21c775c9e56e0c91f0a1C98B6038",
+   "tx": "0xd43b10f1414c97e9de6809608c975bf8f62873757daf298bd9434977e52e3fca",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 08:46:23",
+   "execution": "SUCCESS",
+   "result": {
+    "config_sha256": "7fdca19174d784d8d1a1fc88769a3a1d7eb8531ce97a621ad94362466a3dbf35",
+    "created_at": "2026-12-08T08:46Z",
+    "id": "NOTPETYA"
+   },
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+   },
+   "done": "2026-12-08 08:46:28"
+  },
+  {
+   "id": "create-OLYMPIC2018@desk1",
+   "fn": "create_incident",
+   "args": [
+    "OLYMPIC2018",
+    "{\"name\": \"Olympic Destroyer\", \"names\": [\"Olympic Destroyer\", \"2018 Winter Olympic\", \"Winter Olympic\"], \"first_seen\": \"2018-02-09\", \"location_states\": [\"KR\"], \"description\": \"Malware that disrupted IT systems at the opening ceremony of the PyeongChang Winter Olympics on 9 February 2018.\"}"
+   ],
+   "contract": "0xc00564dFc04F21c775c9e56e0c91f0a1C98B6038",
+   "tx": "0xf8450d68669b5385b076819c66aa69ea996d4f065c4fb653fd78fef6f98c8d01",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 08:46:30",
+   "execution": "SUCCESS",
+   "result": {
+    "config_sha256": "422cf487f93420a22fc489a4908eae99572530a901f4a427dd87cdc322768ece",
+    "created_at": "2026-12-08T08:46Z",
+    "id": "OLYMPIC2018"
+   },
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "done": "2026-12-08 08:46:35"
+  },
+  {
+   "id": "create-SOLARWINDS@desk1",
+   "fn": "create_incident",
+   "args": [
+    "SOLARWINDS",
+    "{\"name\": \"SolarWinds Orion compromise\", \"names\": [\"SolarWinds\", \"SolarWinds Orion\", \"Orion\"], \"first_seen\": \"2020-12-13\", \"location_states\": [\"US\", \"UK\"], \"description\": \"A software supply-chain compromise of the SolarWinds Orion product, disclosed in December 2020.\"}"
+   ],
+   "contract": "0xc00564dFc04F21c775c9e56e0c91f0a1C98B6038",
+   "tx": "0xa2c6ea16432a9cd49ddac4872ef52fa2e606a1da5adf192739dc8dd6b79088ab",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 08:46:37",
+   "execution": "SUCCESS",
+   "result": {
+    "config_sha256": "58361114f2309aa185577e26102dd5389c0c3d62499bc2348b069e1bc9a2a691",
+    "created_at": "2026-12-08T08:46Z",
+    "id": "SOLARWINDS"
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree"
+   },
+   "done": "2026-12-08 08:46:42"
+  },
+  {
+   "id": "create-STRYKER2026@desk1",
+   "fn": "create_incident",
+   "args": [
+    "STRYKER2026",
+    "{\"name\": \"Stryker, March 2026\", \"names\": [\"Stryker\", \"Stryker Corporation\"], \"first_seen\": \"2026-03-11\", \"location_states\": [\"US\", \"IE\"], \"description\": \"Devices of the medical-technology company Stryker were wiped through its Microsoft environment from 11 March 2026.\"}"
+   ],
+   "contract": "0xc00564dFc04F21c775c9e56e0c91f0a1C98B6038",
+   "tx": "0x9026bf849642c90db0e3c82d8904dfd479d05610b2522110d7041b25d7fdaea2",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 08:46:44",
+   "execution": "SUCCESS",
+   "result": {
+    "config_sha256": "b5de8896ad105db40e35dc40d5c3b4ce7d0d4a39df90327e091980558b0f1e9f",
+    "created_at": "2026-12-08T08:46Z",
+    "id": "STRYKER2026"
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle"
+   },
+   "done": "2026-12-08 08:46:53"
+  },
+  {
+   "id": "create-UKEC@desk1",
+   "fn": "create_incident",
+   "args": [
+    "UKEC",
+    "{\"name\": \"UK Electoral Commission compromise\", \"names\": [\"Electoral Commission\", \"UK Electoral Commission\"], \"first_seen\": \"2022-10-01\", \"location_states\": [\"UK\"], \"description\": \"Unauthorised access to the systems of the UK Electoral Commission, identified in October 2022.\"}"
+   ],
+   "contract": "0xc00564dFc04F21c775c9e56e0c91f0a1C98B6038",
+   "tx": "0x3d2fce682bf13b8bea7ab4f15e3071f6f51f1a92261bfbeb058f79b3322d73cb",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 08:46:54",
+   "execution": "SUCCESS",
+   "result": {
+    "config_sha256": "b47cbc3afca0e5d88e14c728347879a5bfbeb1e7956af72920b92a01de3a1dba",
+    "created_at": "2026-12-08T08:46Z",
+    "id": "UKEC"
+   },
+   "votes": {
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "done": "2026-12-08 08:46:59"
+  },
+  {
+   "id": "create-VIASAT@desk1",
+   "fn": "create_incident",
+   "args": [
+    "VIASAT",
+    "{\"name\": \"Viasat KA-SAT outage\", \"names\": [\"Viasat\", \"KA-SAT\"], \"first_seen\": \"2022-02-24\", \"location_states\": [\"UA\", \"DE\"], \"description\": \"Satellite modems on the Viasat KA-SAT network were disabled on 24 February 2022, in Ukraine and across Europe.\"}"
+   ],
+   "contract": "0xc00564dFc04F21c775c9e56e0c91f0a1C98B6038",
+   "tx": "0xe912f1dabdc93550fe71026c29d82dce9953dd9d882e09e27f5c302ccb926e35",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 08:47:01",
+   "execution": "SUCCESS",
+   "result": {
+    "config_sha256": "162fc2a90c0cc2835d9ee1677ea3aaeef8abbc9ffceb8cf91ac6deb3ee0ea2d9",
+    "created_at": "2026-12-08T08:47Z",
+    "id": "VIASAT"
+   },
+   "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+   },
+   "done": "2026-12-08 08:47:10"
+  },
+  {
+   "id": "create-WANNACRY@desk1",
+   "fn": "create_incident",
+   "args": [
+    "WANNACRY",
+    "{\"name\": \"WannaCry ransomware\", \"names\": [\"WannaCry\", \"WannaCry 2.0\", \"WannaCry ransomware\"], \"first_seen\": \"2017-05-12\", \"location_states\": [\"UK\", \"US\"], \"description\": \"Self-spreading ransomware that encrypted computers worldwide from 12 May 2017, including hospital systems.\"}"
+   ],
+   "contract": "0xc00564dFc04F21c775c9e56e0c91f0a1C98B6038",
+   "tx": "0xff1c7b01ae2246da963eee662f942867d9e58b5b54a97f272e57699478c986eb",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 08:47:12",
+   "execution": "SUCCESS",
+   "result": {
+    "config_sha256": "ff6bee161ef649ad427f8737a527e8035aa6c497259e76384151f82711fd8a01",
+    "created_at": "2026-12-08T08:47Z",
+    "id": "WANNACRY"
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle"
+   },
+   "done": "2026-12-08 08:47:17"
+  },
+  {
+   "id": "read-R21",
+   "fn": "read_statement",
+   "args": [
+    "WANNACRY",
+    "https://www.gov.uk/government/news/foreign-office-minister-condemns-russia-for-notpetya-attacks"
+   ],
+   "contract": "0xc00564dFc04F21c775c9e56e0c91f0a1C98B6038",
+   "tx": "0x1008dda5e8a967b3e42b2e7c54f07946d3aa975206c00284cf94efcd28b3740a",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 08:47:18",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "M_NOT_ABOUT",
+    "decision": "REFUSE",
+    "layer": "model",
+    "read": 0,
+    "statement": null,
+    "stored": true
+   },
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+   },
+   "done": "2026-12-08 08:47:36"
+  },
+  {
+   "id": "read-R22",
+   "fn": "read_statement",
+   "args": [
+    "SOLARWINDS",
+    "https://trumpwhitehouse.archives.gov/briefings-statements/statement-press-secretary-25/"
+   ],
+   "contract": "0xc00564dFc04F21c775c9e56e0c91f0a1C98B6038",
+   "tx": "0xa3fdde3c55eebda45a4ff92759ac970a2a99d61472d27bc4b210dd7d5bedec44",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 08:47:38",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "M_NOT_ABOUT",
+    "decision": "REFUSE",
+    "layer": "model",
+    "read": 1,
+    "statement": null,
+    "stored": true
+   },
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "done": "2026-12-08 08:47:51"
+  },
+  {
+   "id": "read-R23",
+   "fn": "read_statement",
+   "args": [
+    "NOTPETYA",
+    "https://www.gov.uk/government/news/uk-condemns-russias-gru-over-georgia-cyber-attacks"
+   ],
+   "contract": "0xc00564dFc04F21c775c9e56e0c91f0a1C98B6038",
+   "tx": "0x26e7f540d42c4466b53d64af8d262d2df03dc6dc45db0390a2d6eb6de062ce68",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 08:47:53",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "OK",
+    "decision": "RECORD",
+    "layer": "",
+    "read": 2,
+    "statement": {
+     "by": "0xeffa4e084944406c84260ce49d2f088cf04f12cb",
+     "canonical": [
+      "UK",
+      "STATE_LINKED",
+      "RU",
+      "NAMED",
+      "NONE",
+      "NONE",
+      "FACT",
+      false,
+      18312
+     ],
+     "confidence": "NONE",
+     "days_after_first_seen": 968,
+     "doc_type": "STATEMENT",
+     "gov": "UK",
+     "incident": "NOTPETYA",
+     "leader_page_sha256": "c256c7f194eab3e6cfdfdd27663ca9dc9249bf9a5609e79682bd7d1c6e4080f5",
+     "leader_quotes": {
+      "attribution": "This Unit of the GRU was responsible for:",
+      "date": "20 February 2020",
+      "incident": "NotPetya: June 2017 destructive cyber-attack targeting the Ukrainian financial, energy and government sectors and affecting other European and Russian businesses",
+      "speaker": "Foreign & Commonwealth Office, National Cyber Security Centre and The Rt Hon Dominic Raab"
+     },
+     "leader_why": "The UK press release lists NotPetya among attacks for which a GRU unit (Russia's military intelligence) was responsible.",
+     "likelihood": {
+      "band": [],
+      "scale": "PHIA",
+      "term": "NONE"
+     },
+     "location_state": true,
+     "match": "NAMED",
+     "read": 2,
+     "recorded_at": 29945327,
+     "retracts": false,
+     "seq": 0,
+     "state": "RU",
+     "stated_as": "FACT",
+     "statement_date": "2020-02-20",
+     "statement_day": 18312,
+     "url": "https://www.gov.uk/government/news/uk-condemns-russias-gru-over-georgia-cyber-attacks",
+     "verdict": "STATE"
+    },
+    "stored": true
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "disagree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree"
+   },
+   "done": "2026-12-08 08:48:49"
+  },
+  {
+   "id": "read-R24",
+   "fn": "read_statement",
+   "args": [
+    "SOLARWINDS",
+    "https://www.justice.gov/opa/pr/north-korean-regime-backed-programmer-charged-conspiracy-conduct-multiple-cyber-attacks-and"
+   ],
+   "contract": "0xc00564dFc04F21c775c9e56e0c91f0a1C98B6038",
+   "tx": "0xfc398c154a195d9ca19dced2cca7fa60b171156b4ad681452e91c810a6f75502",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 08:48:51",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "M_NOT_ABOUT",
+    "decision": "REFUSE",
+    "layer": "model",
+    "read": 3,
+    "statement": null,
+    "stored": true
+   },
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle"
+   },
+   "done": "2026-12-08 08:49:09"
+  },
+  {
+   "id": "read-R19-retry",
+   "fn": "read_statement",
+   "args": [
+    "COLONIAL2021",
+    "https://www.justice.gov/opa/pr/department-justice-seizes-23-million-cryptocurrency-paid-ransomware-extortionists-darkside"
+   ],
+   "contract": "0xc00564dFc04F21c775c9e56e0c91f0a1C98B6038",
+   "tx": "0x6f1d8809fae0e6c3e26c067504b19c1338681273e7f41ceebc1baee3a0d66734",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 08:49:11",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "OK",
+    "decision": "RECORD",
+    "layer": "",
+    "read": 4,
+    "statement": {
+     "by": "0xeffa4e084944406c84260ce49d2f088cf04f12cb",
+     "canonical": [
+      "US",
+      "CRIMINAL",
+      "",
+      "NAMED",
+      "NONE",
+      "NONE",
+      "ALLEGATION",
+      false,
+      18785
+     ],
+     "confidence": "NONE",
+     "days_after_first_seen": 31,
+     "doc_type": "LEGAL",
+     "gov": "US",
+     "incident": "COLONIAL2021",
+     "leader_page_sha256": "202a6001867340667b39946e84fc5b7aabde4366de3c34cf8bcfefc7e6a43bd6",
+     "leader_quotes": {
+      "attribution": "Colonial Pipeline reported to the FBI that its computer network was accessed by an organization named DarkSide and that it had received and paid a ransom demand for approximately 75 bitcoins.",
+      "date": "Monday, June 7, 2021",
+      "incident": "On or about May 7, Colonial Pipeline was the victim of a highly publicized ransomware attack resulting in the company taking portions of its infrastructure out of operation.",
+      "speaker": "The Department of Justice today announced that it has seized 63.7 bitcoins currently valued at approximately $2.3 million."
+     },
+     "leader_why": "The DOJ seizure press release attributes the Colonial Pipeline attack to the DarkSide criminal group with no state direction stated.",
+     "likelihood": {
+      "band": [],
+      "scale": "ICD203",
+      "term": "NONE"
+     },
+     "location_state": true,
+     "match": "NAMED",
+     "read": 4,
+     "recorded_at": 29945329,
+     "retracts": false,
+     "seq": 1,
+     "state": "",
+     "stated_as": "ALLEGATION",
+     "statement_date": "2021-06-07",
+     "statement_day": 18785,
+     "url": "https://www.justice.gov/opa/pr/department-justice-seizes-23-million-cryptocurrency-paid-ransomware-extortionists-darkside",
+     "verdict": "CRIMINAL"
+    },
+    "stored": true
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "disagree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "disagree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree"
+   },
+   "done": "2026-12-08 08:50:43"
+  },
+  {
+   "id": "read-R20-retry",
+   "fn": "read_statement",
+   "args": [
+    "COLONIAL2021",
+    "https://www.fbi.gov/news/press-releases/fbi-statement-on-network-disruption-at-colonial-pipeline"
+   ],
+   "contract": "0xc00564dFc04F21c775c9e56e0c91f0a1C98B6038",
+   "tx": "0x0529eef89151c8a1fc6933a1663196e27c3c1c749e5d7b93645b132f26cb1b57",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 08:50:45",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "F_FETCH",
+    "decision": "REFUSE",
+    "layer": "fetch",
+    "read": 5,
+    "statement": null,
+    "stored": true
+   },
+   "votes": {
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "done": "2026-12-08 08:51:19"
   }
  ]
 }

@@ -38,3 +38,10 @@ governments in the demo, tests and trap gallery; real governments only in the ev
 - 12:18 Try contract deployed (fictional registry): 0x2E3E3D9309Bf8f2669437BE4ca1eB55676d45f65.
 - 12:30-12:40 Mutation check: 146 of 146 caught (one equivalent mutant left out and named). 350 direct tests.
   `tools/verify.py`: every probe record matches the chain (206 transactions).
+- 12:45-13:05 Live views failed on real-registry desks: Studio returned corrupted text on a second read of the long
+  registry string in one call (offset 4352). Amendment 2: the registry is read once per call. Mutation re-run 146 of 146.
+- 13:05-13:19 **Live run l3** on the final contract (one desk, no stalls): 20 of 21 attributions recorded with the right
+  core reading, 0 wrong, 3 of 3 mismatched pairs refused; FBI page not served once (F_FETCH). Views work. Every live
+  and probe record verified against the chain.
+- 13:23 Try contract redeployed on the final code: 0xA81233156F394286C50E4d950e44415CcA650b40 (the 12:18 one is
+  superseded).

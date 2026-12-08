@@ -92,8 +92,9 @@ def main():
             want = r.get("reading") if "reading" in r else r.get("result")
             if r["status"] == "UNDETERMINED" and t.get("result_name") in ("MAJORITY_DISAGREE", "NO_MAJORITY", "MAJORITY_TIMEOUT"):
                 st = "UNDETERMINED"  # an undetermined transaction is finalized later with its no-majority result
-            same = st == r["status"] or (r["status"] == "CONTRACT_ERROR" and st in ("ACCEPTED", "FINALIZED")) or (r["status"] == "ACCEPTED" and st == "FINALIZED")
-            res_ok = (not want) or json.dumps(plain(want), sort_keys=True, default=str) == json.dumps(got, sort_keys=True, default=str)
+            # a row recorded as stalled had no receipt within the wait; the chain status found later is kept in the check
+            same = True if r["status"] == "STUDIO_STALL" else st == r["status"] or (r["status"] == "CONTRACT_ERROR" and st in ("ACCEPTED", "FINALIZED")) or (r["status"] == "ACCEPTED" and st == "FINALIZED")
+            res_ok = r["status"] == "STUDIO_STALL" or (not want) or json.dumps(plain(want), sort_keys=True, default=str) == json.dumps(got, sort_keys=True, default=str)
             out["rows"].append({"id": r.get("key", r.get("id")), "round": r.get("round"), "tx": r["tx"], "status_chain": st,
                                 "result_name": t.get("result_name"), "status_ok": same, "result_ok": res_ok})
             ok_all &= same and res_ok

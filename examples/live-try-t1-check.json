@@ -1,0 +1,28 @@
+{
+ "record": "live-try-t1.json",
+ "rows": [
+  {
+   "id": "create-LANTERN",
+   "round": null,
+   "tx": "0x1141c128b498c10f3d4d8226a11ec46218cb4d501ce2bf631647130639563f2f",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "create-HARBOR",
+   "round": null,
+   "tx": "0xd912e8eec08ce7b43137eb11714f5e5f5f02d3b2180a37122642db0f8149ced2",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  }
+ ],
+ "contracts": {
+  "0x2E3E3D9309Bf8f2669437BE4ca1eB55676d45f65": true
+ },
+ "ok": true,
+ "checked": 2
+}

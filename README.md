@@ -124,7 +124,20 @@ same items (so **not held out**):
 
 **End to end on the live government sites.** `read_statement` on the real contract, fetching gov.uk (plain GET),
 justice.gov and fbi.gov (browser render), the White House archives and cisa.gov (GET) from Studio, with the URL checked
-against each government's official prefixes: LIVE_RESULTS_PLACEHOLDER
+against each government's official prefixes: run **l3**, on the final contract, one desk
+([record](examples/live-real-l3.json), [score](examples/live-real-l3-score-class.json), [check](examples/live-real-l3-check.json)):
+**20 of 21 attributions recorded with the right core reading, 0 wrong records, 3 of 3 mismatched pairs refused, 0
+without agreement**; the one miss is the FBI Colonial Pipeline page, which fbi.gov did not serve to Studio's browser
+that time (F_FETCH). Nine records differ from the labels only in secondary fields (mostly the state vs state-directed
+sub-type, which is the leader's reading after amendment 1, and stated-as on Justice Department releases). The views at
+the end of the run give the per-country record for all 14 incidents (`views` in the record). Two earlier live runs are
+kept: **l1** (begun on the contract before amendment 1) and **l2**. In both, two Justice Department pages read at the
+same minute crashed GenVM's web module ("SENDING_REQUEST", state rolled back) and the next transaction on that desk
+stayed pending, so the runner moved to a fresh desk and retried once (R11's release crashed the browser fetch again in
+l2; plain GET works for that page, but the registry fixes one fetch mode per source). The final views of l1 and l2
+failed for a reason found here: on Studio, a second read of the long registry string in one call returned corrupted
+text (a control character at offset 4352), so `attribution_status` failed whenever the registry was over about 4 KB.
+The contract now reads it once per call (amendment 2, view code only; readings unchanged), and l3's views work.
 
 **Real-statement table** (neutral wording: what each government's page states; reference labels by passes A/B/C;
 "got" is run e2 after amendment 1). Fetch method per item is in [eval/real-set.json](eval/real-set.json).
