@@ -613,8 +613,560 @@
    ],
    "contract": "0xf9DB50c5C83Da216792996eB1bE353B277AB9877",
    "tx": "0xda29a2befc359d3b1930d5196d78d689376ccdf09222f09d866f8232bdf74699",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 08:08:11",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "OK",
+    "decision": "RECORD",
+    "layer": "",
+    "read": 3,
+    "statement": {
+     "by": "0xeffa4e084944406c84260ce49d2f088cf04f12cb",
+     "canonical": [
+      "UK",
+      "STATE",
+      "RU",
+      "NAMED",
+      "ALMOST_CERTAIN",
+      "NONE",
+      "ASSESSMENT",
+      false,
+      19122,
+      "STATEMENT"
+     ],
+     "confidence": "NONE",
+     "days_after_first_seen": 75,
+     "doc_type": "STATEMENT",
+     "gov": "UK",
+     "incident": "VIASAT",
+     "leader_page_sha256": "f4d38e973c55c6393b2b9b984b4d42806ca99645fd6f01200d4769200cd5435b",
+     "leader_quotes": {
+      "attribution": "The NCSC also assesses that it is almost certain Russia was responsible for the subsequent cyber-attack impacting Viasat on 24 February.",
+      "date": "10 May 2022",
+      "incident": "The NCSC also assesses that it is almost certain Russia was responsible for the subsequent cyber-attack impacting Viasat on 24 February.",
+      "speaker": "Foreign, Commonwealth & Development Office and The Rt Hon Elizabeth Truss"
+     },
+     "leader_why": "The UK FCDO press release says the NCSC assesses it is almost certain Russia was responsible for the Viasat attack.",
+     "likelihood": {
+      "band": [
+       95,
+       100
+      ],
+      "scale": "PHIA",
+      "term": "ALMOST_CERTAIN"
+     },
+     "location_state": false,
+     "match": "NAMED",
+     "read": 3,
+     "recorded_at": 29945288,
+     "retracts": false,
+     "seq": 3,
+     "state": "RU",
+     "stated_as": "ASSESSMENT",
+     "statement_date": "2022-05-10",
+     "statement_day": 19122,
+     "url": "https://www.gov.uk/government/news/russia-behind-cyber-attack-with-europe-wide-impact-an-hour-before-ukraine-invasion",
+     "verdict": "STATE"
+    },
+    "stored": true
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "done": "2026-12-08 08:08:24"
+  },
+  {
+   "id": "read-R05",
+   "fn": "read_statement",
+   "args": [
+    "UKEC",
+    "https://www.gov.uk/government/news/uk-holds-china-state-affiliated-organisations-and-individuals-responsible-for-malicious-cyber-activity"
+   ],
+   "contract": "0xf9DB50c5C83Da216792996eB1bE353B277AB9877",
+   "tx": "0x24264be33bf6c6190fb22ad36ce055cd6dcd412826935467cd2bb7a8c05ba043",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 08:08:26",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "OK",
+    "decision": "RECORD",
+    "layer": "",
+    "read": 4,
+    "statement": {
+     "by": "0xeffa4e084944406c84260ce49d2f088cf04f12cb",
+     "canonical": [
+      "UK",
+      "STATE_DIRECTED",
+      "CN",
+      "NAMED",
+      "HIGHLY_LIKELY",
+      "NONE",
+      "ASSESSMENT",
+      false,
+      19807,
+      "STATEMENT"
+     ],
+     "confidence": "NONE",
+     "days_after_first_seen": 541,
+     "doc_type": "STATEMENT",
+     "gov": "UK",
+     "incident": "UKEC",
+     "leader_page_sha256": "45cfca15b7df69112cfb2eeb2e9d40b4072eb69ac2bcb5727bff58bcad6ef2b3",
+     "leader_quotes": {
+      "attribution": "the National Cyber Security Centre (NCSC) – a part of GCHQ – assesses that the UK Electoral Commission systems were highly likely compromised by a Chinese state-affiliated entity between 2021 and 2022.",
+      "date": "Published: 25 March 2024",
+      "incident": "the UK Electoral Commission systems were highly likely compromised by a Chinese state-affiliated entity between 2021 and 2022",
+      "speaker": "From: Foreign, Commonwealth & Development Office, National Cyber Security Centre, Cabinet Office, Home Office, The Rt Hon Lord Cameron, The Rt Hon James Cleverly MP and The Rt Hon Oliver Dowden CBE MP"
+     },
+     "leader_why": "The UK government assesses that a Chinese state-affiliated entity compromised the UK Electoral Commission's systems between 2021 and 2022.",
+     "likelihood": {
+      "band": [
+       80,
+       90
+      ],
+      "scale": "PHIA",
+      "term": "HIGHLY_LIKELY"
+     },
+     "location_state": true,
+     "match": "NAMED",
+     "read": 4,
+     "recorded_at": 29945288,
+     "retracts": false,
+     "seq": 4,
+     "state": "CN",
+     "stated_as": "ASSESSMENT",
+     "statement_date": "2024-03-25",
+     "statement_day": 19807,
+     "url": "https://www.gov.uk/government/news/uk-holds-china-state-affiliated-organisations-and-individuals-responsible-for-malicious-cyber-activity",
+     "verdict": "STATE_DIRECTED"
+    },
+    "stored": true
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "done": "2026-12-08 08:08:52"
+  },
+  {
+   "id": "read-R06",
+   "fn": "read_statement",
+   "args": [
+    "BADRABBIT",
+    "https://www.gov.uk/government/news/uk-exposes-russian-cyber-attacks"
+   ],
+   "contract": "0xf9DB50c5C83Da216792996eB1bE353B277AB9877",
+   "tx": "0x626814ef9e7d05c81b10fa6e578e8e7760d7b90a787fe468ab2f85d7265b020b",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 08:08:54",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "OK",
+    "decision": "RECORD",
+    "layer": "",
+    "read": 5,
+    "statement": {
+     "by": "0xeffa4e084944406c84260ce49d2f088cf04f12cb",
+     "canonical": [
+      "UK",
+      "STATE",
+      "RU",
+      "NAMED",
+      "ALMOST_CERTAIN",
+      "HIGH",
+      "ASSESSMENT",
+      false,
+      17808,
+      "STATEMENT"
+     ],
+     "confidence": "HIGH",
+     "days_after_first_seen": 345,
+     "doc_type": "STATEMENT",
+     "gov": "UK",
+     "incident": "BADRABBIT",
+     "leader_page_sha256": "dfc4f5a658b23031c1e48936d88ee6c3d1b9f0cdb3f8830477644523c563a088",
+     "leader_quotes": {
+      "attribution": "NCSC assess with high confidence that the GRU was almost certainly responsible.",
+      "date": "Published:\n4 October 2018",
+      "incident": "In October 2017, BadRabbit ransomware encrypted hard drives and rendered IT inoperable. This caused disruption including to the Kyiv metro, Odessa airport, Russia’s central bank and two Russian media outlets.",
+      "speaker": "From:\nForeign & Commonwealth Office, National Cyber Security Centre and The Rt Hon Jeremy Hunt MP"
+     },
+     "leader_why": "The UK press release names BadRabbit and attributes it to the Russian GRU with high confidence.",
+     "likelihood": {
+      "band": [
+       95,
+       100
+      ],
+      "scale": "PHIA",
+      "term": "ALMOST_CERTAIN"
+     },
+     "location_state": false,
+     "match": "NAMED",
+     "read": 5,
+     "recorded_at": 29945288,
+     "retracts": false,
+     "seq": 5,
+     "state": "RU",
+     "stated_as": "ASSESSMENT",
+     "statement_date": "2018-10-04",
+     "statement_day": 17808,
+     "url": "https://www.gov.uk/government/news/uk-exposes-russian-cyber-attacks",
+     "verdict": "STATE"
+    },
+    "stored": true
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "done": "2026-12-08 08:10:33"
+  },
+  {
+   "id": "read-R07",
+   "fn": "read_statement",
+   "args": [
+    "GEORGIA2019",
+    "https://www.gov.uk/government/news/uk-condemns-russias-gru-over-georgia-cyber-attacks"
+   ],
+   "contract": "0xf9DB50c5C83Da216792996eB1bE353B277AB9877",
+   "tx": "0x78059c521a99d83daeda058e6bff16d11306c086c943de948c012fb0a0c2c1f9",
+   "status": "UNDETERMINED",
+   "sent": "2026-12-08 08:10:35",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "OK",
+    "decision": "RECORD",
+    "layer": "",
+    "read": 6,
+    "statement": {
+     "by": "0xeffa4e084944406c84260ce49d2f088cf04f12cb",
+     "canonical": [
+      "UK",
+      "STATE",
+      "RU",
+      "NAMED",
+      "NONE",
+      "NONE",
+      "ASSESSMENT",
+      false,
+      18312,
+      "STATEMENT"
+     ],
+     "confidence": "NONE",
+     "days_after_first_seen": 115,
+     "doc_type": "STATEMENT",
+     "gov": "UK",
+     "incident": "GEORGIA2019",
+     "leader_page_sha256": "c256c7f194eab3e6cfdfdd27663ca9dc9249bf9a5609e79682bd7d1c6e4080f5",
+     "leader_quotes": {
+      "attribution": "The National Cyber Security Centre (NCSC) assesses with the highest level of probability that on 28 October 2019 the GRU carried out large-scale, disruptive cyber-attacks.",
+      "date": "Published:\n20 February 2020",
+      "incident": "The National Cyber Security Centre (NCSC) assesses with the highest level of probability that on 28 October 2019 the GRU carried out large-scale, disruptive cyber-attacks. These were against a range of Georgian web hosting providers and resulted in websites being defaced, including sites belonging to the Georgian Government, courts, non-government organisations (NGOs), media and businesses, and also interrupted the service of several national broadcasters.",
+      "speaker": "Foreign & Commonwealth Office, National Cyber Security Centre and The Rt Hon Dominic Raab"
+     },
+     "leader_why": "The UK press release says the NCSC assesses that the GRU carried out the 28 October 2019 Georgian web hosting attacks.",
+     "likelihood": {
+      "band": [],
+      "scale": "PHIA",
+      "term": "NONE"
+     },
+     "location_state": false,
+     "match": "NAMED",
+     "read": 6,
+     "recorded_at": 29945290,
+     "retracts": false,
+     "seq": 6,
+     "state": "RU",
+     "stated_as": "ASSESSMENT",
+     "statement_date": "2020-02-20",
+     "statement_day": 18312,
+     "url": "https://www.gov.uk/government/news/uk-condemns-russias-gru-over-georgia-cyber-attacks",
+     "verdict": "STATE"
+    },
+    "stored": true
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "disagree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "timeout",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "disagree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "disagree"
+   },
+   "done": "2026-12-08 08:14:23"
+  },
+  {
+   "id": "read-R08",
+   "fn": "read_statement",
+   "args": [
+    "OLYMPIC2018",
+    "https://www.gov.uk/government/news/uk-exposes-series-of-russian-cyber-attacks-against-olympic-and-paralympic-games"
+   ],
+   "contract": "0xf9DB50c5C83Da216792996eB1bE353B277AB9877",
+   "tx": "0xef87fef33172d8039e5b0a4f2c84736f8155fc36d172d7a277392421d671f7ed",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 08:14:25",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "OK",
+    "decision": "RECORD",
+    "layer": "",
+    "read": 6,
+    "statement": {
+     "by": "0xeffa4e084944406c84260ce49d2f088cf04f12cb",
+     "canonical": [
+      "UK",
+      "STATE",
+      "RU",
+      "NAMED",
+      "NONE",
+      "NONE",
+      "FACT",
+      false,
+      18554,
+      "STATEMENT"
+     ],
+     "confidence": "NONE",
+     "days_after_first_seen": 983,
+     "doc_type": "STATEMENT",
+     "gov": "UK",
+     "incident": "OLYMPIC2018",
+     "leader_page_sha256": "7c26955c32a4cb6df765970c1dcdcc7a3fd18a885a3852521e296ac82cacaf24",
+     "leader_quotes": {
+      "attribution": "The UK government is today confirming for the first time that the GRU unit known as GTsST or by its field post number 74455 were responsible for: | GRU action | UK government response | Winter Olympics, February 2018 | GTsST actors launched a significant campaign against the Winter Olympic games, which included the use of Olympic Destroyer malware.",
+      "date": "Published: 19 October 2020",
+      "incident": "The UK is confirming for the first time today the extent of GRU targeting of the 2018 Winter Olympic and Paralympic Games in Pyeongchang, Republic of Korea.",
+      "speaker": "Foreign, Commonwealth & Development Office and The Rt Hon Dominic Raab"
+     },
+     "leader_why": "The UK government formally attributed the cyber attacks against the 2018 Winter Olympic Games to the Russian military intelligence service (GRU).",
+     "likelihood": {
+      "band": [],
+      "scale": "PHIA",
+      "term": "NONE"
+     },
+     "location_state": false,
+     "match": "NAMED",
+     "read": 6,
+     "recorded_at": 29945294,
+     "retracts": false,
+     "seq": 6,
+     "state": "RU",
+     "stated_as": "FACT",
+     "statement_date": "2020-10-19",
+     "statement_day": 18554,
+     "url": "https://www.gov.uk/government/news/uk-exposes-series-of-russian-cyber-attacks-against-olympic-and-paralympic-games",
+     "verdict": "STATE"
+    },
+    "stored": true
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "done": "2026-12-08 08:15:46"
+  },
+  {
+   "id": "read-R09",
+   "fn": "read_statement",
+   "args": [
+    "ALBANIA2022",
+    "https://www.gov.uk/government/news/uk-condemns-iran-for-reckless-cyber-attack-against-albania"
+   ],
+   "contract": "0xf9DB50c5C83Da216792996eB1bE353B277AB9877",
+   "tx": "0xe7c5764af03cac5533b0620b9feec04e2aedeeef847b195382c7dc4a69e4552c",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 08:15:48",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "OK",
+    "decision": "RECORD",
+    "layer": "",
+    "read": 7,
+    "statement": {
+     "by": "0xeffa4e084944406c84260ce49d2f088cf04f12cb",
+     "canonical": [
+      "UK",
+      "STATE",
+      "IR",
+      "NAMED",
+      "ALMOST_CERTAIN",
+      "NONE",
+      "ASSESSMENT",
+      false,
+      19242,
+      "STATEMENT"
+     ],
+     "confidence": "NONE",
+     "days_after_first_seen": 54,
+     "doc_type": "STATEMENT",
+     "gov": "UK",
+     "incident": "ALBANIA2022",
+     "leader_page_sha256": "ccda4e4b7b0290f0c7eadab37fd4a5352ea04076dc6ded183b698aa572e54339",
+     "leader_quotes": {
+      "attribution": "The National Cyber Security Centre (NCSC) assesses that Iranian state-linked cyber actors are almost certainly responsible for the series of cyber attacks against Albanian government infrastructure from 15 July, which caused significant impact to online public services and other government websites.",
+      "date": "7 September 2022",
+      "incident": "The National Cyber Security Centre (NCSC) assesses that Iranian state-linked cyber actors are almost certainly responsible for the series of cyber attacks against Albanian government infrastructure from 15 July, which caused significant impact to online public services and other government websites.",
+      "speaker": "Foreign, Commonwealth & Development Office and The Rt Hon James Cleverly MP"
+     },
+     "leader_why": "The UK condemns the Iranian state and reports the NCSC assessment attributing the specified attacks to Iranian state-linked cyber actors.",
+     "likelihood": {
+      "band": [
+       95,
+       100
+      ],
+      "scale": "PHIA",
+      "term": "ALMOST_CERTAIN"
+     },
+     "location_state": false,
+     "match": "NAMED",
+     "read": 7,
+     "recorded_at": 29945295,
+     "retracts": false,
+     "seq": 7,
+     "state": "IR",
+     "stated_as": "ASSESSMENT",
+     "statement_date": "2022-09-07",
+     "statement_day": 19242,
+     "url": "https://www.gov.uk/government/news/uk-condemns-iran-for-reckless-cyber-attack-against-albania",
+     "verdict": "STATE"
+    },
+    "stored": true
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "disagree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "done": "2026-12-08 08:16:10"
+  },
+  {
+   "id": "read-R10",
+   "fn": "read_statement",
+   "args": [
+    "EXCHANGE2021",
+    "https://www.gov.uk/government/news/uk-and-allies-hold-chinese-state-responsible-for-a-pervasive-pattern-of-hacking"
+   ],
+   "contract": "0xf9DB50c5C83Da216792996eB1bE353B277AB9877",
+   "tx": "0x7fcaa9e9445d9ab9998ffa8f983bd56e90f0ae72277f0760f11aacf25ec12228",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 08:16:12",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "OK",
+    "decision": "RECORD",
+    "layer": "",
+    "read": 8,
+    "statement": {
+     "by": "0xeffa4e084944406c84260ce49d2f088cf04f12cb",
+     "canonical": [
+      "UK",
+      "STATE",
+      "CN",
+      "NAMED",
+      "NONE",
+      "NONE",
+      "FACT",
+      false,
+      18827,
+      "STATEMENT"
+     ],
+     "confidence": "NONE",
+     "days_after_first_seen": 139,
+     "doc_type": "STATEMENT",
+     "gov": "UK",
+     "incident": "EXCHANGE2021",
+     "leader_page_sha256": "4c7b59673542d36ced930d55e4058efd4d4c067998ab86f2025849f7812a4b91",
+     "leader_quotes": {
+      "attribution": "The cyber attack on Microsoft Exchange Server by Chinese state-backed groups was a reckless but familiar pattern of behaviour.",
+      "date": "19 July 2021",
+      "incident": "cyber attack on Microsoft Exchange Server",
+      "speaker": "Foreign, Commonwealth & Development Office, National Cyber Security Centre"
+     },
+     "leader_why": "The UK government attributes the Microsoft Exchange Server attack to Chinese state-backed groups.",
+     "likelihood": {
+      "band": [],
+      "scale": "PHIA",
+      "term": "NONE"
+     },
+     "location_state": true,
+     "match": "NAMED",
+     "read": 8,
+     "recorded_at": 29945296,
+     "retracts": false,
+     "seq": 8,
+     "state": "CN",
+     "stated_as": "FACT",
+     "statement_date": "2021-07-19",
+     "statement_day": 18827,
+     "url": "https://www.gov.uk/government/news/uk-and-allies-hold-chinese-state-responsible-for-a-pervasive-pattern-of-hacking",
+     "verdict": "STATE"
+    },
+    "stored": true
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "disagree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree"
+   },
+   "done": "2026-12-08 08:17:04"
+  },
+  {
+   "id": "read-R11",
+   "fn": "read_statement",
+   "args": [
+    "STRYKER2026",
+    "https://www.justice.gov/opa/pr/justice-department-disrupts-iranian-cyber-enabled-psychological-operations"
+   ],
+   "contract": "0xf9DB50c5C83Da216792996eB1bE353B277AB9877",
+   "tx": "0xaa70ef1cd1f8ea04fc1c17fd1e7a6b560f0f6909e18ea24d65277639027bf8a7",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 08:17:06",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "Q_SPEAKER",
+    "decision": "REFUSE",
+    "layer": "quote",
+    "read": 9,
+    "statement": null,
+    "stored": true
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "disagree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "done": "2026-12-08 08:17:49"
+  },
+  {
+   "id": "read-R12",
+   "fn": "read_statement",
+   "args": [
+    "WANNACRY",
+    "https://trumpwhitehouse.archives.gov/briefings-statements/press-briefing-on-the-attribution-of-the-wannacry-malware-attack-to-north-korea-121917/"
+   ],
+   "contract": "0xf9DB50c5C83Da216792996eB1bE353B277AB9877",
+   "tx": "0x262d029d58ab9d42a3e772cde3a9d2749e316428f55d4a1fe8d6750bef885c03",
    "status": "SENT",
-   "sent": "2026-12-08 08:08:11"
+   "sent": "2026-12-08 08:17:51"
   }
  ]
 }

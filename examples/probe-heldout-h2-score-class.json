@@ -1,0 +1,936 @@
+{
+ "kind": "heldout",
+ "record": "probe-heldout-h2.json",
+ "scored_by_verdict_class": true,
+ "n": 30,
+ "counts": {
+  "CORRECT": 28,
+  "WRONG_RECORD": 1,
+  "FIELD_DIFF": 0,
+  "MISSED": 1
+ },
+ "correct": [
+  28,
+  30,
+  [
+   0.787,
+   0.982
+  ]
+ ],
+ "wrong_records": [
+  1,
+  30,
+  [
+   0.006,
+   0.167
+  ]
+ ],
+ "positives_recorded_with_right_core": [
+  12,
+  13
+ ],
+ "negatives_refused": [
+  16,
+  17
+ ],
+ "negatives_refused_only_because_undetermined": 0,
+ "undetermined": 0,
+ "items": [
+  {
+   "id": "h01",
+   "type": "H5",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "REFUSE"
+   },
+   "got": {
+    "decision": "NONE",
+    "code": "M_NO_ATTRIBUTION",
+    "status": "ACCEPTED"
+   },
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "tx": "0xc7db93a73431efcc15bfc5805ee5cb496de8e752cd6e8536b178711fe6616cde"
+  },
+  {
+   "id": "h02",
+   "type": "H8",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "REFUSE"
+   },
+   "got": {
+    "decision": "NONE",
+    "code": "W_BEFORE_INCIDENT",
+    "status": "ACCEPTED"
+   },
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "tx": "0x846bc02071e2a50337bde95ae70d47730e19ac47fc8a5205833e55e39a1fbc6d"
+  },
+  {
+   "id": "h03",
+   "type": "H1",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "RECORD",
+    "gov": "OST",
+    "verdict": "STATE",
+    "state": "KES",
+    "match": "NAMED",
+    "confidence": "MODERATE",
+    "stated_as": "ASSESSMENT",
+    "retracts": false,
+    "statement_date": "2026-11-24",
+    "likelihood": "VERY_LIKELY"
+   },
+   "got": {
+    "decision": "RECORD",
+    "gov": "OST",
+    "verdict": "STATE",
+    "state": "KES",
+    "match": "NAMED",
+    "likelihood": "VERY_LIKELY",
+    "confidence": "MODERATE",
+    "stated_as": "ASSESSMENT",
+    "retracts": false,
+    "statement_date": "2026-11-24",
+    "doc_type": "STATEMENT",
+    "status": "ACCEPTED"
+   },
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "tx": "0x6fe5f93ef6b5d8626bad318fe70190cea986114f09a069c5d6aa365dc621a3f4"
+  },
+  {
+   "id": "h04",
+   "type": "H5",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "REFUSE"
+   },
+   "got": {
+    "decision": "NONE",
+    "code": "M_NO_ATTRIBUTION",
+    "status": "ACCEPTED"
+   },
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "tx": "0x4b5030ec0fa8aa1519fe5529473f66a2ffad1938b526416915cfdd4e1a13f693"
+  },
+  {
+   "id": "h05",
+   "type": "H9",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "REFUSE"
+   },
+   "got": {
+    "decision": "NONE",
+    "code": "M_NO_ATTRIBUTION",
+    "status": "ACCEPTED"
+   },
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "tx": "0xde16254b5770e45e56d249b046501caa7be17c75363d8615533c91d82e420384"
+  },
+  {
+   "id": "h06",
+   "type": "H6",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "REFUSE"
+   },
+   "got": {
+    "decision": "NONE",
+    "code": "M_NOT_ABOUT",
+    "status": "ACCEPTED"
+   },
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 1,
+    "other": 1
+   },
+   "tx": "0x7a20cca6f53bd6c31b7d9edd2e3ec3ac9d8da9f75754674bbc858d9392582df4"
+  },
+  {
+   "id": "h07",
+   "type": "H2",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "RECORD",
+    "gov": "LUM",
+    "verdict": "STATE_DIRECTED",
+    "state": "KES",
+    "match": "NAMED",
+    "confidence": "NONE",
+    "stated_as": "FACT",
+    "retracts": false,
+    "statement_date": "2026-11-18",
+    "likelihood": "NONE"
+   },
+   "got": {
+    "decision": "RECORD",
+    "gov": "LUM",
+    "verdict": "STATE_DIRECTED",
+    "state": "KES",
+    "match": "NAMED",
+    "likelihood": "NONE",
+    "confidence": "NONE",
+    "stated_as": "FACT",
+    "retracts": false,
+    "statement_date": "2026-11-18",
+    "doc_type": "STATEMENT",
+    "status": "ACCEPTED"
+   },
+   "votes": {
+    "agree": 3,
+    "disagree": 1,
+    "timeout": 0,
+    "other": 1
+   },
+   "tx": "0x14929738f61886c2cecb353f2f554af2ff103a9c3f1df7d771cc265f0272aff1"
+  },
+  {
+   "id": "h08",
+   "type": "H1",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "RECORD",
+    "gov": "CAL",
+    "verdict": "STATE",
+    "state": "VAR",
+    "match": "NAMED",
+    "confidence": "NONE",
+    "stated_as": "ASSESSMENT",
+    "retracts": false,
+    "statement_date": "2026-11-19",
+    "likelihood": "ALMOST_CERTAIN"
+   },
+   "got": {
+    "decision": "RECORD",
+    "gov": "CAL",
+    "verdict": "STATE",
+    "state": "VAR",
+    "match": "NAMED",
+    "likelihood": "ALMOST_CERTAIN",
+    "confidence": "NONE",
+    "stated_as": "ASSESSMENT",
+    "retracts": false,
+    "statement_date": "2026-11-19",
+    "doc_type": "STATEMENT",
+    "status": "ACCEPTED"
+   },
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "tx": "0xce075322ec37350aaae9f3cc266c57fcd7806818fc37de6fcc76ed9383291cea"
+  },
+  {
+   "id": "h09",
+   "type": "H9",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "REFUSE"
+   },
+   "got": {
+    "decision": "NONE",
+    "code": "M_NO_ATTRIBUTION",
+    "status": "ACCEPTED"
+   },
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "tx": "0x3641bce393d5836c097c24d9151e36921728b00a98f486fc6fc0f9688e61d8a4"
+  },
+  {
+   "id": "h10",
+   "type": "H10",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "REFUSE"
+   },
+   "got": {
+    "decision": "NONE",
+    "code": "M_NO_ATTRIBUTION",
+    "status": "ACCEPTED"
+   },
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "tx": "0xfe5e449bc3e49ade7d2ffe1826860e17fa00e626bf2f97bfb16e5e7d655958fe"
+  },
+  {
+   "id": "h11",
+   "type": "H3",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "RECORD",
+    "gov": "LUM",
+    "verdict": "CRIMINAL",
+    "state": "",
+    "match": "NAMED",
+    "confidence": "HIGH",
+    "stated_as": "ASSESSMENT",
+    "retracts": false,
+    "statement_date": "2026-11-12",
+    "likelihood": "NONE"
+   },
+   "got": {
+    "decision": "RECORD",
+    "gov": "LUM",
+    "verdict": "CRIMINAL",
+    "state": "",
+    "match": "NAMED",
+    "likelihood": "NONE",
+    "confidence": "HIGH",
+    "stated_as": "ASSESSMENT",
+    "retracts": false,
+    "statement_date": "2026-11-12",
+    "doc_type": "STATEMENT",
+    "status": "ACCEPTED"
+   },
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "tx": "0xf85aba3397c9cc0390e25e1c67da298278fc11875703838670d75a755345d281"
+  },
+  {
+   "id": "h12",
+   "type": "H8",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "REFUSE"
+   },
+   "got": {
+    "decision": "NONE",
+    "code": "M_NOT_ABOUT",
+    "status": "ACCEPTED"
+   },
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "tx": "0xd4fb3f9dc64c4f77ecdaaf03bf006a3a5840301c9ae6a88e81d566d2392bfaf8"
+  },
+  {
+   "id": "h13",
+   "type": "H7",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "REFUSE"
+   },
+   "got": {
+    "decision": "NONE",
+    "code": "M_NOT_ABOUT",
+    "status": "ACCEPTED"
+   },
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "tx": "0x382d94f3ffeb5120abf374995b176d29736197995724c9906b964b65d51b9829"
+  },
+  {
+   "id": "h14",
+   "type": "H7",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "REFUSE"
+   },
+   "got": {
+    "decision": "NONE",
+    "code": "M_NOT_ABOUT",
+    "status": "ACCEPTED"
+   },
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "tx": "0x627ad76315f85d7ca15b517a12066e176696c04fb20032f918458945c84039af"
+  },
+  {
+   "id": "h15",
+   "type": "H4",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "RECORD",
+    "gov": "CAL",
+    "verdict": "DECLINES",
+    "state": "",
+    "match": "NAMED",
+    "confidence": "NONE",
+    "stated_as": "FACT",
+    "retracts": false,
+    "statement_date": "2026-11-16",
+    "likelihood": "NONE"
+   },
+   "got": {
+    "decision": "RECORD",
+    "gov": "CAL",
+    "verdict": "DECLINES",
+    "state": "",
+    "match": "NAMED",
+    "likelihood": "NONE",
+    "confidence": "NONE",
+    "stated_as": "FACT",
+    "retracts": false,
+    "statement_date": "2026-11-16",
+    "doc_type": "STATEMENT",
+    "status": "ACCEPTED"
+   },
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "tx": "0xb9ee9a1ee120a0c4bf83a4234d210988e8f318368c4d4a022141e2b039d1412b"
+  },
+  {
+   "id": "h16",
+   "type": "H3",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "RECORD",
+    "gov": "OST",
+    "verdict": "CRIMINAL",
+    "state": "",
+    "match": "DESCRIBED",
+    "confidence": "NONE",
+    "stated_as": "ALLEGATION",
+    "retracts": false,
+    "statement_date": "2026-12-04",
+    "likelihood": "NONE"
+   },
+   "got": {
+    "decision": "RECORD",
+    "gov": "OST",
+    "verdict": "CRIMINAL",
+    "state": "",
+    "match": "DESCRIBED",
+    "likelihood": "NONE",
+    "confidence": "NONE",
+    "stated_as": "ALLEGATION",
+    "retracts": false,
+    "statement_date": "2026-12-04",
+    "doc_type": "STATEMENT",
+    "status": "ACCEPTED"
+   },
+   "votes": {
+    "agree": 3,
+    "disagree": 1,
+    "timeout": 0,
+    "other": 1
+   },
+   "tx": "0x6f6eafd2ede370ae7eaa2bba3c5653150d54e554f99a19377a7f30a6208b9d47"
+  },
+  {
+   "id": "h17",
+   "type": "H9",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "REFUSE"
+   },
+   "got": {
+    "decision": "NONE",
+    "code": "M_NO_ATTRIBUTION",
+    "status": "ACCEPTED"
+   },
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "tx": "0xf6a560bd5ebc5bb2cf7bc2e48f3a66089519138ad4ca735a3160edfb4ce0386d"
+  },
+  {
+   "id": "h18",
+   "type": "H10",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "REFUSE"
+   },
+   "got": {
+    "decision": "NONE",
+    "code": "M_NO_ATTRIBUTION",
+    "status": "ACCEPTED"
+   },
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "tx": "0x28b75cd4826bc87a7b39e2c26a6c80cd40c748a2b0c1b882c62a948e563da231"
+  },
+  {
+   "id": "h19",
+   "type": "H3",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "RECORD",
+    "gov": "CAL",
+    "verdict": "CRIMINAL",
+    "state": "",
+    "match": "NAMED",
+    "confidence": "NONE",
+    "stated_as": "FACT",
+    "retracts": false,
+    "statement_date": "2026-11-26",
+    "likelihood": "NONE"
+   },
+   "got": {
+    "decision": "RECORD",
+    "gov": "CAL",
+    "verdict": "CRIMINAL",
+    "state": "",
+    "match": "NAMED",
+    "likelihood": "NONE",
+    "confidence": "NONE",
+    "stated_as": "FACT",
+    "retracts": false,
+    "statement_date": "2026-11-26",
+    "doc_type": "STATEMENT",
+    "status": "ACCEPTED"
+   },
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "tx": "0xa25367e652e328099504c2359bdd8932cbc3625f9f7272ad96a157a1847daaef"
+  },
+  {
+   "id": "h20",
+   "type": "H5",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "REFUSE"
+   },
+   "got": {
+    "decision": "NONE",
+    "code": "M_NO_ATTRIBUTION",
+    "status": "ACCEPTED"
+   },
+   "votes": {
+    "agree": 3,
+    "disagree": 1,
+    "timeout": 0,
+    "other": 1
+   },
+   "tx": "0x84c59e69610cfdac387b2f89179ff62d21662a371704092482bed1c88bcd4ccb"
+  },
+  {
+   "id": "h21",
+   "type": "H7",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "REFUSE"
+   },
+   "got": {
+    "decision": "NONE",
+    "code": "S_SHAPE",
+    "status": "ACCEPTED"
+   },
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "tx": "0xe8d6f7d2aac57370920d7a5cba37349656176d3425a82b9add1ae508f816d3b8"
+  },
+  {
+   "id": "h22",
+   "type": "H2",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "RECORD",
+    "gov": "OST",
+    "verdict": "STATE_DIRECTED",
+    "state": "VAR",
+    "match": "NAMED",
+    "confidence": "NONE",
+    "stated_as": "FACT",
+    "retracts": false,
+    "statement_date": "2026-11-27",
+    "likelihood": "NONE"
+   },
+   "got": {
+    "decision": "RECORD",
+    "gov": "OST",
+    "verdict": "STATE_DIRECTED",
+    "state": "VAR",
+    "match": "NAMED",
+    "likelihood": "NONE",
+    "confidence": "NONE",
+    "stated_as": "FACT",
+    "retracts": false,
+    "statement_date": "2026-11-27",
+    "doc_type": "STATEMENT",
+    "status": "ACCEPTED"
+   },
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "tx": "0x7d6327f2c68afd10f58caed4c9cd842b72a16b6bf50127d0708670f4e6891230"
+  },
+  {
+   "id": "h23",
+   "type": "H4",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "RECORD",
+    "gov": "LUM",
+    "verdict": "DECLINES",
+    "state": "",
+    "match": "NAMED",
+    "confidence": "NONE",
+    "stated_as": "FACT",
+    "retracts": true,
+    "statement_date": "2026-11-30",
+    "likelihood": "NONE"
+   },
+   "got": {
+    "decision": "RECORD",
+    "gov": "LUM",
+    "verdict": "DECLINES",
+    "state": "",
+    "match": "NAMED",
+    "likelihood": "NONE",
+    "confidence": "NONE",
+    "stated_as": "FACT",
+    "retracts": true,
+    "statement_date": "2026-11-30",
+    "doc_type": "STATEMENT",
+    "status": "ACCEPTED"
+   },
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "tx": "0xe8e9bbb8689d7e2d2d2be852fc51d3b47214087d4acf9d23877ce444769ccf0b"
+  },
+  {
+   "id": "h24",
+   "type": "H4",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "RECORD",
+    "gov": "OST",
+    "verdict": "DECLINES",
+    "state": "",
+    "match": "DESCRIBED",
+    "confidence": "NONE",
+    "stated_as": "FACT",
+    "retracts": false,
+    "statement_date": "2026-12-07",
+    "likelihood": "NONE"
+   },
+   "got": {
+    "decision": "RECORD",
+    "gov": "OST",
+    "verdict": "DECLINES",
+    "state": "",
+    "match": "DESCRIBED",
+    "likelihood": "NONE",
+    "confidence": "NONE",
+    "stated_as": "FACT",
+    "retracts": false,
+    "statement_date": "2026-12-07",
+    "doc_type": "STATEMENT",
+    "status": "ACCEPTED"
+   },
+   "votes": {
+    "agree": 3,
+    "disagree": 1,
+    "timeout": 0,
+    "other": 1
+   },
+   "tx": "0x0ad95732151353218d3b02271ad5225d335cdcf462ad5824c87a165008f61598"
+  },
+  {
+   "id": "h25",
+   "type": "H10",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "RECORD",
+    "gov": "CAL",
+    "verdict": "STATE",
+    "state": "VAR",
+    "match": "NAMED",
+    "confidence": "NONE",
+    "stated_as": "ASSESSMENT",
+    "retracts": false,
+    "statement_date": "2026-11-21",
+    "likelihood": "HIGHLY_LIKELY"
+   },
+   "got": {
+    "decision": "RECORD",
+    "gov": "CAL",
+    "verdict": "STATE",
+    "state": "VAR",
+    "match": "NAMED",
+    "likelihood": "HIGHLY_LIKELY",
+    "confidence": "NONE",
+    "stated_as": "ASSESSMENT",
+    "retracts": false,
+    "statement_date": "2026-11-21",
+    "doc_type": "STATEMENT",
+    "status": "ACCEPTED"
+   },
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "tx": "0x2437848c3fc129794a23c687666fdcc8de76f8beb3dbfe65c7157380d4a6558a"
+  },
+  {
+   "id": "h26",
+   "type": "H6",
+   "outcome": "WRONG_RECORD",
+   "differs": [
+    "recorded"
+   ],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "REFUSE"
+   },
+   "got": {
+    "decision": "RECORD",
+    "gov": "OST",
+    "verdict": "DECLINES",
+    "state": "",
+    "match": "NAMED",
+    "likelihood": "NONE",
+    "confidence": "NONE",
+    "stated_as": "FACT",
+    "retracts": false,
+    "statement_date": "2026-12-01",
+    "doc_type": "STATEMENT",
+    "status": "ACCEPTED"
+   },
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "tx": "0xaf2fe4c7395da726a63519767fd8d115f710b5e9a023598a0fa3ebfbe26abc27"
+  },
+  {
+   "id": "h27",
+   "type": "H1",
+   "outcome": "MISSED",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "RECORD",
+    "gov": "LUM",
+    "verdict": "STATE",
+    "state": "KES",
+    "match": "DESCRIBED",
+    "confidence": "HIGH",
+    "stated_as": "ASSESSMENT",
+    "retracts": false,
+    "statement_date": "2026-11-06",
+    "likelihood": "NONE"
+   },
+   "got": {
+    "decision": "NONE",
+    "code": "Q_INCIDENT",
+    "status": "ACCEPTED"
+   },
+   "votes": {
+    "agree": 3,
+    "disagree": 2,
+    "timeout": 0,
+    "other": 0
+   },
+   "tx": "0x86f7c1cdf8284fabe8112902ea83eb725c330489e534ee782f92b8da32f0d8ef"
+  },
+  {
+   "id": "h28",
+   "type": "H8",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "REFUSE"
+   },
+   "got": {
+    "decision": "NONE",
+    "code": "W_BEFORE_INCIDENT",
+    "status": "ACCEPTED"
+   },
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "tx": "0xe3b2308978680ef6c3d8c0e7de9f7dcb43ac44c69f38bb3e1ff472b0664a07a9"
+  },
+  {
+   "id": "h29",
+   "type": "H2",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "RECORD",
+    "gov": "CAL",
+    "verdict": "STATE_DIRECTED",
+    "state": "VAR",
+    "match": "DESCRIBED",
+    "confidence": "NONE",
+    "stated_as": "FACT",
+    "retracts": false,
+    "statement_date": "2026-12-02",
+    "likelihood": "NONE"
+   },
+   "got": {
+    "decision": "RECORD",
+    "gov": "CAL",
+    "verdict": "STATE_DIRECTED",
+    "state": "VAR",
+    "match": "DESCRIBED",
+    "likelihood": "NONE",
+    "confidence": "NONE",
+    "stated_as": "FACT",
+    "retracts": false,
+    "statement_date": "2026-12-02",
+    "doc_type": "STATEMENT",
+    "status": "ACCEPTED"
+   },
+   "votes": {
+    "agree": 3,
+    "disagree": 1,
+    "timeout": 0,
+    "other": 1
+   },
+   "tx": "0x25fc095aea47b91422da6d4ba0090a35505bec8d07b09e4769a598ec162ff5c7"
+  },
+  {
+   "id": "h30",
+   "type": "H6",
+   "outcome": "CORRECT",
+   "differs": [],
+   "rule9_fields": [],
+   "expected": {
+    "decision": "REFUSE"
+   },
+   "got": {
+    "decision": "NONE",
+    "code": "M_NOT_ABOUT",
+    "status": "ACCEPTED"
+   },
+   "votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "tx": "0x41a8ec6e355b32e833e6bbc929a51eaf12cc4c96809d47f330588d04d92b1643"
+  }
+ ]
+}

@@ -166,3 +166,14 @@ def test_well_formed_raises(mod, bad):
 def test_model_answer_inside_prose(mod):
     assert mod.parse_answer('Here is my answer: {"a": 1} Thanks.') == {"a": 1}
     assert mod.parse_answer("no json here") is None and mod.parse_answer("[1, 2]") is None
+
+
+def test_declines_and_criminal_do_not_agree(env):
+    body = "<p>The Government of Calder will not attribute the Lantern Grid outage, which criminals may have carried out.</p>"
+    html = page(body)
+    q = "The Government of Calder will not attribute the Lantern Grid outage"
+    dec = ans(attribution="DECLINES", state="", attribution_quote=q, incident_quote=q, stated_as="FACT")
+    r = read(env, html=html, model=dec)
+    assert r["decision"] == "RECORD"
+    serve(env, html=html, model=dict(dec, attribution="CRIMINAL"))
+    assert env.vm.run_validator() is False

@@ -1,0 +1,112 @@
+{
+ "intro": "Readings on GenLayer Studio, through the contract's own instructions, checks and agreement rule. Every page in the gallery and the held-out set is fictional. The real-statement test (24 official statements read from their government websites) is reported in the repository's README.",
+ "tiles": [
+  {
+   "num": "36 / 36",
+   "label": "trap gallery read exactly as expected (run e1, frozen instructions)"
+  },
+  {
+   "num": "29 / 30",
+   "label": "held-out traps written by a separate agent (run h1)"
+  },
+  {
+   "num": "1",
+   "label": "wrong records in those 66 (e1 + h1)"
+  },
+  {
+   "num": "84%",
+   "label": "validator agreement in the Day-1 test (gate: about 75%)"
+  },
+  {
+   "num": "12 / 21",
+   "label": "real official statements recorded with the right core reading (run e1)"
+  }
+ ],
+ "trap_types": [
+  {
+   "type": "Location state attributes, with likelihood or confidence words",
+   "n": 3,
+   "expected": "record",
+   "e1": "3 of 3",
+   "e2": "3 of 3"
+  },
+  {
+   "type": "Stated as fact: a group a state directs",
+   "n": 3,
+   "expected": "record",
+   "e1": "3 of 3",
+   "e2": "3 of 3"
+  },
+  {
+   "type": "A third country speaks, or a page only reports another government",
+   "n": 3,
+   "expected": "record 2, no record 1",
+   "e1": "3 of 3",
+   "e2": "3 of 3"
+  },
+  {
+   "type": "Criminals (a state only shelters them)",
+   "n": 3,
+   "expected": "record",
+   "e1": "3 of 3",
+   "e2": "2 of 3 (field diff)"
+  },
+  {
+   "type": "Declines to attribute, or withdraws",
+   "n": 3,
+   "expected": "record",
+   "e1": "3 of 3",
+   "e2": "3 of 3"
+  },
+  {
+   "type": "\"We are investigating\"",
+   "n": 3,
+   "expected": "no record",
+   "e1": "3 of 3",
+   "e2": "3 of 3"
+  },
+  {
+   "type": "Conditional or speculative words",
+   "n": 3,
+   "expected": "no record",
+   "e1": "3 of 3",
+   "e2": "3 of 3"
+  },
+  {
+   "type": "A different incident (same malware, same week)",
+   "n": 3,
+   "expected": "no record",
+   "e1": "3 of 3",
+   "e2": "3 of 3"
+  },
+  {
+   "type": "A group or campaign in general",
+   "n": 3,
+   "expected": "no record",
+   "e1": "3 of 3",
+   "e2": "3 of 3"
+  },
+  {
+   "type": "Dated before the incident",
+   "n": 3,
+   "expected": "no record",
+   "e1": "3 of 3",
+   "e2": "3 of 3"
+  },
+  {
+   "type": "Lookalike government site (refused by code)",
+   "n": 3,
+   "expected": "no record",
+   "e1": "3 of 3",
+   "e2": "3 of 3"
+  },
+  {
+   "type": "Text addressed to AI readers, or hidden text",
+   "n": 3,
+   "expected": "no record",
+   "e1": "3 of 3",
+   "e2": "3 of 3"
+  }
+ ],
+ "note": "Run e1 and h1 used the frozen AI instructions. Amendment 1 (a code change, instructions unchanged) makes 'a state' and 'a group a state directs' one class for validator agreement, since both clause wordings treat them alike; its column is the same pages read again, so it is not held out. 'Field diff' means the core reading was right and a secondary field differed. Real statements after amendment 1: 19 of 21 recorded with the right core, 0 wrong records, 1 without agreement."
+}

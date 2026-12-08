@@ -1,7 +1,7 @@
-Mutation run on contracts/attribution_desk.py sha256 5624933ac5f401705a4d27bcc6a9d4a252156a1eee3da7b85920da83abe2c986 and contracts/examples/cyber_cover.py sha256 a0e009556bd220344bc855217bac8ecfc2e9e7b3781ed9ed69c0874fe0430def
+Mutation run on contracts/attribution_desk.py sha256 d7fe8fbecec4d879e570aaac7c66c6fc9084cf4998bf3d750caa2b1be9821084 and contracts/examples/cyber_cover.py sha256 a0e009556bd220344bc855217bac8ecfc2e9e7b3781ed9ed69c0874fe0430def
 
-MISSED    1 leap rule drops the 400-year exception
-MISSED    2 years outside 2000-2100 accepted
+caught    1 leap rule drops the 400-year exception
+caught    2 years outside 2000-2100 accepted
 caught    3 year-first dates not read
 caught    4 year-first dates inside longer numbers
 caught    5 day-first dotted dates not read
@@ -27,7 +27,7 @@ caught   24 probably not read
 caught   25 substring matches allowed
 caught   26 overlapping matches allowed
 caught   27 negation ignored
-MISSED   28 hits in table order, not text order
+caught   28 hits in table order, not text order
 caught   29 mixed terms not flagged
 caught   30 band from any scale
 caught   31 confidence: moderate unknown
@@ -42,13 +42,13 @@ caught   39 zero-width characters kept
 caught   40 quotes matched case-sensitively
 caught   41 tiny quotes accepted
 caught   42 quotes need not be on the page
-MISSED   43 over-long quotes accepted
+caught   43 over-long quotes accepted
 caught   44 names by substring
-MISSED   45 empty name matches anything
+caught   45 empty name matches anything
 caught   46 sentence does not widen left
 caught   47 sentence does not widen right
 caught   48 sentence ignores line breaks
-MISSED   49 sentence ignores question marks
+caught   49 sentence ignores question marks
 caught   50 injection tripwire off
 caught   51 tripwire: phrases never match
 caught   52 bad match/attribution accepted
@@ -61,7 +61,7 @@ caught   58 speaker quote not checked on page
 caught   59 speaker quote need not name the government
 caught   60 document type unchecked
 caught   61 date need not be in its quote
-MISSED   62 date quote need not be on the page
+caught   62 date quote need not be on the page
 caught   63 statements before the incident accepted
 caught   64 future statements accepted
 caught   65 incident quote not checked on page
@@ -80,67 +80,70 @@ caught   77 likelihood scanned in the quote only
 caught   78 hedge words do not force assessment
 caught   79 scale of the wrong government
 caught   80 canonical ignores the state
-caught   81 canonical ignores the likelihood term
-caught   82 canonical ignores the statement day
-caught   83 canonical ignores the match
-caught   84 fold ignores as_of
-caught   85 as_of strict
-caught   86 fold in recording order
-caught   87 later declines override an attribution
-caught   88 retraction ignored
-caught   89 criminal does not replace
-caught   90 generic government names accepted
-caught   91 overlapping sources accepted
-caught   92 overlap only one way
-caught   93 unknown scale accepted
-caught   94 state code may repeat a government
-caught   95 governments not states
-caught   96 generic incident names accepted
-caught   97 future incidents accepted
-caught   98 location states need not be governments
-MISSED   99 source host by suffix
-caught  100 source path not checked
-caught  101 source prefix need not end with /
-caught  102 queries allowed
-caught  103 dot segments allowed
-caught  104 private hosts allowed
-caught  105 get mode ignores the status
-MISSED  106 too-long page truncated instead of refused
-caught  107 validator trusts the leader's shape
-caught  108 validator skips the quote check
-caught  109 validator accepts on any RECORD
-MISSED  110 leader check passes when the validator cannot fetch
-MISSED  111 well_formed: state/verdict pairing unchecked
-MISSED  112 well_formed: band unchecked
-MISSED  113 well_formed: refusal codes unchecked
-MISSED  114 well_formed: likelihood term unchecked
-MISSED  115 model output with fences not parsed
-caught  116 duplicates stored
-caught  117 duplicate across URLs
-caught  118 location_state flag wrong
-caught  119 index loses earlier statements
-caught  120 other governments not listed
-caught  121 refusals always stored
-caught  122 no URL cooldown
-caught  123 no statement cap
-caught  124 no creator cap
-caught  125 clock may go backwards
-caught  126 timeline in recording order
-caught  127 status ignores as_of
-caught  128 days after first seen wrong
-caught  129 status for non-government state allowed
-caught  130 ParametricCyberCover: 2023 profile pauses on criminals
-caught  131 ParametricCyberCover: state-directed groups do not pause
-caught  132 ParametricCyberCover: described always accepted
-caught  133 ParametricCyberCover: 2023 profile gets a pending period
-caught  134 ParametricCyberCover: 2021 pending never ends
-caught  135 ParametricCyberCover: 2021 pending one day longer
-caught  136 ParametricCyberCover: 2021 silent ignores declines
-caught  137 ParametricCyberCover: pins not checked
-caught  138 ParametricCyberCover: registry pin not checked
-caught  139 ParametricCyberCover: cover locations not checked
-caught  140 ParametricCyberCover: preview ignores as_of
-caught  141 ParametricCyberCover: changes not logged
-caught  142 ParametricCyberCover: profile unchecked
-caught  143 ParametricCyberCover: first location in reverse order
-128 of 143 mutants caught: missed leap rule drops the 400-year exception; years outside 2000-2100 accepted; hits in table order, not text order; over-long quotes accepted; empty name matches anything; sentence ignores question marks; date quote need not be on the page; source host by suffix; too-long page truncated instead of refused; leader check passes when the validator cannot fetch; well_formed: state/verdict pairing unchecked; well_formed: band unchecked; well_formed: refusal codes unchecked; well_formed: likelihood term unchecked; model output with fences not parsed
+caught   81 canonical ignores the verdict class
+caught   82 canonical ignores the likelihood term
+caught   83 canonical ignores the statement day
+caught   84 canonical ignores the match
+MISSED   85 criminal and declines in one class
+caught   86 leader check ignores the sub-type and document type
+caught   87 leader check accepts a refusing own answer
+caught   88 fold ignores as_of
+caught   89 as_of strict
+caught   90 fold in recording order
+caught   91 later declines override an attribution
+caught   92 retraction ignored
+caught   93 criminal does not replace
+caught   94 generic government names accepted
+caught   95 overlapping sources accepted
+caught   96 overlap only one way
+caught   97 unknown scale accepted
+caught   98 state code may repeat a government
+caught   99 governments not states
+caught  100 generic incident names accepted
+caught  101 future incidents accepted
+caught  102 location states need not be governments
+caught  103 source host by suffix
+caught  104 source path not checked
+caught  105 source prefix need not end with /
+caught  106 queries allowed
+caught  107 dot segments allowed
+caught  108 private hosts allowed
+caught  109 get mode ignores the status
+caught  110 too-long page truncated instead of refused
+caught  111 validator trusts the leader's shape
+caught  112 validator skips the quote check
+caught  113 validator accepts on any RECORD
+caught  114 well_formed: state/verdict pairing unchecked
+caught  115 well_formed: band unchecked
+caught  116 well_formed: refusal codes unchecked
+caught  117 well_formed: likelihood term unchecked
+caught  118 JSON not cut out of surrounding text
+caught  119 duplicates stored
+caught  120 duplicate across URLs
+caught  121 location_state flag wrong
+caught  122 index loses earlier statements
+caught  123 other governments not listed
+caught  124 refusals always stored
+caught  125 no URL cooldown
+caught  126 no statement cap
+caught  127 no creator cap
+caught  128 clock may go backwards
+caught  129 timeline in recording order
+caught  130 status ignores as_of
+caught  131 days after first seen wrong
+caught  132 status for non-government state allowed
+caught  133 ParametricCyberCover: 2023 profile pauses on criminals
+caught  134 ParametricCyberCover: state-directed groups do not pause
+caught  135 ParametricCyberCover: described always accepted
+caught  136 ParametricCyberCover: 2023 profile gets a pending period
+caught  137 ParametricCyberCover: 2021 pending never ends
+caught  138 ParametricCyberCover: 2021 pending one day longer
+caught  139 ParametricCyberCover: 2021 silent ignores declines
+caught  140 ParametricCyberCover: pins not checked
+caught  141 ParametricCyberCover: registry pin not checked
+caught  142 ParametricCyberCover: cover locations not checked
+caught  143 ParametricCyberCover: preview ignores as_of
+caught  144 ParametricCyberCover: changes not logged
+caught  145 ParametricCyberCover: profile unchecked
+caught  146 ParametricCyberCover: first location in reverse order
+145 of 146 mutants caught: missed criminal and declines in one class
