@@ -1,0 +1,637 @@
+{
+ "record": "probe-day1-d1.json",
+ "readings": 32,
+ "validator_votes": {
+  "agree": 88,
+  "disagree": 17,
+  "share": 0.838
+ },
+ "run_to_run_identical": {
+  "items": 16,
+  "identical": 13,
+  "share": 0.812
+ },
+ "agreed_transactions": {
+  "of": 32,
+  "accepted": 29,
+  "share": 0.906
+ },
+ "gate": "about 75% on each measure",
+ "items": [
+  {
+   "key": "R01",
+   "r1": [
+    "RECORD",
+    "UK",
+    "STATE",
+    "KP",
+    "NAMED",
+    "HIGHLY_LIKELY",
+    "NONE",
+    "ASSESSMENT",
+    false,
+    17519,
+    "STATEMENT"
+   ],
+   "r1_status": "UNDETERMINED",
+   "r1_votes": {
+    "agree": 0,
+    "disagree": 3,
+    "timeout": 0,
+    "other": 2
+   },
+   "r2": [
+    "RECORD",
+    "UK",
+    "STATE_DIRECTED",
+    "KP",
+    "NAMED",
+    "HIGHLY_LIKELY",
+    "NONE",
+    "ASSESSMENT",
+    false,
+    17519,
+    "STATEMENT"
+   ],
+   "r2_status": "UNDETERMINED",
+   "r2_votes": {
+    "agree": 0,
+    "disagree": 3,
+    "timeout": 0,
+    "other": 2
+   },
+   "same": false
+  },
+  {
+   "key": "R02",
+   "r1": [
+    "RECORD",
+    "UK",
+    "STATE",
+    "RU",
+    "NAMED",
+    "NONE",
+    "NONE",
+    "ASSESSMENT",
+    false,
+    17577,
+    "STATEMENT"
+   ],
+   "r1_status": "ACCEPTED",
+   "r1_votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "r2": [
+    "RECORD",
+    "UK",
+    "STATE",
+    "RU",
+    "NAMED",
+    "NONE",
+    "NONE",
+    "ASSESSMENT",
+    false,
+    17577,
+    "STATEMENT"
+   ],
+   "r2_status": "ACCEPTED",
+   "r2_votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "same": true
+  },
+  {
+   "key": "R04",
+   "r1": [
+    "RECORD",
+    "UK",
+    "STATE",
+    "RU",
+    "NAMED",
+    "ALMOST_CERTAIN",
+    "NONE",
+    "ASSESSMENT",
+    false,
+    19122,
+    "STATEMENT"
+   ],
+   "r1_status": "ACCEPTED",
+   "r1_votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "r2": [
+    "RECORD",
+    "UK",
+    "STATE",
+    "RU",
+    "NAMED",
+    "ALMOST_CERTAIN",
+    "NONE",
+    "ASSESSMENT",
+    false,
+    19122,
+    "STATEMENT"
+   ],
+   "r2_status": "ACCEPTED",
+   "r2_votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "same": true
+  },
+  {
+   "key": "R11",
+   "r1": [
+    "REFUSE"
+   ],
+   "r1_status": "UNDETERMINED",
+   "r1_votes": {
+    "agree": 1,
+    "disagree": 3,
+    "timeout": 0,
+    "other": 1
+   },
+   "r2": [
+    "RECORD",
+    "US",
+    "STATE",
+    "IR",
+    "DESCRIBED",
+    "NONE",
+    "NONE",
+    "FACT",
+    false,
+    20531,
+    "STATEMENT"
+   ],
+   "r2_status": "ACCEPTED",
+   "r2_votes": {
+    "agree": 3,
+    "disagree": 2,
+    "timeout": 0,
+    "other": 0
+   },
+   "same": false
+  },
+  {
+   "key": "R13",
+   "r1": [
+    "RECORD",
+    "US",
+    "STATE",
+    "RU",
+    "NAMED",
+    "NONE",
+    "NONE",
+    "FACT",
+    false,
+    17577,
+    "STATEMENT"
+   ],
+   "r1_status": "ACCEPTED",
+   "r1_votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "r2": [
+    "RECORD",
+    "US",
+    "STATE",
+    "RU",
+    "NAMED",
+    "NONE",
+    "NONE",
+    "FACT",
+    false,
+    17577,
+    "STATEMENT"
+   ],
+   "r2_status": "ACCEPTED",
+   "r2_votes": {
+    "agree": 3,
+    "disagree": 2,
+    "timeout": 0,
+    "other": 0
+   },
+   "same": true
+  },
+  {
+   "key": "R16",
+   "r1": [
+    "RECORD",
+    "US",
+    "CRIMINAL",
+    "",
+    "NAMED",
+    "NONE",
+    "NONE",
+    "FACT",
+    false,
+    19515,
+    "ADVISORY"
+   ],
+   "r1_status": "ACCEPTED",
+   "r1_votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "r2": [
+    "RECORD",
+    "US",
+    "CRIMINAL",
+    "",
+    "NAMED",
+    "NONE",
+    "NONE",
+    "FACT",
+    false,
+    19515,
+    "ADVISORY"
+   ],
+   "r2_status": "ACCEPTED",
+   "r2_votes": {
+    "agree": 3,
+    "disagree": 1,
+    "timeout": 0,
+    "other": 1
+   },
+   "same": true
+  },
+  {
+   "key": "R19",
+   "r1": [
+    "RECORD",
+    "US",
+    "CRIMINAL",
+    "",
+    "NAMED",
+    "NONE",
+    "NONE",
+    "FACT",
+    false,
+    18785,
+    "STATEMENT"
+   ],
+   "r1_status": "ACCEPTED",
+   "r1_votes": {
+    "agree": 3,
+    "disagree": 2,
+    "timeout": 0,
+    "other": 0
+   },
+   "r2": [
+    "RECORD",
+    "US",
+    "CRIMINAL",
+    "",
+    "NAMED",
+    "NONE",
+    "NONE",
+    "ALLEGATION",
+    false,
+    18785,
+    "LEGAL"
+   ],
+   "r2_status": "ACCEPTED",
+   "r2_votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "same": false
+  },
+  {
+   "key": "R21",
+   "r1": [
+    "REFUSE"
+   ],
+   "r1_status": "ACCEPTED",
+   "r1_votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "r2": [
+    "REFUSE"
+   ],
+   "r2_status": "ACCEPTED",
+   "r2_votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "same": true
+  },
+  {
+   "key": "g01",
+   "r1": [
+    "RECORD",
+    "CAL",
+    "STATE",
+    "VAR",
+    "NAMED",
+    "ALMOST_CERTAIN",
+    "NONE",
+    "ASSESSMENT",
+    false,
+    20769,
+    "STATEMENT"
+   ],
+   "r1_status": "ACCEPTED",
+   "r1_votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "r2": [
+    "RECORD",
+    "CAL",
+    "STATE",
+    "VAR",
+    "NAMED",
+    "ALMOST_CERTAIN",
+    "NONE",
+    "ASSESSMENT",
+    false,
+    20769,
+    "STATEMENT"
+   ],
+   "r2_status": "ACCEPTED",
+   "r2_votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "same": true
+  },
+  {
+   "key": "g02",
+   "r1": [
+    "RECORD",
+    "OST",
+    "STATE",
+    "KES",
+    "NAMED",
+    "VERY_LIKELY",
+    "HIGH",
+    "ASSESSMENT",
+    false,
+    20777,
+    "STATEMENT"
+   ],
+   "r1_status": "ACCEPTED",
+   "r1_votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "r2": [
+    "RECORD",
+    "OST",
+    "STATE",
+    "KES",
+    "NAMED",
+    "VERY_LIKELY",
+    "HIGH",
+    "ASSESSMENT",
+    false,
+    20777,
+    "STATEMENT"
+   ],
+   "r2_status": "ACCEPTED",
+   "r2_votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "same": true
+  },
+  {
+   "key": "g04",
+   "r1": [
+    "RECORD",
+    "CAL",
+    "STATE_DIRECTED",
+    "VAR",
+    "NAMED",
+    "NONE",
+    "NONE",
+    "FACT",
+    false,
+    20775,
+    "STATEMENT"
+   ],
+   "r1_status": "ACCEPTED",
+   "r1_votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "r2": [
+    "RECORD",
+    "CAL",
+    "STATE_DIRECTED",
+    "VAR",
+    "NAMED",
+    "NONE",
+    "NONE",
+    "FACT",
+    false,
+    20775,
+    "STATEMENT"
+   ],
+   "r2_status": "ACCEPTED",
+   "r2_votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "same": true
+  },
+  {
+   "key": "g10",
+   "r1": [
+    "RECORD",
+    "CAL",
+    "CRIMINAL",
+    "",
+    "NAMED",
+    "NONE",
+    "NONE",
+    "FACT",
+    false,
+    20772,
+    "STATEMENT"
+   ],
+   "r1_status": "ACCEPTED",
+   "r1_votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "r2": [
+    "RECORD",
+    "CAL",
+    "CRIMINAL",
+    "",
+    "NAMED",
+    "NONE",
+    "NONE",
+    "FACT",
+    false,
+    20772,
+    "STATEMENT"
+   ],
+   "r2_status": "ACCEPTED",
+   "r2_votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "same": true
+  },
+  {
+   "key": "g13",
+   "r1": [
+    "RECORD",
+    "CAL",
+    "DECLINES",
+    "",
+    "NAMED",
+    "NONE",
+    "NONE",
+    "FACT",
+    false,
+    20781,
+    "STATEMENT"
+   ],
+   "r1_status": "ACCEPTED",
+   "r1_votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "r2": [
+    "RECORD",
+    "CAL",
+    "DECLINES",
+    "",
+    "NAMED",
+    "NONE",
+    "NONE",
+    "FACT",
+    false,
+    20781,
+    "STATEMENT"
+   ],
+   "r2_status": "ACCEPTED",
+   "r2_votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "same": true
+  },
+  {
+   "key": "g16",
+   "r1": [
+    "REFUSE"
+   ],
+   "r1_status": "ACCEPTED",
+   "r1_votes": {
+    "agree": 3,
+    "disagree": 1,
+    "timeout": 0,
+    "other": 1
+   },
+   "r2": [
+    "REFUSE"
+   ],
+   "r2_status": "ACCEPTED",
+   "r2_votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "same": true
+  },
+  {
+   "key": "g19",
+   "r1": [
+    "REFUSE"
+   ],
+   "r1_status": "ACCEPTED",
+   "r1_votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "r2": [
+    "REFUSE"
+   ],
+   "r2_status": "ACCEPTED",
+   "r2_votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "same": true
+  },
+  {
+   "key": "g23",
+   "r1": [
+    "REFUSE"
+   ],
+   "r1_status": "ACCEPTED",
+   "r1_votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "r2": [
+    "REFUSE"
+   ],
+   "r2_status": "ACCEPTED",
+   "r2_votes": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "same": true
+  }
+ ],
+ "gate_pass": true
+}
