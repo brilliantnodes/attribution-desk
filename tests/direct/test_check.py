@@ -16,8 +16,9 @@ def chk(E, T, gov="CAL", today="2026-12-01", **kw):
 def test_honest_answer_records(E, T):
     r = chk(E, T)
     assert r["decision"] == "RECORD" and r["code"] == "OK"
-    assert E.canonical(r) == ("RECORD", "CAL", "STATE", "VAR", "NAMED", "ALMOST_CERTAIN", "NONE", "ASSESSMENT", False,
-                              E.parse_iso("2026-11-12"), "STATEMENT")
+    assert E.canonical(r) == ("RECORD", "CAL", "STATE_LINKED", "VAR", "NAMED", "ALMOST_CERTAIN", "NONE", "ASSESSMENT", False,
+                              E.parse_iso("2026-11-12"))
+    assert r["verdict"] == "STATE" and r["doc_type"] == "STATEMENT"
     assert r["likelihood"]["band"] == [95, 100] and r["likelihood"]["scale"] == "PHIA"
 
 
@@ -35,7 +36,7 @@ def test_not_a_dict(E, T, bad):
     ({"speaker_quote": "Ministry of Silly Walks"}, "Q_NOT_ON_PAGE"), ({"speaker_quote": "Fictional statement, for demonstration."}, "Q_SPEAKER"),
     ({"document_type": "TWEETSTORM"}, "S_SHAPE"),
     ({"statement_date": "2026-11-13"}, "Q_DATE"), ({"statement_date": "12/11/2026"}, "Q_DATE"), ({"date_quote": "Published 12 November 2025"}, "Q_DATE"),
-    ({"date_quote": "12 November"}, "Q_DATE"),
+    ({"date_quote": "12 November"}, "Q_DATE"), ({"date_quote": "Published 12 November 2026 by fax"}, "Q_DATE"),
     ({"incident_quote": "the Lantern Grid outage of 4 November 2026"}, "Q_NOT_ON_PAGE"),
     ({"incident_quote": "We will respond at a time of our choosing."}, "Q_INCIDENT"),
     ({"incident_match": "DESCRIBED", "incident_quote": "We will respond at a time of our choosing."}, "Q_INCIDENT"),

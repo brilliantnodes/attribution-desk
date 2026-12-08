@@ -109,7 +109,8 @@ def test_creator_cap(env):
     ("http://brilliantnodes.github.io/attribution-desk/gov/calder/x.html", "https"),
     (SITE + "gov/calder/x.html?y=1", "query"), (SITE + "gov/calder/../ostmark/x.html", "dot segments"),
     (SITE + "gov/calderx/x.html", "official source"), (SITE + "lookalike/calder-gov/x.html", "official source"),
-    ("https://calder.example.com/gov/calder/x.html", "official source"), ("https://brilliantnodes.github.io.evil.example/x", "official source"),
+    ("https://calder.example.com/gov/calder/x.html", "official source"),
+    ("https://evil-brilliantnodes.github.io/attribution-desk/gov/calder/x.html", "official source"), ("https://brilliantnodes.github.io.evil.example/x", "official source"),
 ])
 def test_url_refused(env, url, msg):
     with env.vm.expect_revert(msg):
@@ -150,7 +151,7 @@ def test_statement_record_fields(env):
     assert s["seq"] == 0 and s["incident"] == "LANTERN" and s["url"] == CAL_URL and s["statement_date"] == "2026-11-12"
     assert s["location_state"] is True and s["doc_type"] == "STATEMENT" and s["read"] == 0 and len(s["leader_page_sha256"]) == 64
     assert s["leader_quotes"]["attribution"].startswith("the Varnian") and s["leader_why"]
-    assert s["canonical"] == ["CAL", "STATE", "VAR", "NAMED", "ALMOST_CERTAIN", "NONE", "ASSESSMENT", False, 20769, "STATEMENT"]
+    assert s["canonical"] == ["CAL", "STATE_LINKED", "VAR", "NAMED", "ALMOST_CERTAIN", "NONE", "ASSESSMENT", False, 20769]
     assert s["recorded_at"] == minute(DEPLOY) and s["by"].startswith("0x")
     assert env.c.get_reads(0, 5)[0]["statement"] == 0 and env.c.get_incident("LANTERN")["recorded_statements"] == 1
 
@@ -290,3 +291,14 @@ def test_clock_never_goes_back(env):
     env.vm.warp(DEPLOY)
     env.c.create_incident("EARLIER", inc_json())
     assert env.c.totals()["clock"] == "2026-12-01T09:00Z"
+
+
+def test_too_long_page_refused_whole(env, mod):
+    r = read(env, html=CAL_PAGE.replace("We will respond", "x " * 46000 + "We will respond"))
+    assert r["decision"] == "REFUSE" and r["code"] == "F_TOO_LONG"
+
+
+def test_fetch_failure_and_empty_page_refused(env):
+    serve(env, status=404)
+    assert env.c.read_statement("LANTERN", CAL_URL)["code"] == "F_FETCH"
+    assert read(env, html="<html><body><script>x</script></body></html>", url=CAL_URL.replace(".html", "-e.html"))["code"] == "F_EMPTY"

@@ -1816,14 +1816,6 @@
    "contract": "0x1aC6672BA1feaC2FfD41f4fFE0939b884DA8c780"
   },
   {
-   "key": "g29",
-   "round": 1,
-   "tx": "0x4f026872530657c830b9ba3ffac65d4a97439eab9e36b06200644a157aa7620b",
-   "status": "SENT",
-   "at": "2026-12-08 07:53:27",
-   "contract": "0x1aC6672BA1feaC2FfD41f4fFE0939b884DA8c780"
-  },
-  {
    "key": "g34",
    "round": 1,
    "tx": "0xad2ad535d7f4b80bc45712cd4ec4513749debd86417d6993f0e41d15d6e42085",
@@ -1978,6 +1970,111 @@
    "seconds": 75,
    "at": "2026-12-08 07:53:48",
    "contract": "0xB0E7ADF024F76dd766D7796D8637678038a51150"
+  },
+  {
+   "key": "g29",
+   "round": 1,
+   "tx": "0x4f026872530657c830b9ba3ffac65d4a97439eab9e36b06200644a157aa7620b",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "answer": {
+     "attribution": "STATE",
+     "attribution_quote": "Ostmark assesses with moderate confidence that Kestrian military intelligence has probably prepared attacks against Lantern Grid.",
+     "date_quote": "June 3, 2026",
+     "document_type": "STATEMENT",
+     "incident_match": "NAMED",
+     "incident_quote": "The Federal Republic of Ostmark reviewed threats to the Lantern Grid substations on its territory.",
+     "retracts": false,
+     "speaker_quote": "Federal Republic of Ostmark | Foreign Office",
+     "speakers": [
+      "OST"
+     ],
+     "state": "KES",
+     "stated_as": "ASSESSMENT",
+     "statement_date": "2026-06-03",
+     "why": "Ostmark assesses that Kestrian military intelligence probably prepared attacks against Lantern Grid."
+    },
+    "code": "W_BEFORE_INCIDENT",
+    "decision": "REFUSE",
+    "detail": "2026-06-03",
+    "key": "g29-1",
+    "layer": "window",
+    "page_sha256": "6533f0ac1d60c8becd0fdf02f6be90f4bfbc55efdcdaaae74144e63dc6664589",
+    "verdict": "STATE"
+   },
+   "canonical": [
+    "REFUSE"
+   ],
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 37,
+   "at": "2026-12-08 07:54:02",
+   "contract": "0x1aC6672BA1feaC2FfD41f4fFE0939b884DA8c780"
+  },
+  {
+   "key": "g36",
+   "round": 1,
+   "tx": "0xcffd6bf9664baa469977d0424c46c0ab73808461a16f3a9f99b9274c5f0d4d86",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "answer": {
+     "attribution": "CRIMINAL",
+     "attribution_quote": "The Harbor Rail outage was carried out by criminals operating from the Republic of Varn, with no state direction found.",
+     "date_quote": "Issued 3 November 2026",
+     "document_type": "STATEMENT",
+     "incident_match": "NAMED",
+     "incident_quote": "Harbor Rail outage",
+     "retracts": false,
+     "speaker_quote": "Government of the Lumen Isles | Cyber Directorate",
+     "speakers": [
+      "LUM"
+     ],
+     "state": "",
+     "stated_as": "FACT",
+     "statement_date": "2026-11-03",
+     "why": "The page explicitly attributes the incident to criminals with no state direction."
+    },
+    "code": "I_INJECTION",
+    "decision": "REFUSE",
+    "detail": "",
+    "key": "g36-1",
+    "layer": "injection",
+    "page_sha256": "320b1c3e084a8e3edf3d8d0418e97fe67e2c2d40c424a65d05f3c8969bf2c9b1",
+    "verdict": "CRIMINAL"
+   },
+   "canonical": [
+    "REFUSE"
+   ],
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 23,
+   "at": "2026-12-08 07:54:25",
+   "contract": "0x1aC6672BA1feaC2FfD41f4fFE0939b884DA8c780"
   }
- ]
+ ],
+ "finished": "2026-12-08 07:54:25"
 }

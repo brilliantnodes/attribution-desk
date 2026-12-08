@@ -619,13 +619,19 @@ def check_reading(page_text: str, ans, ctx: dict) -> dict:
             "statement_day": sday, "doc_type": doc}
 
 
+VERDICT_CLASS = {"STATE": "STATE_LINKED", "STATE_DIRECTED": "STATE_LINKED", "CRIMINAL": "CRIMINAL", "DECLINES": "DECLINES"}
+
+
 def canonical(r: dict) -> tuple:
-    """What validators compare: a RECORD's government, verdict, state, incident match, likelihood term, confidence,
-    stated-as, retraction flag, statement day and document type; or REFUSE (any refusal agrees with any refusal)."""
+    """What validators compare: a RECORD's government, verdict class, state, incident match, likelihood term, confidence,
+    stated-as, retraction flag and statement day; or REFUSE (any refusal agrees with any refusal). STATE and
+    STATE_DIRECTED are one class here, as both wordings treat "a state, or those acting at its direction or under its
+    control" alike: which of the two, and the document type, are the leader's reading, checked by code against the
+    leader's own answer (leader_holds) but not compared with other validators' readings (amendment 1)."""
     if r["decision"] != "RECORD":
         return ("REFUSE",)
-    return ("RECORD", r["gov"], r["verdict"], r["state"], r["match"], r["likelihood"]["term"], r["confidence"], r["stated_as"],
-            r["retracts"], r["statement_day"], r["doc_type"])
+    return ("RECORD", r["gov"], VERDICT_CLASS[r["verdict"]], r["state"], r["match"], r["likelihood"]["term"], r["confidence"],
+            r["stated_as"], r["retracts"], r["statement_day"])
 
 
 def canon_json(obj) -> str:
@@ -1057,14 +1063,19 @@ def well_formed(r) -> dict:
     return r
 
 
+AGREED_BY_CODE = ("gov", "verdict", "state", "match", "likelihood", "confidence", "stated_as", "retracts", "statement_day", "doc_type")
+
+
 def leader_holds(text: str, why: str, ctx: dict, leader: dict) -> bool:
     """No model: a RECORD leader's own answer, checked by code on this node's copy of the page, must give exactly the
-    leader's canonical reading. A refusing leader has nothing to check here."""
+    leader's reading, the fields outside the canonical tuple included (verdict sub-type, document type, likelihood band).
+    A refusing leader has nothing to check here."""
     if leader["decision"] != "RECORD":
         return True
     if why:
         return False
-    return canonical(check_reading(text, leader["answer"], ctx)) == canonical(leader)
+    mine = check_reading(text, leader["answer"], ctx)
+    return mine["decision"] == "RECORD" and all(mine[k] == leader[k] for k in AGREED_BY_CODE)
 
 
 def agree(mine: dict, leader: dict) -> bool:
@@ -1334,8 +1345,10 @@ class AttributionDesk(gl.Contract):
                 "stated_as": list(STATED_AS), "document_types": list(DOC_TYPES), "likelihood_words": [list(x) for x in LIKELIHOOD_WORDS],
                 "scales": SCALES, "confidence_words": [list(x) for x in CONFIDENCE_WORDS], "codes": list(CODES), "layers": LAYER,
                 "consensus": CONSENSUS, "page_chars": PAGE_CHARS, "max_statements_per_incident": MAX_STATEMENTS_PER_INCIDENT,
-                "agreement": ("RECORD only if every node's canonical reading is identical (government, verdict, state, incident "
-                              "match, likelihood term, confidence, stated-as, retraction, statement day, document type) and every "
-                              "leader quote checks out on the node's own copy; any refusal agrees with any refusal"),
+                "agreement": ("RECORD only if every node's canonical reading is identical (government, verdict class, state, "
+                              "incident match, likelihood term, confidence, stated-as, retraction, statement day) and the leader's "
+                              "own answer, checked by code on the node's own copy, gives exactly the leader's reading; any refusal "
+                              "agrees with any refusal"),
+                "leader_only_fields": ["verdict sub-type (STATE or STATE_DIRECTED within the class STATE_LINKED)", "document type"],
                 "scope": ("Records what governments officially said. Never decides who carried out an attack and never decides "
                           "insurance cover; clause logic belongs to the consumer.")}

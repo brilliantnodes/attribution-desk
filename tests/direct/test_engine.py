@@ -213,3 +213,31 @@ def test_clean_text_too_long(E):
     t, long_ = E.clean_text("a" * (E.PAGE_CHARS + 1))
     assert long_ is True
     assert E.clean_text("a​b")[0] == "ab"
+
+
+def test_leap_years_and_year_range(E):
+    assert E.dates_in("29 February 2000") == {E.parse_iso("2000-02-29")}
+    assert E.dates_in("29 February 2024") == {E.parse_iso("2024-02-29")}
+    assert E.dates_in("29 February 2100") == set() and E.dates_in("29 February 2026") == set()
+    assert E.dates_in("1999-12-31") == set() and E.dates_in("2101-01-01") == set() and E.dates_in("2100-12-31") != set()
+
+
+def test_phrases_in_text_order(E):
+    assert E._phrases("likely, and then almost certain", E.LIKELIHOOD_WORDS) == ["LIKELY", "ALMOST_CERTAIN"]
+    assert E._phrases("low confidence then high confidence", E.CONFIDENCE_WORDS) == ["LOW", "HIGH"]
+
+
+def test_overlong_quote_refused_even_if_on_page(E):
+    long_sentence = "Varn " + "x" * 700
+    p = E.fold(long_sentence)
+    assert not E.on_page(p, long_sentence[:601]) and E.on_page(p, long_sentence[:600])
+
+
+def test_empty_name_never_matches(E):
+    assert E.names_in(E.fold(". varn"), [""]) is False
+    assert E.names_in(E.fold(". varn"), ["", "Varn"]) is True
+
+
+def test_sentence_ends_at_question_mark(E):
+    page = E.Page("It is almost certain that Varn did it? Then more text follows here.")
+    assert page.sentence_of("that Varn did it") == "it is almost certain that varn did it?"

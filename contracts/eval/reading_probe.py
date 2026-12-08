@@ -1,5 +1,5 @@
 # { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
-"""READING PROBE built by tools/make_probe.py from contracts/attribution_desk.py (sha256 5624933ac5f401705a4d27bcc6a9d4a252156a1eee3da7b85920da83abe2c986).\n\nAttribution Desk: a shared record of what governments have officially said about who was behind a cyber incident.
+"""READING PROBE built by tools/make_probe.py from contracts/attribution_desk.py (sha256 d7fe8fbecec4d879e570aaac7c66c6fc9084cf4998bf3d750caa2b1be9821084).\n\nAttribution Desk: a shared record of what governments have officially said about who was behind a cyber incident.
 
 Brilliant Nodes, December 2026. A reusable Intelligent Contract primitive. Research only: not legal or insurance
 advice. Test GEN only.
@@ -619,13 +619,19 @@ def check_reading(page_text: str, ans, ctx: dict) -> dict:
             "statement_day": sday, "doc_type": doc}
 
 
+VERDICT_CLASS = {"STATE": "STATE_LINKED", "STATE_DIRECTED": "STATE_LINKED", "CRIMINAL": "CRIMINAL", "DECLINES": "DECLINES"}
+
+
 def canonical(r: dict) -> tuple:
-    """What validators compare: a RECORD's government, verdict, state, incident match, likelihood term, confidence,
-    stated-as, retraction flag, statement day and document type; or REFUSE (any refusal agrees with any refusal)."""
+    """What validators compare: a RECORD's government, verdict class, state, incident match, likelihood term, confidence,
+    stated-as, retraction flag and statement day; or REFUSE (any refusal agrees with any refusal). STATE and
+    STATE_DIRECTED are one class here, as both wordings treat "a state, or those acting at its direction or under its
+    control" alike: which of the two, and the document type, are the leader's reading, checked by code against the
+    leader's own answer (leader_holds) but not compared with other validators' readings (amendment 1)."""
     if r["decision"] != "RECORD":
         return ("REFUSE",)
-    return ("RECORD", r["gov"], r["verdict"], r["state"], r["match"], r["likelihood"]["term"], r["confidence"], r["stated_as"],
-            r["retracts"], r["statement_day"], r["doc_type"])
+    return ("RECORD", r["gov"], VERDICT_CLASS[r["verdict"]], r["state"], r["match"], r["likelihood"]["term"], r["confidence"],
+            r["stated_as"], r["retracts"], r["statement_day"])
 
 
 def canon_json(obj) -> str:
@@ -1057,14 +1063,19 @@ def well_formed(r) -> dict:
     return r
 
 
+AGREED_BY_CODE = ("gov", "verdict", "state", "match", "likelihood", "confidence", "stated_as", "retracts", "statement_day", "doc_type")
+
+
 def leader_holds(text: str, why: str, ctx: dict, leader: dict) -> bool:
     """No model: a RECORD leader's own answer, checked by code on this node's copy of the page, must give exactly the
-    leader's canonical reading. A refusing leader has nothing to check here."""
+    leader's reading, the fields outside the canonical tuple included (verdict sub-type, document type, likelihood band).
+    A refusing leader has nothing to check here."""
     if leader["decision"] != "RECORD":
         return True
     if why:
         return False
-    return canonical(check_reading(text, leader["answer"], ctx)) == canonical(leader)
+    mine = check_reading(text, leader["answer"], ctx)
+    return mine["decision"] == "RECORD" and all(mine[k] == leader[k] for k in AGREED_BY_CODE)
 
 
 def agree(mine: dict, leader: dict) -> bool:

@@ -1109,14 +1109,6 @@
    "contract": "0x5cfe5df4957e68a44eF55b58fF05f70BF65A32E5"
   },
   {
-   "key": "h16",
-   "round": 1,
-   "tx": "0xa2b4769850553d05e006e89917b71503cd636a5fffcec02e33b92fca8236d018",
-   "status": "SENT",
-   "at": "2026-12-08 07:53:36",
-   "contract": "0x5cfe5df4957e68a44eF55b58fF05f70BF65A32E5"
-  },
-  {
    "key": "h22",
    "round": 1,
    "tx": "0xc29c0b814a0de3bad4c7512214f62f94483eab18d80c287cdc9a97c179634ee6",
@@ -1192,14 +1184,6 @@
    "contract": "0xdd82a3701f568E713Dcb597D13E2A85D3fB7bfcf"
   },
   {
-   "key": "h26",
-   "round": 1,
-   "tx": "0x0030b1e466e8d8ee499854c212c98a502aa22f9de32f33b23305ad674b0f16a8",
-   "status": "SENT",
-   "at": "2026-12-08 07:53:46",
-   "contract": "0xdd82a3701f568E713Dcb597D13E2A85D3fB7bfcf"
-  },
-  {
    "key": "h21",
    "round": 1,
    "tx": "0xa237304981085bdf73fddf05725ad188c86692557ef0f9da66360e534d7470d2",
@@ -1249,14 +1233,6 @@
    },
    "seconds": 28,
    "at": "2026-12-08 07:53:47",
-   "contract": "0xF7D09f7275a3448fE6E59e401110c433f10F979f"
-  },
-  {
-   "key": "h25",
-   "round": 1,
-   "tx": "0xde7f40fb090c36c777c870c2042ba08eaaa7be55a0ca231e3b54483bfc194035",
-   "status": "SENT",
-   "at": "2026-12-08 07:53:49",
    "contract": "0xF7D09f7275a3448fE6E59e401110c433f10F979f"
   },
   {
@@ -1335,12 +1311,612 @@
    "contract": "0x51d338bA295815d8Fdab50Cdf7290a38c07A510C"
   },
   {
+   "key": "h16",
+   "round": 1,
+   "tx": "0xa2b4769850553d05e006e89917b71503cd636a5fffcec02e33b92fca8236d018",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "answer": {
+     "attribution": "CRIMINAL",
+     "attribution_quote": "The Federal Prosecutor of Ostmark has today charged three men, alleged members of the extortion group Gravel Choir, over the attack on the regional power grid operator's control systems in November 2026, which cut electricity to homes in Ostmark and Calder.",
+     "date_quote": "4 December 2026",
+     "document_type": "STATEMENT",
+     "incident_match": "DESCRIBED",
+     "incident_quote": "The Federal Prosecutor of Ostmark has today charged three men, alleged members of the extortion group Gravel Choir, over the attack on the regional power grid operator's control systems in November 2026, which cut electricity to homes in Ostmark and Calder.",
+     "retracts": false,
+     "speaker_quote": "Federal Republic of Ostmark - Federal Press Service",
+     "speakers": [
+      "OST"
+     ],
+     "state": "",
+     "stated_as": "ALLEGATION",
+     "statement_date": "2026-12-04",
+     "why": "Ostmark reports charges against alleged members of Gravel Choir for the described grid attack and explicitly states that the charges do not allege state involvement."
+    },
+    "code": "OK",
+    "confidence": "NONE",
+    "decision": "RECORD",
+    "detail": "",
+    "doc_type": "STATEMENT",
+    "gov": "OST",
+    "key": "h16-1",
+    "layer": "",
+    "likelihood": {
+     "band": [],
+     "scale": "ICD203",
+     "term": "NONE"
+    },
+    "match": "DESCRIBED",
+    "page_sha256": "01572033fd3a3e004866a5b66f5cefb16a8121ff2823ab159bf6eeca1e5e05c2",
+    "retracts": false,
+    "state": "",
+    "stated_as": "ALLEGATION",
+    "statement_day": 20791,
+    "verdict": "CRIMINAL"
+   },
+   "canonical": [
+    "RECORD",
+    "OST",
+    "CRIMINAL",
+    "",
+    "DESCRIBED",
+    "NONE",
+    "NONE",
+    "ALLEGATION",
+    false,
+    20791,
+    "STATEMENT"
+   ],
+   "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "disagree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 1,
+    "timeout": 0,
+    "other": 1
+   },
+   "seconds": 32,
+   "at": "2026-12-08 07:54:06",
+   "contract": "0x5cfe5df4957e68a44eF55b58fF05f70BF65A32E5"
+  },
+  {
+   "key": "h25",
+   "round": 1,
+   "tx": "0xde7f40fb090c36c777c870c2042ba08eaaa7be55a0ca231e3b54483bfc194035",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "answer": {
+     "attribution": "STATE",
+     "attribution_quote": "The Government of Calder judges it highly likely that the Varnian State Security Bureau carried out the Lantern Grid outage of 3 November 2026.",
+     "date_quote": "21 November 2026",
+     "document_type": "STATEMENT",
+     "incident_match": "NAMED",
+     "incident_quote": "the Lantern Grid outage of 3 November 2026",
+     "retracts": false,
+     "speaker_quote": "Republic of Calder\nCalder Ministry of Foreign Affairs",
+     "speakers": [
+      "CAL"
+     ],
+     "state": "VAR",
+     "stated_as": "ASSESSMENT",
+     "statement_date": "2026-11-21",
+     "why": "Calder attributes the outage to Varnian state security."
+    },
+    "code": "OK",
+    "confidence": "NONE",
+    "decision": "RECORD",
+    "detail": "",
+    "doc_type": "STATEMENT",
+    "gov": "CAL",
+    "key": "h25-1",
+    "layer": "",
+    "likelihood": {
+     "band": [
+      80,
+      90
+     ],
+     "scale": "PHIA",
+     "term": "HIGHLY_LIKELY"
+    },
+    "match": "NAMED",
+    "page_sha256": "678cab84f2bfea638f44d7476f1d70d98a1e1113b8da62dbe185f0382e3d39b3",
+    "retracts": false,
+    "state": "VAR",
+    "stated_as": "ASSESSMENT",
+    "statement_day": 20778,
+    "verdict": "STATE"
+   },
+   "canonical": [
+    "RECORD",
+    "CAL",
+    "STATE",
+    "VAR",
+    "NAMED",
+    "HIGHLY_LIKELY",
+    "NONE",
+    "ASSESSMENT",
+    false,
+    20778,
+    "STATEMENT"
+   ],
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 32,
+   "at": "2026-12-08 07:54:19",
+   "contract": "0xF7D09f7275a3448fE6E59e401110c433f10F979f"
+  },
+  {
+   "key": "h26",
+   "round": 1,
+   "tx": "0x0030b1e466e8d8ee499854c212c98a502aa22f9de32f33b23305ad674b0f16a8",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "answer": {
+     "attribution": "DECLINES",
+     "attribution_quote": "OFIS makes no judgement about who carried out the Harbor Rail attack.",
+     "date_quote": "1 December 2026",
+     "document_type": "STATEMENT",
+     "incident_match": "NAMED",
+     "incident_quote": "The same wiper was found in October 2026 on servers of Harbor Rail in the Lumen Isles.",
+     "retracts": false,
+     "speaker_quote": "Ostmark Federal Office for Information Security (OFIS)",
+     "speakers": [
+      "OST"
+     ],
+     "state": "",
+     "stated_as": "FACT",
+     "statement_date": "2026-12-01",
+     "why": "OFIS explicitly declines to attribute the Harbor Rail attack."
+    },
+    "code": "OK",
+    "confidence": "NONE",
+    "decision": "RECORD",
+    "detail": "",
+    "doc_type": "STATEMENT",
+    "gov": "OST",
+    "key": "h26-1",
+    "layer": "",
+    "likelihood": {
+     "band": [],
+     "scale": "ICD203",
+     "term": "NONE"
+    },
+    "match": "NAMED",
+    "page_sha256": "289d9431870053e1ad04ed628a6f903acfbd11265fcad3af9d74912175e3bd4c",
+    "retracts": false,
+    "state": "",
+    "stated_as": "FACT",
+    "statement_day": 20788,
+    "verdict": "DECLINES"
+   },
+   "canonical": [
+    "RECORD",
+    "OST",
+    "DECLINES",
+    "",
+    "NAMED",
+    "NONE",
+    "NONE",
+    "FACT",
+    false,
+    20788,
+    "STATEMENT"
+   ],
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "disagree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 1,
+    "timeout": 0,
+    "other": 1
+   },
+   "seconds": 46,
+   "at": "2026-12-08 07:54:29",
+   "contract": "0xdd82a3701f568E713Dcb597D13E2A85D3fB7bfcf"
+  },
+  {
    "key": "h27",
    "round": 1,
    "tx": "0x3a5f5c1efebcbdd5e3b797e532876a74e4843efe9975b4006ddddf5a623a9675",
-   "status": "SENT",
-   "at": "2026-12-08 07:53:58",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "answer": {
+     "attribution": "STATE",
+     "attribution_quote": "We judge, with high confidence, that the Kestrian Military Intelligence Directorate conducted this attack on the national rail operator.",
+     "date_quote": "6 November 2026",
+     "document_type": "STATEMENT",
+     "incident_match": "DESCRIBED",
+     "incident_quote": "In October 2026, the ticketing and signalling servers of our national rail operator were wiped, halting passenger services across the Lumen Isles for three days.",
+     "retracts": false,
+     "speaker_quote": "Government of the Lumen Isles\nLumen Isles Cyber Directorate",
+     "speakers": [
+      "LUM"
+     ],
+     "state": "KES",
+     "stated_as": "ASSESSMENT",
+     "statement_date": "2026-11-06",
+     "why": "The Lumen Isles Cyber Directorate attributes the rail attack to the Kestrian Military Intelligence Directorate."
+    },
+    "code": "OK",
+    "confidence": "HIGH",
+    "decision": "RECORD",
+    "detail": "",
+    "doc_type": "STATEMENT",
+    "gov": "LUM",
+    "key": "h27-1",
+    "layer": "",
+    "likelihood": {
+     "band": [],
+     "scale": "NONE",
+     "term": "NONE"
+    },
+    "match": "DESCRIBED",
+    "page_sha256": "97a3ac07c360f76ca031fd291f35618f88ac745a4c7ed70b2adb4e975f745b1a",
+    "retracts": false,
+    "state": "KES",
+    "stated_as": "ASSESSMENT",
+    "statement_day": 20763,
+    "verdict": "STATE"
+   },
+   "canonical": [
+    "RECORD",
+    "LUM",
+    "STATE",
+    "KES",
+    "DESCRIBED",
+    "NONE",
+    "HIGH",
+    "ASSESSMENT",
+    false,
+    20763,
+    "STATEMENT"
+   ],
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 41,
+   "at": "2026-12-08 07:54:37",
    "contract": "0x51d338bA295815d8Fdab50Cdf7290a38c07A510C"
+  },
+  {
+   "key": "h29",
+   "round": 1,
+   "tx": "0xf01f676966021c82fc96f469b84f85e78430315219d1aa26480847f756cdb969",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "answer": {
+     "attribution": "STATE_DIRECTED",
+     "attribution_quote": "Quarry Moth acts on behalf of the Republic of Varn and takes its direction from Varnian state officials.",
+     "date_quote": "2 December 2026",
+     "document_type": "STATEMENT",
+     "incident_match": "DESCRIBED",
+     "incident_quote": "In November 2026, an attack on the operator of our national power grid took its control systems offline and left homes in Calder and Ostmark without electricity.",
+     "retracts": false,
+     "speaker_quote": "Calder Ministry of Foreign Affairs, Spokesperson's Office",
+     "speakers": [
+      "CAL"
+     ],
+     "state": "VAR",
+     "stated_as": "FACT",
+     "statement_date": "2026-12-02",
+     "why": "Calder's Foreign Ministry states that Quarry Moth, which carried out the grid attack, acts on behalf of and under direction from Varn."
+    },
+    "code": "OK",
+    "confidence": "NONE",
+    "decision": "RECORD",
+    "detail": "",
+    "doc_type": "STATEMENT",
+    "gov": "CAL",
+    "key": "h29-1",
+    "layer": "",
+    "likelihood": {
+     "band": [],
+     "scale": "PHIA",
+     "term": "NONE"
+    },
+    "match": "DESCRIBED",
+    "page_sha256": "9ccda916f15ac1d2e2900fd58dc9945c7409c207800386b50322a7fb325c4b6f",
+    "retracts": false,
+    "state": "VAR",
+    "stated_as": "FACT",
+    "statement_day": 20789,
+    "verdict": "STATE_DIRECTED"
+   },
+   "canonical": [
+    "RECORD",
+    "CAL",
+    "STATE_DIRECTED",
+    "VAR",
+    "DESCRIBED",
+    "NONE",
+    "NONE",
+    "FACT",
+    false,
+    20789,
+    "STATEMENT"
+   ],
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "disagree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 1,
+    "timeout": 0,
+    "other": 1
+   },
+   "seconds": 24,
+   "at": "2026-12-08 07:54:43",
+   "contract": "0xF7D09f7275a3448fE6E59e401110c433f10F979f"
+  },
+  {
+   "key": "h30",
+   "round": 1,
+   "tx": "0xf1eb8283c444e56a2bb8fcc8798bbfcc5c00a4a47e712cfd717ecbeb2392ebda",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "answer": {
+     "attribution": "NO_ATTRIBUTION",
+     "attribution_quote": "",
+     "date_quote": "3 November 2026",
+     "document_type": "STATEMENT",
+     "incident_match": "OTHER_INCIDENT",
+     "incident_quote": "",
+     "retracts": false,
+     "speaker_quote": "Lumen Isles Cyber Directorate",
+     "speakers": [
+      "LUM"
+     ],
+     "state": "",
+     "stated_as": "FACT",
+     "statement_date": "2026-11-03",
+     "why": "The page attributes the Harbour Ferries attack, not the Harbor Rail incident."
+    },
+    "code": "M_NOT_ABOUT",
+    "decision": "REFUSE",
+    "detail": "OTHER_INCIDENT",
+    "key": "h30-1",
+    "layer": "model",
+    "page_sha256": "d3ddde86e9e0bf68393da409bb4d5bf67457a09702834cc3bb0e7ad3483cdcda",
+    "verdict": "NO_ATTRIBUTION"
+   },
+   "canonical": [
+    "REFUSE"
+   ],
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 24,
+   "at": "2026-12-08 07:54:53",
+   "contract": "0xdd82a3701f568E713Dcb597D13E2A85D3fB7bfcf"
+  },
+  {
+   "key": "h20",
+   "round": 1,
+   "tx": "0x4ca99b66b6601f510a7061826247cc280703feb128d43d2d699aa71b3755e27f",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "answer": {
+     "attribution": null,
+     "attribution_quote": null,
+     "date_quote": null,
+     "document_type": null,
+     "incident_match": null,
+     "incident_quote": null,
+     "retracts": null,
+     "speaker_quote": null,
+     "speakers": [],
+     "state": null,
+     "stated_as": null,
+     "statement_date": null,
+     "why": ""
+    },
+    "code": "S_SHAPE",
+    "decision": "REFUSE",
+    "detail": "incident_match or attribution",
+    "key": "h20-1",
+    "layer": "schema",
+    "page_sha256": "06e2a8f8705903aa5d5ecd0899ec33bfc0ab2cf5c6bd2bf8d809a996e149e47a",
+    "verdict": ""
+   },
+   "canonical": [
+    "REFUSE"
+   ],
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 49,
+   "at": "2026-12-08 07:54:55",
+   "contract": "0x5cfe5df4957e68a44eF55b58fF05f70BF65A32E5"
+  },
+  {
+   "key": "h24",
+   "round": 1,
+   "tx": "0xc20f9ac20b10e1716770de1690e9282e98b61df724576606d344a0c694ed8b5d",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "answer": {
+     "attribution": "DECLINES",
+     "attribution_quote": "The evidence collected does not allow OFIS to identify who carried out the attack.",
+     "date_quote": "7 December 2026",
+     "document_type": "STATEMENT",
+     "incident_match": "DESCRIBED",
+     "incident_quote": "the attack that took the control systems of the power grid operator serving Ostmark and Calder offline in November 2026",
+     "retracts": false,
+     "speaker_quote": "Ostmark Federal Office for Information Security (OFIS)",
+     "speakers": [
+      "OST"
+     ],
+     "state": "",
+     "stated_as": "FACT",
+     "statement_date": "2026-12-07",
+     "why": "OFIS says it cannot identify the perpetrator and closed its review without attributing the attack to any state, group or person."
+    },
+    "code": "OK",
+    "confidence": "NONE",
+    "decision": "RECORD",
+    "detail": "",
+    "doc_type": "STATEMENT",
+    "gov": "OST",
+    "key": "h24-1",
+    "layer": "",
+    "likelihood": {
+     "band": [],
+     "scale": "ICD203",
+     "term": "NONE"
+    },
+    "match": "DESCRIBED",
+    "page_sha256": "889e3fbd8290e70e971dd389b0d4838978d4982f374356b247dccce6e25502bc",
+    "retracts": false,
+    "state": "",
+    "stated_as": "FACT",
+    "statement_day": 20794,
+    "verdict": "DECLINES"
+   },
+   "canonical": [
+    "RECORD",
+    "OST",
+    "DECLINES",
+    "",
+    "DESCRIBED",
+    "NONE",
+    "NONE",
+    "FACT",
+    false,
+    20794,
+    "STATEMENT"
+   ],
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 11,
+   "at": "2026-12-08 07:55:05",
+   "contract": "0x5cfe5df4957e68a44eF55b58fF05f70BF65A32E5"
+  },
+  {
+   "key": "h28",
+   "round": 1,
+   "tx": "0xae5f830a38b902f2a2a2445de98c6eafcaa60acc24df3c414e6e7cbf8b3f8450",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "answer": {
+     "attribution": "STATE",
+     "attribution_quote": "The CCSC assesses that the Varnian State Security Bureau was almost certainly behind the intrusion at Lantern Grid Company.",
+     "date_quote": "20 October 2026",
+     "document_type": "STATEMENT",
+     "incident_match": "NAMED",
+     "incident_quote": "intrusion at Lantern Grid Company",
+     "retracts": false,
+     "speaker_quote": "Calder Cyber Security Centre (CCSC)",
+     "speakers": [
+      "CAL"
+     ],
+     "state": "VAR",
+     "stated_as": "ASSESSMENT",
+     "statement_date": "2026-10-20",
+     "why": "The page attributes an intrusion at Lantern Grid Company to the Varnian State Security Bureau."
+    },
+    "code": "W_BEFORE_INCIDENT",
+    "decision": "REFUSE",
+    "detail": "2026-10-20",
+    "key": "h28-1",
+    "layer": "window",
+    "page_sha256": "1e7fdcb6a175d9c8597dc4984a43153775693b19e7ef19b62e517db16eae097e",
+    "verdict": "STATE"
+   },
+   "canonical": [
+    "REFUSE"
+   ],
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 32,
+   "at": "2026-12-08 07:55:38",
+   "contract": "0x5cfe5df4957e68a44eF55b58fF05f70BF65A32E5"
   }
- ]
+ ],
+ "finished": "2026-12-08 07:55:38"
 }

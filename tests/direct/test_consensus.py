@@ -26,13 +26,23 @@ def test_validator_quoting_differently_same_reading_accepts(env):
     assert env.vm.run_validator() is True
 
 
-@pytest.mark.parametrize("kw", [{"state": "KES"}, {"attribution": "STATE_DIRECTED"}, {"incident_match": "DESCRIBED"},
-                                {"document_type": "LEGAL"}, {"retracts": True},
+@pytest.mark.parametrize("kw", [{"state": "KES"}, {"attribution": "CRIMINAL", "state": ""}, {"incident_match": "DESCRIBED"},
+                                {"stated_as": "FACT", "attribution_quote": "We will respond at a time of our choosing."}, {"retracts": True},
                                 {"speakers": ["OST"]}, {"attribution": "UNCLEAR"}, {"incident_match": "CAMPAIGN"}])
 def test_validator_reading_differently_rejects(env, kw):
     first(env)
     serve(env, model=ans(**kw))
     assert env.vm.run_validator() is False
+
+
+@pytest.mark.parametrize("kw", [{"attribution": "STATE_DIRECTED"}, {"document_type": "LEGAL"}])
+def test_leader_only_fields_do_not_split_consensus(env, kw):
+    """Amendment 1: STATE vs STATE_DIRECTED (one class) and the document type are the leader's reading, not compared."""
+    r, _ld = first(env)
+    serve(env, model=ans(**kw))
+    assert env.vm.run_validator() is True
+    assert r["statement"]["verdict"] == "STATE" and r["statement"]["doc_type"] == "STATEMENT"
+    assert r["statement"]["canonical"][1] == "STATE_LINKED"
 
 
 def test_validator_seeing_changed_page_rejects(env):
@@ -140,3 +150,19 @@ def test_garbage_model_output_is_a_refusal(env):
     assert r["decision"] == "REFUSE" and r["code"] == "S_SHAPE"
     r2 = read(env, model="```json\n" + json.dumps(CAL_ANS) + "\n```", url=CAL_URL.replace("lantern", "lantern2"))
     assert r2["decision"] == "RECORD"
+
+
+@pytest.mark.parametrize("bad", [g(state=""), g(verdict="CRIMINAL"), g(likelihood={"term": "LIKELY", "scale": "PHIA", "band": [55]}),
+                                 g(likelihood={"term": "LIKELY", "scale": "PHIA", "band": [55, 175]}),
+                                 g(likelihood={"term": "PROBABLY", "scale": "PHIA", "band": []}),
+                                 {"decision": "REFUSE", "code": "Z_MADE_UP", "layer": "model"},
+                                 {"decision": "REFUSE", "code": "Q_DATE", "layer": "model"}, g(match="CAMPAIGN"), g(doc_type="TWEET"),
+                                 g(confidence="SURE"), g(statement_day=5), g(answer="x"), g(gov="calder"), g(code="OK_CONFIRM")])
+def test_well_formed_raises(mod, bad):
+    with pytest.raises(ValueError):
+        mod.well_formed(bad)
+
+
+def test_model_answer_inside_prose(mod):
+    assert mod.parse_answer('Here is my answer: {"a": 1} Thanks.') == {"a": 1}
+    assert mod.parse_answer("no json here") is None and mod.parse_answer("[1, 2]") is None

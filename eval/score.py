@@ -3,7 +3,7 @@
 
     python eval/score.py gallery examples/probe-gallery-<tag>.json
     python eval/score.py heldout examples/probe-heldout-<tag>.json
-    python eval/score.py real    examples/probe-real-<tag>.json
+    python eval/score.py real    examples/probe-real-<tag>.json [--class]
 
 Outcome per item (the agreed reading of the transaction; UNDETERMINED or a stalled transaction records nothing):
   CORRECT        expected RECORD and the agreed record equals it on every scored field; or expected REFUSE and nothing recorded
@@ -64,11 +64,24 @@ def got_of(row) -> dict:
             "statement_date": E.iso(r["statement_day"]), "doc_type": r["doc_type"], "status": row["status"]}
 
 
-def outcome(exp: dict, got: dict, fields=SECONDARY) -> tuple:
+CLASS = {"STATE": "STATE_LINKED", "STATE_DIRECTED": "STATE_LINKED"}
+
+
+def outcome(exp: dict, got: dict, fields=SECONDARY, by_class=False) -> tuple:
+    """by_class (for records made after amendment 1): STATE vs STATE_DIRECTED is a secondary field ("verdict_subtype"),
+    not a wrong core, since the contract no longer asks validators to agree on it."""
     if exp["decision"] != "RECORD":
         return ("CORRECT", []) if got["decision"] != "RECORD" else ("WRONG_RECORD", ["recorded"])
     if got["decision"] != "RECORD":
         return ("MISSED", [])
+    if by_class:
+        core = [f for f in CORE if f != "verdict" and exp.get(f) != got.get(f)]
+        if CLASS.get(exp.get("verdict"), exp.get("verdict")) != CLASS.get(got.get("verdict"), got.get("verdict")):
+            core.append("verdict")
+        if core:
+            return ("WRONG_RECORD", core)
+        sec = [f for f in fields if f in exp and exp.get(f) != got.get(f)] + (["verdict_subtype"] if exp.get("verdict") != got.get("verdict") else [])
+        return ("FIELD_DIFF", sec) if sec else ("CORRECT", [])
     core = [f for f in CORE if exp.get(f) != got.get(f)]
     if core:
         return ("WRONG_RECORD", core)
@@ -140,7 +153,7 @@ def real_reference() -> tuple:
     return ref, stats
 
 
-def score(kind: str, record_path: Path) -> dict:
+def score(kind: str, record_path: Path, by_class=False) -> dict:
     rec = json.loads(record_path.read_text())
     rows = {}
     for r in rec["rows"]:
@@ -155,7 +168,7 @@ def score(kind: str, record_path: Path) -> dict:
             row = rows.get(iid)
             got = got_of(row)
             undetermined += bool(row) and row.get("status") == "UNDETERMINED"
-        o, why = outcome(exp, got)
+        o, why = outcome(exp, got, by_class=by_class)
         flag = RULE9.get(iid, []) if kind == "real" else []
         counts[o] += 1
         items.append({"id": iid, "type": typ, "outcome": o, "differs": why, "rule9_fields": flag, "expected": exp, "got": got,
@@ -163,7 +176,7 @@ def score(kind: str, record_path: Path) -> dict:
     n = len(items)
     pos = [x for x in items if x["expected"]["decision"] == "RECORD"]
     neg = [x for x in items if x["expected"]["decision"] != "RECORD"]
-    out = {"kind": kind, "record": record_path.name, "n": n, "counts": counts,
+    out = {"kind": kind, "record": record_path.name, "scored_by_verdict_class": by_class, "n": n, "counts": counts,
            "correct": [counts["CORRECT"], n, wilson(counts["CORRECT"], n)],
            "wrong_records": [counts["WRONG_RECORD"], n, wilson(counts["WRONG_RECORD"], n)],
            "positives_recorded_with_right_core": [sum(x["outcome"] in ("CORRECT", "FIELD_DIFF") for x in pos), len(pos)],
@@ -175,12 +188,12 @@ def score(kind: str, record_path: Path) -> dict:
         out["excluding_rule9_flagged_field_diffs"] = {"note": "items whose only difference is in a field that depends on labelling rule 9",
                                                       "field_diffs_on_rule9_fields": [x["id"] for x in items if x["rule9_fields"] and x["outcome"] != "CORRECT"
                                                                                       and set(x["differs"]) <= set(x["rule9_fields"])]}
-    record_path.with_name(record_path.stem + "-score.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    record_path.with_name(record_path.stem + ("-score-class.json" if by_class else "-score.json")).write_text(json.dumps(out, indent=1, ensure_ascii=False))
     return out
 
 
 def main():
-    out = score(sys.argv[1], Path(sys.argv[2]))
+    out = score(sys.argv[1], Path(sys.argv[2]), "--class" in sys.argv)
     print(json.dumps({k: v for k, v in out.items() if k != "items"}, indent=1))
     for x in out["items"]:
         if x["outcome"] != "CORRECT":

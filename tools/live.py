@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""Attribution Desk end to end on GenLayer Studio: the real contract fetching real official pages from their true
+hosts, and the fictional composition story with the example cover.
+
+    LIVE_KEY_DIR=<key folder> python tools/live.py real <tag>     # real registry; read_statement on the live gov.uk,
+                                                                   # justice.gov, fbi.gov, whitehouse archives, cisa.gov URLs
+    LIVE_KEY_DIR=<key folder> python tools/live.py story <tag>    # fictional desk + ParametricCyberCover (needs GitHub Pages)
+    LIVE_KEY_DIR=<key folder> python tools/live.py try <tag>      # the demo page's contract (fictional registry, two incidents)
+
+Resumable: every step has an id; a step already answered in examples/live-<kind>-<tag>.json is skipped, and a step
+whose send has no receipt yet is looked up on chain by its hash before anything is sent again. The deploying account's
+key stays in LIVE_KEY_DIR (never printed), so a run cut short continues with the same account and contracts.
+"""
+import hashlib
+import json
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import studio as S  # noqa: E402
+from studio import log, utc  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "eval"))
+DESK = ROOT / "contracts" / "attribution_desk.py"
+COVER = ROOT / "contracts" / "examples" / "cyber_cover.py"
+FINAL = ("ACCEPTED", "FINALIZED", "UNDETERMINED", "CANCELED", "LEADER_TIMEOUT", "VALIDATORS_TIMEOUT")
+
+
+def sha_file(p: Path) -> str:
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+class Run:
+    def __init__(self, kind: str, tag: str, head: dict):
+        self.path = ROOT / "examples" / f"live-{kind}-{tag}.json"
+        self.stem = f"live-{kind}-{tag}"
+        if self.path.exists():
+            self.data = json.loads(self.path.read_text())
+        else:
+            self.data = dict(head, kind=kind, tag=tag, started=utc(), contracts={}, rows=[])
+        self.flush()
+
+    def flush(self):
+        self.path.write_text(json.dumps(self.data, indent=1, ensure_ascii=False, default=str))
+
+    def row(self, sid):
+        for r in self.data["rows"]:
+            if r["id"] == sid:
+                return r
+        return None
+
+    def account(self, role):
+        f = S.KEY_DIR / f"studio-{self.stem}.json"
+        if f.exists() and role in json.loads(f.read_text()):
+            S.load_account(self.stem, role)
+        else:
+            S.make_accounts(self.stem, [role], fund=500)
+
+    def deploy(self, name, role, code_path, args):
+        if name in self.data["contracts"]:
+            return self.data["contracts"][name]["address"]
+        tx, addr, res = S._backoff(lambda: S.deploy(role, code_path.read_text(), args), "deploy")
+        if res.get("execution") != "SUCCESS":
+            raise RuntimeError(f"deploy {name}: {res}")
+        self.data["contracts"][name] = {"address": addr, "tx": tx, "code_sha256": sha_file(code_path), "at": utc()}
+        self.flush()
+        log(f"deployed {name} at {addr}")
+        return addr
+
+    def step(self, sid, role, addr, fn, args, seconds=900):
+        r = self.row(sid)
+        if r and r["status"] in FINAL:
+            return r
+        c, a = S.ACCTS[role]
+        if r and r.get("tx"):  # sent before a restart: look it up on chain first
+            t = S._tx(c, r["tx"])
+            st = t.get("status_name") or t.get("status")
+            if st in FINAL:
+                res = S.result(t)
+                r.update(self._fields(res))
+                self.flush()
+                return r
+            res = S.result(S.wait(c, r["tx"], seconds=seconds))
+            r.update(self._fields(res))
+            self.flush()
+            return r
+        fees = S._backoff(lambda: S._fees(c, a, addr, fn, args, 0), "fees")
+        tx = S._backoff(lambda: c.write_contract(address=addr, function_name=fn, args=args, value=0, fees=fees), fn)
+        r = {"id": sid, "fn": fn, "args": [x if not isinstance(x, str) or len(x) < 400 else x[:400] + "..." for x in args], "contract": addr,
+             "tx": tx, "status": "SENT", "sent": utc()}
+        self.data["rows"].append(r)
+        self.flush()
+        try:
+            res = S.result(S.wait(c, tx, seconds=seconds))
+        except RuntimeError:
+            res = {"status": "STUDIO_STALL", "execution": None, "result": None, "votes": {}}
+        r.update(self._fields(res))
+        self.flush()
+        out = r.get("result")
+        log(f"[{sid}] {r['status']} {r.get('execution')} {json.dumps(out, default=str)[:220] if out is not None else ''}")
+        return r
+
+    @staticmethod
+    def _fields(res):
+        out = res.get("result")
+        status = res.get("status")
+        if status in ("ACCEPTED", "FINALIZED") and res.get("execution") != "SUCCESS":
+            status = "CONTRACT_ERROR"
+        return {"status": status, "execution": res.get("execution"), "result": out if isinstance(out, (dict, list, str, int, bool)) else None,
+                "votes": res.get("votes") or {}, "done": utc()}
+
+
+def real(tag):
+    reg = json.loads((ROOT / "eval" / "real-registry.json").read_text())
+    incs = json.loads((ROOT / "eval" / "real-incidents.json").read_text())
+    items = json.loads((ROOT / "eval" / "real-set.json").read_text())["items"]
+    run = Run("real", tag, {"desk_sha256": sha_file(DESK), "registry_sha256": sha_file(ROOT / "eval" / "real-registry.json"),
+                            "set_sha256": sha_file(ROOT / "eval" / "real-set.json"),
+                            "note": "read_statement on the live official URLs (fetch mode per source from the registry)"})
+    run.account("desk")
+    addr = run.deploy("desk", "desk", DESK, [json.dumps(reg)])
+    for iid in sorted(set(i["incident"] for i in items)):
+        run.step(f"create-{iid}", "desk", addr, "create_incident", [iid, json.dumps(incs[iid])])
+    for it in items:
+        run.step(f"read-{it['id']}", "desk", addr, "read_statement", [it["incident"], it["url"]])
+    views = {}
+    for iid in sorted(set(i["incident"] for i in items)):
+        views[iid] = S.view(addr, "attribution_statuses", [iid, 0])
+    run.data["views"] = views
+    run.data["finished"] = utc()
+    run.flush()
+
+
+def story(tag):
+    import fictional_world as W
+    import gallery as G
+    labels = {x["id"]: x for x in json.loads((ROOT / "eval" / "gallery-labels.json").read_text())["items"]}
+    run = Run("story", tag, {"desk_sha256": sha_file(DESK), "cover_sha256": sha_file(COVER)})
+    run.account("desk")
+    desk = run.deploy("desk", "desk", DESK, [json.dumps(W.REGISTRY)])
+    run.step("create-LANTERN", "desk", desk, "create_incident", ["LANTERN", json.dumps(W.LANTERN)])
+    inc = S.view(desk, "get_incident", ["LANTERN"])
+    pins = {"creator": inc["creator"], "config_sha256": inc["config_sha256"], "registry_sha256": S.view(desk, "totals", [])["registry_sha256"]}
+    run.data["pins"] = pins
+    c23 = run.deploy("cover2023", "desk", COVER, [desk, "LANTERN", json.dumps(pins), "CAL,OST", "LMA5567A_2023", 30, True, 1000])
+    c21 = run.deploy("cover2021", "desk", COVER, [desk, "LANTERN", json.dumps(pins), "CAL,OST", "LMA5567_2021", 30, True, 1000])
+    run.step("assess-2023-before", "desk", c23, "assess", [])
+    run.step("assess-2021-before", "desk", c21, "assess", [])
+    for gid in ("g16", "g07", "g01"):  # Calder "investigating", the Lumen Isles attribute (third country), Calder attributes
+        run.step(f"read-{gid}", "desk", desk, "read_statement", ["LANTERN", labels[gid]["url"]])
+        run.step(f"assess-2023-after-{gid}", "desk", c23, "assess", [])
+        run.step(f"assess-2021-after-{gid}", "desk", c21, "assess", [])
+    run.data["views"] = {"statuses": S.view(desk, "attribution_statuses", ["LANTERN", 0]), "cover2023": S.view(c23, "status", []),
+                         "cover2021": S.view(c21, "status", []), "log2023": S.view(c23, "get_log", []), "log2021": S.view(c21, "get_log", [])}
+    run.data["finished"] = utc()
+    run.flush()
+
+
+def try_contract(tag):
+    import fictional_world as W
+    run = Run("try", tag, {"desk_sha256": sha_file(DESK)})
+    run.account("desk")
+    desk = run.deploy("desk", "desk", DESK, [json.dumps(W.REGISTRY)])
+    run.step("create-LANTERN", "desk", desk, "create_incident", ["LANTERN", json.dumps(W.LANTERN)])
+    run.step("create-HARBOR", "desk", desk, "create_incident", ["HARBOR", json.dumps(W.HARBOR)])
+    run.data["finished"] = utc()
+    run.flush()
+
+
+def main():
+    {"real": real, "story": story, "try": try_contract}[sys.argv[1]](sys.argv[2])
+
+
+if __name__ == "__main__":
+    main()

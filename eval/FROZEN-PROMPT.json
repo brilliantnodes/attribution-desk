@@ -7,5 +7,15 @@
  "engine_block_sha256": "080c4d14646d8877d2aefdc0e3d48b7e578fc1706313eb10aef48c6bbe5bd28b",
  "probe_sha256": "e59d16bce7156f0af1c79d7cce6047acb4cebccbb0c0f9380463447e217f6891",
  "gallery_labels_sha256": "646f5dc88598d11314348d05ff443aebbe98170d7f5be1a36c07986dc2f23a5c",
- "amendments": []
+ "amendments": [
+  {
+   "n": 1,
+   "at_utc": "2026-12-08T08:20Z",
+   "prompt_changed": false,
+   "change": "Consensus compares the verdict class: STATE and STATE_DIRECTED are one class (STATE_LINKED), as both clause wordings treat a state and those acting at its direction or under its control alike; the document type leaves the compared tuple. Both stay in the record as the leader's reading, checked by code against the leader's own answer on every validator's copy (leader_holds now compares every field).",
+   "why": "Day-1 test d1 (R01 split STATE vs STATE_DIRECTED twice) and the frozen real-set run e1 (7 of 24 UNDETERMINED; R01, R05, R18 splits on this sub-type, R19 on document type). Made after seeing e1 and held-out run h1; results after this change are reported separately and are not held out.",
+   "contract_sha256": "d7fe8fbecec4d879e570aaac7c66c6fc9084cf4998bf3d750caa2b1be9821084",
+   "probe_sha256": "6eed571f8f6c4bebf241e50124ccfe07a94b44f9b8e0fa5c8e95c9bfbfc07caa"
+  }
+ ]
 }

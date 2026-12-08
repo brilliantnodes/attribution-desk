@@ -335,14 +335,6 @@
    "contract": "0x94A32Fa56f0A3611c94ff280951853dF395feF6B"
   },
   {
-   "key": "R11",
-   "round": 1,
-   "tx": "0xea33429c27891b673875d152bbc1b551c15f38611a0658bba8ede4035de5e6ce",
-   "status": "SENT",
-   "at": "2026-12-08 07:52:06",
-   "contract": "0x94A32Fa56f0A3611c94ff280951853dF395feF6B"
-  },
-  {
    "key": "R06",
    "round": 1,
    "tx": "0xeeffceb3cdb7f892482fabf2428565a1df88e6a54bd988c09547a9391dac036a",
@@ -470,14 +462,6 @@
    },
    "seconds": 97,
    "at": "2026-12-08 07:53:12",
-   "contract": "0x0946D9F785F527ff234E4B874Df7FD6B758F4f9D"
-  },
-  {
-   "key": "R12",
-   "round": 1,
-   "tx": "0xed449c62192718b6112180ffb41fd5ec5d6d2c72a06aa787a9a842afcc43b2d0",
-   "status": "SENT",
-   "at": "2026-12-08 07:53:14",
    "contract": "0x0946D9F785F527ff234E4B874Df7FD6B758F4f9D"
   },
   {
@@ -634,20 +618,1093 @@
    "contract": "0xCcF54246f8C58DdA47F0c221ec8EDf62337bc4a1"
   },
   {
+   "key": "R12",
+   "round": 1,
+   "tx": "0xed449c62192718b6112180ffb41fd5ec5d6d2c72a06aa787a9a842afcc43b2d0",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "answer": {
+     "attribution": "STATE",
+     "attribution_quote": "After careful investigation, the United States is publicly attributing the massive WannaCry cyberattack to North Korea.",
+     "date_quote": "Issued on:\nDecember 19, 2017",
+     "document_type": "STATEMENT",
+     "incident_match": "NAMED",
+     "incident_quote": "In May of this year, a dangerous cyberattack known as WannaCry spread rapidly and indiscriminately across the world.",
+     "retracts": false,
+     "speaker_quote": "After careful investigation, the United States is publicly attributing the massive WannaCry cyberattack to North Korea.",
+     "speakers": [
+      "US"
+     ],
+     "state": "KP",
+     "stated_as": "FACT",
+     "statement_date": "2017-12-19",
+     "why": "the page directly attributes the WannaCry attack to North Korea as a state actor"
+    },
+    "code": "OK",
+    "confidence": "NONE",
+    "decision": "RECORD",
+    "detail": "",
+    "doc_type": "STATEMENT",
+    "gov": "US",
+    "key": "R12-1",
+    "layer": "",
+    "likelihood": {
+     "band": [],
+     "scale": "ICD203",
+     "term": "NONE"
+    },
+    "match": "NAMED",
+    "page_sha256": "3e16b85f0107d02e8b24659d322b2ce4297b844633b0a033b57383492ee49527",
+    "retracts": false,
+    "state": "KP",
+    "stated_as": "FACT",
+    "statement_day": 17519,
+    "verdict": "STATE"
+   },
+   "canonical": [
+    "RECORD",
+    "US",
+    "STATE",
+    "KP",
+    "NAMED",
+    "NONE",
+    "NONE",
+    "FACT",
+    false,
+    17519,
+    "STATEMENT"
+   ],
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 80,
+   "at": "2026-12-08 07:54:33",
+   "contract": "0x0946D9F785F527ff234E4B874Df7FD6B758F4f9D"
+  },
+  {
    "key": "R14",
    "round": 1,
    "tx": "0xbe6e77e98e53a08b1eb4674992ad9594ab58c81614e6b10450d7c9a8d416c2c5",
-   "status": "SENT",
-   "at": "2026-12-08 07:53:37",
+   "status": "UNDETERMINED",
+   "execution": "SUCCESS",
+   "reading": {
+    "answer": {
+     "attribution": "STATE",
+     "attribution_quote": "Today the United States is formally naming the Russian Foreign Intelligence Service (SVR), also known as APT 29, Cozy Bear, and The Dukes, as the perpetrator of the broad-scope cyber espionage campaign that exploited the SolarWinds Orion platform and other information technology infrastructures. The U.S. Intelligence Community has high confidence in its assessment of attribution to the SVR.",
+     "date_quote": "April 15, 2021",
+     "document_type": "STATEMENT",
+     "incident_match": "NAMED",
+     "incident_quote": "the broad-scope cyber espionage campaign that exploited the SolarWinds Orion platform and other information technology infrastructures",
+     "retracts": false,
+     "speaker_quote": "Today the United States is formally naming the Russian Foreign Intelligence Service (SVR)",
+     "speakers": [
+      "US"
+     ],
+     "state": "RU",
+     "stated_as": "ASSESSMENT",
+     "statement_date": "2021-04-15",
+     "why": "The White House fact sheet formally names the Russian SVR as the perpetrator of the SolarWinds Orion supply-chain compromise, with the Intelligence Community stating high confidence in the attribution"
+    },
+    "code": "OK",
+    "confidence": "HIGH",
+    "decision": "RECORD",
+    "detail": "",
+    "doc_type": "STATEMENT",
+    "gov": "US",
+    "key": "R14-1",
+    "layer": "",
+    "likelihood": {
+     "band": [],
+     "scale": "ICD203",
+     "term": "NONE"
+    },
+    "match": "NAMED",
+    "page_sha256": "756a02253c7974fc07335e58b83182d8846902e64fe27b93fc7f3a99256b8264",
+    "retracts": false,
+    "state": "RU",
+    "stated_as": "ASSESSMENT",
+    "statement_day": 18732,
+    "verdict": "STATE"
+   },
+   "canonical": [
+    "RECORD",
+    "US",
+    "STATE",
+    "RU",
+    "NAMED",
+    "NONE",
+    "HIGH",
+    "ASSESSMENT",
+    false,
+    18732,
+    "STATEMENT"
+   ],
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "disagree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "disagree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "disagree"
+   },
+   "vote_counts": {
+    "agree": 0,
+    "disagree": 3,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 58,
+   "at": "2026-12-08 07:54:33",
+   "contract": "0xbd4dE00779d0115f258858b74443A190CBc21aAB"
+  },
+  {
+   "key": "R16",
+   "round": 1,
+   "tx": "0x9b9332db8cf543d01905badf3e1f051916bf59c3393ddb2c1eb3087dfceff0f9",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "answer": {
+     "attribution": "CRIMINAL",
+     "attribution_quote": "According to open source information, beginning on May 27, 2023, CL0P Ransomware Gang, also known as TA505, began exploiting a previously unknown SQL injection vulnerability (CVE-2023-34362) in Progress Software's managed file transfer (MFT) solution known as MOVEit Transfer.",
+     "date_quote": "Release Date June 07, 2023",
+     "document_type": "ADVISORY",
+     "incident_match": "NAMED",
+     "incident_quote": "According to open source information, beginning on May 27, 2023, CL0P Ransomware Gang, also known as TA505, began exploiting a previously unknown SQL injection vulnerability (CVE-2023-34362) in Progress Software's managed file transfer (MFT) solution known as MOVEit Transfer.",
+     "retracts": false,
+     "speaker_quote": "The Federal Bureau of Investigation (FBI) and the Cybersecurity and Infrastructure Security Agency (CISA) are releasing this joint CSA to disseminate known CL0P ransomware IOCs and TTPs identified through FBI investigations as recently as June 2023.",
+     "speakers": [
+      "US"
+     ],
+     "state": "",
+     "stated_as": "FACT",
+     "statement_date": "2023-06-07",
+     "why": "The joint FBI-CISA advisory attributes the MOVEit exploitation to the CL0P ransomware gang/TA505, a criminal actor, with no state direction stated."
+    },
+    "code": "OK",
+    "confidence": "NONE",
+    "decision": "RECORD",
+    "detail": "",
+    "doc_type": "ADVISORY",
+    "gov": "US",
+    "key": "R16-1",
+    "layer": "",
+    "likelihood": {
+     "band": [],
+     "scale": "ICD203",
+     "term": "NONE"
+    },
+    "match": "NAMED",
+    "page_sha256": "6a1266761c086bc730d4d2cb257a12be521aab405f8041fe88b139e54a535cd2",
+    "retracts": false,
+    "state": "",
+    "stated_as": "FACT",
+    "statement_day": 19515,
+    "verdict": "CRIMINAL"
+   },
+   "canonical": [
+    "RECORD",
+    "US",
+    "CRIMINAL",
+    "",
+    "NAMED",
+    "NONE",
+    "NONE",
+    "FACT",
+    false,
+    19515,
+    "ADVISORY"
+   ],
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 20,
+   "at": "2026-12-08 07:54:52",
+   "contract": "0x0946D9F785F527ff234E4B874Df7FD6B758F4f9D"
+  },
+  {
+   "key": "R20",
+   "round": 1,
+   "tx": "0x8f2f3f11df9563a83c56278fa919f37876d898909053141a388e14f28e6daf92",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "answer": {
+     "attribution": "CRIMINAL",
+     "attribution_quote": "The FBI confirms that the Darkside ransomware is responsible for the compromise of the Colonial Pipeline networks.",
+     "date_quote": "May 10, 2021 update",
+     "document_type": "STATEMENT",
+     "incident_match": "NAMED",
+     "incident_quote": "the compromise of the Colonial Pipeline networks",
+     "retracts": false,
+     "speaker_quote": "An official website of the United States government",
+     "speakers": [
+      "US"
+     ],
+     "state": "",
+     "stated_as": "FACT",
+     "statement_date": "2021-05-10",
+     "why": "The FBI explicitly attributes the incident to Darkside ransomware without mentioning state involvement."
+    },
+    "code": "OK",
+    "confidence": "NONE",
+    "decision": "RECORD",
+    "detail": "",
+    "doc_type": "STATEMENT",
+    "gov": "US",
+    "key": "R20-1",
+    "layer": "",
+    "likelihood": {
+     "band": [],
+     "scale": "ICD203",
+     "term": "NONE"
+    },
+    "match": "NAMED",
+    "page_sha256": "a70d3d25fdb18d815c0d690af7ab91ad0a89e5e58b1268ba8f53533fe4ecb714",
+    "retracts": false,
+    "state": "",
+    "stated_as": "FACT",
+    "statement_day": 18757,
+    "verdict": "CRIMINAL"
+   },
+   "canonical": [
+    "RECORD",
+    "US",
+    "CRIMINAL",
+    "",
+    "NAMED",
+    "NONE",
+    "NONE",
+    "FACT",
+    false,
+    18757,
+    "STATEMENT"
+   ],
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "disagree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "disagree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 2,
+    "timeout": 0,
+    "other": 0
+   },
+   "seconds": 28,
+   "at": "2026-12-08 07:55:20",
+   "contract": "0x0946D9F785F527ff234E4B874Df7FD6B758F4f9D"
+  },
+  {
+   "key": "R11",
+   "round": 1,
+   "tx": "0xea33429c27891b673875d152bbc1b551c15f38611a0658bba8ede4035de5e6ce",
+   "status": "UNDETERMINED",
+   "execution": "SUCCESS",
+   "reading": {
+    "answer": {
+     "attribution": "STATE",
+     "attribution_quote": "For example, the MOIS used the Handala-hack[.]to domain to claim credit for a March 2026 destructive malware attack against a U.S.-based multinational medical technologies firm.",
+     "date_quote": "Thursday, March 19, 2026",
+     "document_type": "STATEMENT",
+     "incident_match": "DESCRIBED",
+     "incident_quote": "On March 11, 2026, Handala Hack, via the Handala-hack[.]to domain, claimed credit for conducting a destructive malware attack against a U.S.-based multinational medical technologies firm.",
+     "retracts": false,
+     "speaker_quote": "The Justice Department announced the seizure of four domains",
+     "speakers": [
+      "US"
+     ],
+     "state": "IR",
+     "stated_as": "FACT",
+     "statement_date": "2026-03-19",
+     "why": "The DOJ release does not name Stryker but identifies the 11 March 2026 destructive attack on a US medical technology firm, and says Iran's MOIS used its domain to claim credit for it."
+    },
+    "code": "OK",
+    "confidence": "NONE",
+    "decision": "RECORD",
+    "detail": "",
+    "doc_type": "STATEMENT",
+    "gov": "US",
+    "key": "R11-1",
+    "layer": "",
+    "likelihood": {
+     "band": [],
+     "scale": "ICD203",
+     "term": "NONE"
+    },
+    "match": "DESCRIBED",
+    "page_sha256": "036e4c1a9bb5db1d95365cddbe89cf6f9d69b7469bc25b3e5cc75460b5b1d73b",
+    "retracts": false,
+    "state": "IR",
+    "stated_as": "FACT",
+    "statement_day": 20531,
+    "verdict": "STATE"
+   },
+   "canonical": [
+    "RECORD",
+    "US",
+    "STATE",
+    "IR",
+    "DESCRIBED",
+    "NONE",
+    "NONE",
+    "FACT",
+    false,
+    20531,
+    "STATEMENT"
+   ],
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "disagree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "disagree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "disagree"
+   },
+   "vote_counts": {
+    "agree": 2,
+    "disagree": 3,
+    "timeout": 0,
+    "other": 0
+   },
+   "seconds": 206,
+   "at": "2026-12-08 07:55:29",
+   "contract": "0x94A32Fa56f0A3611c94ff280951853dF395feF6B"
+  },
+  {
+   "key": "R24",
+   "round": 1,
+   "tx": "0x9366fab0f7a764a807534c7ce69d9a63e547852513bc8b6419e958684ac0cb70",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "answer": {
+     "attribution": "STATE_DIRECTED",
+     "attribution_quote": "A criminal complaint was unsealed today charging Park Jin Hyok (박진혁; a/k/a Jin Hyok Park and Pak Jin Hek), a North Korean citizen, for his involvement in a conspiracy to conduct multiple destructive cyberattacks around the world resulting in damage to massive amounts of computer hardware, and the extensive loss of data, money and other resources (the 'Conspiracy'). The complaint alleges that Park was a member of a government-sponsored hacking team known to the private sector as the 'Lazarus Group,' and worked for a North Korean government front company, Chosun Expo Joint Venture (a/k/a Korea E",
+     "date_quote": "Thursday, September 6, 2018",
+     "document_type": "LEGAL",
+     "incident_match": "OTHER_INCIDENT",
+     "incident_quote": "",
+     "retracts": false,
+     "speaker_quote": "An official website of the United States government",
+     "speakers": [
+      "US"
+     ],
+     "state": "KP",
+     "stated_as": "ALLEGATION",
+     "statement_date": "2018-09-06",
+     "why": "The page discusses North Korean cyber activities but does not mention the SolarWinds incident."
+    },
+    "code": "M_NOT_ABOUT",
+    "decision": "REFUSE",
+    "detail": "OTHER_INCIDENT",
+    "key": "R24-1",
+    "layer": "model",
+    "page_sha256": "bd1729308daf68d991574818ad0b0acf5e507c7f9957d8fc85f2f29a2ab150ba",
+    "verdict": "STATE_DIRECTED"
+   },
+   "canonical": [
+    "REFUSE"
+   ],
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 15,
+   "at": "2026-12-08 07:55:36",
+   "contract": "0x0946D9F785F527ff234E4B874Df7FD6B758F4f9D"
+  },
+  {
+   "key": "R18",
+   "round": 1,
+   "tx": "0x7c0e5b5881282d0d94a8976c12b0ed98ce9a0bc3722c745a0e722e809d4d6fe7",
+   "status": "UNDETERMINED",
+   "execution": "SUCCESS",
+   "reading": {
+    "answer": {
+     "attribution": "STATE",
+     "attribution_quote": "We stand with our partners to name the North Korean government as the force behind this destructive global cyber campaign.",
+     "date_quote": "Thursday, September 6, 2018",
+     "document_type": "STATEMENT",
+     "incident_match": "NAMED",
+     "incident_quote": "In May 2017, a ransomware attack known as WannaCry 2.0 infected hundreds of thousands of computers around the world, causing extensive damage, including significantly impacting the United Kingdom’s National Health Service.",
+     "retracts": false,
+     "speaker_quote": "U.S. Department of Justice",
+     "speakers": [
+      "US"
+     ],
+     "state": "KP",
+     "stated_as": "FACT",
+     "statement_date": "2018-09-06",
+     "why": "The DOJ press release identifies WannaCry 2.0 as part of the campaign that the FBI Director attributes to the North Korean government."
+    },
+    "code": "OK",
+    "confidence": "NONE",
+    "decision": "RECORD",
+    "detail": "",
+    "doc_type": "STATEMENT",
+    "gov": "US",
+    "key": "R18-1",
+    "layer": "",
+    "likelihood": {
+     "band": [],
+     "scale": "ICD203",
+     "term": "NONE"
+    },
+    "match": "NAMED",
+    "page_sha256": "bd1729308daf68d991574818ad0b0acf5e507c7f9957d8fc85f2f29a2ab150ba",
+    "retracts": false,
+    "state": "KP",
+    "stated_as": "FACT",
+    "statement_day": 17780,
+    "verdict": "STATE"
+   },
+   "canonical": [
+    "RECORD",
+    "US",
+    "STATE",
+    "KP",
+    "NAMED",
+    "NONE",
+    "NONE",
+    "FACT",
+    false,
+    17780,
+    "STATEMENT"
+   ],
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "disagree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "disagree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "disagree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   },
+   "vote_counts": {
+    "agree": 2,
+    "disagree": 3,
+    "timeout": 0,
+    "other": 0
+   },
+   "seconds": 85,
+   "at": "2026-12-08 07:55:58",
+   "contract": "0xbd4dE00779d0115f258858b74443A190CBc21aAB"
+  },
+  {
+   "key": "R22",
+   "round": 1,
+   "tx": "0x52fb27cc3fb3aa6ca190e25e4f0b538210d363644ca92202a69ebb166fae2e9e",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "answer": {
+     "attribution": "NO_ATTRIBUTION",
+     "attribution_quote": "",
+     "date_quote": "February 15, 2018",
+     "document_type": "STATEMENT",
+     "incident_match": "OTHER_INCIDENT",
+     "incident_quote": "",
+     "retracts": false,
+     "speaker_quote": "The White House",
+     "speakers": [
+      "US"
+     ],
+     "state": "",
+     "stated_as": "FACT",
+     "statement_date": "2018-02-15",
+     "why": "The page attributes NotPetya to the Russian military but says nothing about the SolarWinds incident."
+    },
+    "code": "M_NOT_ABOUT",
+    "decision": "REFUSE",
+    "detail": "OTHER_INCIDENT",
+    "key": "R22-1",
+    "layer": "model",
+    "page_sha256": "224d4452edbcd06a7228fc322765e0930a5b411d9c04bb9986b551346b8a079c",
+    "verdict": "NO_ATTRIBUTION"
+   },
+   "canonical": [
+    "REFUSE"
+   ],
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 19,
+   "at": "2026-12-08 07:56:17",
    "contract": "0xbd4dE00779d0115f258858b74443A190CBc21aAB"
   },
   {
    "key": "R05",
    "round": 1,
    "tx": "0xd67f76d1a8cb870d0b4f9ae103537914ed819f6ed3cc7a073fcb8397d516ca6a",
-   "status": "SENT",
-   "at": "2026-12-08 07:53:38",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "answer": {
+     "attribution": "STATE_DIRECTED",
+     "attribution_quote": "First, the UK can reveal today that the National Cyber Security Centre (NCSC) – a part of GCHQ – assesses that the UK Electoral Commission systems were highly likely compromised by a Chinese state-affiliated entity between 2021 and 2022.",
+     "date_quote": "25 March 2024",
+     "document_type": "STATEMENT",
+     "incident_match": "NAMED",
+     "incident_quote": "Between late 2021 and October 2022 the Electoral Commission’s systems were compromised by a China state-affiliated cyber actor.",
+     "retracts": false,
+     "speaker_quote": "Foreign, Commonwealth & Development Office, National Cyber Security Centre",
+     "speakers": [
+      "UK"
+     ],
+     "state": "CN",
+     "stated_as": "ASSESSMENT",
+     "statement_date": "2024-03-25",
+     "why": "The UK attributes the Electoral Commission compromise to a Chinese state-affiliated entity with a highly likely assessment."
+    },
+    "code": "OK",
+    "confidence": "NONE",
+    "decision": "RECORD",
+    "detail": "",
+    "doc_type": "STATEMENT",
+    "gov": "UK",
+    "key": "R05-1",
+    "layer": "",
+    "likelihood": {
+     "band": [
+      80,
+      90
+     ],
+     "scale": "PHIA",
+     "term": "HIGHLY_LIKELY"
+    },
+    "match": "NAMED",
+    "page_sha256": "45cfca15b7df69112cfb2eeb2e9d40b4072eb69ac2bcb5727bff58bcad6ef2b3",
+    "retracts": false,
+    "state": "CN",
+    "stated_as": "ASSESSMENT",
+    "statement_day": 19807,
+    "verdict": "STATE_DIRECTED"
+   },
+   "canonical": [
+    "RECORD",
+    "UK",
+    "STATE_DIRECTED",
+    "CN",
+    "NAMED",
+    "HIGHLY_LIKELY",
+    "NONE",
+    "ASSESSMENT",
+    false,
+    19807,
+    "STATEMENT"
+   ],
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "disagree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "disagree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 2,
+    "timeout": 0,
+    "other": 0
+   },
+   "seconds": 184,
+   "at": "2026-12-08 07:56:40",
    "contract": "0xCcF54246f8C58DdA47F0c221ec8EDf62337bc4a1"
+  },
+  {
+   "key": "R15",
+   "round": 1,
+   "tx": "0x3b94d1e11c3b668296fddc4828d71a30db178af805c0628a5ba5f753b240df2a",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "answer": {
+     "attribution": "STATE",
+     "attribution_quote": "Attributing with a high degree of confidence that malicious cyber actors affiliated with PRC’s MSS conducted cyber espionage operations utilizing the zero-day vulnerabilities in Microsoft Exchange Server disclosed in early March 2021.",
+     "date_quote": "July 19, 2021",
+     "document_type": "STATEMENT",
+     "incident_match": "NAMED",
+     "incident_quote": "zero-day vulnerabilities in Microsoft Exchange Server disclosed in early March 2021",
+     "retracts": false,
+     "speaker_quote": "The White House",
+     "speakers": [
+      "US"
+     ],
+     "state": "CN",
+     "stated_as": "ASSESSMENT",
+     "statement_date": "2021-07-19",
+     "why": "The US government attributes the incident to actors affiliated with the PRC's MSS with high confidence."
+    },
+    "code": "OK",
+    "confidence": "HIGH",
+    "decision": "RECORD",
+    "detail": "",
+    "doc_type": "STATEMENT",
+    "gov": "US",
+    "key": "R15-1",
+    "layer": "",
+    "likelihood": {
+     "band": [],
+     "scale": "ICD203",
+     "term": "NONE"
+    },
+    "match": "NAMED",
+    "page_sha256": "8c376a09c80758753bc349f8a38e7ab6b365af11e487ffe1bb11338f69c3ed7e",
+    "retracts": false,
+    "state": "CN",
+    "stated_as": "ASSESSMENT",
+    "statement_day": 18827,
+    "verdict": "STATE"
+   },
+   "canonical": [
+    "RECORD",
+    "US",
+    "STATE",
+    "CN",
+    "NAMED",
+    "NONE",
+    "HIGH",
+    "ASSESSMENT",
+    false,
+    18827,
+    "STATEMENT"
+   ],
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "disagree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 1,
+    "timeout": 0,
+    "other": 1
+   },
+   "seconds": 89,
+   "at": "2026-12-08 07:56:58",
+   "contract": "0x94A32Fa56f0A3611c94ff280951853dF395feF6B"
+  },
+  {
+   "key": "R09",
+   "round": 1,
+   "tx": "0x9f1d8b280362e62ea125dd7811838e32f67dc5f8cfd422bc807688e7eb6be612",
+   "status": "UNDETERMINED",
+   "execution": "SUCCESS",
+   "reading": {
+    "answer": {
+     "attribution": "STATE",
+     "attribution_quote": "The National Cyber Security Centre (NCSC) assesses that Iranian state-linked cyber actors are almost certainly responsible for the series of cyber attacks against Albanian government infrastructure from 15 July, which caused significant impact to online public services and other government websites.",
+     "date_quote": "7 September 2022",
+     "document_type": "STATEMENT",
+     "incident_match": "NAMED",
+     "incident_quote": "The UK has condemned the Iranian state for a cyber attack against Albania’s government that destroyed data and disrupted essential government services.",
+     "retracts": false,
+     "speaker_quote": "Foreign, Commonwealth & Development Office and The Rt Hon James Cleverly MP",
+     "speakers": [
+      "UK"
+     ],
+     "state": "IR",
+     "stated_as": "ASSESSMENT",
+     "statement_date": "2022-09-07",
+     "why": "The UK Foreign, Commonwealth & Development Office and James Cleverly published a press release assessing that Iranian state-linked actors are responsible for the cyber attacks against Albanian governm"
+    },
+    "code": "Q_INCIDENT",
+    "decision": "REFUSE",
+    "detail": "the incident quote does not contain one of the incident's names",
+    "key": "R09-1",
+    "layer": "quote",
+    "page_sha256": "ccda4e4b7b0290f0c7eadab37fd4a5352ea04076dc6ded183b698aa572e54339",
+    "verdict": "STATE"
+   },
+   "canonical": [
+    "REFUSE"
+   ],
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "disagree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "disagree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "disagree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle"
+   },
+   "vote_counts": {
+    "agree": 1,
+    "disagree": 3,
+    "timeout": 0,
+    "other": 1
+   },
+   "seconds": 115,
+   "at": "2026-12-08 07:58:35",
+   "contract": "0xCcF54246f8C58DdA47F0c221ec8EDf62337bc4a1"
+  },
+  {
+   "key": "R13",
+   "round": 1,
+   "tx": "0xce673448f71939d1433a594e0646d9490936f9150758f3f61658b56868009f93",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "answer": {
+     "attribution": "STATE",
+     "attribution_quote": "In June 2017, the Russian military launched the most destructive and costly cyber-attack in history.",
+     "date_quote": "February 15, 2018",
+     "document_type": "STATEMENT",
+     "incident_match": "NAMED",
+     "incident_quote": "The attack, dubbed “NotPetya,” quickly spread worldwide, causing billions of dollars in damage across Europe, Asia, and the Americas.",
+     "retracts": false,
+     "speaker_quote": "The White House",
+     "speakers": [
+      "US"
+     ],
+     "state": "RU",
+     "stated_as": "FACT",
+     "statement_date": "2018-02-15",
+     "why": "The White House states that the Russian military launched the attack identified as NotPetya."
+    },
+    "code": "OK",
+    "confidence": "NONE",
+    "decision": "RECORD",
+    "detail": "",
+    "doc_type": "STATEMENT",
+    "gov": "US",
+    "key": "R13-1",
+    "layer": "",
+    "likelihood": {
+     "band": [],
+     "scale": "ICD203",
+     "term": "NONE"
+    },
+    "match": "NAMED",
+    "page_sha256": "224d4452edbcd06a7228fc322765e0930a5b411d9c04bb9986b551346b8a079c",
+    "retracts": false,
+    "state": "RU",
+    "stated_as": "FACT",
+    "statement_day": 17577,
+    "verdict": "STATE"
+   },
+   "canonical": [
+    "RECORD",
+    "US",
+    "STATE",
+    "RU",
+    "NAMED",
+    "NONE",
+    "NONE",
+    "FACT",
+    false,
+    17577,
+    "STATEMENT"
+   ],
+   "votes": {
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 16,
+   "at": "2026-12-08 07:58:51",
+   "contract": "0xCcF54246f8C58DdA47F0c221ec8EDf62337bc4a1"
+  },
+  {
+   "key": "R17",
+   "round": 1,
+   "tx": "0xf82923e52c649f17431f112f849bc0d4829124b25ecd5491a1bfc8eda18da0e9",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "answer": {
+     "attribution": "CRIMINAL",
+     "attribution_quote": "According to court documents, Vasinskyi was allegedly responsible for the July 2 ransomware attack against Kaseya.",
+     "date_quote": "Monday, November 8, 2021",
+     "document_type": "STATEMENT",
+     "incident_match": "NAMED",
+     "incident_quote": "An indictment unsealed today charges Yaroslav Vasinskyi, 22, a Ukrainian national, with conducting ransomware attacks against multiple victims, including the July 2021 attack against Kaseya, a multi-national information technology software company.",
+     "retracts": false,
+     "speaker_quote": "An official website of the United States government",
+     "speakers": [
+      "US"
+     ],
+     "state": "",
+     "stated_as": "ALLEGATION",
+     "statement_date": "2021-11-08",
+     "why": "The DOJ press release charges an individual Ukrainian national, alleged to be a Sodinokibi/REvil ransomware actor, with no state direction stated."
+    },
+    "code": "OK",
+    "confidence": "NONE",
+    "decision": "RECORD",
+    "detail": "",
+    "doc_type": "STATEMENT",
+    "gov": "US",
+    "key": "R17-1",
+    "layer": "",
+    "likelihood": {
+     "band": [],
+     "scale": "ICD203",
+     "term": "NONE"
+    },
+    "match": "NAMED",
+    "page_sha256": "4fef54a1613b12a330b89d0d11c34320eaff20f0df3a429ada6a059579cbdcfd",
+    "retracts": false,
+    "state": "",
+    "stated_as": "ALLEGATION",
+    "statement_day": 18939,
+    "verdict": "CRIMINAL"
+   },
+   "canonical": [
+    "RECORD",
+    "US",
+    "CRIMINAL",
+    "",
+    "NAMED",
+    "NONE",
+    "NONE",
+    "ALLEGATION",
+    false,
+    18939,
+    "STATEMENT"
+   ],
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "disagree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "disagree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 2,
+    "timeout": 0,
+    "other": 0
+   },
+   "seconds": 16,
+   "at": "2026-12-08 07:59:07",
+   "contract": "0xCcF54246f8C58DdA47F0c221ec8EDf62337bc4a1"
+  },
+  {
+   "key": "R21",
+   "round": 1,
+   "tx": "0x374dc31ec8e3a4b4105dcf96c10e46d1deadd4f442e5f9c7fa3230844c7a5131",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "answer": {
+     "attribution": "NO_ATTRIBUTION",
+     "attribution_quote": "",
+     "date_quote": "Published:\n15 February 2018",
+     "document_type": "STATEMENT",
+     "incident_match": "OTHER_INCIDENT",
+     "incident_quote": "",
+     "retracts": false,
+     "speaker_quote": "From:\nForeign & Commonwealth Office, National Cyber Security Centre and Lord (Tariq) Ahmad of Wimbledon KCMG",
+     "speakers": [
+      "UK"
+     ],
+     "state": "",
+     "stated_as": "FACT",
+     "statement_date": "2018-02-15",
+     "why": "The page is about the NotPetya incident, not WannaCry."
+    },
+    "code": "M_NOT_ABOUT",
+    "decision": "REFUSE",
+    "detail": "OTHER_INCIDENT",
+    "key": "R21-1",
+    "layer": "model",
+    "page_sha256": "d8a0849cb53f941436f455f79f247572f96700b89ecf9ffc760985c6fec2db04",
+    "verdict": "NO_ATTRIBUTION"
+   },
+   "canonical": [
+    "REFUSE"
+   ],
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 20,
+   "at": "2026-12-08 07:59:27",
+   "contract": "0xCcF54246f8C58DdA47F0c221ec8EDf62337bc4a1"
+  },
+  {
+   "key": "R19",
+   "round": 1,
+   "tx": "0x55a9d149054bb7f73970c80579553bb2e30062f09ea4a24062d8e50ed5f41fa9",
+   "status": "UNDETERMINED",
+   "execution": "SUCCESS",
+   "reading": {
+    "answer": {
+     "attribution": "CRIMINAL",
+     "attribution_quote": "",
+     "date_quote": "Monday, June 7, 2021",
+     "document_type": "LEGAL",
+     "incident_match": "NAMED",
+     "incident_quote": "These funds allegedly represent the proceeds of a May 8, ransom payment to individuals in a group known as DarkSide, which had targeted Colonial Pipeline, resulting in critical infrastructure being taken out of operation.",
+     "retracts": false,
+     "speaker_quote": "Department of Justice Seizes $2.3 Million in Cryptocurrency Paid to the Ransomware Extortionists Darkside",
+     "speakers": [
+      "US"
+     ],
+     "state": "",
+     "stated_as": "FACT",
+     "statement_date": "2021-06-07",
+     "why": "The page reports on the seizure of ransomware proceeds paid to criminal actors who targeted Colonial Pipeline."
+    },
+    "code": "Q_NOT_ON_PAGE",
+    "decision": "REFUSE",
+    "detail": "attribution quote",
+    "key": "R19-1",
+    "layer": "quote",
+    "page_sha256": "202a6001867340667b39946e84fc5b7aabde4366de3c34cf8bcfefc7e6a43bd6",
+    "verdict": "CRIMINAL"
+   },
+   "canonical": [
+    "REFUSE"
+   ],
+   "votes": {
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "disagree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "disagree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "disagree"
+   },
+   "vote_counts": {
+    "agree": 0,
+    "disagree": 3,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 171,
+   "at": "2026-12-08 07:59:49",
+   "contract": "0x94A32Fa56f0A3611c94ff280951853dF395feF6B"
+  },
+  {
+   "key": "R23",
+   "round": 1,
+   "tx": "0x263494f584ac173f6d74f53295047f1a7e24ab65179c5715e2efd0753f369a69",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "answer": {
+     "attribution": "STATE",
+     "attribution_quote": "This Unit of the GRU was responsible for: BlackEnergy: December 2015 shut off part of Ukraine's electricity grid, with 230,000 people losing power for between 1 to 6 hours Industroyer: December 2016 shut off part of Ukraine's electricity grid, also known as CrashOverride. It resulted in a fifth of Kyiv losing power for an hour. It is the first known malware designed specifically to disrupt electricity grids NotPetya: June 2017 destructive cyber-attack targeting the Ukrainian financial, energy and government sectors and affecting other European and Russian businesses",
+     "date_quote": "Published: 20 February 2020",
+     "document_type": "STATEMENT",
+     "incident_match": "NAMED",
+     "incident_quote": "NotPetya: June 2017 destructive cyber-attack targeting the Ukrainian financial, energy and government sectors and affecting other European and Russian businesses",
+     "retracts": false,
+     "speaker_quote": "From: Foreign & Commonwealth Office, National Cyber Security Centre and The Rt Hon Dominic Raab",
+     "speakers": [
+      "UK"
+     ],
+     "state": "RU",
+     "stated_as": "FACT",
+     "statement_date": "2020-02-20",
+     "why": "UK press release states as fact that the GRU's Main Centre of Special Technologies (Unit 74455) was responsible for the June 2017 NotPetya destructive cyber-attack."
+    },
+    "code": "OK",
+    "confidence": "NONE",
+    "decision": "RECORD",
+    "detail": "",
+    "doc_type": "STATEMENT",
+    "gov": "UK",
+    "key": "R23-1",
+    "layer": "",
+    "likelihood": {
+     "band": [],
+     "scale": "PHIA",
+     "term": "NONE"
+    },
+    "match": "NAMED",
+    "page_sha256": "c256c7f194eab3e6cfdfdd27663ca9dc9249bf9a5609e79682bd7d1c6e4080f5",
+    "retracts": false,
+    "state": "RU",
+    "stated_as": "FACT",
+    "statement_day": 18312,
+    "verdict": "STATE"
+   },
+   "canonical": [
+    "RECORD",
+    "UK",
+    "STATE",
+    "RU",
+    "NAMED",
+    "NONE",
+    "NONE",
+    "FACT",
+    false,
+    18312,
+    "STATEMENT"
+   ],
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "disagree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 1,
+    "timeout": 0,
+    "other": 1
+   },
+   "seconds": 264,
+   "at": "2026-12-08 08:04:13",
+   "contract": "0x94A32Fa56f0A3611c94ff280951853dF395feF6B"
   }
- ]
+ ],
+ "finished": "2026-12-08 08:04:13"
 }
