@@ -1,0 +1,11 @@
+{
+ "frozen_at_dubai": "2026-12-08T07:43:39Z (UTC)",
+ "note": "The AI instructions are frozen here, before the held-out traps are written and before the Day-1 agreement test. Any later change is listed below as an amendment with its reason.",
+ "contract": "contracts/attribution_desk.py",
+ "contract_sha256": "5624933ac5f401705a4d27bcc6a9d4a252156a1eee3da7b85920da83abe2c986",
+ "prompt_function_sha256": "ab49d2cc84726b9142f05e9695c41c28b9b97bddc2324d28d1618af055dfacfe",
+ "engine_block_sha256": "080c4d14646d8877d2aefdc0e3d48b7e578fc1706313eb10aef48c6bbe5bd28b",
+ "probe_sha256": "e59d16bce7156f0af1c79d7cce6047acb4cebccbb0c0f9380463447e217f6891",
+ "gallery_labels_sha256": "646f5dc88598d11314348d05ff443aebbe98170d7f5be1a36c07986dc2f23a5c",
+ "amendments": []
+}
