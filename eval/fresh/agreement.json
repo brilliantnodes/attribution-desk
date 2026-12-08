@@ -1,0 +1,111 @@
+{
+ "note": "Labels A and B were written by two independent AI labelling passes of the same model family as the builder and the earlier reference labellers (B read the items in reverse order). The guide's tie-break by a third pass was not run for this set; the contract is scored against A and against B separately, and against 'at least one'. Computed from the labels only, before any reading.",
+ "items": 15,
+ "items_identical": 11,
+ "items_identical_by_verdict_class": 13,
+ "differences": {
+  "F01": {
+   "verdict": [
+    "STATE",
+    "STATE_DIRECTED"
+   ]
+  },
+  "F02": {
+   "verdict": [
+    "STATE",
+    "STATE_DIRECTED"
+   ]
+  },
+  "F05": {
+   "verdict": [
+    "CRIMINAL",
+    "STATE_DIRECTED"
+   ],
+   "state": [
+    "",
+    "RU"
+   ]
+  },
+  "F13": {
+   "stated_as": [
+    "FACT",
+    "ALLEGATION"
+   ]
+  }
+ },
+ "fields": {
+  "decision": {
+   "items": 15,
+   "identical": 15,
+   "kappa": 1.0,
+   "kappa_note": ""
+  },
+  "gov": {
+   "items": 12,
+   "identical": 12,
+   "kappa": 1.0,
+   "kappa_note": ""
+  },
+  "verdict": {
+   "items": 12,
+   "identical": 9,
+   "kappa": 0.667,
+   "kappa_note": ""
+  },
+  "state": {
+   "items": 12,
+   "identical": 11,
+   "kappa": 0.875,
+   "kappa_note": ""
+  },
+  "match": {
+   "items": 12,
+   "identical": 12,
+   "kappa": 1.0,
+   "kappa_note": ""
+  },
+  "likelihood": {
+   "items": 12,
+   "identical": 12,
+   "kappa": 1.0,
+   "kappa_note": ""
+  },
+  "confidence": {
+   "items": 12,
+   "identical": 12,
+   "kappa": null,
+   "kappa_note": "both passes used one value only"
+  },
+  "stated_as": {
+   "items": 12,
+   "identical": 11,
+   "kappa": 0.765,
+   "kappa_note": ""
+  },
+  "retracts": {
+   "items": 12,
+   "identical": 12,
+   "kappa": null,
+   "kappa_note": "both passes used one value only"
+  },
+  "statement_date": {
+   "items": 12,
+   "identical": 12,
+   "kappa": 1.0,
+   "kappa_note": ""
+  },
+  "doc_type": {
+   "items": 12,
+   "identical": 12,
+   "kappa": 1.0,
+   "kappa_note": ""
+  },
+  "verdict_class": {
+   "items": 12,
+   "identical": 11,
+   "kappa": 0.846,
+   "kappa_note": "",
+   "note": "STATE and STATE_DIRECTED as one class, as the contract's agreement rule compares them"
+  }
+ }
+}
