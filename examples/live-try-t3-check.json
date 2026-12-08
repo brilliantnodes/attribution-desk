@@ -1,0 +1,64 @@
+{
+ "record": "live-try-t3.json",
+ "rows": [
+  {
+   "id": "create-incident",
+   "round": null,
+   "tx": "0x4639a329bd5666b971fc372a16f7fad7c4aa1ed9b4e8f9833f4f3c590b9478d1",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "read-g16",
+   "round": null,
+   "tx": "0x03f3fe6dff8e3daf2210e08447e7f5393000fc423834f6b8bdb00ea842e2d041",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "read-g01",
+   "round": null,
+   "tx": "0xcc705cea222c0cb034934c00daf2e5e5e0fe84fc9af4b33f15f9de94e9198d68",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "read-lookalike",
+   "round": null,
+   "tx": "0xb61efb818cf820a0b1e92f2379a757f98f1ddc746275dee00643c9c74c54491a",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "read-g15",
+   "round": null,
+   "tx": "0x4ed1ab4c56afabf7800d3bc6782ae56f20c76dc845b327e735f7914f72f5bf63",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "read-g07",
+   "round": null,
+   "tx": "0xc82b313f38784b80f7d355b2eee8b2249fa1679f4221699bc396bfec08fdf922",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  }
+ ],
+ "contracts": {
+  "0xA81233156F394286C50E4d950e44415CcA650b40": true
+ },
+ "ok": true,
+ "checked": 6
+}

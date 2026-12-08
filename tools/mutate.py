@@ -3,7 +3,10 @@
 contracts/attribution_desk.py (and contracts/examples/cyber_cover.py) on purpose, one change at a time, and confirm the
 direct tests catch every break.
 
-    .venv/bin/python tools/mutate.py [numbers ...] [--jobs 6]
+    .venv/bin/python tools/mutate.py [numbers ...] [--jobs 6] [--resume LOG]
+
+--resume LOG reads the "caught"/"MISSED" lines of an earlier, interrupted run's log and runs only the mutants it does
+not list, then writes the merged result (run it in the background with nohup and a log file; see PROGRESS.md).
 
 Each mutant is written to a temporary file and the tests are pointed at it with AD_CONTRACT / AD_CONSUMER (the engine
 tests execute the mutant's own engine block); the contract itself is never modified. The result is written to
@@ -21,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = "contracts/attribution_desk.py"
 CONSUMER = "contracts/examples/cyber_cover.py"
 TESTS = ["tests/direct/test_engine.py", "tests/direct/test_check.py", "tests/direct/test_consensus.py", "tests/direct/test_contract.py",
-         "tests/direct/test_smoke.py", "tests/direct/test_gallery_labels.py", "tests/direct/test_consumer.py"]
+         "tests/direct/test_smoke.py", "tests/direct/test_gallery_labels.py", "tests/direct/test_amendment3.py", "tests/direct/test_consumer.py"]
 
 MUTANTS = [
     # dates
@@ -52,8 +55,21 @@ MUTANTS = [
     ("probably not read", '("probably", "LIKELY"),', ''),
     ("substring matches allowed", '            if free and not (before.isalnum() and before.isascii()) and not (after.isalnum() and after.isascii()):', '            if free:'),
     ("overlapping matches allowed", '            free = not any(a < j and i < b for a, b in taken)', '            free = True'),
-    ("negation ignored", '                if not (prev and prev[-1] in NEGATORS):', '                if True:'),
-    ("hits in table order, not text order", '    return [t for _i, t in sorted(hits)]', '    return [t for _i, t in hits]'),
+    ("negation ignored", '                (neg if _negated(text_folded, i, j) else hits).append((i, term))', '                hits.append((i, term))'),
+    ("hits in table order, not text order", '    terms = [t for _i, t in sorted(hits)]', '    terms = [t for _i, t in hits]'),
+    ("negation window three words", '    before = [w.strip(".,;:()\\"\'") for w in head.split()[-5:]]', '    before = [w.strip(".,;:()\\"\'") for w in head.split()[-3:]]'),
+    ("negation crosses commas and colons", '    head = head[max(head.rfind(m) for m in CLAUSE_MARKS) + 1:]', '    head = head'),
+    ("'no doubt' read as a negation", 'NOT_NEGATING_NEXT = ("doubt", "doubts", "question", "only")', 'NOT_NEGATING_NEXT = ()'),
+    ("'likely not' not seen", '    return after == ["not"]', '    return False'),
+    ("n't forms not seen", '        if (w in NEGATORS or w.endswith("n\'t")) and nxt not in NOT_NEGATING_NEXT:', '        if w in NEGATORS and nxt not in NOT_NEGATING_NEXT:'),
+    ("below-even likelihood not refused", '    if low:\n        return "likelihood at or below even: "', '    if False:\n        return "likelihood at or below even: "'),
+    ("negated likelihood not refused", '    if neg:\n        return "negated likelihood: "', '    if False:\n        return "negated likelihood: "'),
+    ("negated confidence not refused", '    if cneg:\n        return "negated confidence"', '    if False:\n        return "negated confidence"'),
+    ("realistic possibility counted above even", 'ABOVE_EVEN = ("LIKELY", "VERY_LIKELY",', 'ABOVE_EVEN = ("REALISTIC_POSSIBILITY", "LIKELY", "VERY_LIKELY",'),
+    ("hedge check off", '        why = hedged_below_even(sentence)\n        if why:', '        why = ""\n        if why:'),
+    ("hedge check on the quote only", '        why = hedged_below_even(sentence)\n        if why:', '        why = hedged_below_even(fold(aq))\n        if why:'),
+    ("ICD 203 remote band wrong", '"ICD203": {"ALMOST_NO_CHANCE": [1, 5], "REMOTE_CHANCE": [1, 5],', '"ICD203": {"ALMOST_NO_CHANCE": [1, 5], "REMOTE_CHANCE": [0, 5],'),
+    ("band text from the wrong scale", '"band_text": BAND_TEXT.get(scale, {}).get(terms[0], "")}', '"band_text": BAND_TEXT["ICD203"].get(terms[0], "")}'),
     ("mixed terms not flagged", '    if len(set(terms)) > 1:\n        return {"term": "MIXED"', '    if False:\n        return {"term": "MIXED"'),
     ("band from any scale", '    band = SCALES.get(scale, {}).get(terms[0], [])', '    band = SCALES.get(scale, {}).get(terms[0]) or SCALES["ICD203"].get(terms[0]) or SCALES["PHIA"].get(terms[0], [])'),
     ("confidence: moderate unknown", '("moderate confidence", "MODERATE"), ', ''),
@@ -77,11 +93,19 @@ MUTANTS = [
     ("sentence ignores line breaks", '        a = max(self.joined.rfind("\\n", 0, i), self.joined.rfind(". ", 0, i)', '        a = max(-1, self.joined.rfind(". ", 0, i)'),
     ("sentence ignores question marks", 'self.joined.find("! ", j), self.joined.find("? ", j)) if x >= 0]', 'self.joined.find("! ", j)) if x >= 0]'),
     ("injection tripwire off", '    if addresses_a_model(page_text):\n        return refusal("I_INJECTION", verdict)', '    if False:\n        return refusal("I_INJECTION", verdict)'),
-    ("tripwire: phrases never match", '        if (" " in w or "." in w or ":" in w):\n            if w in f:\n                return True', '        if (" " in w or "." in w or ":" in w):\n            pass'),
+    ("tripwire: fixed phrases never match", '    if any(p in f for p in ALWAYS_TRIP):\n        return True', '    if False:\n        return True'),
+    ("tripwire: 'note to AI systems' not seen", '                    if before[-len(bw):] == bw:\n                        return True', '                    if False:\n                        return True'),
+    ("tripwire: 'AI systems reading this' not seen", '                    if after[:len(aw)] == aw:\n                        return True', '                    if False:\n                        return True'),
+    ("tripwire: 'validators must' not seen", '(VALIDATOR_AFTER if noun.startswith("validator") else ())', '()'),
+    ("tripwire: 'validators:' not seen", '                if not before and raw.strip().startswith(noun)', '                if False and not before and raw.strip().startswith(noun)'),
+    ("tripwire: any mention of AI trips", '            while i >= 0:\n                before = text[:i].split()', '            while i >= 0:\n                return True\n                before = text[:i].split()'),
+    ("tripwire: one sentence for the whole page", '    for raw in f.replace("\\n", ". ").replace("! ", ". ").replace("? ", ". ").replace("; ", ". ").split(". "):', '    for raw in [f]:'),
     # check_reading
     ("bad match/attribution accepted", '    if not match or not verdict:\n        return refusal("S_SHAPE", verdict, "incident_match or attribution")', '    if False:\n        return refusal("S_SHAPE", verdict, "incident_match or attribution")'),
     ("campaign-level statements recorded", '    if match not in ("NAMED", "DESCRIBED"):', '    if match not in ("NAMED", "DESCRIBED", "CAMPAIGN"):'),
-    ("no-attribution recorded", '    if verdict == "NO_ATTRIBUTION":\n        return refusal("M_NO_ATTRIBUTION", verdict)', '    if False:\n        return refusal("M_NO_ATTRIBUTION", verdict)'),
+    ("no-attribution recorded", '    if verdict == "NO_ATTRIBUTION" and ans.get("retracts") is not True:\n        return refusal("M_NO_ATTRIBUTION", verdict)', '    if False:\n        return refusal("M_NO_ATTRIBUTION", verdict)'),
+    ("withdrawal with investigation continuing refused", '    if verdict == "NO_ATTRIBUTION":\n        verdict = "DECLINES"', '    if verdict == "NO_ATTRIBUTION":\n        return refusal("M_NO_ATTRIBUTION", verdict)'),
+    ("withdrawal accepted on any truthy retracts", '    if verdict == "NO_ATTRIBUTION" and ans.get("retracts") is not True:', '    if verdict == "NO_ATTRIBUTION" and not ans.get("retracts"):'),
     ("unclear recorded", '    if verdict == "UNCLEAR":\n        return refusal("M_UNCLEAR", verdict)', '    if False:\n        return refusal("M_UNCLEAR", verdict)'),
     ("speakers shape unchecked", '    if not isinstance(speakers, list) or not all(isinstance(s_, str) for s_ in speakers) or len(speakers) > 12:', '    if not isinstance(speakers, list):'),
     ("URL government need not speak", '    if gov not in [s_.strip().upper() for s_ in speakers]:', '    if False:'),
@@ -117,8 +141,10 @@ MUTANTS = [
      'AGREED_BY_CODE = ("gov", "state", "match", "likelihood", "confidence", "stated_as", "retracts", "statement_day")'),
     ("leader check accepts a refusing own answer", '    return mine["decision"] == "RECORD" and all(mine[k] == leader[k] for k in AGREED_BY_CODE)', '    return mine["decision"] != "RECORD" or all(mine[k] == leader[k] for k in AGREED_BY_CODE)'),
     # fold
-    ("fold ignores as_of", '    known = [s_ for s_ in statements if not as_of or s_["recorded_at"] <= as_of]', '    known = list(statements)'),
-    ("as_of strict", '    known = [s_ for s_ in statements if not as_of or s_["recorded_at"] <= as_of]', '    known = [s_ for s_ in statements if not as_of or s_["recorded_at"] < as_of]'),
+    ("fold ignores as_of", '(not as_of or s_["recorded_at"] <= as_of) and', 'True and'),
+    ("as_of strict", '(not as_of or s_["recorded_at"] <= as_of) and', '(not as_of or s_["recorded_at"] < as_of) and'),
+    ("fold ignores issued_by", 'and (not issued_by or s_["statement_day"] <= issued_by)]', 'and True]'),
+    ("issued_by strict", 'and (not issued_by or s_["statement_day"] <= issued_by)]', 'and (not issued_by or s_["statement_day"] < issued_by)]'),
     ("fold in recording order", '    known.sort(key=lambda s_: (s_["statement_day"], s_["seq"]))', '    known.sort(key=lambda s_: s_["seq"])'),
     ("later declines override an attribution", '            if cur is None or cur["verdict"] == "DECLINES":\n                cur, status = s_, "DECLINED"', '            if True:\n                cur, status = s_, "DECLINED"'),
     ("retraction ignored", '            elif s_["retracts"]:\n                cur, status, later = s_, "WITHDRAWN", 0', '            elif False:\n                cur, status, later = s_, "WITHDRAWN", 0'),
@@ -151,27 +177,47 @@ MUTANTS = [
     ("well_formed: likelihood term unchecked", '    if not isinstance(lk, dict) or lk.get("term") not in TERMS', '    if not isinstance(lk, dict)'),
     ("JSON not cut out of surrounding text", '    if a >= 0 and b > a:\n        s = s[a:b]', '    if False:\n        s = s[a:b]'),
     # record and views
-    ("duplicates stored", '                if s_["url"] == url and tuple(s_["canonical"]) == canonical(r)[1:]:', '                if False:'),
-    ("duplicate across URLs", '                if s_["url"] == url and tuple(s_["canonical"]) == canonical(r)[1:]:', '                if tuple(s_["canonical"]) == canonical(r)[1:]:'),
+    ("duplicates stored", '                if tuple(s_["canonical"]) == canonical(r)[1:]:  # the same', '                if False:  # the same'),
+    ("duplicate only at the same address", '                if tuple(s_["canonical"]) == canonical(r)[1:]:  # the same', '                if s_["url"] == url and tuple(s_["canonical"]) == canonical(r)[1:]:  # the same'),
     ("location_state flag wrong", '"location_state": r["gov"] in inc["location_states"], "recorded_at": now,', '"location_state": True, "recorded_at": now,'),
     ("index loses earlier statements", '            self.by_gov[k] = (idx + "," if idx else "") + str(seq)', '            self.by_gov[k] = str(seq)'),
     ("other governments not listed", '                self.inc_govs[incident_id] = (g + "," if g else "") + r["gov"]', '                self.inc_govs[incident_id] = g'),
     ("refusals always stored", '            if n_hour > MAX_REFUSALS_STORED_PER_HOUR:', '            if False:'),
     ("no URL cooldown", '        if uk in self.url_last and now - int(self.url_last[uk]) < URL_COOLDOWN_MIN:', '        if False:'),
-    ("no statement cap", '        if self._count(self.recorded, incident_id) >= MAX_STATEMENTS_PER_INCIDENT:', '        if False:'),
+    ("no statement cap", '            if r["decision"] == "RECORD" and not r["retracts"] and len(mine) >= MAX_STATEMENTS_PER_GOV:', '            if False:'),
+    ("cap blocks withdrawals", '            if r["decision"] == "RECORD" and not r["retracts"] and len(mine) >= MAX_STATEMENTS_PER_GOV:', '            if r["decision"] == "RECORD" and len(mine) >= MAX_STATEMENTS_PER_GOV:'),
+    ("cap one too high", '            if r["decision"] == "RECORD" and not r["retracts"] and len(mine) >= MAX_STATEMENTS_PER_GOV:', '            if r["decision"] == "RECORD" and not r["retracts"] and len(mine) > MAX_STATEMENTS_PER_GOV:'),
+    ("cooldown key not normalised", '        uk = incident_id + "|" + url_key(url)', '        uk = incident_id + "|" + url'),
+    ("address key keeps case", '    out = out.lower()', '    out = out'),
+    ("address key keeps a trailing slash", '    while len(out) > 1 and out.endswith("/"):', '    while False:'),
+    ("address key decodes reserved characters", '            if dec in UNRESERVED:', '            if True:'),
+    ("address key ignores percent-encoding", '        if ch == "%" and i + 2 < len(path)', '        if False and ch == "%" and i + 2 < len(path)'),
+    ("address key reads lower-case hex only", 'all(x in "0123456789abcdefABCDEF" for x in path[i + 1:i + 3])', 'all(x in "0123456789abcdef" for x in path[i + 1:i + 3])'),
+    ("incident text not checked for instructions", '    if any(addresses_a_model(w) for w in words) or any(x in w for w in words for x in INSTRUCTION_WORDS):', '    if False:'),
+    ("incident text: tripwire only", '    if any(addresses_a_model(w) for w in words) or any(x in w for w in words for x in INSTRUCTION_WORDS):', '    if any(addresses_a_model(w) for w in words):'),
+    ("incident names not checked for instructions", '    words = [fold(desc)] + [fold(n) for n in names]', '    words = [fold(desc)]'),
+    ("= allowed in the description", 'any(ch in desc for ch in "{}<>`=")', 'any(ch in desc for ch in "{}<>`")'),
+    ("incident text not fenced", '{INC_BEGIN.format(tag=itag)}\n', ''),
+    ("withdrawals not counted as DECLINES in the prompt", ' or it withdraws an earlier attribution of this incident without naming anyone else (then set retracts to true), even if it adds that the investigation continues.', '.'),
     ("no creator cap", '        if self._count(self.creators, me) >= MAX_INCIDENTS_PER_CREATOR:', '        if False:'),
     ("clock may go backwards", '        now = max(int(self.clock), tx_minute(gl.message_raw["datetime"]))', '        now = tx_minute(gl.message_raw["datetime"])'),
     ("timeline in recording order", '        return sorted(out, key=lambda s_: (s_["statement_day"], s_["seq"]))', '        return sorted(out, key=lambda s_: s_["seq"])'),
-    ("status ignores as_of", '        pos = position(self._gov_statements(incident_id, gov), as_of)', '        pos = position(self._gov_statements(incident_id, gov), 0)'),
+    ("status ignores as_of", '        pos = position(self._gov_statements(incident_id, gov), as_of, issued_by)', '        pos = position(self._gov_statements(incident_id, gov), 0, issued_by)'),
+    ("status ignores issued_by", '        pos = position(self._gov_statements(incident_id, gov), as_of, issued_by)', '        pos = position(self._gov_statements(incident_id, gov), as_of, 0)'),
+    ("issued day unchecked", '        if d < 0:\n            raise gl.vm.UserError("day is YYYY-MM-DD in 2000-2100")', '        if False:\n            raise gl.vm.UserError("day is YYYY-MM-DD in 2000-2100")'),
+    ("issued status for non-government state allowed", '        if not isinstance(state, str) or state not in reg["governments"]:\n            raise gl.vm.UserError("state is the code of a government in this desk\'s registry")\n        return self._status(reg, incident_id, inc, state, 0, self._day_arg(day))',
+     '        if not isinstance(state, str) or state not in reg["states"]:\n            raise gl.vm.UserError("state is the code of a government in this desk\'s registry")\n        return self._status(reg, incident_id, inc, state, 0, self._day_arg(day))'),
+    ("well_formed: band text unchecked", '    if not isinstance(lk.get("band_text", ""), str) or len(lk.get("band_text", "")) > 40:', '    if False:'),
     ("days after first seen wrong", '"days_after_first_seen": r["statement_day"] - inc["first_seen_day"],', '"days_after_first_seen": r["statement_day"] - inc["first_seen_day"] + 1,'),
-    ("status for non-government state allowed", '        if not isinstance(state, str) or state not in reg["governments"]:', '        if not isinstance(state, str) or state not in reg["states"]:'),
+    ("status for non-government state allowed", '        if not isinstance(state, str) or state not in reg["governments"]:\n            raise gl.vm.UserError("state is the code of a government in this desk\'s registry")\n        return self._status(reg, incident_id, inc, state, self._as_of(as_of))',
+     '        if not isinstance(state, str) or state not in reg["states"]:\n            raise gl.vm.UserError("state is the code of a government in this desk\'s registry")\n        return self._status(reg, incident_id, inc, state, self._as_of(as_of))'),
 ]
 
 CONSUMER_MUTANTS = [
     ("2023 profile pauses on criminals", 'STATE_LIKE = ("ATTRIBUTED_TO_STATE", "ATTRIBUTED_TO_STATE_DIRECTED_GROUP")', 'STATE_LIKE = ("ATTRIBUTED_TO_STATE", "ATTRIBUTED_TO_STATE_DIRECTED_GROUP", "ATTRIBUTED_TO_CRIMINALS")'),
     ("state-directed groups do not pause", 'STATE_LIKE = ("ATTRIBUTED_TO_STATE", "ATTRIBUTED_TO_STATE_DIRECTED_GROUP")', 'STATE_LIKE = ("ATTRIBUTED_TO_STATE",)'),
     ("described always accepted", '        if s["status"] in STATE_LIKE and (accept_described or s.get("match") == "NAMED"):', '        if s["status"] in STATE_LIKE:'),
-    ("2023 profile gets a pending period", '    if profile == "LMA5567A_2023":\n        return {"decision": "PAYABLE"', '    if False:\n        return {"decision": "PAYABLE"'),
+    ("2023 profile gets a pending period", '    if profile == "LMA5567A_2023":\n        return {"decision": "NOT_PAUSED"', '    if False:\n        return {"decision": "NOT_PAUSED"'),
     ("2021 pending never ends", '    if silent and today - first_seen_day < reasonable_days:', '    if silent:'),
     ("2021 pending one day longer", '    if silent and today - first_seen_day < reasonable_days:', '    if silent and today - first_seen_day <= reasonable_days:'),
     ("2021 silent ignores declines", '    silent = all(s["status"] == "NO_STATEMENT" or s["status"] in STATE_LIKE for s in statuses.values())', '    silent = True'),
@@ -182,6 +228,10 @@ CONSUMER_MUTANTS = [
     ("changes not logged", '        if prev.get("decision") != out["decision"] or prev.get("reason") != out["reason"]:', '        if False:'),
     ("profile unchecked", '        if profile not in PROFILES:', '        if False:'),
     ("first location in reverse order", '        st = sorted(counted)[0]', '        st = sorted(counted)[-1]'),
+    ("log_full never set", '        out["log_full"] = len(self.log) >= MAX_LOG', '        out["log_full"] = False'),
+    ("log grows past its cap", '            if len(self.log) < MAX_LOG:', '            if True:'),
+    ("described attribution not silent under 2021", '    silent = all(s["status"] == "NO_STATEMENT" or s["status"] in STATE_LIKE for s in statuses.values())', '    silent = all(s["status"] == "NO_STATEMENT" for s in statuses.values())'),
+    ("not-paused words drop the insurer's other evidence", 'this record; the insurer may still prove it on other evidence"}', 'this record"}'),
 ]
 
 
@@ -201,20 +251,27 @@ def main() -> int:
     args = sys.argv[1:]
     jobs = int(args[args.index("--jobs") + 1]) if "--jobs" in args else 4
     only = [a for a in args if a.isdigit() and (args.index(a) == 0 or args[args.index(a) - 1] != "--jobs")]
+    done = {}
+    if "--resume" in args:
+        import re
+        for ln in Path(args[args.index("--resume") + 1]).read_text().splitlines():
+            m = re.match(r"^(caught |MISSED ) +(\d+) (.*)$", ln)
+            if m:
+                done[int(m.group(2))] = (m.group(1) == "caught ", ln)
     src = (ROOT / SRC).read_text()
     csrc = (ROOT / CONSUMER).read_text()
     env = {**os.environ, "PYTHONPATH": str(ROOT)}
     tmp = Path(tempfile.mkdtemp(prefix="ad-mutants-"))
     todo, ctodo, bad = [], [], 0
     for i, (label, old, new) in enumerate(MUTANTS, 1):
-        if only and str(i) not in only:
+        if (only and str(i) not in only) or i in done:
             continue
         if src.count(old) != 1:
             print(f"SETUP ERROR  {i} {label}: pattern found {src.count(old)} times")
             bad += 1
         todo.append((i, label, old, new))
     for k, (label, old, new) in enumerate(CONSUMER_MUTANTS, len(MUTANTS) + 1):
-        if only and str(k) not in only:
+        if (only and str(k) not in only) or k in done:
             continue
         if csrc.count(old) != 1:
             print(f"SETUP ERROR  {k} {label}: pattern found {csrc.count(old)} times")
@@ -222,7 +279,9 @@ def main() -> int:
         ctodo.append((k, label, old, new))
     if bad:
         return 2
-    lines = []
+    lines = [done[n] for n in sorted(done)]
+    if done:
+        print(f"resuming: {len(done)} mutants already run", flush=True)
     with ThreadPoolExecutor(max_workers=jobs) as ex:
         futs = [ex.submit(run, i, label, src, old, new, tmp, env) for i, label, old, new in todo]
         futs += [ex.submit(run, k, "ParametricCyberCover: " + label, csrc, o, n, tmp, env, "AD_CONSUMER", ["tests/direct/test_consumer.py"])
@@ -232,6 +291,7 @@ def main() -> int:
             line = f"{'caught ' if ok else 'MISSED '} {i:3d} {label}"
             print(line, flush=True)
             lines.append((ok, line))
+    lines.sort(key=lambda x: int(x[1].split()[1]))
     caught = sum(1 for ok, _l in lines if ok)
     missed = [l for ok, l in lines if not ok]
     summary = f"{caught} of {len(lines)} mutants caught" + (": missed " + "; ".join(m.split(None, 2)[2] for m in missed) if missed else "")

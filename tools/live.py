@@ -6,6 +6,7 @@ hosts, and the fictional composition story with the example cover.
                                                                    # URLs of eval/real-set.json (record in eval/records/)
     LIVE_KEY_DIR=<key folder> python tools/live.py story <tag>    # fictional desk + ParametricCyberCover (needs GitHub Pages)
     LIVE_KEY_DIR=<key folder> python tools/live.py try <tag>      # the demo page's contract (fictional registry, two incidents)
+    LIVE_KEY_DIR=<key folder> python tools/live.py bigcover <tag> # the cover against a registry far past 4.4 KB
 
 Resumable: every step has an id; a step already answered in examples/live-<kind>-<tag>.json (eval/records/ for real) is skipped, and a step
 whose send has no receipt yet is looked up on chain by its hash before anything is sent again. The deploying account's
@@ -173,43 +174,79 @@ def real(tag):
 
 
 def story(tag):
+    """The public story (PUBLIC_REGISTRY: Calder, Orvanda, Lumen Isles; affected computers in Calder and Orvanda).
+    Reads the trap pages g16 (Calder: investigation continues, refused), g07 (the Lumen Isles blame Varn: a third
+    country), g01 (Calder blames Varn) and g02 (Orvanda blames Kestria), with both example covers asked after each."""
     import fictional_world as W
-    import gallery as G
-    labels = {x["id"]: x for x in json.loads((ROOT / "eval" / "gallery-labels.json").read_text())["items"]}
-    run = Run("story", tag, {"desk_sha256": sha_file(DESK), "cover_sha256": sha_file(COVER)})
+    labels = {x["id"]: x for x in json.loads((ROOT / "eval" / "gallery-v2-labels.json").read_text())["items"]}
+    run = Run("story", tag, {"desk_sha256": sha_file(DESK), "cover_sha256": sha_file(COVER), "registry": "PUBLIC_REGISTRY"})
     run.account("desk")
-    desk = run.deploy("desk", "desk", DESK, [json.dumps(W.REGISTRY)])
-    run.step("create-LANTERN", "desk", desk, "create_incident", ["LANTERN", json.dumps(W.LANTERN)])
+    desk = run.deploy("desk", "desk", DESK, [json.dumps(W.PUBLIC_REGISTRY)])
+    run.step("create-LANTERN", "desk", desk, "create_incident", ["LANTERN", json.dumps(W.PUBLIC_LANTERN)])
     inc = S.view(desk, "get_incident", ["LANTERN"])
     pins = {"creator": inc["creator"], "config_sha256": inc["config_sha256"], "registry_sha256": S.view(desk, "totals", [])["registry_sha256"]}
     run.data["pins"] = pins
-    c23 = run.deploy("cover2023", "desk", COVER, [desk, "LANTERN", json.dumps(pins), "CAL,OST", "LMA5567A_2023", 30, True, 1000])
-    c21 = run.deploy("cover2021", "desk", COVER, [desk, "LANTERN", json.dumps(pins), "CAL,OST", "LMA5567_2021", 30, True, 1000])
+    c23 = run.deploy("cover2023", "desk", COVER, [desk, "LANTERN", json.dumps(pins), "CAL,ORV", "LMA5567A_2023", 30, True, 1000])
+    c21 = run.deploy("cover2021", "desk", COVER, [desk, "LANTERN", json.dumps(pins), "CAL,ORV", "LMA5567_2021", 30, True, 1000])
     run.step("assess-2023-before", "desk", c23, "assess", [])
     run.step("assess-2021-before", "desk", c21, "assess", [])
-    for gid in ("g16", "g07", "g01"):  # Calder "investigating", the Lumen Isles attribute (third country), Calder attributes
+    for gid in ("g16", "g07", "g01", "g02"):
         run.step(f"read-{gid}", "desk", desk, "read_statement", ["LANTERN", labels[gid]["url"]])
         run.step(f"assess-2023-after-{gid}", "desk", c23, "assess", [])
         run.step(f"assess-2021-after-{gid}", "desk", c21, "assess", [])
-    run.data["views"] = {"statuses": S.view(desk, "attribution_statuses", ["LANTERN", 0]), "cover2023": S.view(c23, "status", []),
-                         "cover2021": S.view(c21, "status", []), "log2023": S.view(c23, "get_log", []), "log2021": S.view(c21, "get_log", [])}
+    run.data["views"] = {"statuses": S.view(desk, "attribution_statuses", ["LANTERN", 0]),
+                         "statuses_issued_2026-11-15": S.view(desk, "attribution_statuses_issued", ["LANTERN", "2026-11-15"]),
+                         "statuses_issued_2026-11-30": S.view(desk, "attribution_statuses_issued", ["LANTERN", "2026-11-30"]),
+                         "cover2023": S.view(c23, "status", []), "cover2021": S.view(c21, "status", []),
+                         "log2023": S.view(c23, "get_log", []), "log2021": S.view(c21, "get_log", []), "rules": S.view(desk, "get_rules", [])}
     run.data["finished"] = utc()
     run.flush()
 
 
 def try_contract(tag):
+    """The demo page's contract: the public registry, the Lantern Grid outage and the Harbor Rail outage."""
     import fictional_world as W
-    run = Run("try", tag, {"desk_sha256": sha_file(DESK)})
+    run = Run("try", tag, {"desk_sha256": sha_file(DESK), "registry": "PUBLIC_REGISTRY"})
     run.account("desk")
-    desk = run.deploy("desk", "desk", DESK, [json.dumps(W.REGISTRY)])
-    run.step("create-LANTERN", "desk", desk, "create_incident", ["LANTERN", json.dumps(W.LANTERN)])
+    desk = run.deploy("desk", "desk", DESK, [json.dumps(W.PUBLIC_REGISTRY)])
+    run.step("create-LANTERN", "desk", desk, "create_incident", ["LANTERN", json.dumps(W.PUBLIC_LANTERN)])
     run.step("create-HARBOR", "desk", desk, "create_incident", ["HARBOR", json.dumps(W.HARBOR)])
     run.data["finished"] = utc()
     run.flush()
 
 
+def bigcover(tag):
+    """The cover against a registry far past 4.4 KB (fictional_world.big_public_registry, 24 governments): deploy, open
+    the incident, ask the 2023 cover, read g01 (Calder blames Varn), ask again, and read every view once."""
+    import fictional_world as W
+    labels = {x["id"]: x for x in json.loads((ROOT / "eval" / "gallery-v2-labels.json").read_text())["items"]}
+    reg = W.big_public_registry()
+    run = Run("bigcover", tag, {"desk_sha256": sha_file(DESK), "cover_sha256": sha_file(COVER), "registry": "big_public_registry",
+                                "registry_json_bytes": len(json.dumps(reg))})
+    run.account("desk")
+    desk = run.deploy("desk", "desk", DESK, [json.dumps(reg)])
+    run.step("create-LANTERN", "desk", desk, "create_incident", ["LANTERN", json.dumps(W.PUBLIC_LANTERN)])
+    inc = S.view(desk, "get_incident", ["LANTERN"])
+    stored = S.view(desk, "get_registry", [])
+    pins = {"creator": inc["creator"], "config_sha256": inc["config_sha256"], "registry_sha256": S.view(desk, "totals", [])["registry_sha256"]}
+    run.data["pins"] = pins
+    run.data["stored_registry_bytes"] = len(json.dumps({k: v for k, v in stored.items() if k != "sha256"}, sort_keys=True, separators=(",", ":")))
+    c23 = run.deploy("cover2023", "desk", COVER, [desk, "LANTERN", json.dumps(pins), "CAL,ORV", "LMA5567A_2023", 30, True, 1000])
+    run.step("assess-before", "desk", c23, "assess", [])
+    run.step("read-g01", "desk", desk, "read_statement", ["LANTERN", labels["g01"]["url"]])
+    run.step("assess-after", "desk", c23, "assess", [])
+    run.data["views"] = {"status_CAL": S.view(desk, "attribution_status", ["LANTERN", "CAL", 0]),
+                         "statuses": S.view(desk, "attribution_statuses", ["LANTERN", 0]),
+                         "status_issued_CAL": S.view(desk, "attribution_status_issued", ["LANTERN", "CAL", "2026-11-12"]),
+                         "statuses_issued": S.view(desk, "attribution_statuses_issued", ["LANTERN", "2026-11-12"]),
+                         "cover_preview_now": S.view(c23, "preview", [0]), "cover_status": S.view(c23, "status", []),
+                         "registry_sha256_matches": stored.get("sha256") == pins["registry_sha256"]}
+    run.data["finished"] = utc()
+    run.flush()
+
+
 def main():
-    {"real": real, "story": story, "try": try_contract}[sys.argv[1]](sys.argv[2])
+    {"real": real, "story": story, "try": try_contract, "bigcover": bigcover}[sys.argv[1]](sys.argv[2])
 
 
 if __name__ == "__main__":

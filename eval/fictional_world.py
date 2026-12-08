@@ -84,3 +84,18 @@ RENAME = [  # version 1 test-page names -> public names (used to build gallery v
     ("Nordhafen", "Brennick Quay"),
     ("Ostmark", "Orvanda"),
 ]
+
+
+def big_public_registry() -> dict:
+    """PUBLIC_REGISTRY with 21 invented filler governments (24 in all, the most a registry may list), so the stored
+    registry string is far past 4.4 KB: the cover is tested against it on Studio (tools/live.py bigcover), because
+    Studio once corrupted a second read of a string that long in one call (amendment 2)."""
+    import copy
+    r = copy.deepcopy(PUBLIC_REGISTRY)
+    r["name"] = "Attribution Desk large test registry (fictional governments)"
+    for k in range(21):
+        r["governments"]["G" + chr(65 + k) + "X"] = {
+            "name": f"Commonwealth of Example {k}",
+            "names": [f"Commonwealth of Example {k}", f"Example {k} National Cyber Office", f"Example {k} Ministry of Foreign Affairs"],
+            "scale": "PHIA" if k % 2 else "ICD203", "sources": [{"prefix": SITE + f"gov/example{k}/", "fetch": "get"}]}
+    return r

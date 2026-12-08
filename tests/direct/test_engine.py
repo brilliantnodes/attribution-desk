@@ -68,8 +68,13 @@ def test_incident_time_december_rolls_into_january(E):
     ("almost no chance that varn was responsible", "ICD203", "ALMOST_NO_CHANCE", [1, 5]),
     ("a remote chance that varn was responsible", "PHIA", "REMOTE_CHANCE", [0, 5]),
     ("varn is highly probable to be responsible", "ICD203", "VERY_LIKELY", [80, 95]),
-    ("varn was nearly certainly responsible", "ICD203", "ALMOST_CERTAIN", [95, 99]),
-    ("varn was improbably involved", "ICD203", "UNLIKELY", [20, 45]),
+    ("varn was nearly certainly responsible", "ICD203", "NEARLY_CERTAIN", [95, 99]),
+    ("varn was nearly certainly responsible", "PHIA", "NEARLY_CERTAIN", []),
+    ("varn was improbably involved", "ICD203", "IMPROBABLE", [20, 45]),
+    ("varn was improbably involved", "PHIA", "IMPROBABLE", []),
+    ("a remote chance that varn was responsible", "ICD203", "REMOTE_CHANCE", [1, 5]),
+    ("a remote possibility that varn did it", "ICD203", "REMOTE_CHANCE", [1, 5]),
+    ("even odds that varn did it", "ICD203", "ROUGHLY_EVEN", [45, 55]),
     ("varn was responsible", "PHIA", "NONE", []),
     ("varn was likely responsible", "NONE", "LIKELY", []),
     ("it is likely, though not almost certain, that varn was responsible", "PHIA", "LIKELY", [55, 75]),
@@ -103,8 +108,10 @@ def test_confidence_words(E, s, c):
 
 
 def test_scales_published_bands(E):
-    assert E.SCALES["ICD203"] == {"ALMOST_NO_CHANCE": [1, 5], "VERY_UNLIKELY": [5, 20], "UNLIKELY": [20, 45], "ROUGHLY_EVEN": [45, 55],
-                                  "LIKELY": [55, 80], "VERY_LIKELY": [80, 95], "ALMOST_CERTAIN": [95, 99]}
+    # ICD 203 (2 Jan 2015) D.6.e(2)(a): "almost no chance / remote", "improbable" and "nearly certain" are its own words
+    assert E.SCALES["ICD203"] == {"ALMOST_NO_CHANCE": [1, 5], "REMOTE_CHANCE": [1, 5], "VERY_UNLIKELY": [5, 20], "UNLIKELY": [20, 45],
+                                  "IMPROBABLE": [20, 45], "ROUGHLY_EVEN": [45, 55], "LIKELY": [55, 80], "VERY_LIKELY": [80, 95],
+                                  "ALMOST_CERTAIN": [95, 99], "NEARLY_CERTAIN": [95, 99]}
     assert E.SCALES["PHIA"] == {"REMOTE_CHANCE": [0, 5], "HIGHLY_UNLIKELY": [10, 20], "UNLIKELY": [25, 35], "REALISTIC_POSSIBILITY": [40, 50],
                                 "LIKELY": [55, 75], "HIGHLY_LIKELY": [80, 90], "ALMOST_CERTAIN": [95, 100]}
     # every term a phrase maps to has a band on at least one scale; confidence words never do
@@ -112,6 +119,11 @@ def test_scales_published_bands(E):
         assert t in E.SCALES["ICD203"] or t in E.SCALES["PHIA"]
     for _p, t in E.CONFIDENCE_WORDS:
         assert t not in E.SCALES["ICD203"] and t not in E.SCALES["PHIA"]
+    # every band has the scale's own wording; the UK yardstick never reaches 100%
+    for sc in ("ICD203", "PHIA"):
+        assert set(E.BAND_TEXT[sc]) == set(E.SCALES[sc])
+    assert E.BAND_TEXT["PHIA"]["ALMOST_CERTAIN"] == "about 95% to under 100%"
+    assert E.likelihood_of("varn was almost certainly responsible", "PHIA")["band_text"] == "about 95% to under 100%"
 
 
 @pytest.mark.parametrize("text,names,ok", [("the republic of varn said", ["Varn"], True), ("varnish was applied", ["Varn"], False),

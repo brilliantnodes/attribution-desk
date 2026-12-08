@@ -117,7 +117,7 @@ def test_confidence_recorded_separately(E):
     a = ans(attribution_quote="assesses with high confidence that Varn caused the Lantern Grid outage",
             incident_quote="Varn caused the Lantern Grid outage", stated_as="FACT")
     r = E.check_reading(t, a, ctx_for(E))
-    assert r["confidence"] == "HIGH" and r["likelihood"] == {"term": "NONE", "scale": "PHIA", "band": []} and r["stated_as"] == "ASSESSMENT"
+    assert r["confidence"] == "HIGH" and r["likelihood"] == {"term": "NONE", "scale": "PHIA", "band": [], "band_text": ""} and r["stated_as"] == "ASSESSMENT"
 
 
 def test_scale_follows_the_speaking_government(E):
@@ -126,7 +126,7 @@ def test_scale_follows_the_speaking_government(E):
     a = ans(speakers=["OST"], speaker_quote="Ostmark Foreign Office", attribution_quote="Varn very likely caused the Lantern Grid outage",
             incident_quote="Varn very likely caused the Lantern Grid outage")
     r = E.check_reading(t, a, ctx_for(E, "OST"))
-    assert r["gov"] == "OST" and r["likelihood"] == {"term": "VERY_LIKELY", "scale": "ICD203", "band": [80, 95]}
+    assert r["gov"] == "OST" and r["likelihood"] == {"term": "VERY_LIKELY", "scale": "ICD203", "band": [80, 95], "band_text": "80% to 95%"}
 
 
 def test_declines_records_no_likelihood(E):

@@ -139,7 +139,7 @@ def test_government_comes_from_the_url(env):
     ost_page = CAL_PAGE.replace("Calder Ministry of Foreign Affairs", "Ostmark Foreign Office")
     r = read(env, html=ost_page, model=ans(speakers=["OST"], speaker_quote="Ostmark Foreign Office"), url=OST_URL)
     assert r["decision"] == "RECORD" and r["statement"]["gov"] == "OST"
-    assert r["statement"]["likelihood"] == {"term": "ALMOST_CERTAIN", "scale": "ICD203", "band": [95, 99]}
+    assert r["statement"]["likelihood"] == {"term": "ALMOST_CERTAIN", "scale": "ICD203", "band": [95, 99], "band_text": "95% to 99%"}
     # a page under Calder's prefix whose speaker is Ostmark is refused
     r2 = read(env, html=ost_page, model=ans(speakers=["OST"], speaker_quote="Ostmark Foreign Office"), url=CAL_URL)
     assert r2["code"] == "Q_SPEAKER"
@@ -183,20 +183,35 @@ def test_duplicate_same_url_same_reading(env):
     r2 = read(env, html=CAL_PAGE.replace("almost certainly", "highly likely"),
               model=ans(attribution_quote="the Varnian State Security Bureau was highly likely responsible for the Lantern Grid outage"))
     assert r2["decision"] == "RECORD" and r2["statement"]["likelihood"]["term"] == "HIGHLY_LIKELY"
-    # the same reading from another URL is a new statement too
+    # the same reading from another address of the same government is a duplicate too (amendment 3)
     r3 = read(env, url=CAL_URL.replace(".html", "-copy.html"))
-    assert r3["decision"] == "RECORD"
+    assert r3["code"] == "N_DUPLICATE" and env.c.totals()["statements"] == 2
 
 
-def test_statement_cap(env, mod):
-    mod.MAX_STATEMENTS_PER_INCIDENT = 1
+def test_statement_cap_per_government_spares_withdrawals(env, mod):
+    """Amendment 3: at most MAX_STATEMENTS_PER_GOV statements per incident and government, checked after the reading;
+    a withdrawal is recorded whatever the count, so a full record can never block it."""
+    mod.MAX_STATEMENTS_PER_GOV = 1
     try:
         read(env)
-        serve(env)
-        with env.vm.expect_revert("maximum number of statements"):
-            env.c.read_statement("LANTERN", CAL_URL.replace(".html", "-2.html"))
+        crim = page("<p>The Lantern Grid outage was the work of Copper Wolf, a criminal gang.</p>", issued="Published 20 November 2026")
+        a = ans(attribution="CRIMINAL", state="", attribution_quote="The Lantern Grid outage was the work of Copper Wolf",
+                incident_quote="The Lantern Grid outage was the work of Copper Wolf", stated_as="FACT", statement_date="2026-11-20",
+                date_quote="Published 20 November 2026")
+        r = read(env, html=crim, model=a, url=CAL_URL.replace(".html", "-2.html"))
+        assert r["decision"] == "REFUSE" and r["code"] == "N_CAP" and r["layer"] == "record"
+        w = page("<p>The Government of Calder withdraws its attribution of the Lantern Grid outage.</p>", issued="Published 2 December 2026")
+        wa = ans(attribution="DECLINES", state="", attribution_quote="The Government of Calder withdraws its attribution of the Lantern Grid outage",
+                 incident_quote="withdraws its attribution of the Lantern Grid outage", stated_as="FACT", retracts=True,
+                 statement_date="2026-12-02", date_quote="Published 2 December 2026")
+        warp(env, 86400)
+        assert read(env, html=w, model=wa, url=CAL_URL.replace(".html", "-w.html"))["decision"] == "RECORD"
+        assert env.c.attribution_status("LANTERN", "CAL", 0)["status"] == "WITHDRAWN"
+        # other governments have their own allowance
+        lum = CAL_PAGE.replace("Calder Ministry of Foreign Affairs", "Lumen Isles Cyber Directorate")
+        assert read(env, html=lum, model=ans(speakers=["LUM"], speaker_quote="Lumen Isles Cyber Directorate"), url=LUM_URL)["decision"] == "RECORD"
     finally:
-        mod.MAX_STATEMENTS_PER_INCIDENT = 200
+        mod.MAX_STATEMENTS_PER_GOV = 50
 
 
 # ---------------------------------------------------------------- the views

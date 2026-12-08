@@ -1,22 +1,26 @@
 # { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
 """ParametricCyberCover: an example consumer of Attribution Desk (deterministic, no model calls). Research only: not
 insurance and not legal advice. No money moves: the point is the call pattern a cover, a prediction market or a
-sanctions-trigger contract can copy.
+sanctions-trigger contract can copy. It never decides cover: its outcomes are PAUSED and NOT_PAUSED, with a reason.
 
 A cover for one incident pauses when the government of a state where the insured's affected computers sit has
 officially attributed the incident to a state, under a policy profile chosen at deployment:
 
   * LMA5567A_2023 (the default; the Lloyd's-compliant 2023 wording, LMA5564A to LMA5567A, 18 Jan 2023). The insurer's
     burden of proof is unchanged and official attribution by the government of the state where the affected computer
-    system sits "may" be considered as evidence. There is no pending period and no time rule. The cover therefore
-    pauses only while such an attribution (to a state, or to a group the government says a state directs or
-    controls) is on record, so that the parties can consider it; otherwise it is payable.
+    system sits "may" be considered as evidence. There is no pending period and no time rule. This example pauses
+    while such an attribution (to a state, or to a group the government says a state directs or controls) is on
+    record, so that the parties can consider it (the pause is the example's design choice; the clause has none).
+    Otherwise it is NOT_PAUSED: the exclusion is not triggered by this record, and the insurer may still prove it on
+    other evidence.
   * LMA5567_2021 (optional; the earlier 25 Nov 2021 wording, LMA5567 War, Cyber War and Cyber Operation Exclusion
-    No. 4). Attribution by the location state's government is the primary factor; while it is pending no loss is
-    paid; if that government takes an unreasonable time (here: reasonable_days after the incident was first seen),
-    does not or cannot attribute, the insurer must prove attribution. The cover pauses on an attribution (PRIMARY_FACTOR),
-    pauses while every location state is silent within reasonable_days (PENDING), and is payable otherwise
-    (INSURER_MUST_PROVE).
+    No. 4, withdrawn by the LMA in January 2023; similar logic survives in some insurers' own 2023 clauses).
+    Attribution by the location state's government ("or those acting on its behalf") is the primary factor; while it
+    is pending no loss is paid; if that government takes an unreasonable time (here: reasonable_days after the
+    incident was first seen, the example's own number), does not or cannot attribute, the insurer must prove
+    attribution. The cover pauses on an attribution (PRIMARY_FACTOR), pauses while every location state is silent
+    within reasonable_days (PENDING), and is otherwise NOT_PAUSED (INSURER_MUST_PROVE, which is not the policy paying).
+    It pauses during the pending period without checking whether the insurer relies on a reasonable inference.
 
 The cover never decides who attacked and never decides that the exclusion applies: "major detrimental impact", war,
 bystanding assets and every other limb of the clause are outside it. Every call first checks the desk's registry hash
@@ -69,13 +73,15 @@ def decide(profile: str, statuses: dict, first_seen_day: int, today: int, reason
         return {"decision": "PAUSED", "reason": reason, "by": st, "attributed_state": s["attributed_state"],
                 "words": f"the government of {s['state_name']} says: {s['attributed_state_name']}"}
     if profile == "LMA5567A_2023":
-        return {"decision": "PAYABLE", "reason": "NO_STATE_ATTRIBUTION_BY_A_LOCATION_STATE", "by": "", "attributed_state": "", "words": ""}
+        return {"decision": "NOT_PAUSED", "reason": "NO_STATE_ATTRIBUTION_ON_RECORD", "by": "", "attributed_state": "",
+                "words": "no attribution to a state on record from a government where the computers sit: the exclusion is not triggered by "
+                         "this record; the insurer may still prove it on other evidence"}
     # a location state is silent if it has no statement, or only a described attribution the cover does not accept
     silent = all(s["status"] == "NO_STATEMENT" or s["status"] in STATE_LIKE for s in statuses.values())
     if silent and today - first_seen_day < reasonable_days:
         return {"decision": "PAUSED", "reason": "PENDING", "by": "", "attributed_state": "",
                 "words": f"no location state has spoken; {reasonable_days - (today - first_seen_day)} days left of the reasonable time"}
-    return {"decision": "PAYABLE", "reason": "INSURER_MUST_PROVE", "by": "", "attributed_state": "",
+    return {"decision": "NOT_PAUSED", "reason": "INSURER_MUST_PROVE", "by": "", "attributed_state": "",
             "words": "the reasonable time has passed or every location state has spoken without attributing to a state" if silent
             else "a location state has spoken without attributing to a state"}
 
@@ -160,6 +166,7 @@ class ParametricCyberCover(gl.Contract):
         if prev.get("decision") != out["decision"] or prev.get("reason") != out["reason"]:
             if len(self.log) < MAX_LOG:
                 self.log.append(json.dumps({"at": now, "from": prev.get("reason", ""), "to": out["reason"], "decision": out["decision"]}))
+        out["log_full"] = len(self.log) >= MAX_LOG  # the log keeps the first MAX_LOG changes only
         out["assessed_at"] = now
         self.last = json.dumps(out, sort_keys=True)
         return out

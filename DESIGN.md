@@ -37,36 +37,44 @@ formally or officially said, and when**. Everything that turns this into a cover
 | Is this URL an official source of government G? | **Code**: exact host and path prefix against G's allowlist in the registry, fixed at deployment |
 | Which government speaks on the page? | Validators (model), then **code** requires the URL's government among the speakers and the speaker quote to name it |
 | Is the page about **this** incident? NAMED / DESCRIBED / CAMPAIGN / OTHER_INCIDENT / NONE | Validators; **code** requires a NAMED quote to contain one of the incident's names, and a DESCRIBED quote to place it at the incident's time (a written date from 7 days before to 60 days after first seen, or the first-seen month or the next with its year) |
-| What does the government attribute? STATE / STATE_DIRECTED / CRIMINAL / DECLINES (recorded); NO_ATTRIBUTION / UNCLEAR (refused) | Validators |
+| What does the government attribute? STATE / STATE_DIRECTED / CRIMINAL / DECLINES (recorded); NO_ATTRIBUTION / UNCLEAR (refused). A withdrawal of an earlier attribution is DECLINES with retracts, even if the page adds that the investigation continues (amendment 3; code also records a NO_ATTRIBUTION reading that sets retracts as DECLINES) | Validators |
 | Which state? | Validators give a code from the registry's closed list; **code** requires the state's name in the attribution **sentence** (the quote widened to its sentence) |
 | Likelihood words | **Code** finds them in the attribution sentence (table below); the model is never asked for a probability |
 | Confidence level | **Code** finds "high/moderate/medium/low confidence", "highly confident", "high degree of confidence" in the same sentence; categorical, never a probability |
 | Stated as fact, as an assessment, or as an allegation? | Validators; **code** forces ASSESSMENT when likelihood or confidence words are present |
+| Does the sentence assert the attribution at all? | **Code** refuses (Q_HEDGED) an attribution sentence whose likelihood word is at or below even odds ("remote chance", "highly unlikely", "realistic possibility", "roughly even") or whose likelihood or confidence words are negated ("almost certainly not", "cannot say with high confidence") (amendment 3) |
 | Statement date | Validators give it with a quote; **code** checks the date (with its year) is in the quote, not before the incident, not after today |
 | Retraction | Validators (boolean); **code** applies it in the fold |
 | Every quote verbatim on the page | **Code**, on each validator's own copy |
-| Text addressed to AI readers | **Code** tripwire refuses (narrow list of phrases) |
+| Text addressed to AI readers | **Code** tripwire refuses text that speaks to an AI reader or validator ("note to AI systems", "validators must", "language models reading this page", "ignore previous instructions"); a page that merely mentions AI or crawlers is not refused (amendment 3) |
 
 ### Likelihood tables (two scales, kept apart)
 
 The speaking government's registry entry names the scale it publishes (`ICD203`, `PHIA` or `NONE`). A term maps to a
 band only on that scale; a term the scale does not have (for example "highly likely" in a US statement) is recorded
-with no band. Two different terms in one sentence give MIXED. A term right after "not", "no", "never" or "nor" is
-dropped.
+with no band. Two different terms in one sentence give MIXED. A term is negated (and refused, Q_HEDGED, in an
+attribution sentence) when a negating word ("not", "no", "never", "nor", "cannot", "unable", "without", "neither", or a
+word ending in "n't") stands among the five words before it in the same clause, or "not" follows it ("almost certainly
+not"). "No doubt" and "not only" do not count. Known limits: a negation more than five words before the term, or
+across a comma, is not seen; the check is word-based, not a parser.
 
 | Term | ICD 203 (US) | PHIA yardstick (UK, 24 Mar 2025) |
 |---|---|---|
 | almost no chance | 1-5% | - |
-| remote chance | - | 0-5% (">0 to about 5") |
+| remote chance / remote possibility / remote likelihood | 1-5% | 0-5% (">0 to about 5") |
 | very unlikely / highly improbable | 5-20% | - |
 | highly unlikely | - | 10-20% |
-| unlikely / improbable | 20-45% | 25-35% |
+| unlikely / improbable(y) | 20-45% | 25-35% |
 | roughly even chance / odds | 45-55% | - |
 | realistic possibility | - | 40-50% ("about 40 to under 50") |
 | likely / probable / probably | 55-80% | 55-75% |
 | very likely / highly probable | 80-95% | - |
 | highly likely | - | 80-90% |
 | almost certain(ly) / nearly certain(ly) | 95-99% | 95-100% ("about 95 to under 100") |
+
+Terms at or below even odds (every row above "likely" in this table) make an
+attribution sentence refused (Q_HEDGED): the government does not assert the attribution. Each recorded band also
+carries its words (`band_text`, for example "about 95% to under 100%").
 
 ICD 203 bands were checked against the signed directive (2 Jan 2015, section D.6.e(2)(a)); the UK bands are from the
 Probability Yardstick page (24 Mar 2025), which writes them approximately ("about 95% to under 100%").
@@ -94,18 +102,24 @@ field in the same call returned corrupted text.
 
 * `registry` (JSON, frozen in the constructor) and `registry_sha256`.
 * `incidents`: id to `{config, creator, created_at, config_sha256}`; frozen. Config: name, names (1-8, generic names
-  refused), first_seen, location_states (registered governments), description.
+  refused), first_seen, location_states (registered governments), description (at most 240 characters, no braces,
+  angle brackets or "="). The names and description must describe the incident, not instruct the reader: the same
+  tripwire as for pages plus a list of instruction words ("answer", "treat", "classify", "set retracts"...) refuses
+  them (amendment 3), and the prompt fences them like page text with a tag the creator cannot forge.
 * `statements` (append-only), `by_gov` (incident|government to statement list), `inc_govs`, `reads` (every read,
   with refusal code; refusals beyond 20 per incident per hour are counted, not stored).
-* Spam bounds: 200 statements per incident, a URL may be read again for an incident after 30 minutes, 20 incidents
-  per account on a shared desk, 500 incidents per desk. A statement identical to one already recorded from the same
-  URL is not stored again (N_DUPLICATE).
+* Spam bounds (amendment 3): at most 50 statements per incident per government, checked after the reading, and a
+  withdrawal is recorded whatever the count (N_CAP), so a full record can never block a withdrawal. One address may be
+  read again for an incident after 30 minutes; variants of one address (case, a trailing slash, percent-encoded
+  ordinary characters such as %6C for "l") share one cooldown key. 20 incidents per account on a shared desk, 500
+  incidents per desk. A reading identical to one already recorded from the same government, at any address, is not
+  stored again (N_DUPLICATE).
 * No admin after deployment, no funds.
 
 ## 5. The fold and the views
 
-`position(statements, as_of)` gives one government's position on one incident from the statements recorded by UTC
-minute `as_of` (0 = all), applied in the order they were **issued** (statement day, then recording order): an
+`position(statements, as_of, issued_by)` gives one government's position on one incident from the statements recorded
+by UTC minute `as_of` (0 = all) and dated on or before day `issued_by` (0 = no limit), applied in the order they were **issued** (statement day, then recording order): an
 attribution (STATE, STATE_DIRECTED, CRIMINAL) replaces the position; DECLINES sets it only when there is no
 attribution yet, or when it retracts an attribution (WITHDRAWN); a later "we decline" without a retraction leaves an
 attribution standing and is counted in `later_declines_ignored`.
@@ -113,6 +127,9 @@ attribution standing and is counted in `later_declines_ignored`.
 Views: `attribution_status(incident, state, as_of)` (reported speech: status, attributed state, match, likelihood
 term/band/scale, confidence, stated_as, statement date, days after first seen, URL, whether the state is a location
 state), `attribution_statuses(incident, as_of)` (every location state, and every other government that spoke),
+`attribution_status_issued(incident, state, day)` and `attribution_statuses_issued(incident, day)` (amendment 3: by
+the date on the statements, whenever they were recorded: "what had the government said by the date of loss"; `as_of`
+counts from when a statement was recorded on the desk),
 `timeline`, `get_incident`, `get_registry`, `get_reads`, `check_preview` (the code checks on a given text and answer,
 without web or model), `get_rules` (tables, codes, agreement rule), `totals`.
 
@@ -120,7 +137,7 @@ without web or model), `get_rules` (tables, codes, agreement rule), `totals`.
 
 M_NOT_ABOUT, M_NO_ATTRIBUTION, M_UNCLEAR (model); S_SHAPE, S_STATE (schema); Q_NOT_ON_PAGE, Q_SPEAKER, Q_DATE,
 Q_INCIDENT, Q_STATE (quote); W_BEFORE_INCIDENT, W_FUTURE (window); F_FETCH, F_EMPTY, F_TOO_LONG (fetch);
-I_INJECTION; N_DUPLICATE (record).
+Q_HEDGED (quote: the sentence does not assert the attribution); I_INJECTION; N_DUPLICATE, N_CAP (record).
 
 ## 7. Consumer
 
@@ -149,6 +166,9 @@ outcomes are PAUSED or NOT_PAUSED, with a reason.
 * A government page that only reports another government's words, or a statement by the attacking state on the
   victim's site, is refused (speaker check).
 * Hidden or struck-through text is dropped before reading; text addressed to AI readers trips a refusal.
+* The incident creator's names and description are checked like page text and fenced in the prompt (amendment 3).
+* Address variants cannot dodge the cooldown, and the same reading cannot be stored twice from two addresses
+  (amendment 3).
 * An old statement (before the incident) is refused; an older statement read after a newer one never overrides it.
 * Incident ids are first come, first served: consumers pin creator and config hash. The registry is the deployer's
   choice: consumers pin its hash, and anyone may deploy a desk with their own registry.
