@@ -139,6 +139,26 @@ failed for a reason found here: on Studio, a second read of the long registry st
 text (a control character at offset 4352), so `attribution_status` failed whenever the registry was over about 4 KB.
 The contract now reads it once per call (amendment 2, view code only; readings unchanged), and l3's views work.
 
+**The story on Studio, fictional** (run s1, final contract: [record](examples/live-story-s1.json),
+[check](examples/live-story-s1-check.json)). Desk
+[`0x9b9fC000d8c5DDF92E0C57985a9cb5927f3c78c2`](https://explorer-studio.genlayer.com/address/0x9b9fC000d8c5DDF92E0C57985a9cb5927f3c78c2),
+example cover under the 2023 wording
+[`0xdde53D54A120993deAd5B0f81F8d641B31a5a9eF`](https://explorer-studio.genlayer.com/address/0xdde53D54A120993deAd5B0f81F8d641B31a5a9eF)
+and under the 2021 wording
+[`0xc97F4E769a76c435dd32F0Fe2C0e0ca988835F5d`](https://explorer-studio.genlayer.com/address/0xc97F4E769a76c435dd32F0Fe2C0e0ca988835F5d).
+12 transactions, every one accepted 3 to 0, no stalls. Calder's "investigation under way" page: refused, nothing
+recorded. The Lumen Isles' attribution: recorded, but both covers stay payable, because their computers were not hit.
+Calder's attribution: recorded, and both covers pause (2023: "state attribution on record"; 2021: "primary factor").
+Before any attribution the 2021 cover already read "insurer must prove", not "pending", because the run was 35 days
+after the incident and its reasonable time was 30 days.
+
+**Try it** on the demo page uses the try contract
+[`0xA81233156F394286C50E4d950e44415CcA650b40`](https://explorer-studio.genlayer.com/address/0xA81233156F394286C50E4d950e44415CcA650b40).
+A click-through on the live page on 8 Dec (test account, faucet, open an incident, then all five read buttons) worked
+end to end: "investigation under way" refused; the Lumen Isles recorded as not where the computers sit; Calder
+recorded as "says: Varn (almost certain, 95-100%)"; the lookalike site refused by the contract before any reading;
+Calder's withdrawal recorded, and the record then showed "withdrew its attribution".
+
 **Real-statement table** (neutral wording: what each government's page states; reference labels by passes A/B/C;
 "got" is run e2 after amendment 1). Fetch method per item is in [eval/real-set.json](eval/real-set.json).
 

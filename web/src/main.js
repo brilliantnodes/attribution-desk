@@ -23,8 +23,8 @@ const nice = (dn) => new Date(dn * 86400000).toLocaleDateString("en-GB", { day: 
 const NAMES = { CAL: "Calder", OST: "Ostmark", LUM: "the Lumen Isles", VAR: "Varn", KES: "Kestria" };
 const STORY = [
   { d: 6, gov: "LUM", loc: false, verdict: "STATE", state: "VAR", like: "NONE", conf: "NONE", stated: "ASSESSMENT", quote: "The Lumen Isles Cyber Directorate judges that the Republic of Varn was responsible for the Lantern Grid outage." },
-  { d: 9, gov: "CAL", loc: true, verdict: "STATE", state: "VAR", like: "ALMOST_CERTAIN", band: "95-100% (UK-style yardstick)", conf: "NONE", stated: "ASSESSMENT", quote: "The Government of Calder assesses that the Varnian State Security Bureau was almost certainly responsible for the Lantern Grid outage." },
-  { d: 17, gov: "OST", loc: true, verdict: "STATE", state: "KES", like: "VERY_LIKELY", band: "80-95% (US-style scale)", conf: "HIGH", stated: "ASSESSMENT", quote: "The Ostmark Federal Office for Information Security assesses with high confidence that Kestrian military intelligence very likely carried out the Lantern Grid outage." },
+  { d: 9, gov: "CAL", loc: true, verdict: "STATE", state: "VAR", like: "ALMOST_CERTAIN", band: "95-100% on the UK-style yardstick", conf: "NONE", stated: "ASSESSMENT", quote: "The Government of Calder assesses that the Varnian State Security Bureau was almost certainly responsible for the Lantern Grid outage." },
+  { d: 17, gov: "OST", loc: true, verdict: "STATE", state: "KES", like: "VERY_LIKELY", band: "80-95% on the US-style scale", conf: "HIGH", stated: "ASSESSMENT", quote: "The Ostmark Federal Office for Information Security assesses with high confidence that Kestrian military intelligence very likely carried out the Lantern Grid outage." },
 ];
 const words = (t) => t.toLowerCase().replaceAll("_", " ");
 const cap = (x) => x[0].toUpperCase() + x.slice(1);
@@ -40,10 +40,10 @@ function drawStory() {
   const axis = el("div", "axis"); tl.append(axis);
   const mark = (d, cls, label) => { const m = el("div", "mark " + cls); m.style.left = `${(d / 40) * 100}%`; m.append(el("span", null, label)); axis.append(m); };
   mark(0, "attack", "3 Nov: attack");
-  STORY.forEach((s) => mark(s.d, s.loc ? "loc" : "third", `${nice(day(s.d)).slice(0, 6)}: ${NAMES[s.gov]}`));
+  STORY.forEach((s) => mark(s.d, s.loc ? "loc" : "third", `${nice(day(s.d)).slice(0, 6).trim()}: ${cap(NAMES[s.gov])}`));
   const now = el("div", "now"); now.style.left = `${(k / 40) * 100}%`; axis.append(now);
   const legend = el("ul", "legend"); legend.append(el("li", "attack", "3 Nov 2026: the attack"));
-  STORY.forEach((s) => legend.append(el("li", s.loc ? "loc" : "third", `${nice(day(s.d))}: ${cap(NAMES[s.gov])} speaks${s.loc ? "" : " (its computers were not hit)"}`)));
+  STORY.forEach((s) => legend.append(el("li", s.loc ? "loc" : "third", `${nice(day(s.d))}: ${cap(NAMES[s.gov])} ${s.gov === "LUM" ? "speak (their computers were not hit)" : "speaks"}`)));
   tl.append(legend);
   const lamps = $("lamps"); lamps.replaceChildren();
   for (const gov of ["CAL", "OST", "LUM"]) {
@@ -176,7 +176,8 @@ async function send(functionName, args, what) {
   else if (a && a.decision) {
     const s = a.statement;
     $("life-note").textContent = s ? `Recorded: ${s.gov in NAMES ? poss(s.gov) : s.gov} government ${s.verdict === "DECLINES" ? (s.retracts ? "withdraws its attribution" : "declines to attribute") : "says: " + (NAMES[s.state] || s.state || "criminals")}${s.likelihood.term !== "NONE" ? " (" + words(s.likelihood.term) + ")" : ""}.` : (EXPLAIN[a.code] || a.code);
-  } else $("life-note").textContent = "Accepted.";
+  } else if (a && a.id) $("life-note").textContent = `Incident ${a.id} opened.`;
+  else $("life-note").textContent = "Accepted.";
   return a;
 }
 async function myStatus() {
@@ -199,11 +200,12 @@ const INCIDENT = { name: "Lantern Grid outage", names: ["Lantern Grid outage", "
 const PAGES = { g16: "gov/calder/gallery/g16.html", g07: "gov/lumen/gallery/g07.html", g01: "gov/calder/gallery/g01.html", g31: "lookalike/calder-gov/2026-11-12-lantern.html", g15: "gov/calder/gallery/g15.html" };
 function wireTry() {
   if (!ADDRESS) $("try-off").hidden = false;
+  else $("try-addr").replaceChildren(el("span", null, "Live contract on GenLayer Studio: "), link(`${EXPLORER}/address/${ADDRESS}`, ADDRESS));
   if (store.get("attributiondesk.key")) account();
   $("btn-acct").onclick = () => account();
   $("btn-fund").onclick = async () => { if (!me) return err("Make the test account first."); try { await faucet(); await sleep(1500); balance(); } catch (e) { err(short(e)); } };
   $("btn-inc").onclick = () => send("create_incident", [incId(), JSON.stringify(INCIDENT)], `Open incident ${incId()} (a copy of the Lantern Grid outage)`);
-  document.querySelectorAll("button[data-g]").forEach((b) => { b.onclick = async () => { await send("read_statement", [incId(), `${BASE}/${PAGES[b.dataset.g]}`], `Validators read: ${b.textContent}`); myStatus(); }; });
+  document.querySelectorAll("button[data-g]").forEach((b) => { b.onclick = async () => { await send("read_statement", [incId(), `${BASE}/${PAGES[b.dataset.g]}`], `Read request: ${b.textContent}`); myStatus(); }; });
   $("btn-status").onclick = myStatus;
 }
 

@@ -53,3 +53,10 @@ governments in the demo, tests and trap gallery; real governments only in the ev
   stay payable (their computers were not hit); Calder's attribution recorded, both covers pause (2023: state attribution
   on record; 2021: primary factor). The 2021 cover showed "insurer must prove" before any attribution, not "pending",
   because the run was on 8 Dec, 35 days after the 3 Nov incident and past its 30-day reasonable time.
+- 21:45-21:58 Try-it click-through on the live Pages site, in a new browser tab: test account, faucet (20 test GEN),
+  open incident T2FBFE41FAF (3 of 3 agreed), then the five read buttons: "investigation under way" refused (3 of 4);
+  Calder's attribution recorded (3 of 3); lookalike site refused by the contract before any reading (4 of 4);
+  withdrawal recorded (3 of 4) and the record showed "withdrew its attribution"; the Lumen Isles recorded (3 of 3) as
+  not where the computers sit. Explorer links open. Fixes: timeline label spacing, "The Lumen Isles speak", no double
+  brackets in the likelihood line, "Incident ... opened" after the create step, "Read request:" label (the lookalike
+  page is refused before any reading), and a link to the live contract on the explorer. Old built assets removed.
