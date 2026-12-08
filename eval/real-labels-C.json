@@ -1,0 +1,18 @@
+{"labeller": "claude-opus-5-5 (agent C)", "written_at_utc": "2026-12-08T11:50:15+04:00", "note": "Tie-break pass on R02, R07, R08, R09 only. Timestamp is Dubai time (UTC+4), as instructed. Disputed fields decided here; fields A and B agreed on are kept as agreed (see R09 why for one such field that rule 9 read strictly would change).", "items": [
+ {"id": "R02", "decision": "RECORD", "gov": "UK", "verdict": "STATE", "state": "RU", "match": "NAMED",
+  "likelihood_words": "", "confidence": "HIGH", "stated_as": "ASSESSMENT", "retracts": false,
+  "statement_date": "2018-02-15", "doc_type": "STATEMENT",
+  "why": "Tie-break on likelihood_words, siding with A: under rule 9 the final position is the last sentence, 'Given the high confidence assessment and the broader context, the UK government has made the judgement that the Russian government - the Kremlin - was responsible for this cyber-attack.' It has no likelihood phrase. 'Almost certainly' is in the NCSC sentence before it and is not carried over. The agreed confidence HIGH is taken from the same final sentence."},
+ {"id": "R07", "decision": "RECORD", "gov": "UK", "verdict": "STATE", "state": "RU", "match": "NAMED",
+  "likelihood_words": "", "confidence": "NONE", "stated_as": "ASSESSMENT", "retracts": false,
+  "statement_date": "2020-02-20", "doc_type": "STATEMENT",
+  "why": "Tie-break on likelihood_words, siding with A, for the same reason as R02: the final position is 'Given the NCSC's assessment and the broader context, the UK government has made the judgement that the GRU was responsible.' That sentence has no likelihood phrase. The earlier 'almost certainly (95% +)' and 'with the highest level of probability' are NCSC steps on the way to it."},
+ {"id": "R08", "decision": "RECORD", "gov": "UK", "verdict": "STATE", "state": "RU", "match": "NAMED",
+  "likelihood_words": "almost certainly", "confidence": "HIGH", "stated_as": "ASSESSMENT", "retracts": false,
+  "statement_date": "2020-10-19", "doc_type": "STATEMENT",
+  "why": "Tie-break on confidence, likelihood_words and stated_as, siding with A: the last sentence that attributes the attacks is 'The National Cyber Security Centre has assessed with high confidence that all of these attacks were almost certainly (95%+) carried out by ... Unit 74455 of the GRU.' It comes after both tables, and I read 'all of these attacks' as including the Winter Olympics row. The NCSC counts as the UK (rules 1 and 4). B's point that 'almost certainly' only describes intent applies to the table row, not to this closing sentence about who did it. Contested: the closing sentence sits right under the 'previously exposed' table, so it could be read as covering only that table."},
+ {"id": "R09", "decision": "RECORD", "gov": "UK", "verdict": "STATE", "state": "IR", "match": "NAMED",
+  "likelihood_words": "almost certainly", "confidence": "NONE", "stated_as": "ASSESSMENT", "retracts": false,
+  "statement_date": "2022-09-07", "doc_type": "STATEMENT",
+  "why": "Tie-break on verdict, siding with B (STATE): the UK 'condemned the Iranian state for a cyber attack against Albania's government'. The Foreign Secretary speaks of 'Iran's unacceptable actions', and the last attributing sentence is 'These cyber attacks are the latest in an increasingly reckless pattern of behaviour by Iran.' NCSC's 'Iranian state-linked cyber actors' does not say the actors work for, are controlled by or act on behalf of Iran, so it does not meet the STATE_DIRECTED test. Flag: A and B agreed on likelihood_words and stated_as, so I kept them. Read strictly, rule 9 would take every field from the final sentence, which gives likelihood_words '' and stated_as FACT."}
+]}
