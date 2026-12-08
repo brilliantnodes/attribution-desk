@@ -1,0 +1,2 @@
+# the Studio tools (tools/probe_fetch.py, probe_readings.py, live.py, verify.py), in their own venv
+genlayer-py==0.19.2

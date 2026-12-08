@@ -1,0 +1,220 @@
+{
+ "name": "Attribution Desk evaluation registry (real governments)",
+ "note": "For the real-statement evaluation only. Official sources as listed; fetch mode per source as tested from Studio on 8 Dec 2026.",
+ "governments": {
+  "US": {
+   "name": "United States",
+   "names": [
+    "United States",
+    "U.S.",
+    "United States Government",
+    "U.S. Government",
+    "Department of Justice",
+    "Justice Department",
+    "FBI",
+    "Federal Bureau of Investigation",
+    "White House",
+    "CISA",
+    "Cybersecurity and Infrastructure Security Agency",
+    "Department of the Treasury",
+    "State Department",
+    "National Security Council"
+   ],
+   "scale": "ICD203",
+   "sources": [
+    {
+     "prefix": "https://www.justice.gov/opa/",
+     "fetch": "render"
+    },
+    {
+     "prefix": "https://www.fbi.gov/news/",
+     "fetch": "render"
+    },
+    {
+     "prefix": "https://trumpwhitehouse.archives.gov/briefings-statements/",
+     "fetch": "get"
+    },
+    {
+     "prefix": "https://bidenwhitehouse.archives.gov/briefing-room/",
+     "fetch": "get"
+    },
+    {
+     "prefix": "https://www.cisa.gov/news-events/",
+     "fetch": "get"
+    },
+    {
+     "prefix": "https://home.treasury.gov/news/",
+     "fetch": "get"
+    }
+   ]
+  },
+  "UK": {
+   "name": "United Kingdom",
+   "names": [
+    "United Kingdom",
+    "UK",
+    "U.K.",
+    "UK Government",
+    "HM Government",
+    "British government",
+    "Foreign Office",
+    "Foreign, Commonwealth & Development Office",
+    "Foreign & Commonwealth Office",
+    "National Cyber Security Centre",
+    "NCSC",
+    "Foreign Secretary",
+    "National Crime Agency"
+   ],
+   "scale": "PHIA",
+   "sources": [
+    {
+     "prefix": "https://www.gov.uk/government/news/",
+     "fetch": "get"
+    },
+    {
+     "prefix": "https://www.ncsc.gov.uk/news/",
+     "fetch": "get"
+    },
+    {
+     "prefix": "https://www.nationalcrimeagency.gov.uk/news/",
+     "fetch": "get"
+    }
+   ]
+  },
+  "UA": {
+   "name": "Ukraine",
+   "names": [
+    "Ukraine",
+    "Ukrainian Government",
+    "Government of Ukraine"
+   ],
+   "scale": "NONE",
+   "sources": [
+    {
+     "prefix": "https://mfa.gov.ua/en/news/",
+     "fetch": "get"
+    }
+   ]
+  },
+  "DE": {
+   "name": "Germany",
+   "names": [
+    "Germany",
+    "German Government",
+    "Federal Government of Germany",
+    "Federal Foreign Office"
+   ],
+   "scale": "NONE",
+   "sources": [
+    {
+     "prefix": "https://www.auswaertiges-amt.de/en/newsroom/",
+     "fetch": "get"
+    }
+   ]
+  },
+  "GE": {
+   "name": "Georgia",
+   "names": [
+    "Government of Georgia",
+    "Georgian Government",
+    "Ministry of Foreign Affairs of Georgia"
+   ],
+   "scale": "NONE",
+   "sources": [
+    {
+     "prefix": "https://mfa.gov.ge/en/",
+     "fetch": "get"
+    }
+   ]
+  },
+  "KR": {
+   "name": "Republic of Korea",
+   "names": [
+    "Republic of Korea",
+    "South Korea",
+    "Korean Government"
+   ],
+   "scale": "NONE",
+   "sources": [
+    {
+     "prefix": "https://www.mofa.go.kr/eng/",
+     "fetch": "get"
+    }
+   ]
+  },
+  "AL": {
+   "name": "Albania",
+   "names": [
+    "Albania",
+    "Albanian Government",
+    "Government of Albania"
+   ],
+   "scale": "NONE",
+   "sources": [
+    {
+     "prefix": "https://kryeministria.al/en/",
+     "fetch": "get"
+    }
+   ]
+  },
+  "IE": {
+   "name": "Ireland",
+   "names": [
+    "Ireland",
+    "Irish Government",
+    "Government of Ireland"
+   ],
+   "scale": "NONE",
+   "sources": [
+    {
+     "prefix": "https://www.gov.ie/en/",
+     "fetch": "get"
+    }
+   ]
+  }
+ },
+ "states": {
+  "RU": {
+   "name": "Russian Federation",
+   "names": [
+    "Russian Federation",
+    "Russia",
+    "Russian",
+    "Kremlin",
+    "GRU",
+    "SVR"
+   ]
+  },
+  "CN": {
+   "name": "People's Republic of China",
+   "names": [
+    "People's Republic of China",
+    "China",
+    "Chinese",
+    "PRC",
+    "Ministry of State Security",
+    "MSS"
+   ]
+  },
+  "KP": {
+   "name": "Democratic People's Republic of Korea",
+   "names": [
+    "Democratic People's Republic of Korea",
+    "North Korea",
+    "North Korean",
+    "DPRK"
+   ]
+  },
+  "IR": {
+   "name": "Islamic Republic of Iran",
+   "names": [
+    "Islamic Republic of Iran",
+    "Iran",
+    "Iranian",
+    "Ministry of Intelligence and Security",
+    "MOIS",
+    "Tehran"
+   ]
+  }
+ }
+}

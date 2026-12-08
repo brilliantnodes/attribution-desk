@@ -1,0 +1,181 @@
+{
+ "WANNACRY": {
+  "name": "WannaCry ransomware",
+  "names": [
+   "WannaCry",
+   "WannaCry 2.0",
+   "WannaCry ransomware"
+  ],
+  "first_seen": "2017-05-12",
+  "location_states": [
+   "UK",
+   "US"
+  ],
+  "description": "Self-spreading ransomware that encrypted computers worldwide from 12 May 2017, including hospital systems."
+ },
+ "NOTPETYA": {
+  "name": "NotPetya",
+  "names": [
+   "NotPetya",
+   "NotPetya cyber-attack"
+  ],
+  "first_seen": "2017-06-27",
+  "location_states": [
+   "UA",
+   "US",
+   "UK"
+  ],
+  "description": "Destructive malware spread from 27 June 2017, first through Ukrainian accounting software, disabling computers worldwide."
+ },
+ "SOLARWINDS": {
+  "name": "SolarWinds Orion compromise",
+  "names": [
+   "SolarWinds",
+   "SolarWinds Orion",
+   "Orion"
+  ],
+  "first_seen": "2020-12-13",
+  "location_states": [
+   "US",
+   "UK"
+  ],
+  "description": "A software supply-chain compromise of the SolarWinds Orion product, disclosed in December 2020."
+ },
+ "VIASAT": {
+  "name": "Viasat KA-SAT outage",
+  "names": [
+   "Viasat",
+   "KA-SAT"
+  ],
+  "first_seen": "2022-02-24",
+  "location_states": [
+   "UA",
+   "DE"
+  ],
+  "description": "Satellite modems on the Viasat KA-SAT network were disabled on 24 February 2022, in Ukraine and across Europe."
+ },
+ "UKEC": {
+  "name": "UK Electoral Commission compromise",
+  "names": [
+   "Electoral Commission",
+   "UK Electoral Commission"
+  ],
+  "first_seen": "2022-10-01",
+  "location_states": [
+   "UK"
+  ],
+  "description": "Unauthorised access to the systems of the UK Electoral Commission, identified in October 2022."
+ },
+ "BADRABBIT": {
+  "name": "BadRabbit ransomware",
+  "names": [
+   "BadRabbit",
+   "Bad Rabbit"
+  ],
+  "first_seen": "2017-10-24",
+  "location_states": [
+   "UA"
+  ],
+  "description": "Ransomware that disrupted transport and media organisations from 24 October 2017."
+ },
+ "GEORGIA2019": {
+  "name": "Georgia website defacements, October 2019",
+  "names": [
+   "Georgian web hosting providers",
+   "attacks against Georgia"
+  ],
+  "first_seen": "2019-10-28",
+  "location_states": [
+   "GE"
+  ],
+  "description": "Large-scale defacement of Georgian websites and disruption of TV broadcasts on 28 October 2019."
+ },
+ "OLYMPIC2018": {
+  "name": "Olympic Destroyer",
+  "names": [
+   "Olympic Destroyer",
+   "2018 Winter Olympic",
+   "Winter Olympic"
+  ],
+  "first_seen": "2018-02-09",
+  "location_states": [
+   "KR"
+  ],
+  "description": "Malware that disrupted IT systems at the opening ceremony of the PyeongChang Winter Olympics on 9 February 2018."
+ },
+ "ALBANIA2022": {
+  "name": "Albanian government systems attack, July 2022",
+  "names": [
+   "Albanian government infrastructure",
+   "attacks against Albanian government"
+  ],
+  "first_seen": "2022-07-15",
+  "location_states": [
+   "AL"
+  ],
+  "description": "Disruptive attacks on Albanian government infrastructure from 15 July 2022 that took public online services down."
+ },
+ "EXCHANGE2021": {
+  "name": "Microsoft Exchange Server compromises, 2021",
+  "names": [
+   "Microsoft Exchange",
+   "Microsoft Exchange Server",
+   "Exchange Server"
+  ],
+  "first_seen": "2021-03-02",
+  "location_states": [
+   "US",
+   "UK"
+  ],
+  "description": "Mass exploitation of zero-day vulnerabilities in Microsoft Exchange Server, disclosed on 2 March 2021."
+ },
+ "STRYKER2026": {
+  "name": "Stryker, March 2026",
+  "names": [
+   "Stryker",
+   "Stryker Corporation"
+  ],
+  "first_seen": "2026-03-11",
+  "location_states": [
+   "US",
+   "IE"
+  ],
+  "description": "Devices of the medical-technology company Stryker were wiped through its Microsoft environment from 11 March 2026."
+ },
+ "MOVEIT2023": {
+  "name": "MOVEit Transfer exploitation",
+  "names": [
+   "MOVEit",
+   "MOVEit Transfer"
+  ],
+  "first_seen": "2023-05-27",
+  "location_states": [
+   "US",
+   "UK"
+  ],
+  "description": "Data theft through a zero-day vulnerability in the MOVEit Transfer file-transfer product from 27 May 2023."
+ },
+ "KASEYA2021": {
+  "name": "Kaseya VSA ransomware attack",
+  "names": [
+   "Kaseya",
+   "Kaseya VSA"
+  ],
+  "first_seen": "2021-07-02",
+  "location_states": [
+   "US"
+  ],
+  "description": "Ransomware deployed through Kaseya's VSA product to managed service providers and their customers on 2 July 2021."
+ },
+ "COLONIAL2021": {
+  "name": "Colonial Pipeline ransomware attack",
+  "names": [
+   "Colonial Pipeline"
+  ],
+  "first_seen": "2021-05-07",
+  "location_states": [
+   "US"
+  ],
+  "description": "Ransomware on the business network of Colonial Pipeline on 7 May 2021 led to a shutdown of the pipeline."
+ }
+}

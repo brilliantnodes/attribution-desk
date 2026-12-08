@@ -1,0 +1,26 @@
+# Candidate official statement pages for the real-statement set (checked live from Studio by tools/probe_fetch.py)
+https://www.gov.uk/government/news/foreign-office-minister-condemns-north-korean-actor-for-wannacry-attacks
+https://www.gov.uk/government/news/foreign-office-minister-condemns-russia-for-notpetya-attacks
+https://www.gov.uk/government/news/uk-and-allies-hold-chinese-state-responsible-for-pervasive-pattern-of-hacking
+https://www.gov.uk/government/news/russia-uk-exposes-russian-involvement-in-solarwinds-cyber-compromise
+https://www.gov.uk/government/news/russia-behind-cyber-attack-with-europe-wide-impact-an-hour-before-ukraine-invasion
+https://www.gov.uk/government/news/uk-holds-china-state-affiliated-organisations-and-individuals-responsible-for-malicious-cyber-activity
+https://www.gov.uk/government/news/uk-exposes-russian-cyber-attacks
+https://www.gov.uk/government/news/uk-condemns-russias-gru-over-georgia-cyber-attacks
+https://www.gov.uk/government/news/uk-exposes-series-of-russian-cyber-attacks-against-olympic-and-paralympic-games
+https://www.gov.uk/government/news/uk-condemns-iran-for-reckless-cyber-attack-against-albania
+https://www.ncsc.gov.uk/news/reckless-campaign-cyber-attacks-russian-military-intelligence-service-exposed
+https://www.fbi.gov/news/press-releases/update-on-sony-investigation
+https://www.fbi.gov/news/press-releases/fbi-statement-on-network-disruption-at-colonial-pipeline
+https://www.justice.gov/opa/pr/department-justice-seizes-23-million-cryptocurrency-paid-ransomware-extortionists-darkside
+https://www.justice.gov/opa/pr/north-korean-regime-backed-programmer-charged-conspiracy-conduct-multiple-cyber-attacks-and
+https://www.justice.gov/opa/pr/justice-department-disrupts-iranian-cyber-enabled-psychological-operations
+https://www.justice.gov/opa/pr/ukrainian-arrested-and-charged-ransomware-attack-kaseya
+https://www.justice.gov/opa/pr/four-chinese-nationals-working-ministry-state-security-charged-global-computer-intrusion
+https://trumpwhitehouse.archives.gov/briefings-statements/press-briefing-on-the-attribution-of-the-wannacry-malware-attack-to-north-korea-121917/
+https://trumpwhitehouse.archives.gov/briefings-statements/statement-press-secretary-25/
+https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2021/04/15/fact-sheet-imposing-costs-for-harmful-foreign-activities-by-the-russian-government/
+https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2021/07/19/the-united-states-joined-by-allies-and-partners-attributes-malicious-cyber-activity-and-irresponsible-state-behavior-to-the-peoples-republic-of-china/
+https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2022/09/07/statement-by-nsc-spokesperson-adrienne-watson-on-iran-cyberattack-against-albania/
+https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-158a
+https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-239a

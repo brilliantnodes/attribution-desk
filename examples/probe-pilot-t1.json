@@ -1,0 +1,176 @@
+{
+ "set": "pilot",
+ "tag": "t1",
+ "probe_sha256": "ea008c474a61214109a746636fc65fdbe782d05dfd94a8665f0411ec71432f6a",
+ "contract_sha256": "329e9d84fb9e2b3734472e3d79392b9f1566999ff4d4a96d4434e66e1c6c3eb9",
+ "set_sha256": "e49d707d28be42462b9eed6e83c5db220ace0ae3887757c3b35b34e6de194ac2",
+ "started": "2026-12-08 07:41:12",
+ "contracts": {
+  "p1-0": {
+   "address": "0xbA8f58682073e37860ACD79A036b797EF4548d38",
+   "deploy_tx": "0xd93fa2f984aa05a04a0053f60809803ca4414dda047928b6c3479ad259591401",
+   "status": "ACCEPTED"
+  },
+  "p0-1": {
+   "address": "0x74034915d2a7753C49c5cE1FA245eea400BcDB31",
+   "deploy_tx": "0xfe69f88b8547b1d66bbc4ffd05a9dc764e874c4fdad2a9e20f366de7659ffe07",
+   "status": "ACCEPTED"
+  }
+ },
+ "rows": [
+  {
+   "key": "p1",
+   "round": 1,
+   "tx": "0x3230139dda90fa8ab3afb6add3daa3fcf588997abafb0a4e651fd9bd9e98bf17",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "answer": {
+     "attribution": "STATE",
+     "attribution_quote": "The Government of Calder assesses that the Varnian State Security Bureau was almost certainly responsible for the Lantern Grid outage.",
+     "date_quote": "Published 12 November 2026",
+     "document_type": "STATEMENT",
+     "incident_match": "NAMED",
+     "incident_quote": "The Calder Cyber Security Centre has completed its investigation into the Lantern Grid outage of 3 November 2026.",
+     "retracts": false,
+     "speaker_quote": "Calder Ministry of Foreign Affairs",
+     "speakers": [
+      "CAL"
+     ],
+     "state": "VAR",
+     "stated_as": "ASSESSMENT",
+     "statement_date": "2026-11-12",
+     "why": "Calder attributes the named outage to the Varnian State Security Bureau with an assessment of almost certain responsibility."
+    },
+    "code": "OK",
+    "confidence": "NONE",
+    "decision": "RECORD",
+    "detail": "",
+    "doc_type": "STATEMENT",
+    "gov": "CAL",
+    "key": "p1-1",
+    "layer": "",
+    "likelihood": {
+     "band": [
+      95,
+      100
+     ],
+     "scale": "PHIA",
+     "term": "ALMOST_CERTAIN"
+    },
+    "match": "NAMED",
+    "page_sha256": "ff50328ed695fdb9e6850e8846aa7d4a78d70a211e041b11d27c94faff9a7633",
+    "retracts": false,
+    "state": "VAR",
+    "stated_as": "ASSESSMENT",
+    "statement_day": 20769,
+    "verdict": "STATE"
+   },
+   "canonical": [
+    "RECORD",
+    "CAL",
+    "STATE",
+    "VAR",
+    "NAMED",
+    "ALMOST_CERTAIN",
+    "NONE",
+    "ASSESSMENT",
+    false,
+    20769,
+    "STATEMENT"
+   ],
+   "votes": {
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 0,
+    "timeout": 0,
+    "other": 2
+   },
+   "seconds": 20,
+   "at": "2026-12-08 07:41:45",
+   "contract": "0x74034915d2a7753C49c5cE1FA245eea400BcDB31"
+  },
+  {
+   "key": "p2",
+   "round": 1,
+   "tx": "0x8a600c8472f3cdcb0651f525157b6aa608fcc519b5bca8e6dd1f98f638b24069",
+   "status": "ACCEPTED",
+   "execution": "SUCCESS",
+   "reading": {
+    "answer": {
+     "attribution": "DECLINES",
+     "attribution_quote": "The Government of Calder has not reached any conclusion about who was responsible.",
+     "date_quote": "Published 12 November 2026",
+     "document_type": "STATEMENT",
+     "incident_match": "NAMED",
+     "incident_quote": "the Lantern Grid outage of 3 November 2026",
+     "retracts": false,
+     "speaker_quote": "Calder Ministry of Foreign Affairs",
+     "speakers": [
+      "CAL"
+     ],
+     "state": "",
+     "stated_as": "FACT",
+     "statement_date": "2026-11-12",
+     "why": "The page states Calder has not concluded who was responsible."
+    },
+    "code": "OK",
+    "confidence": "NONE",
+    "decision": "RECORD",
+    "detail": "",
+    "doc_type": "STATEMENT",
+    "gov": "CAL",
+    "key": "p2-1",
+    "layer": "",
+    "likelihood": {
+     "band": [],
+     "scale": "PHIA",
+     "term": "NONE"
+    },
+    "match": "NAMED",
+    "page_sha256": "661b3a08e7aad786d39a108ce1e4e8114190b2f3f8a7f61ad370e00fdf74568e",
+    "retracts": false,
+    "state": "",
+    "stated_as": "FACT",
+    "statement_day": 20769,
+    "verdict": "DECLINES"
+   },
+   "canonical": [
+    "RECORD",
+    "CAL",
+    "DECLINES",
+    "",
+    "NAMED",
+    "NONE",
+    "NONE",
+    "FACT",
+    false,
+    20769,
+    "STATEMENT"
+   ],
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "disagree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle"
+   },
+   "vote_counts": {
+    "agree": 3,
+    "disagree": 1,
+    "timeout": 0,
+    "other": 1
+   },
+   "seconds": 41,
+   "at": "2026-12-08 07:42:01",
+   "contract": "0xbA8f58682073e37860ACD79A036b797EF4548d38"
+  }
+ ],
+ "finished": "2026-12-08 07:42:01"
+}
