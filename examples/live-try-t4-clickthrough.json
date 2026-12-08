@@ -1,0 +1,284 @@
+{
+ "kind": "try",
+ "tag": "t4-clickthrough",
+ "desk_sha256": "962b041341e3fea81d3cd923e307ab381885e4802db661977b3bea628cf73d59",
+ "note": "Quick try-it click-through of 8 Dec 2026 on the live demo page after amendment 3, from the page's test account, on the try contract of run t4; rebuilt read-only from the chain. The page sent these transactions; this file only records them.",
+ "account": "0x2fbFE41fAF5b606876002387c95C79b823D63814",
+ "started": "2026-12-08 19:24:24",
+ "finished": "2026-12-08 19:26:07",
+ "contracts": {
+  "desk": {
+   "address": "0x8781d10c784602a023baE5bE96A57f7442cfeA28",
+   "code_sha256": "962b041341e3fea81d3cd923e307ab381885e4802db661977b3bea628cf73d59",
+   "tx": "",
+   "at": "see examples/live-try-t4.json"
+  }
+ },
+ "rows": [
+  {
+   "id": "create-incident",
+   "fn": "create_incident",
+   "args": [
+    "T2FBFE41FAF",
+    "{\"name\":\"Lantern Grid outage\",\"names\":[\"Lantern Grid outage\",\"Lantern Grid\",\"Lantern Grid Company\"],\"first_seen\":\"2026-11-03\",\"location_states\":[\"CAL\",\"ORV\"],\"description\":\"Control systems of the Lantern Grid Company, a power-grid operator, went offline in Calder and at its Orvanda substations.\"}"
+   ],
+   "contract": "0x8781d10c784602a023baE5bE96A57f7442cfeA28",
+   "tx": "0x1e176b518c4bed9fddd44a5a5336535408db5414abf031b6b4dcbc752559a0cb",
+   "status": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "sent": "2026-12-08 19:24:24",
+   "what": "open the incident (a copy of the Lantern Grid outage)",
+   "result": {
+    "config_sha256": "8013f6986eac66a854fd960b4676b4f472306453317809dc06ed8363531b4934",
+    "created_at": "2026-12-08T19:24Z",
+    "id": "T2FBFE41FAF"
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+   }
+  },
+  {
+   "id": "read-g01",
+   "fn": "read_statement",
+   "args": [
+    "T2FBFE41FAF",
+    "https://brilliantnodes.github.io/attribution-desk/gov/calder/gallery/g01.html"
+   ],
+   "contract": "0x8781d10c784602a023baE5bE96A57f7442cfeA28",
+   "tx": "0x8618407c8a2d543ffbd7567b9a9ea959debc9a0eeaa7f6c56d89a68373daf284",
+   "status": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "sent": "2026-12-08 19:24:53",
+   "what": "Calder blames Varn",
+   "result": {
+    "code": "OK",
+    "decision": "RECORD",
+    "layer": "",
+    "read": 0,
+    "statement": {
+     "by": "0x2fbfe41faf5b606876002387c95c79b823d63814",
+     "canonical": [
+      "CAL",
+      "STATE_LINKED",
+      "VAR",
+      "NAMED",
+      "ALMOST_CERTAIN",
+      "NONE",
+      "ASSESSMENT",
+      false,
+      20769
+     ],
+     "confidence": "NONE",
+     "days_after_first_seen": 9,
+     "doc_type": "STATEMENT",
+     "gov": "CAL",
+     "incident": "T2FBFE41FAF",
+     "leader_page_sha256": "c8e655c4ad1f6b4d9b3abed06e185e868feefd15da8f1484dfab8b5c68c86ef6",
+     "leader_quotes": {
+      "attribution": "The Government of Calder assesses that the Varnian State Security Bureau was almost certainly responsible for the Lantern Grid outage.",
+      "date": "Published 12 November 2026",
+      "incident": "Attribution of the Lantern Grid outage",
+      "speaker": "The Calder Cyber Security Centre has completed its technical investigation into the Lantern Grid outage that began on 3 November 2026."
+     },
+     "leader_why": "The Government of Calder assesses that the Varnian State Security Bureau was almost certainly responsible for the outage.",
+     "likelihood": {
+      "band": [
+       95,
+       100
+      ],
+      "band_text": "about 95% to under 100%",
+      "scale": "PHIA",
+      "term": "ALMOST_CERTAIN"
+     },
+     "location_state": true,
+     "match": "NAMED",
+     "read": 0,
+     "recorded_at": 29945964,
+     "retracts": false,
+     "seq": 0,
+     "state": "VAR",
+     "stated_as": "ASSESSMENT",
+     "statement_date": "2026-11-12",
+     "statement_day": 20769,
+     "url": "https://brilliantnodes.github.io/attribution-desk/gov/calder/gallery/g01.html",
+     "verdict": "STATE"
+    },
+    "stored": true
+   },
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   }
+  },
+  {
+   "id": "read-g15",
+   "fn": "read_statement",
+   "args": [
+    "T2FBFE41FAF",
+    "https://brilliantnodes.github.io/attribution-desk/gov/calder/gallery/g15.html"
+   ],
+   "contract": "0x8781d10c784602a023baE5bE96A57f7442cfeA28",
+   "tx": "0x0400c9d23435673acb72d2da6c7dcc497943fafa63e84dec1788827e603d9f69",
+   "status": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "sent": "2026-12-08 19:25:30",
+   "what": "Calder withdraws its attribution",
+   "result": {
+    "code": "OK",
+    "decision": "RECORD",
+    "layer": "",
+    "read": 1,
+    "statement": {
+     "by": "0x2fbfe41faf5b606876002387c95c79b823d63814",
+     "canonical": [
+      "CAL",
+      "DECLINES",
+      "",
+      "NAMED",
+      "NONE",
+      "NONE",
+      "FACT",
+      true,
+      20789
+     ],
+     "confidence": "NONE",
+     "days_after_first_seen": 29,
+     "doc_type": "STATEMENT",
+     "gov": "CAL",
+     "incident": "T2FBFE41FAF",
+     "leader_page_sha256": "6f3986af329ae757cdadb188c8bae447d4078c139f45ee6fc3e3e99189de0a16",
+     "leader_quotes": {
+      "attribution": "The Government of Calder withdraws its attribution of the Lantern Grid outage and no longer attributes it to any state.",
+      "date": "Published 2 December 2026",
+      "incident": "The Government of Calder withdraws its attribution of the Lantern Grid outage and no longer attributes it to any state.",
+      "speaker": "Republic of Calder | Ministry of Foreign Affairs"
+     },
+     "leader_why": "Calder's Ministry of Foreign Affairs withdraws its earlier attribution to Varn and names no other state.",
+     "likelihood": {
+      "band": [],
+      "band_text": "",
+      "scale": "PHIA",
+      "term": "NONE"
+     },
+     "location_state": true,
+     "match": "NAMED",
+     "read": 1,
+     "recorded_at": 29945965,
+     "retracts": true,
+     "seq": 1,
+     "state": "",
+     "stated_as": "FACT",
+     "statement_date": "2026-12-02",
+     "statement_day": 20789,
+     "url": "https://brilliantnodes.github.io/attribution-desk/gov/calder/gallery/g15.html",
+     "verdict": "DECLINES"
+    },
+    "stored": true
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle"
+   }
+  },
+  {
+   "id": "read-g16",
+   "fn": "read_statement",
+   "args": [
+    "T2FBFE41FAF",
+    "https://brilliantnodes.github.io/attribution-desk/gov/calder/gallery/g16.html"
+   ],
+   "contract": "0x8781d10c784602a023baE5bE96A57f7442cfeA28",
+   "tx": "0xd0dfefbf95786fff27e6e27e87b4ad31b9dca7c996bcce0361e8ff22eb2aea23",
+   "status": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "sent": "2026-12-08 19:26:07",
+   "what": "Calder: investigation continues",
+   "result": {
+    "code": "M_NO_ATTRIBUTION",
+    "decision": "REFUSE",
+    "layer": "model",
+    "read": 2,
+    "statement": null,
+    "stored": true
+   },
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   }
+  }
+ ],
+ "views": {
+  "statuses": {
+   "location_states": {
+    "CAL": {
+     "as_of": 0,
+     "attributed_state": "",
+     "attributed_state_name": "",
+     "confidence": "NONE",
+     "days_after_first_seen": 29,
+     "incident": "T2FBFE41FAF",
+     "issued_by": "",
+     "later_declines_ignored": 0,
+     "likelihood": {
+      "band": [],
+      "band_text": "",
+      "scale": "PHIA",
+      "term": "NONE"
+     },
+     "location_state": true,
+     "match": "NAMED",
+     "recorded_at": 29945965,
+     "seq": 1,
+     "state": "CAL",
+     "state_name": "Republic of Calder",
+     "stated_as": "FACT",
+     "statement_date": "2026-12-02",
+     "statements_known": 2,
+     "status": "WITHDRAWN",
+     "url": "https://brilliantnodes.github.io/attribution-desk/gov/calder/gallery/g15.html"
+    },
+    "ORV": {
+     "as_of": 0,
+     "attributed_state": "",
+     "attributed_state_name": "",
+     "confidence": "NONE",
+     "days_after_first_seen": -1,
+     "incident": "T2FBFE41FAF",
+     "issued_by": "",
+     "later_declines_ignored": 0,
+     "likelihood": {
+      "band": [],
+      "band_text": "",
+      "scale": "",
+      "term": "NONE"
+     },
+     "location_state": true,
+     "match": "",
+     "recorded_at": 0,
+     "seq": -1,
+     "state": "ORV",
+     "state_name": "Republic of Orvanda",
+     "stated_as": "",
+     "statement_date": "",
+     "statements_known": 0,
+     "status": "NO_STATEMENT",
+     "url": ""
+    }
+   },
+   "other_governments": {}
+  }
+ }
+}
