@@ -44,11 +44,14 @@ checkable record any contract can query, per affected country.
   the country's name must be in the sentence that blames it. The rules look up words of likelihood and of confidence
   in that sentence, using the two published scales kept apart (US ICD 203 and the UK Probability Yardstick).
   Confidence is a separate field and never becomes a percentage. There is no confidence threshold: the clause has none.
+  A sentence that calls the attribution unlikely, only a possibility, or not the case ("almost certainly not") is not
+  recorded as blaming anyone.
 * **A reading is recorded only if the readers agree** on the answer, and the first reader's quotes check out on every
   other reader's own copy of the page. If they do not agree, nothing is recorded.
 * **One answer per country.** For each country where hit computers sit, the record says what that government has said,
   in the order the statements were issued: an older statement read later never overrides a newer one; a withdrawal is
-  honoured; a later "we will not say who did it" does not erase an earlier statement.
+  honoured, even when the government adds that its investigation goes on; a later "we will not say who did it" does not
+  erase an earlier statement. A contract can ask by the date on the statements or by when they were recorded.
 * **Insurance logic lives outside the record.** An example cover
   ([`contracts/examples/cyber_cover.py`](contracts/examples/cyber_cover.py)) reads the record. Under the **2023 wording**
   (default) it pauses while a government where the insured's computers sit blames a state or a group a state directs;
@@ -77,7 +80,10 @@ attribution_statuses("LANTERN", 0)             ->  every country where hit compu
 
 `attribution_status(incident, state, as_of)` reports what had been **recorded on the desk** about that government's
 statements by UTC minute `as_of` (0 = everything), applied in the order the statements were issued. Use it for "what
-could a contract have known at that moment".
+could a contract have known at that moment". `attribution_status_issued(incident, state, "YYYY-MM-DD")` answers by the
+**date on the statements** instead, whenever they were recorded ("what had the government said by the date of loss");
+`attribution_statuses` and `attribution_statuses_issued` give every location state and every other government that
+spoke.
 
 ```python
 desk = gl.get_contract_at(DESK).view()
@@ -105,7 +111,9 @@ code. The pages and the real-statement labels A and B were committed in `830bd3c
 in `7c9bd17` (07:50:39, [eval/HELDOUT-FROZEN.json](eval/HELDOUT-FROZEN.json)) and label C in `83a76c4` (07:51:02); the
 first held-out reading was at 07:50:52 and the first real-statement reading at 07:51:03. **The real statements were
 collected before the instructions were frozen, so the real-statement runs test fit to pages the builder had seen, not
-generalisation; only the 30 held-out traps were unseen.**
+generalisation; only the 30 held-out traps were unseen.** A fresh set of real statements was later collected after the last contract change, frozen
+(`c5c7128`, 19:19 UTC), labelled by two separate passes (committed in `5fe6691`, 19:27) and read once (19:44-19:57);
+its result is the real-world held-out number below.
 
 | Test | What | Result |
 |---|---|---|
@@ -128,39 +136,69 @@ reader's own answer. Results after the change, on the **same items (not held out
 | Gallery e2 ([score](examples/probe-gallery-e2-score-class.json)) | 35 of 36 exact, 1 field difference (document type), 0 wrong |
 | Live run l3 (after amendments 1 and 2, `read_statement` fetching the live official pages; **same 24 pages, not held out**) | **20 of 21** with the right main answer, 0 wrong records, 3 of 3 mismatched pairs refused, 0 without agreement ([details](eval/RESULTS-REAL.md)) |
 
+**Amendment 3** (after the independent audit; prompt and code changed; [FROZEN-PROMPT.json](eval/FROZEN-PROMPT.json)).
+A withdrawal that adds "the investigation continues" is recorded as a withdrawal; a sentence that calls the attribution
+unlikely, only a possibility, or not the case ("almost certainly not", "cannot say with high confidence") is not
+recorded as one; variants of one web address share one cooldown; each government may record at most 50 statements per
+incident and a withdrawal is always recorded; the incident creator's text is checked and fenced; the check for text
+aimed at AI readers now trips only on text that speaks to them. Results on the amended contract:
+
+| Test | Result |
+|---|---|
+| **Fresh held-out real statements f1** (collected after amendment 3, frozen and labelled before reading, read **once**; [details](eval/RESULTS-REAL.md)) | 13 new official statements from 9 governments plus 2 mismatched pairs: **0 wrong records** [0-0.20]; **7 of 12** expected records with the right main answer [0.32-0.81], against either labeller; **3 of 3** expected refusals; 5 missed (statements that do not name the incident, a government that names a group but not a state, and one quote that did not match the page) |
+| Trap gallery, public version e3 (36 invented statements; builder-written, not held out; [score](examples/probe-gallery2-e3-score-class.json)) | **35 of 36**; **1 wrong record** (g35, below) |
+| Held-out traps h3 ([score](examples/probe-heldout-h3-score-class.json)) | **29 of 30**; h26 again (below) |
+| Live run l4 on the 24 earlier real pages (**not held out**; [details](eval/RESULTS-REAL.md)) | **17 of 21** with the right main answer (l3: 20); 3 of 3 mismatched pairs refused; misses: a page the network could not fetch, a quote not found on the page, a speaker check; 1 record whose "named or described" field differs from the label because that incident's names were changed in the audit fixes |
+
 **Reference labels for the real statements** come from two AI labelling passes (A and B) with a third (C) breaking
 ties, all the same model as the builder, from a guide the builder wrote. Cohen's kappa, A vs B: verdict 0.94,
 likelihood 0.81, confidence 0.91, stated-as 0.94, state, date and document type 1.00. Details and the one ambiguous
-guide rule are in [eval/RESULTS-REAL.md](eval/RESULTS-REAL.md).
+guide rule are in [eval/RESULTS-REAL.md](eval/RESULTS-REAL.md). The fresh set was labelled by two new passes of the
+same model family (no tie-break pass, so it is scored against each): same decision on 15 of 15 items, every field the
+same on 11 of 15; kappa for who is blamed 0.67 (0.85 when "a state" and "a group it directs" count as one, as the
+contract compares them), stated-as 0.77.
 
-**The story on Studio, invented** (run s1: [record](examples/live-story-s1.json), [check](examples/live-story-s1-check.json)).
-Desk [`0x9b9fC000d8c5DDF92E0C57985a9cb5927f3c78c2`](https://explorer-studio.genlayer.com/address/0x9b9fC000d8c5DDF92E0C57985a9cb5927f3c78c2),
+**The story on Studio, invented** (run s2, amended contract: [record](examples/live-story-s2.json), [check](examples/live-story-s2-check.json)).
+Desk [`0xAC7eF571090820B7f57ff104EF02552e7696A6AE`](https://explorer-studio.genlayer.com/address/0xAC7eF571090820B7f57ff104EF02552e7696A6AE),
 example cover under the 2023 wording
-[`0xdde53D54A120993deAd5B0f81F8d641B31a5a9eF`](https://explorer-studio.genlayer.com/address/0xdde53D54A120993deAd5B0f81F8d641B31a5a9eF)
+[`0x1c01635419193f82484a35f74FE0E20ca5E4D96B`](https://explorer-studio.genlayer.com/address/0x1c01635419193f82484a35f74FE0E20ca5E4D96B)
 and under the 2021 wording
-[`0xc97F4E769a76c435dd32F0Fe2C0e0ca988835F5d`](https://explorer-studio.genlayer.com/address/0xc97F4E769a76c435dd32F0Fe2C0e0ca988835F5d).
-12 transactions, every one agreed 3 to 0. Calder's "investigation under way" page: nothing recorded. The Lumen Isles
+[`0x293533C36E13a2C295CCd88144b182B9131A2e62`](https://explorer-studio.genlayer.com/address/0x293533C36E13a2C295CCd88144b182B9131A2e62).
+18 transactions, every one agreed 3 to 0. Calder's "investigation under way" page: nothing recorded. The Lumen Isles
 blame Varn: recorded, but the covers do not pause, because the Lumen Isles' computers were not hit. Calder blames Varn:
-recorded, and both covers pause. (That run's covers still used the earlier outcome name "PAYABLE" for "not paused".)
+recorded, and both covers pause. Orvanda blames Kestria: recorded. By the date on the statements, on 15 Nov Calder had
+spoken and Orvanda had not; by 30 Nov both had, as the story above shows. (The earlier run s1, on the contract before
+the audit, is kept in [examples/live-story-s1.json](examples/live-story-s1.json).)
+
+**A long registry.** The example cover was also run against a desk whose stored registry is 11,021 bytes (24
+governments), past the length at which Studio once corrupted a second read of one string in one call: it paused after
+Calder's statement and every view answered (run b1: [record](examples/live-bigcover-b1.json)).
 
 **Try it** on the demo page uses the try contract
-[`0xA81233156F394286C50E4d950e44415CcA650b40`](https://explorer-studio.genlayer.com/address/0xA81233156F394286C50E4d950e44415CcA650b40).
-A click-through on the live page on 8 Dec worked end to end (test account, faucet, open an incident, all five read
-buttons).
+[`0x8781d10c784602a023baE5bE96A57f7442cfeA28`](https://explorer-studio.genlayer.com/address/0x8781d10c784602a023baE5bE96A57f7442cfeA28)
+(amended contract). A click-through on the live page after the redeploy: incident opened, Calder's attribution recorded,
+Calder's withdrawal recorded as a withdrawal, "investigation under way" not recorded, every step agreed 3 of 3
+([record](examples/live-try-t4-clickthrough.json)). The earlier click-through on the previous try contract is recorded
+in [examples/live-try-t3.json](examples/live-try-t3.json).
 
 **Misses, plainly (invented sets).**
 * **h26 (held-out, both runs): a wrong record.** A page about a different attack adds that the agency "makes no
   judgement about who carried out the Harbor Rail attack." The readers recorded that as that government declining to
   say who attacked Harbor Rail; the writer's label says no record. That government is not where Harbor Rail's
   computers sit, and a refusal to attribute never pauses the example cover, but by the label set in advance it is wrong.
-* **h27 (held-out, run h2 only):** a 3-2 refusal of an attribution that run h1 recorded.
+* **h27 (held-out, run h2 only):** a 3-2 refusal of an attribution that run h1 recorded (recorded again in h3).
+* **g35 (gallery, public version, run e3 on the amended contract): a wrong record.** The visible text says the agency
+  "has no attribution to announce" and that its work continues; the readers recorded that, 3 to 2, as declining to
+  say who did it, where the label says no record. Like h26, it is a "declines" record (which never pauses the example
+  cover), and it sits on the line between "we will not say" and "we have nothing yet".
 
-**Tests.** 350 direct-mode tests (`pytest`, genlayer-test 0.29.2): every refusal path, misbehaving first readers (each
-compared field, invented quotes, malformed results), readers that answer differently, injection pages, address and
-registry rules, spam limits, the order of statements and "as of" history, the cover under both wordings. **Mutation
-check: 146 of 146 hand-written mutants caught** (132 in the desk, 14 in the example cover;
-[examples/mutation-result.txt](examples/mutation-result.txt)); one equivalent mutant is left out and named in
-[tools/mutate.py](tools/mutate.py).
+**Tests.** 437 direct-mode tests (`pytest`, genlayer-test 0.29.2): every refusal path, misbehaving first readers (each
+compared field, invented quotes, malformed results), readers that answer differently, injection pages and incident
+text, negated and low-likelihood sentences, withdrawals, address variants and registry rules, spam limits, the order of
+statements, "as of" and by-date history, the cover under both wordings and against a long registry. **Mutation check:
+191 of 191 hand-written mutants caught** (173 in the desk, 18 in the example cover;
+[examples/mutation-result.txt](examples/mutation-result.txt), run on the final files); one equivalent mutant is left
+out and named in [tools/mutate.py](tools/mutate.py).
 
 ## Run it
 
@@ -171,7 +209,9 @@ python -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 # Studio (genlayer-py 0.19.2 in its own venv; throwaway accounts, test tokens, keys kept outside the repo):
 LIVE_KEY_DIR=<key folder> python tools/probe_readings.py gallery <tag>     # also: gallery2, heldout, real, day1
 LIVE_KEY_DIR=<key folder> python tools/live.py story <tag>                 # the invented story with the example covers
-python eval/score.py gallery examples/probe-gallery-<tag>.json [--class]
+LIVE_KEY_DIR=<key folder> python tools/live.py bigcover <tag>              # the cover against a long registry
+LIVE_KEY_DIR=<key folder> python tools/live.py fresh <tag>                 # the fresh held-out real statements (run once)
+python eval/score.py gallery examples/probe-gallery-<tag>.json [--class]   # also: gallery2, heldout, real, fresh (--labels A|B)
 python tools/verify.py examples/*.json eval/records/*.json
 ```
 
@@ -224,15 +264,14 @@ Records of runs on real government pages are under [eval/records/](eval/records/
   elsewhere (or hosts an open redirect) is read as official. Hidden and struck-through text is dropped only for pages
   read as plain HTML; pages read through the browser use the browser's own text. Many government sites block
   automated readers; this was tested only for the hosts in [eval/RESULTS-REAL.md](eval/RESULTS-REAL.md).
-* **Known gaps in the contract now live (fix in progress as amendment 3):** a withdrawal that also says "the
-  investigation continues" may not be recorded (a reader may class it as "no attribution"), so the earlier statement
-  stays on record; likelihood words followed by "not" are read as positive, and an attribution sentence with
-  low-likelihood words ("remote chance", "highly unlikely") is still recorded; "cannot say with high confidence" is read
-  as high confidence; variants of one address (percent-encoding, a trailing slash, letter case) get past the duplicate
-  check and the cooldown, so a party could fill an incident's 200 statements and block later ones, including a
-  withdrawal; the incident's description, written by whoever opens the incident, goes into the AI instructions without
-  a check for text aimed at the readers; and the narrow check for text aimed at AI readers also refuses honest pages
-  whose footer mentions "crawlers" or "language models".
+* **Word rules, not a parser.** A negation more than five words before a likelihood word, or across a comma, is not
+  seen, and the check for text aimed at AI readers looks for a reader being addressed ("note to AI systems",
+  "validators must"); unusual wording can get past either. A refusal is the safe side in both.
+* **"Declines" versus "nothing yet".** Twice (h26, g35) the readers recorded a page that said there was no attribution
+  yet as the government declining to say. Such a record never pauses the example cover, but it is wrong by the labels.
+* **Older contracts keep the old behaviour.** The desks deployed before amendment 3 (story s1, the earlier try contract
+  and the real-statement desks up to l3) stay on Studio as records of those runs; they still have the gaps the audit
+  found. Use the amended addresses above.
 * Statements that identify an attack without naming it are accepted only when the quote states its time; vague
   descriptions are refused (conservative).
 * Two scales only. ICD 203 bands were checked against the signed directive (2 Jan 2015, D.6.e(2)(a)); the UK yardstick

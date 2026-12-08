@@ -1,6 +1,10 @@
 {
- "intro": "Readings on GenLayer Studio, using the contract's own instructions, checks and agreement rule. Every trap page is invented. Real official statements were also read from government websites; the counts are in the tiles below.",
+ "intro": "Readings on GenLayer Studio, using the contract's own instructions, checks and agreement rule. Every trap page is invented. Real official statements were also read from government websites; the counts are in the tiles below, starting with statements collected after the last change and read once.",
  "tiles": [
+  {
+   "num": "10 / 15",
+   "label": "new real government statements, sealed before reading and read once on the final contract: 7 of 12 attributions and 3 of 3 expected refusals right, 0 wrong records (checked against two independent AI labellers)"
+  },
   {
    "num": "36 / 36",
    "label": "invented trap pages answered exactly as expected (first test; AI instructions locked beforehand)"
@@ -26,8 +30,8 @@
    "label": "the same pages after one rule change tuned on them (not a blind test); 0 wrong records"
   },
   {
-   "num": "28 / 30",
-   "label": "the sealed trap pages read again after that change"
+   "num": "29 / 30",
+   "label": "the sealed trap pages read again on the final contract (after the audit fixes)"
   }
  ],
  "trap_types": [
@@ -57,7 +61,7 @@
    "n": 3,
    "expected": "record",
    "e1": "3 of 3",
-   "e2": "2 of 3 (field diff)"
+   "e2": "3 of 3"
   },
   {
    "type": "Declines to say who did it, or withdraws",
@@ -113,8 +117,8 @@
    "n": 3,
    "expected": "no record",
    "e1": "3 of 3",
-   "e2": "3 of 3"
+   "e2": "2 of 3 (wrong record)"
   }
  ],
- "note": "'First test' used the locked AI instructions. The later test came after one rule change (the AI readers now only need to agree that a country is to blame, whether it acted itself or through a group it directs, because the clause treats both alike); the same pages were read again, so it is not a blind test. 'Field diff' means the main answer was right and a detail differed. The real statements are reported, with the governments named, in eval/RESULTS-REAL.md in the repository."
+ "note": "'First test' used the locked AI instructions. 'Final contract' is the contract after two rule changes (the AI readers only need to agree that a country is to blame, whether it acted itself or through a group it directs; and the fixes after the independent audit); the trap pages were read again, so that column is not a blind test. 'Field diff' means the main answer was right and a detail differed. The real statements are reported, with the governments named, in eval/RESULTS-REAL.md in the repository. The two labellers of the new statements are AI passes of the same model family as the builder."
 }

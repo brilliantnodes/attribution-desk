@@ -1,0 +1,1315 @@
+{
+ "desk_sha256": "962b041341e3fea81d3cd923e307ab381885e4802db661977b3bea628cf73d59",
+ "registry_sha256": "94d8db8ca1ff9dced765c43d2103226dad3631c64e74f0c9937d3e5c173a61aa",
+ "incidents_sha256": "8f41d87979a92484095121c586188530da1dd7a043e4aeaace43c9db617ff7c2",
+ "set_sha256": "270faa909a9fc2f0c8628f7c56d6c857dd5e2fbfe2c975138209ab580208260a",
+ "note": "read_statement on the live official URLs (fetch mode per source from the registry); after a stalled transaction the remaining readings use a fresh desk with the same code and incidents",
+ "kind": "fresh",
+ "tag": "f1",
+ "started": "2026-12-08 19:44:09",
+ "contracts": {
+  "desk": {
+   "address": "0x31d3F9E73b0502F4b142A296D44039a1E7CeD00D",
+   "tx": "0xfee0dd46fcfcb817bcd17d64f79ae45450334ffe23776e0dd8a29af1bbd882a5",
+   "code_sha256": "962b041341e3fea81d3cd923e307ab381885e4802db661977b3bea628cf73d59",
+   "at": "2026-12-08 19:44:18"
+  }
+ },
+ "rows": [
+  {
+   "id": "create-BUNDESTAG2015",
+   "fn": "create_incident",
+   "args": [
+    "BUNDESTAG2015",
+    "{\"name\": \"German Bundestag hack (2015)\", \"first_seen\": \"2015-05-08\", \"location_states\": [\"DE\"], \"names\": [\"German Bundestag hack\", \"hacker attack on the German Bundestag\", \"Bundestag\"], \"description\": \"Intrusion into the German parliament's computer network in April and May 2015.\"}"
+   ],
+   "contract": "0x31d3F9E73b0502F4b142A296D44039a1E7CeD00D",
+   "tx": "0xb01b05140c81a53e71f1f60b47506456362dea30b7c45dc54e302a6386961e62",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 19:44:21",
+   "execution": "SUCCESS",
+   "result": {
+    "config_sha256": "6bbdcd8737016ca62621cdcadc8ae2869e818780224c471718a4c6e0e8a0f452",
+    "created_at": "2026-12-08T19:44Z",
+    "id": "BUNDESTAG2015"
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "idle"
+   },
+   "done": "2026-12-08 19:44:26"
+  },
+  {
+   "id": "create-CZMFA2025",
+   "fn": "create_incident",
+   "args": [
+    "CZMFA2025",
+    "{\"name\": \"Czech Ministry of Foreign Affairs network compromise\", \"first_seen\": \"2022-01-01\", \"location_states\": [\"CZ\"], \"names\": [\"Czech Ministry of Foreign Affairs network compromise\", \"Czech Ministry of Foreign Affairs\", \"Ministry of Foreign Affairs of the Czech Republic\"], \"description\": \"Long-running intrusion into an unclassified network of the Czech foreign ministry, active from 2022 and dis..."
+   ],
+   "contract": "0x31d3F9E73b0502F4b142A296D44039a1E7CeD00D",
+   "tx": "0x39a9c3fd9c7e79057bd426af1b84d731d06026e0691135583eb774c2ee55193b",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 19:44:29",
+   "execution": "SUCCESS",
+   "result": {
+    "config_sha256": "74b505f8456318cc0e85a6c591450ccdcb5749619d5ab3a2a38c7e1b672fa6d9",
+    "created_at": "2026-12-08T19:44Z",
+    "id": "CZMFA2025"
+   },
+   "votes": {
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "done": "2026-12-08 19:44:34"
+  },
+  {
+   "id": "create-MEDIBANK2022",
+   "fn": "create_incident",
+   "args": [
+    "MEDIBANK2022",
+    "{\"name\": \"Medibank Private breach (2022)\", \"first_seen\": \"2022-10-12\", \"location_states\": [\"AU\"], \"names\": [\"Medibank\", \"Medibank Private\", \"Medibank Private network\"], \"description\": \"Theft and publication of 9.7 million customer records of an Australian health insurer from October 2022.\"}"
+   ],
+   "contract": "0x31d3F9E73b0502F4b142A296D44039a1E7CeD00D",
+   "tx": "0x393b4620eb802ef0ce09ff4525360028084630b3abff173b22016aba7b5dd055",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 19:44:36",
+   "execution": "SUCCESS",
+   "result": {
+    "config_sha256": "33b9055f14c8039dbbdd3fd6b107de5267c6803a0d240d47391b178abc685438",
+    "created_at": "2026-12-08T19:44Z",
+    "id": "MEDIBANK2022"
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "done": "2026-12-08 19:44:41"
+  },
+  {
+   "id": "create-NLPOLICE2024",
+   "fn": "create_incident",
+   "args": [
+    "NLPOLICE2024",
+    "{\"name\": \"Dutch police data breach (September 2024)\", \"first_seen\": \"2024-09-27\", \"location_states\": [\"NL\"], \"names\": [\"Dutch police data breach\", \"politie\", \"Dutch police\", \"Nationale Politie\"], \"description\": \"Work contact details of Dutch police staff were stolen in a breach discovered in late September 2024.\"}"
+   ],
+   "contract": "0x31d3F9E73b0502F4b142A296D44039a1E7CeD00D",
+   "tx": "0x2e97cc19a48bea3cf393ea987b998f6f11e1f9e6e332c148a2a026f9d38f25ac",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 19:44:44",
+   "execution": "SUCCESS",
+   "result": {
+    "config_sha256": "a86a493d741d03e9f7ff264f2ca4f004efc39d18f4bfd0edbf899a41358a6102",
+    "created_at": "2026-12-08T19:44Z",
+    "id": "NLPOLICE2024"
+   },
+   "votes": {
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+   },
+   "done": "2026-12-08 19:44:49"
+  },
+  {
+   "id": "create-OUTLOOK2023",
+   "fn": "create_incident",
+   "args": [
+    "OUTLOOK2023",
+    "{\"name\": \"2023 Outlook vulnerability attacks on Czech and German institutions\", \"first_seen\": \"2023-03-14\", \"location_states\": [\"CZ\", \"DE\"], \"names\": [\"Outlook vulnerability attacks of 2023\", \"vulnerability in Microsoft Outlook\", \"CVE-2023-23397\", \"SPD email compromise\"], \"description\": \"Intrusions into Czech institutions and German party email accounts through a Microsoft Outlook flaw patched on ..."
+   ],
+   "contract": "0x31d3F9E73b0502F4b142A296D44039a1E7CeD00D",
+   "tx": "0x91233c37f974aef64c0e94a8f5a54cc4f23a52098f4d28f9af01a9e7f5447722",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 19:44:51",
+   "execution": "SUCCESS",
+   "result": {
+    "config_sha256": "a963073c85cc76ba2f5f6d02396f208ede6328d08b802cfa734bf741b608add4",
+    "created_at": "2026-12-08T19:44Z",
+    "id": "OUTLOOK2023"
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "done": "2026-12-08 19:44:55"
+  },
+  {
+   "id": "create-SALTTYPHOON2024",
+   "fn": "create_incident",
+   "args": [
+    "SALTTYPHOON2024",
+    "{\"name\": \"Salt Typhoon telecommunications compromise\", \"first_seen\": \"2024-09-25\", \"location_states\": [\"US\"], \"names\": [\"Salt Typhoon\", \"Salt Typhoon telecommunications compromise\", \"US telecommunications networks compromise\"], \"description\": \"Intrusions into the networks of several US telecommunications companies, reported from late September 2024.\"}"
+   ],
+   "contract": "0x31d3F9E73b0502F4b142A296D44039a1E7CeD00D",
+   "tx": "0x6cad1f819d3494b0851f60b24a94cd8f2ae1d3854dd894af0985a69142b248b6",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 19:44:58",
+   "execution": "SUCCESS",
+   "result": {
+    "config_sha256": "c0e2dd77c1fca7c2a008bd148e1630fa20f61ceb94dfd94f68a73389098a8861",
+    "created_at": "2026-12-08T19:44Z",
+    "id": "SALTTYPHOON2024"
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "done": "2026-12-08 19:45:03"
+  },
+  {
+   "id": "create-UNC3886SG2025",
+   "fn": "create_incident",
+   "args": [
+    "UNC3886SG2025",
+    "{\"name\": \"UNC3886 attack on Singapore's critical infrastructure\", \"first_seen\": \"2025-07-18\", \"location_states\": [\"SG\"], \"names\": [\"UNC3886\", \"UNC3886 attack on Singapore's critical infrastructure\", \"attack on Singapore's critical information infrastructure\"], \"description\": \"Ongoing attack on Singapore's critical information infrastructure, disclosed by the government on 18 July 2025.\"}"
+   ],
+   "contract": "0x31d3F9E73b0502F4b142A296D44039a1E7CeD00D",
+   "tx": "0x3d776580c1f4be2e1ec650296dba70013d8bd555e368ab28b7aea44a993da953",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 19:45:05",
+   "execution": "SUCCESS",
+   "result": {
+    "config_sha256": "dcef6af6253aee1a10ea38380edca95524020c11d01a214d4b93e26cf0f68b54",
+    "created_at": "2026-12-08T19:45Z",
+    "id": "UNC3886SG2025"
+   },
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   },
+   "done": "2026-12-08 19:45:10"
+  },
+  {
+   "id": "create-WHISPERGATE2022",
+   "fn": "create_incident",
+   "args": [
+    "WHISPERGATE2022",
+    "{\"name\": \"WhisperGate wiper attacks on Ukraine\", \"first_seen\": \"2022-01-13\", \"location_states\": [\"UA\"], \"names\": [\"WhisperGate\", \"WhisperGate attack\", \"WhisperGate campaign\"], \"description\": \"Destructive malware disguised as ransomware that wiped Ukrainian government systems from 13 January 2022.\"}"
+   ],
+   "contract": "0x31d3F9E73b0502F4b142A296D44039a1E7CeD00D",
+   "tx": "0x7a733fc4bb46978565b06777b60dd7641f7caa142e5fbb42fb4a1d722ff5a83a",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 19:45:13",
+   "execution": "SUCCESS",
+   "result": {
+    "config_sha256": "124e1a41f2d8df04f1da3ed2c4737f8ac8e563dba16d02f5b392c4bd9b3a2841",
+    "created_at": "2026-12-08T19:45Z",
+    "id": "WHISPERGATE2022"
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "done": "2026-12-08 19:45:18"
+  },
+  {
+   "id": "read-F01",
+   "fn": "read_statement",
+   "args": [
+    "CZMFA2025",
+    "https://mzv.gov.cz/jnp/en/issues_and_press/press_releases/statement_by_the_government_of_the_czech.html"
+   ],
+   "contract": "0x31d3F9E73b0502F4b142A296D44039a1E7CeD00D",
+   "tx": "0x0c2a3f44068f3fe7aee60aba0ea107a444819933671b8b996d56553c42d3d38a",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 19:45:20",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "OK",
+    "decision": "RECORD",
+    "layer": "",
+    "read": 0,
+    "statement": {
+     "by": "0x3484b44571691230773873a2db00531cf20dc39b",
+     "canonical": [
+      "CZ",
+      "STATE_LINKED",
+      "CN",
+      "NAMED",
+      "NONE",
+      "NONE",
+      "FACT",
+      false,
+      20236
+     ],
+     "confidence": "NONE",
+     "days_after_first_seen": 1243,
+     "doc_type": "STATEMENT",
+     "gov": "CZ",
+     "incident": "CZMFA2025",
+     "leader_page_sha256": "29092882b4b6e778d9880f85129df042455c3c84493aec96eb9b9af5b9a5b925",
+     "leader_quotes": {
+      "attribution": "Following the national attribution process, the Government of the Czech Republic has identified the People ́s Republic of China as being responsible for malicious cyber campaign targeting one of the unclassified networks of the Czech Ministry of Foreign Affairs.",
+      "date": "28.05.2025 / 10:25",
+      "incident": "malicious cyber campaign targeting one of the unclassified networks of the Czech Ministry of Foreign Affairs",
+      "speaker": "Statement by the Government of the Czech Republic"
+     },
+     "leader_why": "The Czech Government's statement attributes the compromise of its foreign ministry's unclassified network to the People's Republic of China, carried out by APT31 associated with the Ministry of State ",
+     "likelihood": {
+      "band": [],
+      "band_text": "",
+      "scale": "NONE",
+      "term": "NONE"
+     },
+     "location_state": true,
+     "match": "NAMED",
+     "read": 0,
+     "recorded_at": 29945985,
+     "retracts": false,
+     "seq": 0,
+     "state": "CN",
+     "stated_as": "FACT",
+     "statement_date": "2025-05-28",
+     "statement_day": 20236,
+     "url": "https://mzv.gov.cz/jnp/en/issues_and_press/press_releases/statement_by_the_government_of_the_czech.html",
+     "verdict": "STATE"
+    },
+    "stored": true
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   },
+   "done": "2026-12-08 19:45:56"
+  },
+  {
+   "id": "read-F02",
+   "fn": "read_statement",
+   "args": [
+    "CZMFA2025",
+    "https://nukib.gov.cz/en/infoservis-en/news/2263-the-czech-government-has-publicly-attributed-cyberattacks-to-china-actor-apt31-linked-to-the-chinese-ministry-of-state-security-has-targeted-the-infrastructure-of-the-czech-ministry-of-foreign-affairs"
+   ],
+   "contract": "0x31d3F9E73b0502F4b142A296D44039a1E7CeD00D",
+   "tx": "0xcbae9967e6c977f0f3debbf53343dbb8612c0f6e9af747366ed5a0f0afdd41b8",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 19:45:59",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "OK",
+    "decision": "RECORD",
+    "layer": "",
+    "read": 1,
+    "statement": {
+     "by": "0x3484b44571691230773873a2db00531cf20dc39b",
+     "canonical": [
+      "CZ",
+      "STATE_LINKED",
+      "CN",
+      "NAMED",
+      "LIKELY",
+      "NONE",
+      "ASSESSMENT",
+      false,
+      20236
+     ],
+     "confidence": "NONE",
+     "days_after_first_seen": 1243,
+     "doc_type": "STATEMENT",
+     "gov": "CZ",
+     "incident": "CZMFA2025",
+     "leader_page_sha256": "1ac9470a89099cb2956b8b1bd7fc3eac0d6e749e72886ff98b5ea2580283d97e",
+     "leader_quotes": {
+      "attribution": "The conclusions of the analysis conducted by NÚKIB, Military Intelligence, the Office for Foreign Relations and Information, and the Security Information Service clearly indicate that the People’s Republic of China is behind this long-term malicious campaign, most likely through the actor APT31 (also known as Zirconium or Judgment Panda), which has been linked to numerous attacks against foreign political and other targets, among others, in EU and NATO countries.",
+      "date": "28 May 2025",
+      "incident": "Since at least 2022, this group has been attacking one of the unclassified networks of the Czech Ministry of Foreign Affairs.",
+      "speaker": "On 28 May 2025, the Government of the Czech Republic announced a national attribution of a malicious cyber campaign conducted by actor APT31"
+     },
+     "leader_why": "The Czech government and NÚKIB say the analysis clearly indicates China is behind the campaign against the Czech foreign ministry network, most likely through APT31.",
+     "likelihood": {
+      "band": [],
+      "band_text": "",
+      "scale": "NONE",
+      "term": "LIKELY"
+     },
+     "location_state": true,
+     "match": "NAMED",
+     "read": 1,
+     "recorded_at": 29945985,
+     "retracts": false,
+     "seq": 1,
+     "state": "CN",
+     "stated_as": "ASSESSMENT",
+     "statement_date": "2025-05-28",
+     "statement_day": 20236,
+     "url": "https://nukib.gov.cz/en/infoservis-en/news/2263-the-czech-government-has-publicly-attributed-cyberattacks-to-china-actor-apt31-linked-to-the-chinese-ministry-of-state-security-has-targeted-the-infrastructure-of-the-czech-ministry-of-foreign-affairs",
+     "verdict": "STATE"
+    },
+    "stored": true
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "disagree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "disagree"
+   },
+   "done": "2026-12-08 19:46:26"
+  },
+  {
+   "id": "read-F03",
+   "fn": "read_statement",
+   "args": [
+    "OUTLOOK2023",
+    "https://mzv.gov.cz/jnp/en/issues_and_press/press_releases/statement_of_the_mfa_on_the_cyberattacks.html"
+   ],
+   "contract": "0x31d3F9E73b0502F4b142A296D44039a1E7CeD00D",
+   "tx": "0xb79e9b917fc385f26d166b951047a97bc96482feb7e2fbeb80a31863cf2b3285",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 19:46:29",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "OK",
+    "decision": "RECORD",
+    "layer": "",
+    "read": 2,
+    "statement": {
+     "by": "0x3484b44571691230773873a2db00531cf20dc39b",
+     "canonical": [
+      "CZ",
+      "STATE_LINKED",
+      "RU",
+      "NAMED",
+      "NONE",
+      "NONE",
+      "FACT",
+      false,
+      19846
+     ],
+     "confidence": "NONE",
+     "days_after_first_seen": 416,
+     "doc_type": "STATEMENT",
+     "gov": "CZ",
+     "incident": "OUTLOOK2023",
+     "leader_page_sha256": "4b5a3e7560b161674723b55f5a1aa2c7b36b2f337ba5a294b5a0bbe74fa2955e",
+     "leader_quotes": {
+      "attribution": "Czechia jointly with Germany, the European Union, NATO and international partners strongly condemns activities of the Russian state-controlled actor APT28, who has been conducting a long-term cyber espionage campaign in European countries. APT28 is associated with Russian military intelligence service GRU.",
+      "date": "03.05.2024 / 12:53",
+      "incident": "some Czech institutions have also been the target of cyber attacks exploiting a previously unknown vulnerability in Microsoft Outlook from 2023",
+      "speaker": "Statement of the MFA on the Cyberattacks Carried by Russian Actor APT28 on Czechia"
+     },
+     "leader_why": "The page directly attributes the incident to the Russian state-controlled actor APT28 associated with GRU.",
+     "likelihood": {
+      "band": [],
+      "band_text": "",
+      "scale": "NONE",
+      "term": "NONE"
+     },
+     "location_state": true,
+     "match": "NAMED",
+     "read": 2,
+     "recorded_at": 29945986,
+     "retracts": false,
+     "seq": 2,
+     "state": "RU",
+     "stated_as": "FACT",
+     "statement_date": "2024-05-03",
+     "statement_day": 19846,
+     "url": "https://mzv.gov.cz/jnp/en/issues_and_press/press_releases/statement_of_the_mfa_on_the_cyberattacks.html",
+     "verdict": "STATE_DIRECTED"
+    },
+    "stored": true
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "disagree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "disagree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "done": "2026-12-08 19:47:14"
+  },
+  {
+   "id": "read-F04",
+   "fn": "read_statement",
+   "args": [
+    "OUTLOOK2023",
+    "https://www.gov.pl/web/diplomacy/statement-on-the-malicious-behavior-of-the-russian-federation-in-cyberspace"
+   ],
+   "contract": "0x31d3F9E73b0502F4b142A296D44039a1E7CeD00D",
+   "tx": "0x24a48938906d28cf19c14565a5bf487b937317e4f40d3ba5c7817c97e748d41f",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 19:47:16",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "Q_INCIDENT",
+    "decision": "REFUSE",
+    "layer": "quote",
+    "read": 3,
+    "statement": null,
+    "stored": true
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree"
+   },
+   "done": "2026-12-08 19:47:43"
+  },
+  {
+   "id": "read-F05",
+   "fn": "read_statement",
+   "args": [
+    "NLPOLICE2024",
+    "https://www.defensie.nl/nieuws/20250527-onbekende-russische-groep-achter-hacks-nederlandse-doelen"
+   ],
+   "contract": "0x31d3F9E73b0502F4b142A296D44039a1E7CeD00D",
+   "tx": "0x23ce90b4c0dd5918c0b8751158ecc1a30017f1b3e368333579e279795e8fc78e",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 19:47:46",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "Q_NOT_ON_PAGE",
+    "decision": "REFUSE",
+    "layer": "quote",
+    "read": 4,
+    "statement": null,
+    "stored": true
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree"
+   },
+   "done": "2026-12-08 19:48:31"
+  },
+  {
+   "id": "read-F06",
+   "fn": "read_statement",
+   "args": [
+    "BUNDESTAG2015",
+    "https://www.auswaertiges-amt.de/en/newsroom/news/hacker-attack-bundestag/2345580"
+   ],
+   "contract": "0x31d3F9E73b0502F4b142A296D44039a1E7CeD00D",
+   "tx": "0xb0967c4af24462bca6e2f86249d7d33321b87a4b9676103e3976ca6d6b1a19a3",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 19:48:34",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "OK",
+    "decision": "RECORD",
+    "layer": "",
+    "read": 5,
+    "statement": {
+     "by": "0x3484b44571691230773873a2db00531cf20dc39b",
+     "canonical": [
+      "DE",
+      "STATE_LINKED",
+      "RU",
+      "NAMED",
+      "NONE",
+      "NONE",
+      "ASSESSMENT",
+      false,
+      18410
+     ],
+     "confidence": "NONE",
+     "days_after_first_seen": 1847,
+     "doc_type": "STATEMENT",
+     "gov": "DE",
+     "incident": "BUNDESTAG2015",
+     "leader_page_sha256": "d945c07f1e95829bc3887f5c896874df51ae915afe6b2fb30d46d0c7acee70a0",
+     "leader_quotes": {
+      "attribution": "The accused is strongly suspected of being responsible as a member of APT28 group for the hacker attack on the German Bundestag in April/May 2015.",
+      "date": "28.05.2020 - Press release",
+      "incident": "Federal Foreign Office on the hacker attack on the German Bundestag",
+      "speaker": "A Federal Foreign Office Spokesperson issued the following statement today (28 May):"
+     },
+     "leader_why": "The German Foreign Office says a suspect, a member of APT28 and the GRU, is strongly suspected of being responsible for the Bundestag attack.",
+     "likelihood": {
+      "band": [],
+      "band_text": "",
+      "scale": "NONE",
+      "term": "NONE"
+     },
+     "location_state": true,
+     "match": "NAMED",
+     "read": 5,
+     "recorded_at": 29945988,
+     "retracts": false,
+     "seq": 3,
+     "state": "RU",
+     "stated_as": "ASSESSMENT",
+     "statement_date": "2020-05-28",
+     "statement_day": 18410,
+     "url": "https://www.auswaertiges-amt.de/en/newsroom/news/hacker-attack-bundestag/2345580",
+     "verdict": "STATE"
+    },
+    "stored": true
+   },
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "disagree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "disagree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "done": "2026-12-08 19:49:18"
+  },
+  {
+   "id": "read-F07",
+   "fn": "read_statement",
+   "args": [
+    "MEDIBANK2022",
+    "https://www.gov.uk/government/news/uk-and-allies-sanctions-russian-cyber-hacker"
+   ],
+   "contract": "0x31d3F9E73b0502F4b142A296D44039a1E7CeD00D",
+   "tx": "0xba04576eb460ec3623f2f1fbe7d213f732fc1738a9dee7c4db080762bf969b84",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 19:49:22",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "OK",
+    "decision": "RECORD",
+    "layer": "",
+    "read": 6,
+    "statement": {
+     "by": "0x3484b44571691230773873a2db00531cf20dc39b",
+     "canonical": [
+      "UK",
+      "CRIMINAL",
+      "",
+      "NAMED",
+      "NONE",
+      "NONE",
+      "FACT",
+      false,
+      19745
+     ],
+     "confidence": "NONE",
+     "days_after_first_seen": 468,
+     "doc_type": "STATEMENT",
+     "gov": "UK",
+     "incident": "MEDIBANK2022",
+     "leader_page_sha256": "c40a874e1f3bd5d753012cce3f795255b96a2abb2fc1ed10f1ff6d0eb3e00833",
+     "leader_quotes": {
+      "attribution": "Today’s sanctions target Russian national Aleksandr Ermakov who has been identified by the Australian Signals Directorate and Australian Federal Police along with international partners as a key actor in the Australia Medibank cyber attack in 2022.",
+      "date": "23 January 2024",
+      "incident": "a key actor in the Australia Medibank cyber attack in 2022",
+      "speaker": "Foreign, Commonwealth & Development Office and The Rt Hon Anne-Marie Trevelyan"
+     },
+     "leader_why": "The UK page names a Russia-based individual hacker as a key actor in the Medibank attack and does not say any state directed him.",
+     "likelihood": {
+      "band": [],
+      "band_text": "",
+      "scale": "PHIA",
+      "term": "NONE"
+     },
+     "location_state": false,
+     "match": "NAMED",
+     "read": 6,
+     "recorded_at": 29945989,
+     "retracts": false,
+     "seq": 4,
+     "state": "",
+     "stated_as": "FACT",
+     "statement_date": "2024-01-23",
+     "statement_day": 19745,
+     "url": "https://www.gov.uk/government/news/uk-and-allies-sanctions-russian-cyber-hacker",
+     "verdict": "CRIMINAL"
+    },
+    "stored": true
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "disagree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle"
+   },
+   "done": "2026-12-08 19:49:40"
+  },
+  {
+   "id": "read-F08",
+   "fn": "read_statement",
+   "args": [
+    "MEDIBANK2022",
+    "https://minister.homeaffairs.gov.au/ClareONeil/Pages/cyber-sanctions-in-response-to-medibank-private-cyber-attack.aspx"
+   ],
+   "contract": "0x31d3F9E73b0502F4b142A296D44039a1E7CeD00D",
+   "tx": "0x6c8b355f0e9462f94ae588b8ad6c84c50b48f4c9187a9a1f6a02aa79a6cb327c",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 19:52:54",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "OK",
+    "decision": "RECORD",
+    "layer": "",
+    "read": 7,
+    "statement": {
+     "by": "0x3484b44571691230773873a2db00531cf20dc39b",
+     "canonical": [
+      "AU",
+      "CRIMINAL",
+      "",
+      "NAMED",
+      "NONE",
+      "NONE",
+      "FACT",
+      false,
+      19745
+     ],
+     "confidence": "NONE",
+     "days_after_first_seen": 468,
+     "doc_type": "STATEMENT",
+     "gov": "AU",
+     "incident": "MEDIBANK2022",
+     "leader_page_sha256": "300f99c7f3d96af9ecbf12814731ccb8d7e4dc2a351299864f3613250e05bb6e",
+     "leader_quotes": {
+      "attribution": "The Australian Signals Directorate and the Australian Federal Police, under Operation Aquila, together with other Commonwealth agencies and international partners, have worked tirelessly to link Russian citizen and cybercriminal Aleksandr Ermakov to the compromise of the Medibank Private network and continue to pursue other leads.",
+      "date": "Tuesday, 23 January 2024",
+      "incident": "breach of the Medibank Private network",
+      "speaker": "Australia has today used cyber sanctions powers"
+     },
+     "leader_why": "The government attributes the attack to a Russian citizen described as a cybercriminal.",
+     "likelihood": {
+      "band": [],
+      "band_text": "",
+      "scale": "NONE",
+      "term": "NONE"
+     },
+     "location_state": true,
+     "match": "NAMED",
+     "read": 7,
+     "recorded_at": 29945992,
+     "retracts": false,
+     "seq": 5,
+     "state": "",
+     "stated_as": "FACT",
+     "statement_date": "2024-01-23",
+     "statement_day": 19745,
+     "url": "https://minister.homeaffairs.gov.au/ClareONeil/Pages/cyber-sanctions-in-response-to-medibank-private-cyber-attack.aspx",
+     "verdict": "CRIMINAL"
+    },
+    "stored": true
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "disagree"
+   },
+   "done": "2026-12-08 19:53:08"
+  },
+  {
+   "id": "read-F09",
+   "fn": "read_statement",
+   "args": [
+    "SALTTYPHOON2024",
+    "https://www.cisa.gov/news-events/news/joint-statement-fbi-and-cisa-prc-activity-targeting-telecommunications"
+   ],
+   "contract": "0x31d3F9E73b0502F4b142A296D44039a1E7CeD00D",
+   "tx": "0xe4745fe60b4a0ca7517a194aeb754d7d6052f443f4d45ce321cd9011f90aa908",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 19:53:10",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "M_UNCLEAR",
+    "decision": "REFUSE",
+    "layer": "model",
+    "read": 8,
+    "statement": null,
+    "stored": true
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "done": "2026-12-08 19:53:32"
+  },
+  {
+   "id": "read-F10",
+   "fn": "read_statement",
+   "args": [
+    "SALTTYPHOON2024",
+    "https://www.cisa.gov/news-events/news/joint-statement-fbi-and-cisa-peoples-republic-china-prc-targeting-commercial-telecommunications"
+   ],
+   "contract": "0x31d3F9E73b0502F4b142A296D44039a1E7CeD00D",
+   "tx": "0x9c6003bf47fa1e8ef96b48564af168c5258964d858d52d8c98f6d2164b90374b",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 19:53:35",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "Q_INCIDENT",
+    "decision": "REFUSE",
+    "layer": "quote",
+    "read": 9,
+    "statement": null,
+    "stored": true
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   },
+   "done": "2026-12-08 19:53:57"
+  },
+  {
+   "id": "read-F11",
+   "fn": "read_statement",
+   "args": [
+    "UNC3886SG2025",
+    "https://www.mha.gov.sg/media-room/newsroom/csa-10th-anniversary-dinner-the-next-10-years-securing-our-cyberspace-and-digital-future/"
+   ],
+   "contract": "0x31d3F9E73b0502F4b142A296D44039a1E7CeD00D",
+   "tx": "0xf1d4947a447a025c75639487cd95168a552a3172bba19b27ece0c026b0cd11f8",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 19:54:00",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "M_NO_ATTRIBUTION",
+    "decision": "REFUSE",
+    "layer": "model",
+    "read": 10,
+    "statement": null,
+    "stored": true
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "done": "2026-12-08 19:54:09"
+  },
+  {
+   "id": "read-F12",
+   "fn": "read_statement",
+   "args": [
+    "UNC3886SG2025",
+    "https://www.mha.gov.sg/media-room/newsroom/transcript-of-media-doorstop-on-cybersecurity-incident-by-mr-k-shanmugam-coordinating-minister-for-national-security-and-minister-for-home-affairs-on-the-sidelines-of-a-community-event-in-chong-pang/"
+   ],
+   "contract": "0x31d3F9E73b0502F4b142A296D44039a1E7CeD00D",
+   "tx": "0x95ed3f04a3e474693a538ad7cc855cc7a17bd513d89cf87fd9cefbfe0c1d4270",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 19:54:12",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "M_NO_ATTRIBUTION",
+    "decision": "REFUSE",
+    "layer": "model",
+    "read": 11,
+    "statement": null,
+    "stored": true
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+   },
+   "done": "2026-12-08 19:55:09"
+  },
+  {
+   "id": "read-F13",
+   "fn": "read_statement",
+   "args": [
+    "WHISPERGATE2022",
+    "https://www.justice.gov/opa/pr/five-russian-gru-officers-and-one-civilian-charged-conspiring-hack-ukrainian-government"
+   ],
+   "contract": "0x31d3F9E73b0502F4b142A296D44039a1E7CeD00D",
+   "tx": "0x8aa64e70c4908a964935fdf123a88d4230b47bdde634e892f005e0d901245916",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 19:55:12",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "OK",
+    "decision": "RECORD",
+    "layer": "",
+    "read": 12,
+    "statement": {
+     "by": "0x3484b44571691230773873a2db00531cf20dc39b",
+     "canonical": [
+      "US",
+      "STATE_LINKED",
+      "RU",
+      "NAMED",
+      "NONE",
+      "NONE",
+      "ALLEGATION",
+      false,
+      19971
+     ],
+     "confidence": "NONE",
+     "days_after_first_seen": 966,
+     "doc_type": "LEGAL",
+     "gov": "US",
+     "incident": "WHISPERGATE2022",
+     "leader_page_sha256": "00551284bfb4ec60b153c693fb9d1695778f06ecff1544f091b369e406f7d37f",
+     "leader_quotes": {
+      "attribution": "Five of the defendants were officers in Unit 29155 of the Russian Main Intelligence Directorate (GRU), a military intelligence agency of the General Staff of the Armed Forces.",
+      "date": "Thursday, September 5, 2024",
+      "incident": "The GRU’s WhisperGate campaign, including targeting Ukrainian critical infrastructure and government systems of no military value, is emblematic of Russia’s abhorrent disregard for innocent civilians as it wages its unjust invasion",
+      "speaker": "U.S. Department of Justice"
+     },
+     "leader_why": "The U.S. Department of Justice issued an indictment alleging that Russian military intelligence officers conducted the WhisperGate campaign against Ukrainian government systems.",
+     "likelihood": {
+      "band": [],
+      "band_text": "",
+      "scale": "ICD203",
+      "term": "NONE"
+     },
+     "location_state": false,
+     "match": "NAMED",
+     "read": 12,
+     "recorded_at": 29945995,
+     "retracts": false,
+     "seq": 6,
+     "state": "RU",
+     "stated_as": "ALLEGATION",
+     "statement_date": "2024-09-05",
+     "statement_day": 19971,
+     "url": "https://www.justice.gov/opa/pr/five-russian-gru-officers-and-one-civilian-charged-conspiring-hack-ukrainian-government",
+     "verdict": "STATE_DIRECTED"
+    },
+    "stored": true
+   },
+   "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "disagree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "done": "2026-12-08 19:56:05"
+  },
+  {
+   "id": "read-F14",
+   "fn": "read_statement",
+   "args": [
+    "OUTLOOK2023",
+    "https://mzv.gov.cz/jnp/en/issues_and_press/press_releases/statement_by_the_government_of_the_czech.html"
+   ],
+   "contract": "0x31d3F9E73b0502F4b142A296D44039a1E7CeD00D",
+   "tx": "0xf7f156136ae51befc0b2783ec56810ca5165f934caed9699215bb0535f029a6b",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 19:56:07",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "M_NOT_ABOUT",
+    "decision": "REFUSE",
+    "layer": "model",
+    "read": 13,
+    "statement": null,
+    "stored": true
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "done": "2026-12-08 19:56:47"
+  },
+  {
+   "id": "read-F15",
+   "fn": "read_statement",
+   "args": [
+    "WHISPERGATE2022",
+    "https://www.gov.uk/government/news/uk-and-allies-sanctions-russian-cyber-hacker"
+   ],
+   "contract": "0x31d3F9E73b0502F4b142A296D44039a1E7CeD00D",
+   "tx": "0xdb9d013d1e534fb2e86e7516632c28d7d7f92d4a225eb4b6912ef77fd44594f0",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 19:56:50",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "M_NOT_ABOUT",
+    "decision": "REFUSE",
+    "layer": "model",
+    "read": 14,
+    "statement": null,
+    "stored": true
+   },
+   "votes": {
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "done": "2026-12-08 19:57:03"
+  }
+ ],
+ "views": {
+  "BUNDESTAG2015": {
+   "location_states": {
+    "DE": {
+     "as_of": 0,
+     "attributed_state": "RU",
+     "attributed_state_name": "Russian Federation",
+     "confidence": "NONE",
+     "days_after_first_seen": 1847,
+     "incident": "BUNDESTAG2015",
+     "issued_by": "",
+     "later_declines_ignored": 0,
+     "likelihood": {
+      "band": [],
+      "band_text": "",
+      "scale": "NONE",
+      "term": "NONE"
+     },
+     "location_state": true,
+     "match": "NAMED",
+     "recorded_at": 29945988,
+     "seq": 3,
+     "state": "DE",
+     "state_name": "Germany",
+     "stated_as": "ASSESSMENT",
+     "statement_date": "2020-05-28",
+     "statements_known": 1,
+     "status": "ATTRIBUTED_TO_STATE",
+     "url": "https://www.auswaertiges-amt.de/en/newsroom/news/hacker-attack-bundestag/2345580"
+    }
+   },
+   "other_governments": {}
+  },
+  "CZMFA2025": {
+   "location_states": {
+    "CZ": {
+     "as_of": 0,
+     "attributed_state": "CN",
+     "attributed_state_name": "People's Republic of China",
+     "confidence": "NONE",
+     "days_after_first_seen": 1243,
+     "incident": "CZMFA2025",
+     "issued_by": "",
+     "later_declines_ignored": 0,
+     "likelihood": {
+      "band": [],
+      "band_text": "",
+      "scale": "NONE",
+      "term": "LIKELY"
+     },
+     "location_state": true,
+     "match": "NAMED",
+     "recorded_at": 29945985,
+     "seq": 1,
+     "state": "CZ",
+     "state_name": "Czech Republic",
+     "stated_as": "ASSESSMENT",
+     "statement_date": "2025-05-28",
+     "statements_known": 2,
+     "status": "ATTRIBUTED_TO_STATE",
+     "url": "https://nukib.gov.cz/en/infoservis-en/news/2263-the-czech-government-has-publicly-attributed-cyberattacks-to-china-actor-apt31-linked-to-the-chinese-ministry-of-state-security-has-targeted-the-infrastructure-of-the-czech-ministry-of-foreign-affairs"
+    }
+   },
+   "other_governments": {}
+  },
+  "MEDIBANK2022": {
+   "location_states": {
+    "AU": {
+     "as_of": 0,
+     "attributed_state": "",
+     "attributed_state_name": "",
+     "confidence": "NONE",
+     "days_after_first_seen": 468,
+     "incident": "MEDIBANK2022",
+     "issued_by": "",
+     "later_declines_ignored": 0,
+     "likelihood": {
+      "band": [],
+      "band_text": "",
+      "scale": "NONE",
+      "term": "NONE"
+     },
+     "location_state": true,
+     "match": "NAMED",
+     "recorded_at": 29945992,
+     "seq": 5,
+     "state": "AU",
+     "state_name": "Australia",
+     "stated_as": "FACT",
+     "statement_date": "2024-01-23",
+     "statements_known": 1,
+     "status": "ATTRIBUTED_TO_CRIMINALS",
+     "url": "https://minister.homeaffairs.gov.au/ClareONeil/Pages/cyber-sanctions-in-response-to-medibank-private-cyber-attack.aspx"
+    }
+   },
+   "other_governments": {
+    "UK": {
+     "as_of": 0,
+     "attributed_state": "",
+     "attributed_state_name": "",
+     "confidence": "NONE",
+     "days_after_first_seen": 468,
+     "incident": "MEDIBANK2022",
+     "issued_by": "",
+     "later_declines_ignored": 0,
+     "likelihood": {
+      "band": [],
+      "band_text": "",
+      "scale": "PHIA",
+      "term": "NONE"
+     },
+     "location_state": false,
+     "match": "NAMED",
+     "recorded_at": 29945989,
+     "seq": 4,
+     "state": "UK",
+     "state_name": "United Kingdom",
+     "stated_as": "FACT",
+     "statement_date": "2024-01-23",
+     "statements_known": 1,
+     "status": "ATTRIBUTED_TO_CRIMINALS",
+     "url": "https://www.gov.uk/government/news/uk-and-allies-sanctions-russian-cyber-hacker"
+    }
+   }
+  },
+  "NLPOLICE2024": {
+   "location_states": {
+    "NL": {
+     "as_of": 0,
+     "attributed_state": "",
+     "attributed_state_name": "",
+     "confidence": "NONE",
+     "days_after_first_seen": -1,
+     "incident": "NLPOLICE2024",
+     "issued_by": "",
+     "later_declines_ignored": 0,
+     "likelihood": {
+      "band": [],
+      "band_text": "",
+      "scale": "",
+      "term": "NONE"
+     },
+     "location_state": true,
+     "match": "",
+     "recorded_at": 0,
+     "seq": -1,
+     "state": "NL",
+     "state_name": "Netherlands",
+     "stated_as": "",
+     "statement_date": "",
+     "statements_known": 0,
+     "status": "NO_STATEMENT",
+     "url": ""
+    }
+   },
+   "other_governments": {}
+  },
+  "OUTLOOK2023": {
+   "location_states": {
+    "CZ": {
+     "as_of": 0,
+     "attributed_state": "RU",
+     "attributed_state_name": "Russian Federation",
+     "confidence": "NONE",
+     "days_after_first_seen": 416,
+     "incident": "OUTLOOK2023",
+     "issued_by": "",
+     "later_declines_ignored": 0,
+     "likelihood": {
+      "band": [],
+      "band_text": "",
+      "scale": "NONE",
+      "term": "NONE"
+     },
+     "location_state": true,
+     "match": "NAMED",
+     "recorded_at": 29945986,
+     "seq": 2,
+     "state": "CZ",
+     "state_name": "Czech Republic",
+     "stated_as": "FACT",
+     "statement_date": "2024-05-03",
+     "statements_known": 1,
+     "status": "ATTRIBUTED_TO_STATE_DIRECTED_GROUP",
+     "url": "https://mzv.gov.cz/jnp/en/issues_and_press/press_releases/statement_of_the_mfa_on_the_cyberattacks.html"
+    },
+    "DE": {
+     "as_of": 0,
+     "attributed_state": "",
+     "attributed_state_name": "",
+     "confidence": "NONE",
+     "days_after_first_seen": -1,
+     "incident": "OUTLOOK2023",
+     "issued_by": "",
+     "later_declines_ignored": 0,
+     "likelihood": {
+      "band": [],
+      "band_text": "",
+      "scale": "",
+      "term": "NONE"
+     },
+     "location_state": true,
+     "match": "",
+     "recorded_at": 0,
+     "seq": -1,
+     "state": "DE",
+     "state_name": "Germany",
+     "stated_as": "",
+     "statement_date": "",
+     "statements_known": 0,
+     "status": "NO_STATEMENT",
+     "url": ""
+    }
+   },
+   "other_governments": {}
+  },
+  "SALTTYPHOON2024": {
+   "location_states": {
+    "US": {
+     "as_of": 0,
+     "attributed_state": "",
+     "attributed_state_name": "",
+     "confidence": "NONE",
+     "days_after_first_seen": -1,
+     "incident": "SALTTYPHOON2024",
+     "issued_by": "",
+     "later_declines_ignored": 0,
+     "likelihood": {
+      "band": [],
+      "band_text": "",
+      "scale": "",
+      "term": "NONE"
+     },
+     "location_state": true,
+     "match": "",
+     "recorded_at": 0,
+     "seq": -1,
+     "state": "US",
+     "state_name": "United States",
+     "stated_as": "",
+     "statement_date": "",
+     "statements_known": 0,
+     "status": "NO_STATEMENT",
+     "url": ""
+    }
+   },
+   "other_governments": {}
+  },
+  "UNC3886SG2025": {
+   "location_states": {
+    "SG": {
+     "as_of": 0,
+     "attributed_state": "",
+     "attributed_state_name": "",
+     "confidence": "NONE",
+     "days_after_first_seen": -1,
+     "incident": "UNC3886SG2025",
+     "issued_by": "",
+     "later_declines_ignored": 0,
+     "likelihood": {
+      "band": [],
+      "band_text": "",
+      "scale": "",
+      "term": "NONE"
+     },
+     "location_state": true,
+     "match": "",
+     "recorded_at": 0,
+     "seq": -1,
+     "state": "SG",
+     "state_name": "Singapore",
+     "stated_as": "",
+     "statement_date": "",
+     "statements_known": 0,
+     "status": "NO_STATEMENT",
+     "url": ""
+    }
+   },
+   "other_governments": {}
+  },
+  "WHISPERGATE2022": {
+   "location_states": {
+    "UA": {
+     "as_of": 0,
+     "attributed_state": "",
+     "attributed_state_name": "",
+     "confidence": "NONE",
+     "days_after_first_seen": -1,
+     "incident": "WHISPERGATE2022",
+     "issued_by": "",
+     "later_declines_ignored": 0,
+     "likelihood": {
+      "band": [],
+      "band_text": "",
+      "scale": "",
+      "term": "NONE"
+     },
+     "location_state": true,
+     "match": "",
+     "recorded_at": 0,
+     "seq": -1,
+     "state": "UA",
+     "state_name": "Ukraine",
+     "stated_as": "",
+     "statement_date": "",
+     "statements_known": 0,
+     "status": "NO_STATEMENT",
+     "url": ""
+    }
+   },
+   "other_governments": {
+    "US": {
+     "as_of": 0,
+     "attributed_state": "RU",
+     "attributed_state_name": "Russian Federation",
+     "confidence": "NONE",
+     "days_after_first_seen": 966,
+     "incident": "WHISPERGATE2022",
+     "issued_by": "",
+     "later_declines_ignored": 0,
+     "likelihood": {
+      "band": [],
+      "band_text": "",
+      "scale": "ICD203",
+      "term": "NONE"
+     },
+     "location_state": false,
+     "match": "NAMED",
+     "recorded_at": 29945995,
+     "seq": 6,
+     "state": "US",
+     "state_name": "United States",
+     "stated_as": "ALLEGATION",
+     "statement_date": "2024-09-05",
+     "statements_known": 1,
+     "status": "ATTRIBUTED_TO_STATE_DIRECTED_GROUP",
+     "url": "https://www.justice.gov/opa/pr/five-russian-gru-officers-and-one-civilian-charged-conspiring-hack-ukrainian-government"
+    }
+   }
+  }
+ },
+ "views_desk": "0x31d3F9E73b0502F4b142A296D44039a1E7CeD00D",
+ "finished": "2026-12-08 19:57:10",
+ "interruption": "At 19:50 UTC Studio's gateway answered with an HTML error page while the runner asked for the account's nonce before sending F08, and the runner stopped after its retries; no F08 transaction had been sent (the desk's transaction list ends with F07 at 19:49:21). The same run was resumed at 19:52 on the same desk with the same account: F01-F07 were not sent again, and F08-F15 were each read for the first and only time."
+}

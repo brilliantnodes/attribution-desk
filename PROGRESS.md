@@ -71,3 +71,25 @@ governments in the demo, tests and trap gallery; real governments only in the ev
   described as paused / not paused (never "payable"), with the 2021 clauses' withdrawal, "on its behalf", the example's
   own 30 days and the B versions stated; the website rewritten in plain words (developer details in fine print),
   320 px overflow and header-anchor offset fixed, `?contract=` guarded; kappa values and prior art added.
+- Phase 2, amendment 3 (code), committed `0fc183b` at 19:09 UTC: withdrawals that add "the investigation continues"
+  are recorded; hedged and negated attribution sentences refused (Q_HEDGED); address variants share one cooldown;
+  duplicates judged per government at any address; 50 statements per incident per government, withdrawals always
+  recorded (N_CAP); incident text checked and fenced; tripwire narrowed to text that addresses a reader; views by the
+  date on the statement (`attribution_status_issued`, `attribution_statuses_issued`). 437 direct tests; mutation
+  191 of 191 (run in the background with nohup, resumable with `--resume LOG`). Contract sha256 962b0413…, cover
+  e2ca0846…, probe 35ca4efc….
+- 19:10-19:16 Story s2 (desk 0xAC7eF571090820B7f57ff104EF02552e7696A6AE, covers 0x1c01635419193f82484a35f74FE0E20ca5E4D96B
+  and 0x293533C36E13a2C295CCd88144b182B9131A2e62): 18 transactions, all 3 to 0. Try contract t4
+  0x8781d10c784602a023baE5bE96A57f7442cfeA28. Long-registry cover run b1 (desk 0x66f39a1729d08cbE82697F3ABbB711BD8B838a02,
+  cover 0x80b472f145f69a6984F705C3e1407119EaDc1236; stored registry 11,021 bytes): paused after the attribution, every
+  view answered. The 8 Dec 17:45 click-through rebuilt from the chain as examples/live-try-t3.json.
+- 19:24-19:26 Click-through on the live page against try contract t4 (new browser tab, closed after): incident opened,
+  attribution recorded, withdrawal recorded as a withdrawal, "investigation under way" refused; all 3 of 3
+  (examples/live-try-t4-clickthrough.json). No console errors.
+- 19:20-19:43 Re-runs on the amended contract: gallery v2 e3 35 of 36 (g35 recorded as "declines", 3 to 2), held-out
+  h3 29 of 30 (h26), live real l4 17 of 21 (not held out).
+- Phase 3, fresh held-out set: pages found and fetched on Studio (fetch only, 11 candidates dropped as unreadable),
+  frozen at 19:19 (`c5c7128`); labels A and B by two separate passes committed at 19:27 (`5fe6691`), agreement at 19:28
+  (`ede1875`); read once 19:44-19:57 (one gateway error at 19:50 before F08 was sent; the same run resumed, nothing read
+  twice). Result: 0 wrong records, 7 of 12 expected records right, 3 of 3 refusals, 5 missed.
+

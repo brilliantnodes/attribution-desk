@@ -31,7 +31,9 @@ def cell(items):
 
 
 def main():
-    g1, g2 = load("probe-gallery-e1-score.json"), load("probe-gallery-e2-score-class.json")
+    g1, g2 = load("probe-gallery-e1-score.json"), load("probe-gallery2-e3-score-class.json")
+    h3 = load("probe-heldout-h3-score-class.json")
+    fa, fb = load("live-fresh-f1-score-class-A.json"), load("live-fresh-f1-score-class-B.json")
     h1, h2 = load("probe-heldout-h1-score.json"), load("probe-heldout-h2-score-class.json")
     r1, r2 = load("probe-real-e1-score.json"), load("probe-real-e2-score-class.json")
     d1 = load("probe-day1-d1-report.json")
@@ -43,7 +45,19 @@ def main():
         if t in ("T03", "T12") and len({x["expected"]["decision"] for x in its1}) > 1:
             exp = "record 2, no record 1"
         rows.append({"type": label, "n": len(its1), "expected": exp, "e1": cell(its1), "e2": cell(its2) if its2 else "not run"})
-    tiles = [{"num": f"{g1['correct'][0]} / {g1['n']}", "label": "invented trap pages answered exactly as expected (first test; AI instructions locked beforehand)"},
+    tiles = []
+    if fa and fb:
+        ia, ib = {x["id"]: x for x in fa["items"]}, {x["id"]: x for x in fb["items"]}
+        ok = lambda x: x["outcome"] in ("CORRECT", "FIELD_DIFF")
+        either = sum(1 for i in ia if ok(ia[i]) or ok(ib[i]))
+        wrong = sum(1 for i in ia if ia[i]["outcome"] == "WRONG_RECORD" and ib[i]["outcome"] == "WRONG_RECORD")
+        pos = [i for i in ia if ia[i]["expected"]["decision"] == "RECORD"]
+        neg = [i for i in ia if i not in pos]
+        wrong_any = sum(1 for i in ia if "WRONG_RECORD" in (ia[i]["outcome"], ib[i]["outcome"]))
+        tiles.append({"num": f"{either} / {len(ia)}", "label": (f"new real government statements, sealed before reading and read once on the final contract: "
+                      f"{sum(ok(ia[i]) or ok(ib[i]) for i in pos)} of {len(pos)} attributions and {sum(ia[i]['outcome'] == 'CORRECT' for i in neg)} of {len(neg)} "
+                      f"expected refusals right, {wrong_any} wrong records (checked against two independent AI labellers)")})
+    tiles += [{"num": f"{g1['correct'][0]} / {g1['n']}", "label": "invented trap pages answered exactly as expected (first test; AI instructions locked beforehand)"},
              {"num": f"{h1['correct'][0]} / {h1['n']}", "label": "trap pages written by someone else and sealed until the test"},
              {"num": f"{h1['wrong_records'][0] + g1['wrong_records'][0]}", "label": "wrong record in those 66 pages"},
              {"num": f"{round(100 * d1['validator_votes']['share'])}%", "label": "how often the AI readers agreed in a first test (we needed about 75%)"}]
@@ -53,14 +67,16 @@ def main():
     if r2:
         tiles.append({"num": f"{r2['positives_recorded_with_right_core'][0]} / {r2['positives_recorded_with_right_core'][1]}",
                       "label": f"the same pages after one rule change tuned on them (not a blind test); {r2['wrong_records'][0]} wrong records"})
-    if h2:
-        tiles.append({"num": f"{h2['correct'][0]} / {h2['n']}", "label": "the sealed trap pages read again after that change"})
-    note = ("'First test' used the locked AI instructions. The later test came after one rule change (the AI readers now only need to agree "
-            "that a country is to blame, whether it acted itself or through a group it directs, because the clause treats both alike); the same "
-            "pages were read again, so it is not a blind test. 'Field diff' means the main answer was right and a detail differed. The real "
-            "statements are reported, with the governments named, in eval/RESULTS-REAL.md in the repository.")
+    if h3:
+        tiles.append({"num": f"{h3['correct'][0]} / {h3['n']}", "label": "the sealed trap pages read again on the final contract (after the audit fixes)"})
+    note = ("'First test' used the locked AI instructions. 'Final contract' is the contract after two rule changes (the AI readers only need to "
+            "agree that a country is to blame, whether it acted itself or through a group it directs; and the fixes after the independent audit); "
+            "the trap pages were read again, so that column is not a blind test. 'Field diff' means the main answer was right and a detail "
+            "differed. The real statements are reported, with the governments named, in eval/RESULTS-REAL.md in the repository. The two "
+            "labellers of the new statements are AI passes of the same model family as the builder.")
     out = {"intro": ("Readings on GenLayer Studio, using the contract's own instructions, checks and agreement rule. Every trap page is invented. "
-                     "Real official statements were also read from government websites; the counts are in the tiles below."),
+                     "Real official statements were also read from government websites; the counts are in the tiles below, starting with "
+                     "statements collected after the last change and read once."),
            "tiles": tiles, "trap_types": rows, "note": note}
     (ROOT / "docs" / "results.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
     print("written docs/results.json")
