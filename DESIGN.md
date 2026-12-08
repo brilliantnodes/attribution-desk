@@ -71,9 +71,15 @@ is no `min_band` threshold: neither clause has one.
 checks. Each validator: re-checks the leader's result shape; fetches the page itself; runs the code checks on the
 **leader's answer** against its own copy (no model), which must give exactly the leader's canonical reading (an
 invented quote fails here); then reads the page with its own model and accepts only if its own canonical reading is
-identical. Canonical reading: `(government, verdict, state, match, likelihood term, confidence, stated_as, retracts,
-statement day, document type)`. Any refusal agrees with any refusal (asymmetric: recording needs exact agreement,
-not recording needs only agreement that nothing should be recorded).
+identical. Canonical reading: `(government, verdict class, state, match, likelihood term, confidence, stated_as,
+retracts, statement day)`, where STATE and STATE_DIRECTED are one class (amendment 1: both clause wordings treat a state
+and those acting at its direction or under its control alike). The sub-type and the document type are the leader's
+reading: every validator re-checks by code that the leader's own answer gives exactly the leader's whole record, but
+does not compare them with its own model's reading. Any refusal agrees with any refusal (asymmetric: recording needs
+exact agreement, not recording needs only agreement that nothing should be recorded).
+
+The registry is read from storage once per call and passed on (amendment 2): on Studio a second read of a long string
+field in the same call returned corrupted text.
 
 ## 4. State
 
