@@ -75,7 +75,7 @@ function drawStory() {
     anyLoc ? "The government where the computers sit has blamed a state: under the 2021 wording that is the main factor." :
       (k < 30 ? `Waiting for that government: ${30 - k} days left of a 30-day "reasonable time" (our example's number; the clause says only "an unreasonable length of time").` :
         "The reasonable time has passed: the insurer must now prove who was behind it. That is not the same as the policy paying."));
-  $("story-fine").textContent = "Fine print: the example cover never decides cover. Its 2023 pause is this example's design choice (the clause itself has no pause); some insurers' own 2023 clauses keep the 2021 wait-then-prove logic. The Orvanda sentence puts confidence and likelihood in one sentence, which ICD 203 asks analysts not to do; the record keeps them as separate fields. On the live contract, 'as of' counts from when a statement was recorded on the desk, not from the date on the statement.";
+  $("story-fine").textContent = "Fine print: the example cover never decides cover. Its 2023 pause is this example's design choice (the clause itself has no pause); some insurers' own 2023 clauses keep the 2021 wait-then-prove logic. The Orvanda sentence puts confidence and likelihood in one sentence, which ICD 203 asks analysts not to do; the record keeps them as separate fields. The live contract answers both ways: by the date on the statement, as the slider does (attribution_status_issued), and by when the statement was recorded on the desk (attribution_status with 'as of').";
 }
 $("asof").addEventListener("input", drawStory);
 
@@ -163,7 +163,8 @@ function leaderAnswer(tx) {
 }
 const EXPLAIN = { OK: "recorded", M_NO_ATTRIBUTION: "not recorded: the page blames no one", M_NOT_ABOUT: "not recorded: not about this attack", Q_SPEAKER: "not recorded: another government is speaking",
   I_INJECTION: "not recorded: the page addresses AI readers", W_BEFORE_INCIDENT: "not recorded: dated before the attack", N_DUPLICATE: "not recorded again: the same statement is already on record",
-  Q_BELOW_EVEN: "not recorded: the page says it is unlikely, or only a possibility", M_UNCLEAR: "not recorded: the readers could not tell" };
+  Q_HEDGED: "not recorded: the sentence says it is unlikely, only a possibility, or not the case", M_UNCLEAR: "not recorded: the readers could not tell",
+  N_CAP: "not recorded: this government already has 50 statements on this incident (withdrawals are always recorded)", F_FETCH: "not recorded: the page could not be fetched" };
 let busy = false;
 async function send(functionName, args, what) {
   if (busy) return null; if (!ADDRESS) { err("The try contract is not live yet."); return null; } if (!me) { err("Make the test account first."); return null; }
@@ -230,6 +231,7 @@ function wireTry() {
 
 $("hero-call").innerHTML = "";
 [["attribution_status(\"LANTERN\", \"CAL\", as_of)", "→ ATTRIBUTED_TO_STATE · Varn · \"almost certainly\" (about 95% to under 100%, UK yardstick) · statement of 12 Nov 2026"],
+ ["attribution_status_issued(\"LANTERN\", \"ORV\", \"2026-11-15\")", "→ NO_STATEMENT (Orvanda's statement is dated 20 Nov 2026)"],
  ["attribution_status(\"LANTERN\", \"ORV\", 0)", "→ ATTRIBUTED_TO_STATE · Kestria · \"very likely\" (80% to 95%, US scale) · high confidence"],
  ["attribution_statuses(\"LANTERN\", 0)", "→ every country where hit computers sit, and every other government that spoke"]]
   .forEach(([a, b]) => { const d = el("div"); d.append(el("span", null, a + "  "), el("span", "dim", b)); $("hero-call").append(d); });

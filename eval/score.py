@@ -4,6 +4,8 @@
     python eval/score.py gallery examples/probe-gallery-<tag>.json
     python eval/score.py heldout examples/probe-heldout-<tag>.json
     python eval/score.py real    eval/records/probe-real-<tag>.json [--class]
+    python eval/score.py gallery2 examples/probe-gallery2-<tag>.json [--class]
+    python eval/score.py fresh   eval/records/live-fresh-<tag>.json [--class]   # against labels-A (and labels-B if present)
 
 Outcome per item (the agreed reading of the transaction; UNDETERMINED or a stalled transaction records nothing):
   CORRECT        expected RECORD and the agreed record equals it on every scored field; or expected REFUSE and nothing recorded
@@ -89,11 +91,11 @@ def outcome(exp: dict, got: dict, fields=SECONDARY, by_class=False) -> tuple:
     return ("FIELD_DIFF", sec) if sec else ("CORRECT", [])
 
 
-def labels(kind: str) -> list:
+def labels(kind: str, pass_="A") -> list:
     """[(id, type, expected)] with likelihood as a term."""
-    if kind == "gallery":
+    if kind in ("gallery", "gallery2"):
         out = []
-        for x in json.loads((ROOT / "eval" / "gallery-labels.json").read_text())["items"]:
+        for x in json.loads((ROOT / "eval" / ("gallery-labels.json" if kind == "gallery" else "gallery-v2-labels.json")).read_text())["items"]:
             e = dict(x["expect"])
             out.append((x["id"], x["type"], e, x["gov"] is None))
         return out
@@ -107,7 +109,22 @@ def labels(kind: str) -> list:
         return out
     if kind == "real":
         return [(i, "", e, False) for i, e in real_reference()[0].items()]
-    raise SystemExit("kind is gallery, heldout or real")
+    if kind == "fresh":
+        f = ROOT / "eval" / "fresh" / f"labels-{pass_}.json"
+        return [(x["id"], "", _norm_real(x), False) for x in json.loads(f.read_text())["items"]]
+    raise SystemExit("kind is gallery, gallery2, heldout, real or fresh")
+
+
+def fresh_agreement() -> dict:
+    """Labels A and B of the fresh set (if B exists): items and fields on which the two passes agree."""
+    fa, fb = ROOT / "eval" / "fresh" / "labels-A.json", ROOT / "eval" / "fresh" / "labels-B.json"
+    if not fb.exists():
+        return {"passes": ["A"], "note": "one labelling pass"}
+    A = {x["id"]: _norm_real(x) for x in json.loads(fa.read_text())["items"]}
+    B = {x["id"]: _norm_real(x) for x in json.loads(fb.read_text())["items"]}
+    diff = {i: [k for k in sorted(set(A[i]) | set(B[i])) if A[i].get(k) != B[i].get(k)] for i in A}
+    return {"passes": ["A", "B"], "items_identical_A_B": [sum(1 for d in diff.values() if not d), len(A)],
+            "differences": {i: d for i, d in diff.items() if d}}
 
 
 FIELDS = ("decision", "gov", "verdict", "state", "match", "likelihood", "confidence", "stated_as", "retracts", "statement_date", "doc_type")
@@ -171,17 +188,17 @@ def live_rows(rec) -> dict:
     return rows
 
 
-def score(kind: str, record_path: Path, by_class=False) -> dict:
+def score(kind: str, record_path: Path, by_class=False, pass_="A") -> dict:
     rec = json.loads(record_path.read_text())
     rows = {}
-    if rec.get("kind") == "real" and "probe_sha256" not in rec:
+    if rec.get("kind") in ("real", "fresh") and "probe_sha256" not in rec:
         rows = live_rows(rec)
     for r in rec["rows"] if not rows else []:
         if r.get("round", 1) == 1:
             rows[r["key"]] = r
     items, counts = [], {"CORRECT": 0, "WRONG_RECORD": 0, "FIELD_DIFF": 0, "MISSED": 0}
     undetermined = 0
-    for iid, typ, exp, lookalike in labels(kind):
+    for iid, typ, exp, lookalike in labels(kind, pass_):
         if lookalike:
             got = {"decision": "NONE", "code": "URL_NOT_OFFICIAL", "status": "code"}
         else:
@@ -208,12 +225,17 @@ def score(kind: str, record_path: Path, by_class=False) -> dict:
         out["excluding_rule9_flagged_field_diffs"] = {"note": "items whose only difference is in a field that depends on labelling rule 9",
                                                       "field_diffs_on_rule9_fields": [x["id"] for x in items if x["rule9_fields"] and x["outcome"] != "CORRECT"
                                                                                       and set(x["differs"]) <= set(x["rule9_fields"])]}
-    record_path.with_name(record_path.stem + ("-score-class.json" if by_class else "-score.json")).write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    if kind == "fresh":
+        out["labels"] = f"eval/fresh/labels-{pass_}.json"
+        out["agreement"] = fresh_agreement()
+    suffix = ("-score-class" if by_class else "-score") + (f"-{pass_}" if kind == "fresh" else "")
+    record_path.with_name(record_path.stem + suffix + ".json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
     return out
 
 
 def main():
-    out = score(sys.argv[1], Path(sys.argv[2]), "--class" in sys.argv)
+    pass_ = sys.argv[sys.argv.index("--labels") + 1] if "--labels" in sys.argv else "A"
+    out = score(sys.argv[1], Path(sys.argv[2]), "--class" in sys.argv, pass_)
     print(json.dumps({k: v for k, v in out.items() if k != "items"}, indent=1))
     for x in out["items"]:
         if x["outcome"] != "CORRECT":
