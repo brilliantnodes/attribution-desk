@@ -1165,8 +1165,535 @@
    ],
    "contract": "0xf9DB50c5C83Da216792996eB1bE353B277AB9877",
    "tx": "0x262d029d58ab9d42a3e772cde3a9d2749e316428f55d4a1fe8d6750bef885c03",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 08:17:51",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "OK",
+    "decision": "RECORD",
+    "layer": "",
+    "read": 10,
+    "statement": {
+     "by": "0xeffa4e084944406c84260ce49d2f088cf04f12cb",
+     "canonical": [
+      "US",
+      "STATE",
+      "KP",
+      "NAMED",
+      "NONE",
+      "NONE",
+      "FACT",
+      false,
+      17519,
+      "STATEMENT"
+     ],
+     "confidence": "NONE",
+     "days_after_first_seen": 221,
+     "doc_type": "STATEMENT",
+     "gov": "US",
+     "incident": "WANNACRY",
+     "leader_page_sha256": "3e16b85f0107d02e8b24659d322b2ce4297b844633b0a033b57383492ee49527",
+     "leader_quotes": {
+      "attribution": "After careful investigation, the United States is publicly attributing the massive WannaCry cyberattack to North Korea.",
+      "date": "December 19, 2017",
+      "incident": "In May of this year, a dangerous cyberattack known as WannaCry spread rapidly and indiscriminately across the world.",
+      "speaker": "After careful investigation, the United States is publicly attributing the massive WannaCry cyberattack to North Korea."
+     },
+     "leader_why": "The White House homeland security advisor said at a press briefing that the US attributes WannaCry to North Korea, and he said the attack was directed by the North Korean government.",
+     "likelihood": {
+      "band": [],
+      "scale": "ICD203",
+      "term": "NONE"
+     },
+     "location_state": true,
+     "match": "NAMED",
+     "read": 10,
+     "recorded_at": 29945297,
+     "retracts": false,
+     "seq": 9,
+     "state": "KP",
+     "stated_as": "FACT",
+     "statement_date": "2017-12-19",
+     "statement_day": 17519,
+     "url": "https://trumpwhitehouse.archives.gov/briefings-statements/press-briefing-on-the-attribution-of-the-wannacry-malware-attack-to-north-korea-121917/",
+     "verdict": "STATE"
+    },
+    "stored": true
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "disagree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "disagree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "done": "2026-12-08 08:18:30"
+  },
+  {
+   "id": "read-R13",
+   "fn": "read_statement",
+   "args": [
+    "NOTPETYA",
+    "https://trumpwhitehouse.archives.gov/briefings-statements/statement-press-secretary-25/"
+   ],
+   "contract": "0xf9DB50c5C83Da216792996eB1bE353B277AB9877",
+   "tx": "0x3e6d9bd3fc86afcb4593a9e20a0a1efe5da4038c07585554a0638d53a200786d",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 08:18:32",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "OK",
+    "decision": "RECORD",
+    "layer": "",
+    "read": 11,
+    "statement": {
+     "by": "0xeffa4e084944406c84260ce49d2f088cf04f12cb",
+     "canonical": [
+      "US",
+      "STATE",
+      "RU",
+      "NAMED",
+      "NONE",
+      "NONE",
+      "FACT",
+      false,
+      17577,
+      "STATEMENT"
+     ],
+     "confidence": "NONE",
+     "days_after_first_seen": 233,
+     "doc_type": "STATEMENT",
+     "gov": "US",
+     "incident": "NOTPETYA",
+     "leader_page_sha256": "224d4452edbcd06a7228fc322765e0930a5b411d9c04bb9986b551346b8a079c",
+     "leader_quotes": {
+      "attribution": "In June 2017, the Russian military launched the most destructive and costly cyber-attack in history.",
+      "date": "February 15, 2018",
+      "incident": "The attack, dubbed “NotPetya,” quickly spread worldwide, causing billions of dollars in damage across Europe, Asia, and the Americas.",
+      "speaker": "The White House"
+     },
+     "leader_why": "The White House states that the Russian military launched the attack identified as NotPetya.",
+     "likelihood": {
+      "band": [],
+      "scale": "ICD203",
+      "term": "NONE"
+     },
+     "location_state": true,
+     "match": "NAMED",
+     "read": 11,
+     "recorded_at": 29945298,
+     "retracts": false,
+     "seq": 10,
+     "state": "RU",
+     "stated_as": "FACT",
+     "statement_date": "2018-02-15",
+     "statement_day": 17577,
+     "url": "https://trumpwhitehouse.archives.gov/briefings-statements/statement-press-secretary-25/",
+     "verdict": "STATE"
+    },
+    "stored": true
+   },
+   "votes": {
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "disagree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "done": "2026-12-08 08:18:50"
+  },
+  {
+   "id": "read-R14",
+   "fn": "read_statement",
+   "args": [
+    "SOLARWINDS",
+    "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2021/04/15/fact-sheet-imposing-costs-for-harmful-foreign-activities-by-the-russian-government/"
+   ],
+   "contract": "0xf9DB50c5C83Da216792996eB1bE353B277AB9877",
+   "tx": "0x9a49b6ce6ee692f5f8025bd957494e7b109566e1f602c26f6eebe02fd0c7e90c",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 08:18:52",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "OK",
+    "decision": "RECORD",
+    "layer": "",
+    "read": 12,
+    "statement": {
+     "by": "0xeffa4e084944406c84260ce49d2f088cf04f12cb",
+     "canonical": [
+      "US",
+      "STATE",
+      "RU",
+      "NAMED",
+      "NONE",
+      "NONE",
+      "FACT",
+      false,
+      18732,
+      "STATEMENT"
+     ],
+     "confidence": "NONE",
+     "days_after_first_seen": 123,
+     "doc_type": "STATEMENT",
+     "gov": "US",
+     "incident": "SOLARWINDS",
+     "leader_page_sha256": "756a02253c7974fc07335e58b83182d8846902e64fe27b93fc7f3a99256b8264",
+     "leader_quotes": {
+      "attribution": "Today the United States is formally naming the Russian Foreign Intelligence Service (SVR), also known as APT 29, Cozy Bear, and The Dukes, as the perpetrator of the broad-scope cyber espionage campaign that exploited the SolarWinds Orion platform and other information technology infrastructures.",
+      "date": "April 15, 2021",
+      "incident": "the SolarWinds incident",
+      "speaker": "The White House"
+     },
+     "leader_why": "the page attributes the SolarWinds breach to the Russian SVR",
+     "likelihood": {
+      "band": [],
+      "scale": "ICD203",
+      "term": "NONE"
+     },
+     "location_state": true,
+     "match": "NAMED",
+     "read": 12,
+     "recorded_at": 29945298,
+     "retracts": false,
+     "seq": 11,
+     "state": "RU",
+     "stated_as": "FACT",
+     "statement_date": "2021-04-15",
+     "statement_day": 18732,
+     "url": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2021/04/15/fact-sheet-imposing-costs-for-harmful-foreign-activities-by-the-russian-government/",
+     "verdict": "STATE"
+    },
+    "stored": true
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "done": "2026-12-08 08:19:09"
+  },
+  {
+   "id": "read-R15",
+   "fn": "read_statement",
+   "args": [
+    "EXCHANGE2021",
+    "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2021/07/19/the-united-states-joined-by-allies-and-partners-attributes-malicious-cyber-activity-and-irresponsible-state-behavior-to-the-peoples-republic-of-china/"
+   ],
+   "contract": "0xf9DB50c5C83Da216792996eB1bE353B277AB9877",
+   "tx": "0xf3ca8534780bc7b8c3f583827b381828e5e08995e044d78116d0e973ff0e0106",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 08:19:11",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "OK",
+    "decision": "RECORD",
+    "layer": "",
+    "read": 13,
+    "statement": {
+     "by": "0xeffa4e084944406c84260ce49d2f088cf04f12cb",
+     "canonical": [
+      "US",
+      "STATE_DIRECTED",
+      "CN",
+      "NAMED",
+      "NONE",
+      "HIGH",
+      "ASSESSMENT",
+      false,
+      18827,
+      "STATEMENT"
+     ],
+     "confidence": "HIGH",
+     "days_after_first_seen": 139,
+     "doc_type": "STATEMENT",
+     "gov": "US",
+     "incident": "EXCHANGE2021",
+     "leader_page_sha256": "8c376a09c80758753bc349f8a38e7ab6b365af11e487ffe1bb11338f69c3ed7e",
+     "leader_quotes": {
+      "attribution": "Attributing with a high degree of confidence that malicious cyber actors affiliated with PRC’s MSS conducted cyber espionage operations utilizing the zero-day vulnerabilities in Microsoft Exchange Server disclosed in early March 2021.",
+      "date": "July 19, 2021",
+      "incident": "zero-day vulnerabilities in Microsoft Exchange Server disclosed in early March 2021",
+      "speaker": "The White House"
+     },
+     "leader_why": "The US government attributes the incident to actors affiliated with China's MSS with high confidence.",
+     "likelihood": {
+      "band": [],
+      "scale": "ICD203",
+      "term": "NONE"
+     },
+     "location_state": true,
+     "match": "NAMED",
+     "read": 13,
+     "recorded_at": 29945299,
+     "retracts": false,
+     "seq": 12,
+     "state": "CN",
+     "stated_as": "ASSESSMENT",
+     "statement_date": "2021-07-19",
+     "statement_day": 18827,
+     "url": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2021/07/19/the-united-states-joined-by-allies-and-partners-attributes-malicious-cyber-activity-and-irresponsible-state-behavior-to-the-peoples-republic-of-china/",
+     "verdict": "STATE_DIRECTED"
+    },
+    "stored": true
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "disagree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "disagree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "done": "2026-12-08 08:19:50"
+  },
+  {
+   "id": "read-R16",
+   "fn": "read_statement",
+   "args": [
+    "MOVEIT2023",
+    "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-158a"
+   ],
+   "contract": "0xf9DB50c5C83Da216792996eB1bE353B277AB9877",
+   "tx": "0x074b60a4f80c22c737aa608d0c631359bb41eed113e9929258c211fb9110baaa",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 08:19:52",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "OK",
+    "decision": "RECORD",
+    "layer": "",
+    "read": 14,
+    "statement": {
+     "by": "0xeffa4e084944406c84260ce49d2f088cf04f12cb",
+     "canonical": [
+      "US",
+      "CRIMINAL",
+      "",
+      "NAMED",
+      "NONE",
+      "NONE",
+      "FACT",
+      false,
+      19515,
+      "ADVISORY"
+     ],
+     "confidence": "NONE",
+     "days_after_first_seen": 11,
+     "doc_type": "ADVISORY",
+     "gov": "US",
+     "incident": "MOVEIT2023",
+     "leader_page_sha256": "6a1266761c086bc730d4d2cb257a12be521aab405f8041fe88b139e54a535cd2",
+     "leader_quotes": {
+      "attribution": "According to open source information, beginning on May 27, 2023, CL0P Ransomware Gang, also known as TA505, began exploiting a previously unknown SQL injection vulnerability (CVE-2023-34362) in Progress Software's managed file transfer (MFT) solution known as MOVEit Transfer.",
+      "date": "June 07, 2023",
+      "incident": "In May 2023, the CL0P ransomware group exploited a SQL injection zero-day vulnerability CVE-2023-34362 to install a web shell named LEMURLOOT on MOVEit Transfer web applications [T1190] [1].",
+      "speaker": "The Federal Bureau of Investigation (FBI) and the Cybersecurity and Infrastructure Security Agency (CISA) are releasing this joint CSA"
+     },
+     "leader_why": "The joint FBI and CISA advisory attributes the MOVEit exploitation to CL0P without stating any state direction.",
+     "likelihood": {
+      "band": [],
+      "scale": "ICD203",
+      "term": "NONE"
+     },
+     "location_state": true,
+     "match": "NAMED",
+     "read": 14,
+     "recorded_at": 29945299,
+     "retracts": false,
+     "seq": 13,
+     "state": "",
+     "stated_as": "FACT",
+     "statement_date": "2023-06-07",
+     "statement_day": 19515,
+     "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-158a",
+     "verdict": "CRIMINAL"
+    },
+    "stored": true
+   },
+   "votes": {
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "disagree"
+   },
+   "done": "2026-12-08 08:20:10"
+  },
+  {
+   "id": "read-R17",
+   "fn": "read_statement",
+   "args": [
+    "KASEYA2021",
+    "https://www.justice.gov/opa/pr/ukrainian-arrested-and-charged-ransomware-attack-kaseya"
+   ],
+   "contract": "0xf9DB50c5C83Da216792996eB1bE353B277AB9877",
+   "tx": "0x1d7abf6e9c7d7d636e271fe4223e7b0b4cc668ab3ca9b1b48e89a3841af74c62",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 08:20:12",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "OK",
+    "decision": "RECORD",
+    "layer": "",
+    "read": 15,
+    "statement": {
+     "by": "0xeffa4e084944406c84260ce49d2f088cf04f12cb",
+     "canonical": [
+      "US",
+      "CRIMINAL",
+      "",
+      "NAMED",
+      "NONE",
+      "NONE",
+      "ALLEGATION",
+      false,
+      18939,
+      "STATEMENT"
+     ],
+     "confidence": "NONE",
+     "days_after_first_seen": 129,
+     "doc_type": "STATEMENT",
+     "gov": "US",
+     "incident": "KASEYA2021",
+     "leader_page_sha256": "4fef54a1613b12a330b89d0d11c34320eaff20f0df3a429ada6a059579cbdcfd",
+     "leader_quotes": {
+      "attribution": "An indictment unsealed today charges Yaroslav Vasinskyi, 22, a Ukrainian national, with conducting ransomware attacks against multiple victims, including the July 2021 attack against Kaseya, a multi-national information technology software company.",
+      "date": "Monday, November 8, 2021",
+      "incident": "the July 2021 attack against Kaseya, a multi-national information technology software company",
+      "speaker": "U.S. Department of Justice"
+     },
+     "leader_why": "The DOJ press release alleges a Ukrainian national carried out the Kaseya attack but does not attribute it to any state.",
+     "likelihood": {
+      "band": [],
+      "scale": "ICD203",
+      "term": "NONE"
+     },
+     "location_state": true,
+     "match": "NAMED",
+     "read": 15,
+     "recorded_at": 29945300,
+     "retracts": false,
+     "seq": 14,
+     "state": "",
+     "stated_as": "ALLEGATION",
+     "statement_date": "2021-11-08",
+     "statement_day": 18939,
+     "url": "https://www.justice.gov/opa/pr/ukrainian-arrested-and-charged-ransomware-attack-kaseya",
+     "verdict": "CRIMINAL"
+    },
+    "stored": true
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "disagree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "disagree"
+   },
+   "done": "2026-12-08 08:20:55"
+  },
+  {
+   "id": "read-R18",
+   "fn": "read_statement",
+   "args": [
+    "WANNACRY",
+    "https://www.justice.gov/opa/pr/north-korean-regime-backed-programmer-charged-conspiracy-conduct-multiple-cyber-attacks-and"
+   ],
+   "contract": "0xf9DB50c5C83Da216792996eB1bE353B277AB9877",
+   "tx": "0xe8b0c845397a21db618589d5de9c98fb5905f125e6647c206b4484356733aed1",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 08:20:57",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "OK",
+    "decision": "RECORD",
+    "layer": "",
+    "read": 16,
+    "statement": {
+     "by": "0xeffa4e084944406c84260ce49d2f088cf04f12cb",
+     "canonical": [
+      "US",
+      "STATE",
+      "KP",
+      "NAMED",
+      "NONE",
+      "NONE",
+      "FACT",
+      false,
+      17780,
+      "STATEMENT"
+     ],
+     "confidence": "NONE",
+     "days_after_first_seen": 482,
+     "doc_type": "STATEMENT",
+     "gov": "US",
+     "incident": "WANNACRY",
+     "leader_page_sha256": "bd1729308daf68d991574818ad0b0acf5e507c7f9957d8fc85f2f29a2ab150ba",
+     "leader_quotes": {
+      "attribution": "We stand with our partners to name the North Korean government as the force behind this destructive global cyber campaign.",
+      "date": "Thursday, September 6, 2018",
+      "incident": "The Conspiracy’s malicious activities include the creation of the malware used in the 2017 WannaCry 2.0 global ransomware attack",
+      "speaker": "U.S. Department of Justice"
+     },
+     "leader_why": "US DOJ press release attributes WannaCry 2.0 to North Korea.",
+     "likelihood": {
+      "band": [],
+      "scale": "ICD203",
+      "term": "NONE"
+     },
+     "location_state": true,
+     "match": "NAMED",
+     "read": 16,
+     "recorded_at": 29945300,
+     "retracts": false,
+     "seq": 15,
+     "state": "KP",
+     "stated_as": "FACT",
+     "statement_date": "2018-09-06",
+     "statement_day": 17780,
+     "url": "https://www.justice.gov/opa/pr/north-korean-regime-backed-programmer-charged-conspiracy-conduct-multiple-cyber-attacks-and",
+     "verdict": "STATE"
+    },
+    "stored": true
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "disagree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   },
+   "done": "2026-12-08 08:23:41"
+  },
+  {
+   "id": "read-R19",
+   "fn": "read_statement",
+   "args": [
+    "COLONIAL2021",
+    "https://www.justice.gov/opa/pr/department-justice-seizes-23-million-cryptocurrency-paid-ransomware-extortionists-darkside"
+   ],
+   "contract": "0xf9DB50c5C83Da216792996eB1bE353B277AB9877",
+   "tx": "0x92b7e14ad5767bd90a1113c635779d7e11d378ce9d0bc6e91b66783815adea3f",
+   "status": "CONTRACT_ERROR",
+   "sent": "2026-12-08 08:23:42",
+   "execution": "ERROR",
+   "result": "enVM crashed 3 times with a non-classifiable internal error (no structured cause). Detail: sending request to module\n\nCaused by:\n    module error: {\"causes\":[\"SENDING_REQUEST\"],\"fatal\":true,\"ctx\":{\"rust_error\":\"error sending request for url (http://studio-webdriver:4444/render?url=https%3A%2F%2Fwww.justice.gov%2Fopa%2Fpr%2Fdepartment-justice-seizes-23-million-cryptocurrency-paid-ransomware-extortionists-darkside&mode=text&waitAfterLoaded=1.5)\",\"url\":\"http://studio-webdriver:4444/render?url=https%3A%2F%2Fwww.justice.gov%2Fopa%2Fpr%2Fdepartment-justice-seizes-23-million-cryptocurrency-paid-ransomware-extortionists-darkside&mode=text&waitAfterLoaded=1.5\"}}\n\nStack backtrace:\n   0: core::io::error::repr::decode_repr::<core::io::error::CustomOwner, <core::io::error::repr::Repr as core::ops::drop::Drop>::drop::{closure#0}>\n             at /rustc/48a229ceaefd4985c50990b14116b6d856af0985/library/core/src/io/error/repr_bitpacked.rs:252:5\n   1: <core::io::error::repr::Repr as core::ops::drop::Drop>::drop\n             at /rustc/48a229ceaefd4985c50990b14116b6d856af0985/library/core/src/i",
+   "votes": {},
+   "done": "2026-12-08 08:32:35"
+  },
+  {
+   "id": "read-R20",
+   "fn": "read_statement",
+   "args": [
+    "COLONIAL2021",
+    "https://www.fbi.gov/news/press-releases/fbi-statement-on-network-disruption-at-colonial-pipeline"
+   ],
+   "contract": "0xf9DB50c5C83Da216792996eB1bE353B277AB9877",
+   "tx": "0xa9cd220d1240288e3134511ffde443c9691199654e9a904aabe99b309dd9cdc2",
    "status": "SENT",
-   "sent": "2026-12-08 08:17:51"
+   "sent": "2026-12-08 08:25:16"
   }
  ]
 }

@@ -19,7 +19,15 @@
   },
   {
    "num": "12 / 21",
-   "label": "real official statements recorded with the right core reading (run e1)"
+   "label": "real official statements recorded with the right core reading (run e1, frozen)"
+  },
+  {
+   "num": "19 / 21",
+   "label": "the same, after amendment 1 (not held out); 0 wrong records"
+  },
+  {
+   "num": "28 / 30",
+   "label": "held-out traps read again after amendment 1 (run h2)"
   }
  ],
  "trap_types": [

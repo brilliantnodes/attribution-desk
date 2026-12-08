@@ -27,9 +27,11 @@ const STORY = [
   { d: 17, gov: "OST", loc: true, verdict: "STATE", state: "KES", like: "VERY_LIKELY", band: "80-95% (US-style scale)", conf: "HIGH", stated: "ASSESSMENT", quote: "The Ostmark Federal Office for Information Security assesses with high confidence that Kestrian military intelligence very likely carried out the Lantern Grid outage." },
 ];
 const words = (t) => t.toLowerCase().replaceAll("_", " ");
+const cap = (x) => x[0].toUpperCase() + x.slice(1);
+const poss = (g) => (g === "LUM" ? "The Lumen Isles'" : NAMES[g] + "'s");
 function said(s) {
   const how = [s.like !== "NONE" ? `${words(s.like)}${s.band ? ", " + s.band : ""}` : "", s.conf !== "NONE" ? `${words(s.conf)} confidence` : ""].filter(Boolean).join("; ");
-  return `${NAMES[s.gov]}'s government says: ${NAMES[s.state]}${how ? " (" + how + ")" : " (stated as " + words(s.stated) + ")"}`;
+  return `${poss(s.gov)} government says: ${NAMES[s.state]}${how ? " (" + how + ")" : " (stated as " + words(s.stated) + ")"}`;
 }
 function drawStory() {
   const k = +$("asof").value; const asOf = day(k);
@@ -40,11 +42,14 @@ function drawStory() {
   mark(0, "attack", "3 Nov: attack");
   STORY.forEach((s) => mark(s.d, s.loc ? "loc" : "third", `${nice(day(s.d)).slice(0, 6)}: ${NAMES[s.gov]}`));
   const now = el("div", "now"); now.style.left = `${(k / 40) * 100}%`; axis.append(now);
+  const legend = el("ul", "legend"); legend.append(el("li", "attack", "3 Nov 2026: the attack"));
+  STORY.forEach((s) => legend.append(el("li", s.loc ? "loc" : "third", `${nice(day(s.d))}: ${cap(NAMES[s.gov])} speaks${s.loc ? "" : " (its computers were not hit)"}`)));
+  tl.append(legend);
   const lamps = $("lamps"); lamps.replaceChildren();
   for (const gov of ["CAL", "OST", "LUM"]) {
     const s = STORY.filter((x) => x.gov === gov && x.d <= k).pop();
     const c = el("div", "lamp " + (s ? "on" : "off"));
-    c.append(el("div", "lamp-h", `${NAMES[gov][0].toUpperCase() + NAMES[gov].slice(1)} · ${gov === "LUM" ? "not where the computers sit" : "affected computers sit here"}`));
+    c.append(el("div", "lamp-h", `${cap(NAMES[gov])} · ${gov === "LUM" ? "not where the computers sit" : "affected computers sit here"}`));
     c.append(el("div", "lamp-b", s ? said(s) : "No official statement recorded."));
     if (s) c.append(el("q", "lamp-q", s.quote));
     lamps.append(c);
@@ -170,7 +175,7 @@ async function send(functionName, args, what) {
   if (a && a.reverted) $("life-note").textContent = `The contract refused before any reading: ${a.reverted}`;
   else if (a && a.decision) {
     const s = a.statement;
-    $("life-note").textContent = s ? `Recorded: ${NAMES[s.gov] || s.gov}'s government ${s.verdict === "DECLINES" ? (s.retracts ? "withdraws its attribution" : "declines to attribute") : "says: " + (NAMES[s.state] || s.state || "criminals")}${s.likelihood.term !== "NONE" ? " (" + words(s.likelihood.term) + ")" : ""}.` : (EXPLAIN[a.code] || a.code);
+    $("life-note").textContent = s ? `Recorded: ${s.gov in NAMES ? poss(s.gov) : s.gov} government ${s.verdict === "DECLINES" ? (s.retracts ? "withdraws its attribution" : "declines to attribute") : "says: " + (NAMES[s.state] || s.state || "criminals")}${s.likelihood.term !== "NONE" ? " (" + words(s.likelihood.term) + ")" : ""}.` : (EXPLAIN[a.code] || a.code);
   } else $("life-note").textContent = "Accepted.";
   return a;
 }
@@ -181,7 +186,7 @@ async function myStatus() {
     for (const [grp, m] of [["affected computers sit here", ss.location_states], ["not where the computers sit", ss.other_governments]]) {
       for (const [g, s] of Object.entries(m)) {
         const c = el("div", "lamp " + (s.status === "NO_STATEMENT" ? "off" : "on"));
-        c.append(el("div", "lamp-h", `${NAMES[g] || g} · ${grp}`));
+        c.append(el("div", "lamp-h", `${cap(NAMES[g] || g)} · ${grp}`));
         const txt = { NO_STATEMENT: "No official statement recorded.", DECLINED: "Declines to attribute.", WITHDRAWN: "Withdrew its attribution.", ATTRIBUTED_TO_CRIMINALS: "Says: criminals." }[s.status]
           || `Says: ${s.attributed_state_name}${s.likelihood.term !== "NONE" ? " (" + words(s.likelihood.term) + (s.likelihood.band.length ? ", " + s.likelihood.band.join("-") + "%" : "") + ")" : ""}, statement of ${s.statement_date}.`;
         c.append(el("div", "lamp-b", txt)); box.append(c);

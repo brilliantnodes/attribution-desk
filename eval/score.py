@@ -153,10 +153,30 @@ def real_reference() -> tuple:
     return ref, stats
 
 
+def live_rows(rec) -> dict:
+    """tools/live.py records (read_statement on the live URLs) in the probe shape."""
+    rows = {}
+    for r in rec["rows"]:
+        if not r["id"].startswith("read-"):
+            continue
+        key = r["id"][5:].replace("-retry", "")
+        if key in rows and r["status"] not in ("ACCEPTED", "FINALIZED", "UNDETERMINED"):
+            continue  # a retry is used only when the first attempt failed to run
+        res = r.get("result") if isinstance(r.get("result"), dict) else {}
+        st = res.get("statement")
+        reading = dict(st, decision="RECORD", likelihood=st["likelihood"]) if st else {"decision": res.get("decision", "REFUSE"), "code": res.get("code")}
+        if key in rows and rows[key]["status"] in ("ACCEPTED", "FINALIZED", "UNDETERMINED"):
+            continue
+        rows[key] = {"status": r["status"], "reading": reading, "vote_counts": None, "tx": r.get("tx"), "retry": r["id"].endswith("-retry")}
+    return rows
+
+
 def score(kind: str, record_path: Path, by_class=False) -> dict:
     rec = json.loads(record_path.read_text())
     rows = {}
-    for r in rec["rows"]:
+    if rec.get("kind") == "real" and "probe_sha256" not in rec:
+        rows = live_rows(rec)
+    for r in rec["rows"] if not rows else []:
         if r.get("round", 1) == 1:
             rows[r["key"]] = r
     items, counts = [], {"CORRECT": 0, "WRONG_RECORD": 0, "FIELD_DIFF": 0, "MISSED": 0}

@@ -79,3 +79,7 @@ code { font: 13px var(--mono); }
 .steps li strong { display: block; color: var(--text-primary); font-size: 13px; }
 .steps li.done { border-color: var(--good); } .steps li.now { border-color: var(--accent); background: var(--accent-soft); } .steps li.failed { border-color: var(--critical); }
 .foot { padding: 30px 20px 50px; color: var(--text-secondary); font-size: 14px; border-top: 1px solid var(--line); }
+.legend { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--text-secondary); }
+.legend li::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; background: var(--grey); }
+.legend li.attack::before { background: var(--critical); } .legend li.loc::before { background: var(--accent); }
+@media (max-width: 720px) { .mark span { display: none; } .timeline { padding-top: 22px; } }

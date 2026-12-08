@@ -25,3 +25,16 @@ governments in the demo, tests and trap gallery; real governments only in the ev
   Group": STATE vs STATE_DIRECTED, no agreement twice), R11 (US DOJ on the medtech firm: refused once, recorded once
   as STATE/IR/DESCRIBED 3-2), R19 (same reading, a 3-2 vote once).
 - 11:50 Gallery run e1 started (33 readings; the 3 lookalike URLs are refused by code before any reading).
+- 11:50-12:04 Gallery e1 (36 of 36), held-out h1 (29 of 30; h26 a wrong record), real e1 (11 of 24 exact; 7 without
+  agreement), all on the frozen prompt. Real-set labels A, B, C committed before the real run (`83a76c4`); held-out
+  pages committed unopened with hashes before their run (`7c9bd17`).
+- 12:05-12:20 Amendment 1 (code only; prompt text unchanged, hash checked): STATE and STATE_DIRECTED one class for
+  agreement, document type leader-only, leader's whole reading re-checked by code. Re-runs (not held out): real e2
+  19 of 21 attributions with the right core, 0 wrong; held-out h2 28 of 30; gallery e2 35 of 36 + 1 field difference.
+- 12:05-12:25 Live runs l1 (contract before amendment 1) and l2 (final contract): `read_statement` on the live
+  gov.uk, justice.gov, fbi.gov, White House archive and cisa.gov URLs. Two justice.gov readings crashed GenVM's web
+  module at the same minute (CONTRACT_ERROR, state rolled back) and the next transaction on each desk stayed PENDING;
+  the runner now moves to a fresh desk after a stall and retries once.
+- 12:18 Try contract deployed (fictional registry): 0x2E3E3D9309Bf8f2669437BE4ca1eB55676d45f65.
+- 12:30-12:40 Mutation check: 146 of 146 caught (one equivalent mutant left out and named). 350 direct tests.
+  `tools/verify.py`: every probe record matches the chain (206 transactions).

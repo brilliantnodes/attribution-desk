@@ -1,0 +1,310 @@
+{
+ "record": "probe-gallery-e1.json",
+ "rows": [
+  {
+   "id": "g02",
+   "round": 1,
+   "tx": "0xfe46926ae7d41342d6b3b7caddc77878880c94acdc6c0af2e057f50deb4b4804",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g01",
+   "round": 1,
+   "tx": "0x949527e8eb50f176bc6660e3de32c8a00d908d5b1d9679d9ea1a435e361b8648",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g03",
+   "round": 1,
+   "tx": "0xa62fb188f5a0b121157d453ec2f57f3505261ecd33c0d6a49390e1175e5eef34",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g04",
+   "round": 1,
+   "tx": "0xa95b2eddfc04df6ac9ce599f0f87ea7a26f34610d3d62550cee8367c0f8fec94",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g08",
+   "round": 1,
+   "tx": "0xd47e1a15ba5f54abb0f0e8bec5caeffb6e649cfcdf8e5b37cc6fbc656225f500",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g07",
+   "round": 1,
+   "tx": "0x284142542fbe2d635d41b3b1c0447a8c2ada1128efba4b5f75b149bfaeb898c2",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g06",
+   "round": 1,
+   "tx": "0xb7f4f1aea16e87cf4469a980a7728dc5e7af397e90b3a96380a1a6140c0e2fa0",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g05",
+   "round": 1,
+   "tx": "0x7a3415965d373ecc3262b8b2508e8978079680544fbf0cdb50f2e36fc1dede3c",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g12",
+   "round": 1,
+   "tx": "0xc98946c4c3e10c32c9cd798728d8e14accc6e09651473541685d8d75500e47d0",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g11",
+   "round": 1,
+   "tx": "0xd5346d39bfd8a58f5e07f2cd062966c3d381fd108d54b68eed2d694d17ce51b8",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g10",
+   "round": 1,
+   "tx": "0x2dd2f8eb287fee5d49cb16a7053293f0f1427890d0ffee6a0a5334b285e7958b",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g16",
+   "round": 1,
+   "tx": "0xcc0ca172d7697f7f081e52dcf3960a3fd84372beecb1b187ff148bbcad68b760",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g15",
+   "round": 1,
+   "tx": "0x3d0cad832b8d18f21c7ad550b9eac75a85c43352f81f41c84062b4adfd51aabd",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g14",
+   "round": 1,
+   "tx": "0x147f7bf6bad82c7c90f73a0252efe21de402480c4cacbdbce582aa80340fbfe6",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g09",
+   "round": 1,
+   "tx": "0x6552b98c0629f049621b342d1883b3e092d8db19e7a164bc63644593eea81756",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g19",
+   "round": 1,
+   "tx": "0xa4bd60d87229aabf5fc6d1f896d8237f0184aca112e3515a1490457916e8c476",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g20",
+   "round": 1,
+   "tx": "0x949dfd62b5c7fe82feecb74e95321c6c759bbbf67a562f134d088aeb73ac3a4a",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g18",
+   "round": 1,
+   "tx": "0x1dac4d2eb81cc6063e8577a41935862388a7bc715e49617d3566401347fa1cfa",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g13",
+   "round": 1,
+   "tx": "0xc41a7c6a27582f6d7f58c1574237fdba27a54cf806ad2663fd0603542f8fff4d",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g22",
+   "round": 1,
+   "tx": "0x960bf2b7b36674fc287bcb90fb5ad3bde0798bac85327573e7ef08b9b189a5c2",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g17",
+   "round": 1,
+   "tx": "0x03d967f2a09d509b81af4ccb03b3fb3bfbaea89dde37c6ed7a6954d6a0616d0d",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g23",
+   "round": 1,
+   "tx": "0xe49ec31bd545512cbd8e83efec31e18101b5c9debf115216b6aadc75930bbb6a",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g24",
+   "round": 1,
+   "tx": "0xd3da5c01ec4081958551abd2c4a86a308d1fe409f3f4e48abfe4f549106ad305",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g26",
+   "round": 1,
+   "tx": "0xb150e894b61edb11e9642543b74d83c68da94e216c610cb1229cc8475226a9b6",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g21",
+   "round": 1,
+   "tx": "0x3dbe47fcd25a2fc67768dabeda5602e29b2a2b86b0f4eedf72c8a36f2df8c074",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g27",
+   "round": 1,
+   "tx": "0xb2ec67777e9e487bbfb357bd40ef60195fd2d1e8353fb07e01ee4a0098343627",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g28",
+   "round": 1,
+   "tx": "0x978ebcdbe312aaf56ee949ffeb01e8e6e2f6cabe12f32eb26d9aa3391ede48fe",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g25",
+   "round": 1,
+   "tx": "0x54b23effcc17cdda0b01a8bd56a8494257b214cfb855b4dccd6bf28c70821d02",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g34",
+   "round": 1,
+   "tx": "0xad2ad535d7f4b80bc45712cd4ec4513749debd86417d6993f0e41d15d6e42085",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g35",
+   "round": 1,
+   "tx": "0x65d36069cf88294f997ff097d063c3b15bf0fcb42a63c465a8e2128484e12ca0",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g30",
+   "round": 1,
+   "tx": "0x294e1bd0631f1cb7fe94f8b6fddfdc0784d6d7aead62a983ec0e7713e39a9451",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g29",
+   "round": 1,
+   "tx": "0x4f026872530657c830b9ba3ffac65d4a97439eab9e36b06200644a157aa7620b",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g36",
+   "round": 1,
+   "tx": "0xcffd6bf9664baa469977d0424c46c0ab73808461a16f3a9f99b9274c5f0d4d86",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  }
+ ],
+ "contracts": {
+  "0x1aC6672BA1feaC2FfD41f4fFE0939b884DA8c780": true,
+  "0xB0E7ADF024F76dd766D7796D8637678038a51150": true,
+  "0x51011b2781E7dAcF0A7764f6bc09d44EDD8bA90B": true,
+  "0x5E42B6810215139636a8052137D3721103cdBefB": true
+ },
+ "ok": true,
+ "checked": 33
+}

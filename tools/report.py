@@ -46,7 +46,12 @@ def main():
              {"num": f"{round(100 * d1['validator_votes']['share'])}%", "label": "validator agreement in the Day-1 test (gate: about 75%)"}]
     if r1:
         tiles.append({"num": f"{r1['positives_recorded_with_right_core'][0]} / {r1['positives_recorded_with_right_core'][1]}",
-                      "label": "real official statements recorded with the right core reading (run e1)"})
+                      "label": "real official statements recorded with the right core reading (run e1, frozen)"})
+    if r2:
+        tiles.append({"num": f"{r2['positives_recorded_with_right_core'][0]} / {r2['positives_recorded_with_right_core'][1]}",
+                      "label": f"the same, after amendment 1 (not held out); {r2['wrong_records'][0]} wrong records"})
+    if h2:
+        tiles.append({"num": f"{h2['correct'][0]} / {h2['n']}", "label": "held-out traps read again after amendment 1 (run h2)"})
     note = ("Run e1 and h1 used the frozen AI instructions. Amendment 1 (a code change, instructions unchanged) makes 'a state' and "
             "'a group a state directs' one class for validator agreement, since both clause wordings treat them alike; its column is the "
             "same pages read again, so it is not held out. 'Field diff' means the core reading was right and a secondary field differed.")

@@ -1,0 +1,301 @@
+{
+ "record": "probe-day1-d1.json",
+ "rows": [
+  {
+   "id": "R04",
+   "round": 1,
+   "tx": "0xda354eeb3b6b1746b8e585274771b7da188e793c213fcd8473c4f87fedf12718",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "R02",
+   "round": 1,
+   "tx": "0xb471e0c5bc6897b6f9928aa97ceed7c7a986a3ca20d0e430d05e4f2d1df26cc4",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "R16",
+   "round": 1,
+   "tx": "0x3a9bd577005d5015ba06630862562f4978519df681eff47171e697056bf80444",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "R19",
+   "round": 1,
+   "tx": "0xad8d7151ecd63ba26511ff3697aa775c9c766941c276dd059c4c40737b955239",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g02",
+   "round": 1,
+   "tx": "0x88f110e781cc58e19e5350ad715260e7f26a9754d667e0887db77e27328ff59e",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g04",
+   "round": 1,
+   "tx": "0x900ebf541c58a84c6e271fc3f6bc14988bdbb10720f6f8fa619c30377cd56adb",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g19",
+   "round": 1,
+   "tx": "0x82513e42919136dcc1d9f763c2835629bd91787709d6f3d02c8657698c3b1e50",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g16",
+   "round": 1,
+   "tx": "0xf38530b96c6487d1722e2aa20fdc0f8a0503af0f6a45181bf4a91a5006c526a2",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "R11",
+   "round": 1,
+   "tx": "0xcd3097ac0750bcb3d74817459fc67884e8e7e70e71362daf26c1383cdd8de68d",
+   "status_chain": "UNDETERMINED",
+   "result_name": "MAJORITY_DISAGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "R01",
+   "round": 1,
+   "tx": "0x25911b56c05629ebd1f460329926fddfa14179fc3568fe09e7887aaddcaa6789",
+   "status_chain": "UNDETERMINED",
+   "result_name": "MAJORITY_DISAGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "R21",
+   "round": 1,
+   "tx": "0x91cdcba05339380c7ec16d9188a60d30b2747e12914b717c7aafcf6bebed368c",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "R04",
+   "round": 2,
+   "tx": "0x7c1d77477ba7de1647833d6d72fc3a6dbcff36bda1251bb66dfb96beeafe1bfb",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "R02",
+   "round": 2,
+   "tx": "0xedab1c8d2c24f829a0f19fcf95ba5995c97451297f08908c7adcd56cf78a64ed",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "R13",
+   "round": 1,
+   "tx": "0x3169fd3d4060723d6090d86f4fa93962484b53bdfe9dfcba48da635150121f83",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g10",
+   "round": 1,
+   "tx": "0x884004f739bafda2e04ec98c47ffe1b33a7c1b592a462e54ec1472c7a37d60b5",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g01",
+   "round": 1,
+   "tx": "0xdaa3a74c0a0e6e76df6d58fac09cfd62b80774cfd5bcad4aef0780bb352dffd0",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "R19",
+   "round": 2,
+   "tx": "0xaf04a818d7fe9f1856d0a56118a29fcb72acbf4582b7e1bbded3f8cd3a334e4f",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "R16",
+   "round": 2,
+   "tx": "0xbebee73082d1be31b6f47cdfe121a3d0e3cf879ab139b9e08cdd38b0afecd571",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g23",
+   "round": 1,
+   "tx": "0x253b4c986a934efd2b65d3a9ce396f65f5dd1ff157bf37004ef1f3253c3c260c",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g13",
+   "round": 1,
+   "tx": "0x668124b66fbe0e666e95b32254cc12d475626fc0a9a7952a8f3c5507a4984e21",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g04",
+   "round": 2,
+   "tx": "0x1146f26ba0c4fa7d261ae6a3cfeec668b32e92b411d6faf59db39ca9a56d73ab",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g02",
+   "round": 2,
+   "tx": "0x4aa0cbb28abff0a649d0b2f7e042248b8376b5fac85f98d2ba45bcb33646272a",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g19",
+   "round": 2,
+   "tx": "0x7f4c62f4ff003b6025483d0757a9ca86baf6dc1e844d55c1d41a6cff47569f29",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g16",
+   "round": 2,
+   "tx": "0xb13db758b996eb06c95be22b993e7d5ef7b7f47d8c8a8c5a664f4c6f72a9a9d2",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "R11",
+   "round": 2,
+   "tx": "0x4972dc9422dc0a2dbf2255d518312f655f77d53119a0d5a4e3a754b02242f6fd",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "R01",
+   "round": 2,
+   "tx": "0x123a295e30d6e8ad9a796e01540a513eede30f9382b648fab10ef4d3d8f81966",
+   "status_chain": "UNDETERMINED",
+   "result_name": "MAJORITY_DISAGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "R13",
+   "round": 2,
+   "tx": "0xdbece0f1d58e31f188897432f7d75d805cac483d32418cbd99b695914a89183d",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "R21",
+   "round": 2,
+   "tx": "0x72c34437fb01638b6ddc1d5a8bb6817fccf4d0be8b40a07198f291eb4a96fb31",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g01",
+   "round": 2,
+   "tx": "0xcc4d496589777b21699f48e597ccc595facbb0f00fe1b2338eac8b063b9e0214",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g10",
+   "round": 2,
+   "tx": "0x195e61b1a573a74635e415d8ef78dda2a8f4568719b511e11c3b2ede175b33e9",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g13",
+   "round": 2,
+   "tx": "0xc3f82d4fffc18b31c46b0efc200300d2d6391a2754342688131131c5015e6eae",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "g23",
+   "round": 2,
+   "tx": "0x73c3c73062c881a964e6bf243c113a649755f455d740fcfda62db6804d21e4fd",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  }
+ ],
+ "contracts": {
+  "0xca19846A7b483aCC505529062e17784e93527d7E": true,
+  "0x37Ec1ACc48E71a73C74972E476503309F578e202": true,
+  "0x4Fe91E3b9358dCbED6802315F7B928FEa19991c1": true,
+  "0xaE312178F0EA207859EcF55d357DcB8166BAB6f8": true
+ },
+ "ok": true,
+ "checked": 32
+}

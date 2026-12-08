@@ -84,7 +84,7 @@ caught   81 canonical ignores the verdict class
 caught   82 canonical ignores the likelihood term
 caught   83 canonical ignores the statement day
 caught   84 canonical ignores the match
-MISSED   85 criminal and declines in one class
+caught   85 criminal and declines in one class
 caught   86 leader check ignores the sub-type and document type
 caught   87 leader check accepts a refusing own answer
 caught   88 fold ignores as_of
@@ -146,4 +146,4 @@ caught  143 ParametricCyberCover: preview ignores as_of
 caught  144 ParametricCyberCover: changes not logged
 caught  145 ParametricCyberCover: profile unchecked
 caught  146 ParametricCyberCover: first location in reverse order
-145 of 146 mutants caught: missed criminal and declines in one class
+146 of 146 mutants caught

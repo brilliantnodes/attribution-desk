@@ -82,6 +82,12 @@ class Run:
                 r.update(self._fields(res))
                 self.flush()
                 return r
+            from datetime import datetime, timezone
+            age = time.time() - datetime.strptime(r["sent"], "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc).timestamp()
+            if age > 600:  # pending for over ten minutes: the contract's queue is stalled on Studio
+                r.update({"status": "STUDIO_STALL", "note": f"still {st} after {round(age)} s; later steps use a fresh desk", "done": utc()})
+                self.flush()
+                return r
             res = S.result(S.wait(c, r["tx"], seconds=seconds))
             r.update(self._fields(res))
             self.flush()
@@ -118,17 +124,40 @@ def real(tag):
     items = json.loads((ROOT / "eval" / "real-set.json").read_text())["items"]
     run = Run("real", tag, {"desk_sha256": sha_file(DESK), "registry_sha256": sha_file(ROOT / "eval" / "real-registry.json"),
                             "set_sha256": sha_file(ROOT / "eval" / "real-set.json"),
-                            "note": "read_statement on the live official URLs (fetch mode per source from the registry)"})
+                            "note": "read_statement on the live official URLs (fetch mode per source from the registry); after a stalled "
+                                    "transaction the remaining readings use a fresh desk with the same code and incidents"})
     run.account("desk")
-    addr = run.deploy("desk", "desk", DESK, [json.dumps(reg)])
-    for iid in sorted(set(i["incident"] for i in items)):
-        run.step(f"create-{iid}", "desk", addr, "create_incident", [iid, json.dumps(incs[iid])])
+    state = {"n": 0}
+
+    def desk():
+        name = "desk" if state["n"] == 0 else f"desk{state['n']}"
+        addr = run.deploy(name, "desk", DESK, [json.dumps(reg)])
+        for iid in sorted(set(i["incident"] for i in items)):
+            sid = f"create-{iid}" if state["n"] == 0 else f"create-{iid}@{name}"
+            run.step(sid, "desk", addr, "create_incident", [iid, json.dumps(incs[iid])])
+        return addr
+
+    # resume on the newest desk recorded
+    names = [k for k in run.data["contracts"] if k.startswith("desk")]
+    state["n"] = max([0] + [int(k[4:]) for k in names if k[4:].isdigit()])
+    addr = desk()
+
+    def read(sid, it):
+        nonlocal addr
+        r = run.step(sid, "desk", addr, "read_statement", [it["incident"], it["url"]])
+        if r["status"] == "STUDIO_STALL":
+            state["n"] += 1
+            addr = desk()
+        return r
+
     for it in items:
-        run.step(f"read-{it['id']}", "desk", addr, "read_statement", [it["incident"], it["url"]])
-    views = {}
-    for iid in sorted(set(i["incident"] for i in items)):
-        views[iid] = S.view(addr, "attribution_statuses", [iid, 0])
-    run.data["views"] = views
+        read(f"read-{it['id']}", it)
+    for it in items:  # one retry for a reading that could not run (GenVM's web module failed, or the queue stalled)
+        r = run.row(f"read-{it['id']}")
+        if r and (r["status"] == "STUDIO_STALL" or (r["status"] == "CONTRACT_ERROR" and "SENDING_REQUEST" in str(r.get("result")))):
+            read(f"read-{it['id']}-retry", it)
+    run.data["views"] = {iid: S.view(addr, "attribution_statuses", [iid, 0]) for iid in sorted(set(i["incident"] for i in items))}
+    run.data["views_desk"] = addr
     run.data["finished"] = utc()
     run.flush()
 
