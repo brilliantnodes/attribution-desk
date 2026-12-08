@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Attribution Desk: what governments officially said about a cyber attack</title>
-<meta name="description" content="A GenLayer Intelligent Contract that records what governments officially said about who was behind a cyber incident. Research only. Fictional countries in this demo.">
+<meta name="description" content="A GenLayer Intelligent Contract that keeps a shared record of what governments officially said about who was behind a cyber attack. Research only. Fictional countries in this demo.">
 </head>
 <body>
-<div class="banner">Research only. Not legal or insurance advice. Every country, agency, company and incident on this page is fictional. Test GEN only.</div>
+<div class="banner">Research only. Not legal or insurance advice. Every country, agency, company and incident on this page is invented. Test tokens only.</div>
 <header class="top"><div class="wrap bar">
   <a class="brand" href="#">Attribution Desk</a>
   <nav><a href="#story">Story</a><a href="#how">How it works</a><a href="#evidence">Evidence</a><a href="#try">Try it</a><a id="repo-link" href="#">Code</a></nav>
@@ -17,57 +17,61 @@
 <section class="hero wrap">
   <p class="kicker">GenLayer Intelligent Contract · Brilliant Nodes · December 2026</p>
   <h1>A shared record of what governments officially said about who was behind a cyber attack.</h1>
-  <p class="lede">Cyber insurance often excludes attacks by a state, and the standard clause says official attribution by the government of the country where the hit computers sit <em>may</em> be taken into account. Those statements come late, hedge, name a group but not the attack, or come from a different government. Attribution Desk turns <strong>"what did that government officially say, and when"</strong> into a record any contract can read.</p>
-  <p class="lede"><strong>It records what was said. It never decides who did it, and it never decides cover.</strong></p>
-  <div class="call" id="hero-call"></div>
+  <p class="lede">Cyber insurance often excludes attacks carried out for a state. The standard clause says the parties may take into account an official statement by the government of the country where the hit computers sit. Those statements come late, hedge, name a group but not the attack, or come from a different government. Attribution Desk keeps one shared record of <strong>what each of those governments officially said, and when</strong>, so that any contract can read it.</p>
+  <p class="lede"><strong>It records what was said. It never decides who did it, and it never decides whether an insurance policy pays.</strong></p>
+  <details class="fine"><summary>For developers</summary><div class="call" id="hero-call"></div></details>
 </section>
 
 <section id="story" class="wrap">
   <h2>The story: the Lantern Grid outage</h2>
-  <p class="sub">On 3 November 2026 the control systems of the Lantern Grid Company went offline in the Republic of Calder and at its substations in Ostmark. Three governments then spoke. Drag the date to see what the record said on each day.</p>
-  <div class="controls"><div class="grow"><label for="asof">Record as of</label><input id="asof" type="range" min="0" max="40" value="40"><strong id="asof-label"></strong></div></div>
+  <p class="sub">On 3 November 2026 the control systems of the Lantern Grid Company went offline in the Republic of Calder and at its substations in the Republic of Orvanda. Three governments then spoke. Drag the date to see what each government had said by then, going by the date on its statement.</p>
+  <div class="controls"><div class="grow"><label for="asof">Said by</label><input id="asof" type="range" min="0" max="40" value="40"><strong id="asof-label"></strong></div></div>
   <div class="timeline" id="timeline"></div>
   <div class="lamps" id="lamps"></div>
   <div class="profiles" id="profiles"></div>
+  <p class="dim small" id="story-fine"></p>
 </section>
 
 <section id="how" class="wrap">
   <h2>How it works</h2>
   <div class="cols">
-    <div class="card"><h3>Validators judge (each reads the page itself)</h3>
-      <ul><li>Which government is speaking, and not just being quoted</li><li>Is it about <em>this</em> incident: named, or described by victim and date? Or another incident, or a campaign in general?</li><li>What it attributes: a named state, a group a state directs, criminals, or a refusal to attribute</li><li>Fact, assessment or allegation, and whether it withdraws an earlier attribution</li><li>The sentences that say so, copied exactly</li></ul></div>
-    <div class="card"><h3>Code checks (the same on every node)</h3>
-      <ul><li>Is the web address an official source of that government? An allowlist fixed at deployment, never a model's opinion</li><li>Every quote is on the page; the date is written with its year, not before the incident, not in the future</li><li>The incident's name, or its date, is in the incident quote; the state's name is in the attribution sentence</li><li>Likelihood words and confidence words are found in that sentence by fixed tables</li><li>Older statements never override newer ones; history "as of" any moment</li></ul></div>
+    <div class="card"><h3>Several independent AI readers each read the page</h3>
+      <ul><li>Which government is speaking, and not just being quoted</li><li>Is it about <em>this</em> attack, by name or by victim and date? Or another attack, or a hacking group in general?</li><li>What the government blames: a named country, a group it says a country directs, criminals, or no one (it declines, or withdraws an earlier statement)</li><li>Stated as fact, as an assessment, or as an allegation</li><li>The exact sentences that say so</li></ul></div>
+    <div class="card"><h3>Fixed rules check every answer</h3>
+      <ul><li>The page must sit at one of that government's official web addresses, on a list fixed when the record was set up. An AI never decides what is official</li><li>Every quoted sentence must really be on the page; the date must be written with its year, not before the attack and not in the future</li><li>The attack's name or date must be in the quote about the attack; the country's name must be in the sentence that blames it</li><li>Words of likelihood ("almost certainly") and of confidence ("with high confidence") are looked up in fixed tables, not guessed</li><li>An older statement never overrides a newer one</li></ul></div>
   </div>
-  <h3 class="mt">Likelihood words and confidence are kept apart</h3>
-  <p class="sub">The two published scales differ, so a phrase maps to a band only on the speaking government's own scale. Confidence ("with high confidence") is a separate field and is never turned into a percentage. Pick a phrase:</p>
+  <p class="dim small">Fine print: each reading is a GenLayer transaction. One validator (the leader) reads first; the others check its quotes on their own copy of the page and read it themselves; a reading is recorded only if they agree. Redirects from an official address are not detected (see DESIGN.md).</p>
+  <h3 class="mt">Likelihood and confidence are kept apart</h3>
+  <p class="sub">The US and UK publish different scales, so a phrase gets a percentage only on the scale of the government that used it. Confidence ("with high confidence") is recorded separately and never turned into a percentage. Pick a phrase:</p>
   <div class="controls"><select id="phrase"></select></div>
   <div class="yard" id="yard"></div>
+  <p class="dim small">Scales: US Intelligence Community Directive 203 (2 January 2015) and the UK Probability Yardstick (24 March 2025). ICD 203 asks analysts not to put a confidence level and a likelihood word in the same sentence; real statements sometimes do, and the record keeps each separately.</p>
 </section>
 
 <section id="evidence" class="wrap">
   <h2>Evidence</h2>
   <p class="sub" id="ev-intro"></p>
   <div class="tiles" id="tiles"></div>
-  <h3 class="mt">Trap gallery (fictional statements, expected readings fixed before the run)</h3>
-  <div class="tablewrap"><table id="traps"><thead><tr><th>Trap type</th><th>Pages</th><th>Expected</th><th>Run e1</th><th>After amendment 1</th></tr></thead><tbody></tbody></table></div>
+  <h3 class="mt">Trap pages (invented statements, expected answers fixed before each test)</h3>
+  <div class="tablewrap"><table id="traps"><thead><tr><th>Kind of trap</th><th>Pages</th><th>Expected</th><th>First test</th><th id="col2">Later test</th></tr></thead><tbody></tbody></table></div>
   <p class="dim small" id="ev-note"></p>
 </section>
 
 <section id="try" class="wrap">
   <h2>Try it on GenLayer Studio</h2>
-  <p class="sub">This makes a throwaway test account in your browser (test GEN from Studio's faucet), opens your own copy of the Lantern Grid incident on the live contract, and asks the validators to read fictional government pages. Each reading takes about a minute.</p>
+  <p class="sub">This makes a throwaway test account in your browser (test tokens from Studio's faucet), opens your own copy of the Lantern Grid incident on the live contract, and asks the AI readers to read invented government pages. Each reading takes about a minute.</p>
   <p class="warn" id="try-off" hidden>The try contract is not live yet.</p>
+  <p class="warn" id="try-other" hidden></p>
   <p class="small" id="try-addr"></p>
   <div class="trybox">
-    <div class="row"><button id="btn-acct">1. Make a test account</button><button id="btn-fund">2. Get test GEN</button><span class="dim">Account <code id="acct">none</code> · <span id="bal"></span></span></div>
-    <div class="row"><button id="btn-inc">3. Open my incident</button><span class="dim">Incident id <code id="incid"></code></span></div>
+    <div class="row"><button id="btn-acct">1. Make a test account</button><button id="btn-fund">2. Get test tokens</button><span class="dim">Account <code id="acct">none</code> · <span id="bal"></span></span></div>
+    <div class="row"><button id="btn-inc">3. Open my incident</button><span class="dim">Incident <code id="incid"></code></span></div>
     <div class="row wrap-btns">
       <button data-g="g16">Calder: "investigation under way"</button>
-      <button data-g="g07">The Lumen Isles attribute it (not where the computers sit)</button>
-      <button data-g="g01">Calder attributes it to Varn</button>
-      <button data-g="g31">A lookalike Calder site</button>
-      <button data-g="g15">Calder withdraws its attribution</button>
+      <button data-g="g07">The Lumen Isles blame Varn (their computers were not hit)</button>
+      <button data-g="g01">Calder blames Varn</button>
+      <button data-g="g31">A page outside Calder's official web address</button>
+      <button data-g="g15">Calder withdraws its statement</button>
     </div>
     <p class="error" id="acct-error" hidden></p>
     <div id="life" class="life" hidden><p><strong id="life-what"></strong></p><ol id="steps" class="steps"></ol><p id="life-hash" class="small"></p><p id="life-votes" class="small"></p><p id="life-note"></p></div>
@@ -78,7 +82,7 @@
 </main>
 
 <footer class="wrap foot">
-  <p>Built by Brilliant Nodes on GenLayer. Research only: not legal or insurance advice. Fictional countries and incidents. <a id="repo-foot" href="#">Source, tests and evidence</a>.</p>
+  <p>Built by Brilliant Nodes on GenLayer. Research only: not legal or insurance advice. Invented countries and incidents. <a id="repo-foot" href="#">Source, tests and evidence</a>.</p>
 </footer>
 <script type="module" src="./src/main.js"></script>
 </body>

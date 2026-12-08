@@ -1,5 +1,5 @@
 {
- "note": "Real official statements, text exactly as Studio validators fetched it on 8 Dec 2026. R21-R24 pair a real statement with a different incident.",
+ "note": "Real official statements, text exactly as Studio validators fetched it on 8 Dec 2026. R21-R24 pair a real statement with a different incident. On 8 Dec 2026, after the audit, incident STRYKER2026 was renamed MEDTECH2026 (the government release does not name the company); records made before then keep the working name.",
  "items": [
   {
    "id": "R01",
@@ -135,7 +135,7 @@
    "id": "R11",
    "gov": "US",
    "url": "https://www.justice.gov/opa/pr/justice-department-disrupts-iranian-cyber-enabled-psychological-operations",
-   "incident": "STRYKER2026",
+   "incident": "MEDTECH2026",
    "fetch": "get",
    "text_file": "eval/real/R11.txt",
    "text_sha256": "036e4c1a9bb5db1d95365cddbe89cf6f9d69b7469bc25b3e5cc75460b5b1d73b",

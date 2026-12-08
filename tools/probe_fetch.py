@@ -4,7 +4,7 @@ group of URLs (contracts/eval/fetch_probe.py). Resumable: URLs already answered 
 
     LIVE_KEY_DIR=<your key folder> python tools/probe_fetch.py <tag> <urls.txt> [get|render]
 
-Writes examples/fetch-probe-<tag>.json as it goes (tx hash, status, decoded result with the cleaned text).
+Writes eval/records/fetch-probe-<tag>.json as it goes (tx hash, status, decoded result with the cleaned text).
 """
 import json
 import sys
@@ -24,7 +24,7 @@ def main():
     tag, listfile = sys.argv[1], sys.argv[2]
     mode = sys.argv[3] if len(sys.argv) > 3 else "get"
     urls = [u.strip() for u in Path(listfile).read_text().splitlines() if u.strip() and not u.startswith("#")]
-    path = ROOT / "examples" / f"fetch-probe-{tag}.json"
+    path = ROOT / "eval" / "records" / f"fetch-probe-{tag}.json"
     out = json.loads(path.read_text()) if path.exists() else {"tag": tag, "started": utc(), "runs": []}
     done = {(r["url"], r["mode"]) for r in out["runs"] if r.get("status") in ("ACCEPTED", "FINALIZED")}
     todo = [u for u in urls if (u, mode) not in done]

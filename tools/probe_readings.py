@@ -29,6 +29,7 @@ import sets as SETS  # noqa: E402
 PROBE = ROOT / "contracts" / "eval" / "reading_probe.py"
 LOCK = threading.Lock()
 FINAL = ("ACCEPTED", "FINALIZED", "UNDETERMINED")
+REAL_SETS = ("real", "day1", "fresh")
 
 
 def votes_of(v) -> dict:
@@ -54,7 +55,8 @@ def main():
     ngroups = int(a[a.index("--groups") + 1]) if "--groups" in a else 4
     only = a[a.index("--only") + 1].split(",") if "--only" in a else None
     items = [i for i in SETS.build(set_name) if not only or i["key"] in only]
-    path = ROOT / "examples" / f"probe-{set_name}-{tag}.json"
+    # real-world sets (real government statements) are evaluation records and live under eval/records
+    path = (ROOT / "eval" / "records" if set_name in REAL_SETS else ROOT / "examples") / f"probe-{set_name}-{tag}.json"
     probe_sha = hashlib.sha256(PROBE.read_bytes()).hexdigest()
     if path.exists():
         rec = json.loads(path.read_text())

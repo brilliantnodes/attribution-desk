@@ -27,20 +27,27 @@ def _fictional():
     return W
 
 
+def page_path(rel: str) -> Path:
+    """A gallery page by its pre-registered path; version 1 Ostmark pages moved to eval/archive/gallery-v1/ (same bytes)."""
+    p = ROOT / rel
+    return p if p.exists() else ROOT / "eval" / "archive" / "gallery-v1" / rel[len("docs/"):]
+
+
 def html_text(E, html: str) -> str:
     return E.clean_text(E.html_to_text(html))[0]
 
 
-def gallery_items(ids=None) -> list:
+def gallery_items(ids=None, version=1) -> list:
     E, W = _engine(), _fictional()
-    labels = json.loads((ROOT / "eval" / "gallery-labels.json").read_text())["items"]
-    incs = {"LANTERN": W.LANTERN, "HARBOR": W.HARBOR}
+    labels = json.loads((ROOT / "eval" / ("gallery-labels.json" if version == 1 else "gallery-v2-labels.json")).read_text())["items"]
+    incs = {"LANTERN": W.LANTERN if version == 1 else W.PUBLIC_LANTERN, "HARBOR": W.HARBOR}
+    registry = W.REGISTRY if version == 1 else W.PUBLIC_REGISTRY
     out = []
     for lab in labels:
         if lab["gov"] is None or (ids and lab["id"] not in ids):
             continue  # lookalike URLs are refused by code before any reading
-        out.append({"key": lab["id"], "text": html_text(E, (ROOT / lab["page"]).read_text()), "gov": lab["gov"],
-                    "registry": json.dumps(W.REGISTRY), "incident": json.dumps(incs[lab["incident"]]), "today": TODAY})
+        out.append({"key": lab["id"], "text": html_text(E, page_path(lab["page"]).read_text()), "gov": lab["gov"],
+                    "registry": json.dumps(registry), "incident": json.dumps(incs[lab["incident"]]), "today": TODAY})
     return out
 
 
@@ -87,6 +94,8 @@ def build(name: str) -> list:
         return real_items(DAY1_REAL) + gallery_items(DAY1_TRAPS)
     if name == "gallery":
         return gallery_items()
+    if name == "gallery2":
+        return gallery_items(version=2)
     if name == "heldout":
         return heldout_items()
     if name == "real":

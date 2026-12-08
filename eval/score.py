@@ -3,7 +3,7 @@
 
     python eval/score.py gallery examples/probe-gallery-<tag>.json
     python eval/score.py heldout examples/probe-heldout-<tag>.json
-    python eval/score.py real    examples/probe-real-<tag>.json [--class]
+    python eval/score.py real    eval/records/probe-real-<tag>.json [--class]
 
 Outcome per item (the agreed reading of the transaction; UNDETERMINED or a stalled transaction records nothing):
   CORRECT        expected RECORD and the agreed record equals it on every scored field; or expected REFUSE and nothing recorded

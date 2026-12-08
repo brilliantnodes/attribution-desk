@@ -2,12 +2,12 @@
 """Attribution Desk end to end on GenLayer Studio: the real contract fetching real official pages from their true
 hosts, and the fictional composition story with the example cover.
 
-    LIVE_KEY_DIR=<key folder> python tools/live.py real <tag>     # real registry; read_statement on the live gov.uk,
-                                                                   # justice.gov, fbi.gov, whitehouse archives, cisa.gov URLs
+    LIVE_KEY_DIR=<key folder> python tools/live.py real <tag>     # evaluation registry; read_statement on the live official
+                                                                   # URLs of eval/real-set.json (record in eval/records/)
     LIVE_KEY_DIR=<key folder> python tools/live.py story <tag>    # fictional desk + ParametricCyberCover (needs GitHub Pages)
     LIVE_KEY_DIR=<key folder> python tools/live.py try <tag>      # the demo page's contract (fictional registry, two incidents)
 
-Resumable: every step has an id; a step already answered in examples/live-<kind>-<tag>.json is skipped, and a step
+Resumable: every step has an id; a step already answered in examples/live-<kind>-<tag>.json (eval/records/ for real) is skipped, and a step
 whose send has no receipt yet is looked up on chain by its hash before anything is sent again. The deploying account's
 key stays in LIVE_KEY_DIR (never printed), so a run cut short continues with the same account and contracts.
 """
@@ -34,7 +34,8 @@ def sha_file(p: Path) -> str:
 
 class Run:
     def __init__(self, kind: str, tag: str, head: dict):
-        self.path = ROOT / "examples" / f"live-{kind}-{tag}.json"
+        # runs on real government pages are evaluation records (eval/records); fictional runs are examples
+        self.path = (ROOT / "eval" / "records" if kind == "real" else ROOT / "examples") / f"live-{kind}-{tag}.json"
         self.stem = f"live-{kind}-{tag}"
         if self.path.exists():
             self.data = json.loads(self.path.read_text())

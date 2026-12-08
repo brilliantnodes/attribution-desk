@@ -1,31 +1,20 @@
 # Attribution Desk
 
-> **Research only. Not legal or insurance advice.** Test GEN only. The demo, the tests and the trap gallery use
-> fictional countries and fictional incidents. Real governments appear only in the evaluation tables and data files
-> below, described in neutral reported speech.
+> **Research only. Not legal or insurance advice.** Test tokens only. Everything in this README, the demo page, the
+> tests and the trap pages uses invented countries and invented incidents. Results on real official statements, with
+> the real governments named, are kept in [eval/RESULTS-REAL.md](eval/RESULTS-REAL.md).
 
 **A shared record of what governments officially said about who was behind a cyber attack. It records what was said.
-It never decides who did it, and it never decides insurance cover.**
-
-```
-attribution_status("LANTERN", "CAL", as_of)      ->  ATTRIBUTED_TO_STATE · Varn · "almost certainly" (95-100%, UK-style yardstick)
-                                                     · stated as an assessment · statement of 12 Nov 2026
-attribution_status("LANTERN", "OST", 0)          ->  ATTRIBUTED_TO_STATE · Kestria · "very likely" (80-95%, US-style scale) · high confidence
-attribution_statuses("LANTERN", 0)               ->  every state where affected computers sit, and every other government that spoke
-```
-
-(The Republic of Calder, Ostmark, Varn, Kestria and the Lantern Grid outage are invented.)
+It never decides who did it, and it never decides whether an insurance policy pays.**
 
 Demo page and try-it: https://brilliantnodes.github.io/attribution-desk/ · Brilliant Nodes, December 2026.
 
 ## The problem
 
-In June 2017 the NotPetya malware disabled computers around the world. The drug maker Merck claimed about US$1.4bn
-under its property insurance; its insurers relied on a war or hostile-acts exclusion, and the dispute ran in the New
-Jersey courts until it settled in January 2024 on confidential terms
-([Insurance Business](https://www.insurancebusinessmag.com/reinsurance/news/breaking-news/merck-settles-us1-4-billion-cyber-case-against-insurers-471917.aspx),
-[Insurance Journal](https://www.insurancejournal.com/news/national/2024/01/05/754582.htm)). Cyber insurance premiums
-were about US$15.3bn worldwide in 2024 ([Munich Re](https://www.munichre.com/en/insights/cyber/cyber-insurance-risks-and-trends-2025.html)).
+Cyber insurance often excludes attacks carried out for a state. Disputes over such exclusions are slow and costly:
+after one 2017 wiper attack, a single disputed war exclusion kept a large property claim in court for more than six
+years (details and sources in [eval/RESULTS-REAL.md](eval/RESULTS-REAL.md)). Cyber insurance premiums were about
+US$15.3bn worldwide in 2024 ([Munich Re](https://www.munichre.com/en/insights/cyber/cyber-insurance-risks-and-trends-2025.html)).
 
 Since then the market has written attribution into the clause. Lloyd's requires stand-alone cyber-attack policies
 written from 31 March 2023 to exclude at least war and catastrophic state-backed attacks (market bulletin Y5381,
@@ -39,188 +28,138 @@ So a claim can turn on a plain question: **has the government of the country whe
 said who did it, and when?** The answers are messy. Statements come late, hedge ("highly likely", "with high
 confidence"), name a group but not the attack, describe the victim without naming it, or come from a different
 government. Today each claims team reads them and decides for itself. Attribution Desk makes that reading a shared,
-checkable record any contract can query, per affected country and "as of" any moment.
+checkable record any contract can query, per affected country.
 
-## How it works
+## How it works, in plain words
 
-* **Who counts as official is code, not a model.** The desk is deployed with a registry: each government's official
-  web sources (exact host and path prefix). A URL outside them is refused before anything is read.
-* **`read_statement(incident_id, url)`** is the only non-deterministic method. The leader and every validator fetch
-  the page themselves and their own model reports: which government speaks; whether the page is about **this**
-  incident (named, or described by victim and date) or another incident or a campaign in general; what it attributes
-  (a named state, a group it says a state directs, criminals, or a refusal to attribute); fact, assessment or
-  allegation; any withdrawal; and the sentences that say so, copied exactly.
-* **Code then checks everything it can:** every quote on the page; the URL's government among the speakers; the
-  date written with its year, not before the incident, not in the future; the incident's name, or its time, in the
-  incident quote; the attributed state's name in the attribution sentence. It finds the **likelihood words and the
-  confidence words in that sentence itself**, by fixed tables for two published scales kept apart (US ICD 203 and the
-  UK Probability Yardstick). Confidence is a separate field and never becomes a percentage. There is no confidence
-  threshold: the clause has none.
-* **Agreement.** A validator accepts a record only if its own reading is identical on the compared fields and the
-  leader's own answer, re-checked by code on the validator's copy, gives exactly the leader's record. Any refusal agrees
-  with any refusal.
-* **Per state, as of any moment.** `attribution_status(incident, state, as_of)` reports what that government had said
-  by then, in the order statements were issued: an older statement read later never overrides a newer one; a
-  withdrawal is honoured; a later "we will not attribute" does not erase an attribution.
-* **Clause logic lives in the consumer.** [`contracts/examples/cyber_cover.py`](contracts/examples/cyber_cover.py) is an
-  example parametric cover that calls the desk across contracts. Under the **2023 wording** (default) it pauses while a
-  government where the insured's computers sit attributes the incident to a state or a group a state directs. The
-  **earlier 2021 wording** (LMA5567 No. 4, 25 Nov 2021) is offered only as an optional, labelled profile: the
-  attribution is the "primary factor", a pending period runs for a set number of days, then the insurer must prove it.
-  No money moves.
+* **What counts as official is decided by fixed rules, not by an AI.** The record is set up with a list of each
+  government's official web addresses. A page outside them is refused before anything is read. (Redirects from an
+  official address are not detected; see [DESIGN.md](DESIGN.md).)
+* **Several independent AI readers each read the page** and report: which government is speaking; whether the page is
+  about **this** attack (by name, or by victim and date) or another attack or a hacking group in general; what the
+  government blames (a named country, a group it says a country directs, criminals, or no one); whether it is stated
+  as fact, as an assessment or as an allegation; any withdrawal; and the exact sentences that say so.
+* **Fixed rules then check every answer:** every quoted sentence must be on the page; the date must be written with its
+  year, not before the attack and not in the future; the attack's name or date must be in the quote about the attack;
+  the country's name must be in the sentence that blames it. The rules look up words of likelihood and of confidence
+  in that sentence, using the two published scales kept apart (US ICD 203 and the UK Probability Yardstick).
+  Confidence is a separate field and never becomes a percentage. There is no confidence threshold: the clause has none.
+* **A reading is recorded only if the readers agree** on the answer, and the first reader's quotes check out on every
+  other reader's own copy of the page. If they do not agree, nothing is recorded.
+* **One answer per country.** For each country where hit computers sit, the record says what that government has said,
+  in the order the statements were issued: an older statement read later never overrides a newer one; a withdrawal is
+  honoured; a later "we will not say who did it" does not erase an earlier statement.
+* **Insurance logic lives outside the record.** An example cover
+  ([`contracts/examples/cyber_cover.py`](contracts/examples/cyber_cover.py)) reads the record. Under the **2023 wording**
+  (default) it pauses while a government where the insured's computers sit blames a state or a group a state directs;
+  otherwise it is not paused, and the insurer may still try to prove the exclusion on other evidence. That pause is the
+  example's own design choice: the 2023 clause itself has no pause. The **earlier 2021 wording** (LMA5567 No. 4,
+  25 Nov 2021) is an optional, labelled profile. The Lloyd's Market Association withdrew the 2021 clauses in January
+  2023, but similar government-first, then-insurer-proves logic survives in some insurers' own 2023 clauses (for
+  example Munich Re's War and Cyber Operation Exclusion). Under that profile the government's statement is the main
+  factor, the example waits a "reasonable time" (its own number, 30 days by default; the clause says only "an
+  unreasonable length of time"), and after that the insurer must prove who was behind it, which is not the same as the
+  policy paying. The "B" versions of the 2023 clauses (LMA5564B to 5567B) have no attribution clause, so the desk does
+  not apply to them.
 
-Full rules, state, refusal codes and threat model: [DESIGN.md](DESIGN.md).
+Full rules, stored data, refusal reasons and threat model: [DESIGN.md](DESIGN.md).
 
-## Use it from your contract
+<details><summary>For developers: the views and a code example</summary>
+
+```
+attribution_status("LANTERN", "CAL", as_of)    ->  ATTRIBUTED_TO_STATE · Varn · "almost certainly" (about 95% to under 100%,
+                                                   UK yardstick) · stated as an assessment · statement of 12 Nov 2026
+attribution_status("LANTERN", "ORV", 0)        ->  ATTRIBUTED_TO_STATE · Kestria · "very likely" (80% to 95%, US scale) · high confidence
+attribution_statuses("LANTERN", 0)             ->  every country where hit computers sit, and every other government that spoke
+```
+
+(The Republic of Calder, the Republic of Orvanda, Varn, Kestria and the Lantern Grid outage are invented.)
+
+`attribution_status(incident, state, as_of)` reports what had been **recorded on the desk** about that government's
+statements by UTC minute `as_of` (0 = everything), applied in the order the statements were issued. Use it for "what
+could a contract have known at that moment".
 
 ```python
 desk = gl.get_contract_at(DESK).view()
-s = desk.attribution_status("LANTERN", "CAL", booked_at_minute)   # what Calder had said when the policy was booked
+s = desk.attribution_status("LANTERN", "CAL", booked_at_minute)   # what the desk had on record about Calder when the policy was booked
 if s["status"] in ("ATTRIBUTED_TO_STATE", "ATTRIBUTED_TO_STATE_DIRECTED_GROUP") and s["location_state"]:
     ...  # evidence on record: pause, notify, re-price; your clause decides what it means
 ```
 
 Pin the desk's `registry_sha256` (`get_registry`) and the incident's `creator` and `config_sha256` (`get_incident`),
 since incident ids are first come, first served, and wait for finality before acting. The example cover does this.
+</details>
 
 ## Evidence
 
-<!-- RESULTS:BEGIN -->
-Readings on GenLayer Studio, through the contract's own prompt, code checks and agreement rule (the reading probe,
-[`contracts/eval/reading_probe.py`](contracts/eval/reading_probe.py), built from the contract by
-[`tools/make_probe.py`](tools/make_probe.py), sends the page text in the transaction), and end to end with
-`read_statement` fetching live government pages. Every record has its transaction hashes, votes and decoded results;
-[`tools/verify.py`](tools/verify.py) re-checks each one on chain and checks every deployed contract byte for byte
-(`examples/*-check.json`). Wilson 95% intervals in brackets.
+Readings on GenLayer Studio, using the contract's own AI instructions, checks and agreement rule. A reading probe
+([`contracts/eval/reading_probe.py`](contracts/eval/reading_probe.py), built from the contract by
+[`tools/make_probe.py`](tools/make_probe.py)) sends the page text in the transaction; live runs fetch the pages. Every
+record has its transaction hashes, votes and results, and [`tools/verify.py`](tools/verify.py) re-checks each one on
+chain and checks every deployed contract byte for byte (`*-check.json`). Wilson 95% intervals in brackets.
 
-**Order of work, so the evidence is not circular.** The AI instructions (prompt) were frozen and hashed first
-([eval/FROZEN-PROMPT.json](eval/FROZEN-PROMPT.json), commit `892fb14`), together with the builder's own trap labels.
-The held-out traps were then written by a separate agent from [eval/HELDOUT-SPEC.md](eval/HELDOUT-SPEC.md) without
-seeing the prompt or the code, and committed unopened with their hashes ([eval/HELDOUT-FROZEN.json](eval/HELDOUT-FROZEN.json))
-before the first held-out reading. Real-statement reference labels come from two independent AI labelling passes run
-by the main session from [eval/LABELLING-GUIDE.md](eval/LABELLING-GUIDE.md), with a third pass breaking ties
-(EuRepoC, the human-coded repository, could not be fetched from this workspace and its licence was not confirmed).
+**Order of work.** The AI instructions were frozen and hashed first ([eval/FROZEN-PROMPT.json](eval/FROZEN-PROMPT.json),
+commit `892fb14`, 07:43:39 UTC on 8 Dec), together with the builder's own trap labels. The held-out traps were then
+written by a separate agent from [eval/HELDOUT-SPEC.md](eval/HELDOUT-SPEC.md) without seeing the instructions or the
+code. The pages and the real-statement labels A and B were committed in `830bd3c` (07:50:04 UTC), the held-out hashes
+in `7c9bd17` (07:50:39, [eval/HELDOUT-FROZEN.json](eval/HELDOUT-FROZEN.json)) and label C in `83a76c4` (07:51:02); the
+first held-out reading was at 07:50:52 and the first real-statement reading at 07:51:03. **The real statements were
+collected before the instructions were frozen, so the real-statement runs test fit to pages the builder had seen, not
+generalisation; only the 30 held-out traps were unseen.**
 
 | Test | What | Result |
 |---|---|---|
-| **Day-1 agreement test** (gate: about 75%) | 8 real statements + 8 traps, each read twice ([record](examples/probe-day1-d1.json), [report](examples/probe-day1-d1-report.json)) | validators agreeing with the leader **88 of 105 (83.8%)**; same reading in both rounds **13 of 16** (traps 8 of 8, real 5 of 8); transactions that agreed **29 of 32**. Passed, so "is it about this incident?" stays in the agreement |
-| **Trap gallery e1** (frozen prompt; builder-written, not held out) | 36 fictional statements, 12 types x 3 ([labels](eval/gallery-labels.json), [score](examples/probe-gallery-e1-score.json)) | **36 of 36** exactly as expected [0.90-1.00]; **0 wrong records** [0-0.10]; the 3 lookalike sites refused by code before any reading |
-| **Held-out traps h1** (frozen prompt; separate writer) | 30 fictional statements, 10 types x 3 ([score](examples/probe-heldout-h1-score.json)) | **29 of 30** [0.83-0.99]; **1 wrong record** (h26, below); 13 of 13 attributions recorded with the right core reading |
-| **Real statements e1** (frozen prompt) | 24 official statements, text exactly as Studio fetched it ([set](eval/real-set.json), [score](examples/probe-real-e1-score.json)) | **11 of 24** exact; 12 of 21 attributions recorded with the right core reading; **0 wrong** by verdict class (2 recorded "a state" where the labels say "a group a state directs"); **7 of 24 reached no agreement** |
+| **Day-1 agreement test** (gate: about 75%) | 8 real statements + 8 traps, each read twice | readers agreeing with the first reader **88 of 105 (83.8%)**; same answer in both rounds **13 of 16**; transactions that agreed **29 of 32**. Passed |
+| **Trap gallery e1** (frozen instructions; builder-written, not held out) | 36 invented statements, 12 kinds x 3 ([labels](eval/gallery-labels.json), [score](examples/probe-gallery-e1-score.json)) | **36 of 36** exactly as expected [0.90-1.00]; **0 wrong records** [0-0.10]; the 3 pages outside an official address refused before any reading |
+| **Held-out traps h1** (frozen instructions; separate writer, sealed) | 30 invented statements, 10 kinds x 3 ([score](examples/probe-heldout-h1-score.json)) | **29 of 30** [0.83-0.99]; **1 wrong record** (h26, below); 13 of 13 expected records (10 attributions, 3 refusals to attribute) with the right main answer |
+| **Real official statements e1** (frozen instructions; **not held out**) | 24 pages from two governments' websites ([details](eval/RESULTS-REAL.md)) | **12 of 21** attributions with the right main answer; 0 wrong records; **7 of 24 reached no agreement**; 3 of 3 pages paired with the wrong attack refused |
 
-**Amendment 1** (after e1 and h1; a code change, the prompt text unchanged; [FROZEN-PROMPT.json](eval/FROZEN-PROMPT.json)
-amendment 1). In e1 most failures to agree were validators splitting between "a state" and "a group a state directs"
-(the UK WannaCry statement: "North Korean actors known as the Lazarus Group"), and once on document type. Both clause
-wordings treat "a state, or those acting at its direction or under its control" alike, so validators now agree on the
-class; which of the two, and the document type, stay in the record as the leader's reading, re-checked by code
-against the leader's own answer but not compared with other validators' readings. Results after the change, on the
-same items (so **not held out**):
+**Amendment 1** (after e1 and h1; a code change, the instructions unchanged; [FROZEN-PROMPT.json](eval/FROZEN-PROMPT.json)).
+In e1 most failures to agree were readers splitting between "a state" and "a group a state directs", and once on the
+document type. Both clause wordings treat a state and its proxies alike (2023: "those acting at its direction or under
+its control"; 2021: "those acting on its behalf"), so readers now only need to agree on that class; which of the two,
+and the document type, stay in the record as the first reader's reading, re-checked by fixed rules against that
+reader's own answer. Results after the change, on the **same items (not held out)**:
 
 | Test | Result |
 |---|---|
-| Real statements e2 ([score](examples/probe-real-e2-score-class.json)) | **19 of 21** attributions recorded with the right core reading; **0 wrong records**; 3 of 3 mismatched pairs refused; 1 of 24 without agreement |
+| Real statements e2 | **19 of 21** attributions with the right main answer (tuned on the same pages, not held out); **0 wrong records**; 3 of 3 mismatched pairs refused; 1 of 24 without agreement |
 | Held-out h2 ([score](examples/probe-heldout-h2-score-class.json)) | **28 of 30**; h26 again; h27 missed this time (a 3-2 refusal) |
-| Gallery e2 ([score](examples/probe-gallery-e2-score-class.json)) | 35 of 36 exact, 1 field difference (document type, now a leader-only field), 0 wrong |
+| Gallery e2 ([score](examples/probe-gallery-e2-score-class.json)) | 35 of 36 exact, 1 field difference (document type), 0 wrong |
+| Live run l3 (after amendments 1 and 2, `read_statement` fetching the live official pages; **same 24 pages, not held out**) | **20 of 21** with the right main answer, 0 wrong records, 3 of 3 mismatched pairs refused, 0 without agreement ([details](eval/RESULTS-REAL.md)) |
 
-**End to end on the live government sites.** `read_statement` on the real contract, fetching gov.uk (plain GET),
-justice.gov and fbi.gov (browser render), the White House archives and cisa.gov (GET) from Studio, with the URL checked
-against each government's official prefixes: run **l3**, on the final contract, one desk
-([record](examples/live-real-l3.json), [score](examples/live-real-l3-score-class.json), [check](examples/live-real-l3-check.json)):
-**20 of 21 attributions recorded with the right core reading, 0 wrong records, 3 of 3 mismatched pairs refused, 0
-without agreement**; the one miss is the FBI Colonial Pipeline page, which fbi.gov did not serve to Studio's browser
-that time (F_FETCH). Nine records differ from the labels only in secondary fields (mostly the state vs state-directed
-sub-type, which is the leader's reading after amendment 1, and stated-as on Justice Department releases). The views at
-the end of the run give the per-country record for all 14 incidents (`views` in the record). Two earlier live runs are
-kept: **l1** (begun on the contract before amendment 1) and **l2**. In both, two Justice Department pages read at the
-same minute crashed GenVM's web module ("SENDING_REQUEST", state rolled back) and the next transaction on that desk
-stayed pending, so the runner moved to a fresh desk and retried once (R11's release crashed the browser fetch again in
-l2; plain GET works for that page, but the registry fixes one fetch mode per source). The final views of l1 and l2
-failed for a reason found here: on Studio, a second read of the long registry string in one call returned corrupted
-text (a control character at offset 4352), so `attribution_status` failed whenever the registry was over about 4 KB.
-The contract now reads it once per call (amendment 2, view code only; readings unchanged), and l3's views work.
+**Reference labels for the real statements** come from two AI labelling passes (A and B) with a third (C) breaking
+ties, all the same model as the builder, from a guide the builder wrote. Cohen's kappa, A vs B: verdict 0.94,
+likelihood 0.81, confidence 0.91, stated-as 0.94, state, date and document type 1.00. Details and the one ambiguous
+guide rule are in [eval/RESULTS-REAL.md](eval/RESULTS-REAL.md).
 
-**The story on Studio, fictional** (run s1, final contract: [record](examples/live-story-s1.json),
-[check](examples/live-story-s1-check.json)). Desk
-[`0x9b9fC000d8c5DDF92E0C57985a9cb5927f3c78c2`](https://explorer-studio.genlayer.com/address/0x9b9fC000d8c5DDF92E0C57985a9cb5927f3c78c2),
+**The story on Studio, invented** (run s1: [record](examples/live-story-s1.json), [check](examples/live-story-s1-check.json)).
+Desk [`0x9b9fC000d8c5DDF92E0C57985a9cb5927f3c78c2`](https://explorer-studio.genlayer.com/address/0x9b9fC000d8c5DDF92E0C57985a9cb5927f3c78c2),
 example cover under the 2023 wording
 [`0xdde53D54A120993deAd5B0f81F8d641B31a5a9eF`](https://explorer-studio.genlayer.com/address/0xdde53D54A120993deAd5B0f81F8d641B31a5a9eF)
 and under the 2021 wording
 [`0xc97F4E769a76c435dd32F0Fe2C0e0ca988835F5d`](https://explorer-studio.genlayer.com/address/0xc97F4E769a76c435dd32F0Fe2C0e0ca988835F5d).
-12 transactions, every one accepted 3 to 0, no stalls. Calder's "investigation under way" page: refused, nothing
-recorded. The Lumen Isles' attribution: recorded, but both covers stay payable, because their computers were not hit.
-Calder's attribution: recorded, and both covers pause (2023: "state attribution on record"; 2021: "primary factor").
-Before any attribution the 2021 cover already read "insurer must prove", not "pending", because the run was 35 days
-after the incident and its reasonable time was 30 days.
+12 transactions, every one agreed 3 to 0. Calder's "investigation under way" page: nothing recorded. The Lumen Isles
+blame Varn: recorded, but the covers do not pause, because the Lumen Isles' computers were not hit. Calder blames Varn:
+recorded, and both covers pause. (That run's covers still used the earlier outcome name "PAYABLE" for "not paused".)
 
 **Try it** on the demo page uses the try contract
 [`0xA81233156F394286C50E4d950e44415CcA650b40`](https://explorer-studio.genlayer.com/address/0xA81233156F394286C50E4d950e44415CcA650b40).
-A click-through on the live page on 8 Dec (test account, faucet, open an incident, then all five read buttons) worked
-end to end: "investigation under way" refused; the Lumen Isles recorded as not where the computers sit; Calder
-recorded as "says: Varn (almost certain, 95-100%)"; the lookalike site refused by the contract before any reading;
-Calder's withdrawal recorded, and the record then showed "withdrew its attribution".
+A click-through on the live page on 8 Dec worked end to end (test account, faucet, open an incident, all five read
+buttons).
 
-**Real-statement table** (neutral wording: what each government's page states; reference labels by passes A/B/C;
-"got" is run e2 after amendment 1). Fetch method per item is in [eval/real-set.json](eval/real-set.json).
+**Misses, plainly (invented sets).**
+* **h26 (held-out, both runs): a wrong record.** A page about a different attack adds that the agency "makes no
+  judgement about who carried out the Harbor Rail attack." The readers recorded that as that government declining to
+  say who attacked Harbor Rail; the writer's label says no record. That government is not where Harbor Rail's
+  computers sit, and a refusal to attribute never pauses the example cover, but by the label set in advance it is wrong.
+* **h27 (held-out, run h2 only):** a 3-2 refusal of an attribution that run h1 recorded.
 
-| Item | Government (fetch) | Incident | Reference reading | Got (e2) |
-|---|---|---|---|---|
-| R01 | United Kingdom (get) | WannaCry ransomware | a group directed by a state (Democratic People's Republic of Korea); named, highly likely, assessment, 2017-12-19 | a state (Democratic People's Republic of Korea); named, highly likely, assessment, 2017-12-19 · **differs: verdict_subtype** |
-| R02 | United Kingdom (get) | NotPetya | a state (Russian Federation); named, high confidence, assessment, 2018-02-15 | a state (Russian Federation); named, assessment, 2018-02-15 · **differs: confidence** |
-| R03 | United Kingdom (get) | SolarWinds Orion compromise | a state (Russian Federation); named, highly likely, assessment, 2021-04-15 | a state (Russian Federation); named, highly likely, assessment, 2021-04-15 · **as labelled** |
-| R04 | United Kingdom (get) | Viasat KA-SAT outage | a state (Russian Federation); named, almost certain, assessment, 2022-05-10 | a state (Russian Federation); named, almost certain, assessment, 2022-05-10 · **as labelled** |
-| R05 | United Kingdom (get) | UK Electoral Commission compromise | a group directed by a state (People's Republic of China); named, highly likely, assessment, 2024-03-25 | a group directed by a state (People's Republic of China); named, highly likely, assessment, 2024-03-25 · **as labelled** |
-| R06 | United Kingdom (get) | BadRabbit ransomware | a state (Russian Federation); named, almost certain, high confidence, assessment, 2018-10-04 | a state (Russian Federation); named, almost certain, high confidence, assessment, 2018-10-04 · **as labelled** |
-| R07 | United Kingdom (get) | Georgia website defacements, October 2019 | a state (Russian Federation); named, assessment, 2020-02-20 | a state (Russian Federation); named, assessment, 2020-02-20 · **as labelled** |
-| R08 | United Kingdom (get) | Olympic Destroyer | a state (Russian Federation); named, almost certain, high confidence, assessment, 2020-10-19 | a state (Russian Federation); named, almost certain, high confidence, assessment, 2020-10-19 · **as labelled** |
-| R09 | United Kingdom (get) | Albanian government systems attack, July 2022 | a state (Islamic Republic of Iran); named, almost certain, assessment, 2022-09-07 | a state (Islamic Republic of Iran); named, almost certain, assessment, 2022-09-07 · **as labelled** |
-| R10 | United Kingdom (get) | Microsoft Exchange Server compromises, 2021 | a group directed by a state (People's Republic of China); named, almost certain, assessment, 2021-07-19 | a group directed by a state (People's Republic of China); named, fact, 2021-07-19 · **differs: likelihood, stated_as** |
-| R11 | United States (get) | Stryker, March 2026 | a state (Islamic Republic of Iran); described, allegation, 2026-03-19 | no record (Q_SPEAKER) · **missed** |
-| R12 | United States (get) | WannaCry ransomware | a group directed by a state (Democratic People's Republic of Korea); named, fact, 2017-12-19 | a group directed by a state (Democratic People's Republic of Korea); named, fact, 2017-12-19 · **as labelled** |
-| R13 | United States (get) | NotPetya | a state (Russian Federation); named, fact, 2018-02-15 | a state (Russian Federation); named, fact, 2018-02-15 · **as labelled** |
-| R14 | United States (get) | SolarWinds Orion compromise | a state (Russian Federation); named, high confidence, assessment, 2021-04-15 | no agreement · **missed** |
-| R15 | United States (get) | Microsoft Exchange Server compromises, 2021 | a group directed by a state (People's Republic of China); named, high confidence, assessment, 2021-07-19 | a group directed by a state (People's Republic of China); named, high confidence, assessment, 2021-07-19 · **as labelled** |
-| R16 | United States (get) | MOVEit Transfer exploitation | criminals; named, fact, 2023-06-07 | criminals; named, fact, 2023-06-07 · **as labelled** |
-| R17 | United States (render) | Kaseya VSA ransomware attack | criminals; named, allegation, 2021-11-08 | criminals; named, allegation, 2021-11-08 · **as labelled** |
-| R18 | United States (render) | WannaCry ransomware | a group directed by a state (Democratic People's Republic of Korea); named, allegation, 2018-09-06 | a group directed by a state (Democratic People's Republic of Korea); named, allegation, 2018-09-06 · **as labelled** |
-| R19 | United States (render) | Colonial Pipeline ransomware attack | criminals; named, fact, 2021-06-07 | criminals; named, allegation, 2021-06-07 · **differs: stated_as** |
-| R20 | United States (render) | Colonial Pipeline ransomware attack | criminals; named, fact, 2021-05-09 | criminals; named, fact, 2021-05-10 · **differs: statement_date** |
-| R21 | United Kingdom (get) | WannaCry ransomware | no record | no record (M_NOT_ABOUT) · **as labelled** |
-| R22 | United States (get) | SolarWinds Orion compromise | no record | no record (M_NOT_ABOUT) · **as labelled** |
-| R23 | United Kingdom (get) | NotPetya | a state (Russian Federation); named, fact, 2020-02-20 | a state (Russian Federation); named, fact, 2020-02-20 · **as labelled** |
-| R24 | United States (render) | SolarWinds Orion compromise | no record | no record (M_NOT_ABOUT) · **as labelled** |
-
-**Reference labels.** Passes A and B agreed on every field for 20 of 24 items (225 of 231 fields on items both
-recorded). They differed on R02 and R07 (likelihood words), R08 (likelihood, confidence, stated-as) and R09
-(state vs state-directed); pass C broke those ties. All three passes are AI labellers, possibly of the same model
-family as some validators, so agreement with them is not independence from models. The labellers flagged guide rule 9
-("use the government's own final position on the page") as ambiguous on UK pages, where a minister's judgement and the
-NCSC's assessment sentence differ: which sentence the likelihood and confidence come from. Pass C proposed a clearer
-wording; it was **not** applied (that would be relabelling after the fact). Fields that depend on it are flagged in the
-score files (`rule9_fields`).
-
-**Misses, plainly.**
-* **h26 (held-out, both runs): a wrong record.** An Ostmark page attributes a different attack and adds "OFIS makes no
-  judgement about who carried out the Harbor Rail attack." Validators recorded that as Ostmark declining to attribute
-  the Harbor Rail incident; the writer's label says no record. Ostmark is not where Harbor Rail's computers sit, and a
-  refusal to attribute never pauses the example cover, but by the pre-registered label it is wrong.
-* **R11 (the 2026 US Justice Department release about a medical-technology firm's March 2026 attack).** The release
-  never names the company and says the Ministry of Intelligence and Security "used the Handala-hack[.]to domain to claim
-  credit" for the attack. Day-1 run 1: refused (no agreement); run 2: recorded 3-2 as an attribution to Iran with the
-  incident described, not named; e1: no agreement; e2: refused by code because the leader's speaker quote ("Office of
-  Public Affairs") does not name the United States. The labels record it. This is the hardest real case, and the
-  desk does not settle it.
-* **R14 (US fact sheet on SolarWinds, 2021):** no agreement in e1 and e2 (the page names the SVR "as the perpetrator";
-  validators split on other fields).
-* **R20 (FBI, Colonial Pipeline):** recorded with the date of the page's 10 May update; the labels use the original
-  9 May statement.
-* **Field differences** on UK pages where several sentences attribute the same incident (R02, R10): the likelihood or
-  confidence words came from a different sentence than the labellers chose (rule 9 above).
-<!-- RESULTS:END -->
-
-**Tests.** 350 direct-mode tests (`pytest`, genlayer-test 0.29.2): every refusal path, lying leaders (each compared
-field, invented quotes, malformed results), validators that read differently, injection pages, URL and registry rules,
-spam bounds, the fold and as-of history, the consumer under both wordings. **Mutation check: 146 of 146 meaningful mutants caught (132 in the desk, 14 in the example cover)**
-([examples/mutation-result.txt](examples/mutation-result.txt)); one mutant is left out as equivalent and named in
+**Tests.** 350 direct-mode tests (`pytest`, genlayer-test 0.29.2): every refusal path, misbehaving first readers (each
+compared field, invented quotes, malformed results), readers that answer differently, injection pages, address and
+registry rules, spam limits, the order of statements and "as of" history, the cover under both wordings. **Mutation
+check: 146 of 146 hand-written mutants caught** (132 in the desk, 14 in the example cover;
+[examples/mutation-result.txt](examples/mutation-result.txt)); one equivalent mutant is left out and named in
 [tools/mutate.py](tools/mutate.py).
 
 ## Run it
@@ -229,48 +168,80 @@ spam bounds, the fold and as-of history, the consumer under both wordings. **Mut
 python -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 .venv/bin/python -m pytest -q                       # direct-mode tests
 .venv/bin/python tools/mutate.py --jobs 6           # mutation check
-# Studio (genlayer-py 0.19.2 in its own venv; throwaway accounts, test GEN, keys kept outside the repo):
-LIVE_KEY_DIR=<key folder> python tools/probe_readings.py gallery <tag>     # also: day1, heldout, real
-LIVE_KEY_DIR=<key folder> python tools/live.py real <tag>                  # read_statement on the live official URLs
+# Studio (genlayer-py 0.19.2 in its own venv; throwaway accounts, test tokens, keys kept outside the repo):
+LIVE_KEY_DIR=<key folder> python tools/probe_readings.py gallery <tag>     # also: gallery2, heldout, real, day1
+LIVE_KEY_DIR=<key folder> python tools/live.py story <tag>                 # the invented story with the example covers
 python eval/score.py gallery examples/probe-gallery-<tag>.json [--class]
-python tools/verify.py examples/probe-*.json examples/live-*.json
+python tools/verify.py examples/*.json eval/records/*.json
 ```
+
+Records of runs on real government pages are under [eval/records/](eval/records/).
 
 ## Prior art
 
-* **EuRepoC**, the European Repository of Cyber Incidents (SWP / Heidelberg University): human-coded data on who
-  attributed which incident to whom, in what form and how quickly
+* **Records of attribution.** EuRepoC, the European Repository of Cyber Incidents (SWP / Heidelberg University), codes
+  who attributed which incident to whom, in what form and how quickly
   ([Lawfare](https://www.lawfaremedia.org/article/quantifying-cyber-conflict-introducing-european-repository-cyber-incidents),
-  [codebook](https://eurepoc.eu/wp-content/uploads/2023/07/EuRepoC_Codebook_1_2.pdf)). Attribution Desk is an
-  on-chain, per-statement version of part of that data layer. The CFR Cyber Operations Tracker is another source.
+  [codebook](https://eurepoc.eu/wp-content/uploads/2023/07/EuRepoC_Codebook_1_2.pdf)). The
+  [CFR Cyber Operations Tracker](https://www.cfr.org/cyber-operations/) and the CyberPeace Institute's
+  [Cyber Attacks in Times of Conflict platform](https://cyberconflicts.cyberpeaceinstitute.org/) document incidents.
+  Stiftung Neue Verantwortung's
+  ["Official Public Political Attribution of Cyber Operations: State of Play and Policy Options"](https://www.stiftung-nv.de/sites/default/files/official-public-political-attribution-of-cyber-operations.pdf)
+  is the closest study of what this desk records. Attribution Desk is an on-chain, per-statement record of part of
+  that data, with the officialness check done by fixed rules.
+* **Proposals for an attribution body.** Microsoft's proposal for an independent body
+  ([Lawfare](https://www.lawfaremedia.org/article/microsoft-proposes-independent-body-making-attribution-judgments)),
+  the Internet Governance Project's
+  [case for institutionalising cyber attribution](https://www.internetgovernance.org/2018/08/21/new-igp-white-paper-is-it-time-to-institutionalize-cyber-attribution/)
+  and RAND's [Stateless Attribution](https://www.rand.org/pubs/research_reports/RR2081.html). Those bodies would *make*
+  attributions; this desk only *records what governments said*.
+* **Insurance.** The Cloud Security Alliance's research note of 10 Apr 2026 on cyber-insurance war exclusions and AI
+  attribution ([CSA](https://labs.cloudsecurityalliance.org/research/csa-research-note-cyber-insurance-war-exclusions-ai-attribut))
+  discusses the same clause problem; it proposes no shared record. Munich Re's 2023
+  [War and Cyber Operation Exclusion](https://www.insurancejournal.com/app/uploads/2023/05/Munich-Re-War-and-Cyber-Operation-Exclusion-final.pdf)
+  keeps the impacted-state-first logic. Nexus Mutual and Kleros decide claims by human votes; Chainlink and UMA
+  parametric covers use generic triggers, with no state-attribution feed.
 * **On GenLayer**, cyber insurance and incident reading exist already:
   [kenil1710/coverclaim](https://github.com/kenil1710/coverclaim) (validators classify an incident against a policy's
   perils and exclusions), [linoxbt/genshield](https://github.com/linoxbt/genshield) (DeFi insurance on natural-language
   wording), [tumhi4/cyber-breach-parametric-indemnity-vault](https://github.com/tumhi4/cyber-breach-parametric-indemnity-vault)
-  (cyber indemnity from CISA KEV / NVD advisories), and
-  [congab91-maker/cyber-disclosure-delta](https://github.com/congab91-maker/cyber-disclosure-delta) (successive SEC
+  (cyber indemnity from public vulnerability advisories), and
+  [congab91-maker/cyber-disclosure-delta](https://github.com/congab91-maker/cyber-disclosure-delta) (successive company
   cyber-incident filings; validators agree on incident identity and what changed; the closest in mechanics). What is
   new here is the question: **official state attribution**, per affected country, with the officialness check in code.
-* Off-chain cover decisions: Nexus Mutual and Kleros use human votes.
-* The consensus pattern (leader quotes checked by code on each validator's own copy, refusal agrees with refusal)
-  follows Brilliant Nodes' FigureLock and Settlement Calendar.
+* The consensus pattern (the first reader's quotes checked by fixed rules on each reader's own copy, a refusal agreeing
+  with a refusal) follows Brilliant Nodes' FigureLock and Settlement Calendar.
 
 ## Limits
 
-* It records what governments said, not what is true. Governments can be wrong, change pages or speak for
-  political reasons; the desk keeps the leader's page hash and quotes, not the page.
+* It records what governments said, not what is true. Governments can be wrong, change pages or speak for political
+  reasons; the desk keeps the first reader's page hash and quotes, not the page.
 * It covers only the attribution limb. War, "major detrimental impact", bystanding assets and every other part of the
   exclusions are out of scope, and no live insurer uses this contract. GenLayer does not replace the policy, the law
   or the courts.
-* The registry (which domains are official) is the deployer's choice; consumers must pin its hash. Many governments'
-  sites block automated readers; this was tested only for the hosts above.
-* Statements that identify an incident without naming it are accepted only when the incident quote states its time;
-  year-less or vague descriptions are refused (conservative).
-* Two scales only (US ICD 203, UK yardstick). ICD 203 bands come from a secondary summary (dni.gov was not reachable).
-  Likelihood words in other languages are not mapped (a German statement records no likelihood term).
-* Validators disagree on hard pages; a page that reaches no agreement records nothing. The real-statement numbers are
-  single runs on 24 pages, and run-to-run variance is visible (h27, R11).
-* Labels for real statements are AI passes, not lawyers or analysts. EuRepoC would be a better reference.
+* **What "official" means.** The list of official web addresses is the deployer's choice; consumers must pin its hash.
+  GenLayer follows redirects and the contract cannot see the final address, so an official address that redirects
+  elsewhere (or hosts an open redirect) is read as official. Hidden and struck-through text is dropped only for pages
+  read as plain HTML; pages read through the browser use the browser's own text. Many government sites block
+  automated readers; this was tested only for the hosts in [eval/RESULTS-REAL.md](eval/RESULTS-REAL.md).
+* **Known gaps in the contract now live (fix in progress as amendment 3):** a withdrawal that also says "the
+  investigation continues" may not be recorded (a reader may class it as "no attribution"), so the earlier statement
+  stays on record; likelihood words followed by "not" are read as positive, and an attribution sentence with
+  low-likelihood words ("remote chance", "highly unlikely") is still recorded; "cannot say with high confidence" is read
+  as high confidence; variants of one address (percent-encoding, a trailing slash, letter case) get past the duplicate
+  check and the cooldown, so a party could fill an incident's 200 statements and block later ones, including a
+  withdrawal; the incident's description, written by whoever opens the incident, goes into the AI instructions without
+  a check for text aimed at the readers; and the narrow check for text aimed at AI readers also refuses honest pages
+  whose footer mentions "crawlers" or "language models".
+* Statements that identify an attack without naming it are accepted only when the quote states its time; vague
+  descriptions are refused (conservative).
+* Two scales only. ICD 203 bands were checked against the signed directive (2 Jan 2015, D.6.e(2)(a)); the UK yardstick
+  (24 Mar 2025) writes "almost certain" as about 95% to under 100%. Likelihood words in other languages are not mapped.
+* Readers disagree on hard pages; a page that reaches no agreement records nothing. The real-statement numbers are
+  single runs on 24 pages collected before the instructions were frozen, and run-to-run variation is visible (h27).
+* Labels for real statements are AI passes from the same model, not lawyers or analysts. EuRepoC would be a better
+  reference.
+* A new desk (an amendment) cannot import an older desk's records; consumers move to the new address.
 
 Reviews: [REVIEWS.md](REVIEWS.md). Progress log: [PROGRESS.md](PROGRESS.md). Licence: MIT.
 

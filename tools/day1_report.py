@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Day-1 agreement test report (pre-set gate: about 75% exact agreement).
 
-    python tools/day1_report.py examples/probe-day1-<tag>.json
+    python tools/day1_report.py eval/records/probe-day1-<tag>.json
 
 Three measures, all on the full canonical reading (government, verdict, state, incident match, likelihood term,
 confidence, stated-as, retraction, statement day, document type; any refusal counts as one reading "REFUSE"):

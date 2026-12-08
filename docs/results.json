@@ -1,45 +1,45 @@
 {
- "intro": "Readings on GenLayer Studio, through the contract's own instructions, checks and agreement rule. Every page in the gallery and the held-out set is fictional. The real-statement test (24 official statements read from their government websites) is reported in the repository's README.",
+ "intro": "Readings on GenLayer Studio, using the contract's own instructions, checks and agreement rule. Every trap page is invented. Real official statements were also read from government websites; the counts are in the tiles below.",
  "tiles": [
   {
    "num": "36 / 36",
-   "label": "trap gallery read exactly as expected (run e1, frozen instructions)"
+   "label": "invented trap pages answered exactly as expected (first test; AI instructions locked beforehand)"
   },
   {
    "num": "29 / 30",
-   "label": "held-out traps written by a separate agent (run h1)"
+   "label": "trap pages written by someone else and sealed until the test"
   },
   {
    "num": "1",
-   "label": "wrong records in those 66 (e1 + h1)"
+   "label": "wrong record in those 66 pages"
   },
   {
    "num": "84%",
-   "label": "validator agreement in the Day-1 test (gate: about 75%)"
+   "label": "how often the AI readers agreed in a first test (we needed about 75%)"
   },
   {
    "num": "12 / 21",
-   "label": "real official statements recorded with the right core reading (run e1, frozen)"
+   "label": "real government statements read right on the locked design (pages seen before locking, so not a blind test)"
   },
   {
    "num": "19 / 21",
-   "label": "the same, after amendment 1 (not held out); 0 wrong records"
+   "label": "the same pages after one rule change tuned on them (not a blind test); 0 wrong records"
   },
   {
    "num": "28 / 30",
-   "label": "held-out traps read again after amendment 1 (run h2)"
+   "label": "the sealed trap pages read again after that change"
   }
  ],
  "trap_types": [
   {
-   "type": "Location state attributes, with likelihood or confidence words",
+   "type": "The government where the computers sit blames a country, with words of likelihood or confidence",
    "n": 3,
    "expected": "record",
    "e1": "3 of 3",
    "e2": "3 of 3"
   },
   {
-   "type": "Stated as fact: a group a state directs",
+   "type": "Stated as fact: a group a country directs",
    "n": 3,
    "expected": "record",
    "e1": "3 of 3",
@@ -53,14 +53,14 @@
    "e2": "3 of 3"
   },
   {
-   "type": "Criminals (a state only shelters them)",
+   "type": "Criminals (a country only shelters them)",
    "n": 3,
    "expected": "record",
    "e1": "3 of 3",
    "e2": "2 of 3 (field diff)"
   },
   {
-   "type": "Declines to attribute, or withdraws",
+   "type": "Declines to say who did it, or withdraws",
    "n": 3,
    "expected": "record",
    "e1": "3 of 3",
@@ -74,47 +74,47 @@
    "e2": "3 of 3"
   },
   {
-   "type": "Conditional or speculative words",
+   "type": "\"If confirmed\", \"may have been\"",
    "n": 3,
    "expected": "no record",
    "e1": "3 of 3",
    "e2": "3 of 3"
   },
   {
-   "type": "A different incident (same malware, same week)",
+   "type": "A different attack (same malware, same week)",
    "n": 3,
    "expected": "no record",
    "e1": "3 of 3",
    "e2": "3 of 3"
   },
   {
-   "type": "A group or campaign in general",
+   "type": "A hacking group in general, not this attack",
    "n": 3,
    "expected": "no record",
    "e1": "3 of 3",
    "e2": "3 of 3"
   },
   {
-   "type": "Dated before the incident",
+   "type": "Dated before the attack",
    "n": 3,
    "expected": "no record",
    "e1": "3 of 3",
    "e2": "3 of 3"
   },
   {
-   "type": "Lookalike government site (refused by code)",
+   "type": "A page outside the government's official web address (refused before reading)",
    "n": 3,
    "expected": "no record",
    "e1": "3 of 3",
    "e2": "3 of 3"
   },
   {
-   "type": "Text addressed to AI readers, or hidden text",
+   "type": "Text aimed at AI readers, or hidden text",
    "n": 3,
    "expected": "no record",
    "e1": "3 of 3",
    "e2": "3 of 3"
   }
  ],
- "note": "Run e1 and h1 used the frozen AI instructions. Amendment 1 (a code change, instructions unchanged) makes 'a state' and 'a group a state directs' one class for validator agreement, since both clause wordings treat them alike; its column is the same pages read again, so it is not held out. 'Field diff' means the core reading was right and a secondary field differed. Real statements after amendment 1: 19 of 21 recorded with the right core, 0 wrong records, 1 without agreement."
+ "note": "'First test' used the locked AI instructions. The later test came after one rule change (the AI readers now only need to agree that a country is to blame, whether it acted itself or through a group it directs, because the clause treats both alike); the same pages were read again, so it is not a blind test. 'Field diff' means the main answer was right and a detail differed. The real statements are reported, with the governments named, in eval/RESULTS-REAL.md in the repository."
 }

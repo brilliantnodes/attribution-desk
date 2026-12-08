@@ -141,12 +141,13 @@ def leader(e) -> dict:
     return json.loads(json.dumps(e.vm._captured_validators[-1][0]))
 
 
-def processed_registry() -> dict:
+def processed_registry(reg=None) -> dict:
     """The registry in the shape registry_problem stores (governments are also states), for engine-level tests."""
-    govs = {c: {"name": g["name"], "names": list(g["names"]), "scale": g["scale"], "sources": []} for c, g in REGISTRY["governments"].items()}
-    states = {c: {"name": g["name"], "names": list(g["names"])} for c, g in REGISTRY["governments"].items()}
-    states.update({c: {"name": s["name"], "names": list(s["names"])} for c, s in REGISTRY["states"].items()})
-    return {"name": REGISTRY["name"], "governments": govs, "states": states, "note": ""}
+    reg = reg or REGISTRY
+    govs = {c: {"name": g["name"], "names": list(g["names"]), "scale": g["scale"], "sources": []} for c, g in reg["governments"].items()}
+    states = {c: {"name": g["name"], "names": list(g["names"])} for c, g in reg["governments"].items()}
+    states.update({c: {"name": s["name"], "names": list(s["names"])} for c, s in reg["states"].items()})
+    return {"name": reg["name"], "governments": govs, "states": states, "note": ""}
 
 
 def ctx_for(E, gov="CAL", inc=LANTERN, today="2026-12-01") -> dict:
