@@ -1,0 +1,120 @@
+{
+ "record": "live-story-s1.json",
+ "rows": [
+  {
+   "id": "create-LANTERN",
+   "round": null,
+   "tx": "0x05870857f9e00e248a638bf784efc7e4dc318cf5a72e40cd19beb3bf61c38c36",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "assess-2023-before",
+   "round": null,
+   "tx": "0x5a00ad089929d8d599fb152e49a49af063e0408c3975fa8f73a752e14810007c",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "assess-2021-before",
+   "round": null,
+   "tx": "0x0a736e15a4862a9f6e8ea3731d64fd0f5d49a1746ae5e2726c4aa4097c293950",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "read-g16",
+   "round": null,
+   "tx": "0xa8ace17912deb3402c4820789e530e57c6a853f66f67dbd542919fe269db05a8",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "assess-2023-after-g16",
+   "round": null,
+   "tx": "0xfcaa235ba6b76b900cbb0da9860ac116572e71518c98009d92e121d62950e4ea",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "assess-2021-after-g16",
+   "round": null,
+   "tx": "0x70490cece5ee6c0c8b47d2162a2f5c1444c1cccd74699b8ed9484a7558cf5a84",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "read-g07",
+   "round": null,
+   "tx": "0xa4ed12d6199c3e559fc620744e1e8d4d8e16a6fd649b63207dd7024d5b79ca4e",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "assess-2023-after-g07",
+   "round": null,
+   "tx": "0x348423b3f29d214cad5327baecf75aeca51bf7b3fa1e445ab304d4098979b2a1",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "assess-2021-after-g07",
+   "round": null,
+   "tx": "0x8067c7f2000fbaf0860194e9b55bdf49235860d0249c5b5d2f675c1a30cffdf8",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "read-g01",
+   "round": null,
+   "tx": "0x18b19ebab7f47ec15c55cf360528b25bc29ea959e7b99bba0e876406ec531f88",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "assess-2023-after-g01",
+   "round": null,
+   "tx": "0xa4484ca152bbef0c906fa9654987f72c6c800cea2550a59849618a95a1566ad0",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "assess-2021-after-g01",
+   "round": null,
+   "tx": "0x83abb0d3716c16b50e3acd7756a23faeaf7d7537bd19ed38c50239a3c75bc5bd",
+   "status_chain": "ACCEPTED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  }
+ ],
+ "contracts": {
+  "0x9b9fC000d8c5DDF92E0C57985a9cb5927f3c78c2": true,
+  "0xdde53D54A120993deAd5B0f81F8d641B31a5a9eF": true,
+  "0xc97F4E769a76c435dd32F0Fe2C0e0ca988835F5d": true
+ },
+ "ok": true,
+ "checked": 12
+}

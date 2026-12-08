@@ -45,3 +45,11 @@ governments in the demo, tests and trap gallery; real governments only in the ev
   and probe record verified against the chain.
 - 13:23 Try contract redeployed on the final code: 0xA81233156F394286C50E4d950e44415CcA650b40 (the 12:18 one is
   superseded).
+- 17:41-17:44 (after the repo and Pages went live, HEAD `9aade36` pushed by the main session) **Story run s1** on the final
+  contract, fictional only (examples/live-story-s1.json, check live-story-s1-check.json): desk
+  0x9b9fC000d8c5DDF92E0C57985a9cb5927f3c78c2, cover (2023 wording) 0xdde53D54A120993deAd5B0f81F8d641B31a5a9eF, cover
+  (2021 wording) 0xc97F4E769a76c435dd32F0Fe2C0e0ca988835F5d. 12 transactions, every one accepted 3 to 0, no stalls.
+  Calder's "investigation under way" page refused (no attribution); the Lumen Isles' attribution recorded but the covers
+  stay payable (their computers were not hit); Calder's attribution recorded, both covers pause (2023: state attribution
+  on record; 2021: primary factor). The 2021 cover showed "insurer must prove" before any attribution, not "pending",
+  because the run was on 8 Dec, 35 days after the 3 Nov incident and past its 30-day reasonable time.
