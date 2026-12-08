@@ -1,0 +1,143 @@
+{
+ "tag": "fresh2",
+ "started": "2026-12-08 19:14:16",
+ "runs": [
+  {
+   "url": "https://www.defensie.nl/nieuws/20250527-onbekende-russische-groep-achter-hacks-nederlandse-doelen",
+   "mode": "get",
+   "contract": "0x672b3963f2e4a5cE07864B9327bD8732D98c4cA7",
+   "deploy_tx": "0xc456c95626f24c5b41e5d1444e19917a1ed05bc900969168d36dacf200608168",
+   "tx": "0x1ccd316129909b7abd563a1d74e06d016226c36ee4ceb19e0981c579f15ce36d",
+   "status": "ACCEPTED",
+   "at": "2026-12-08 19:14:37",
+   "result": {
+    "error": "",
+    "length": 3138,
+    "ok": true,
+    "sha256": "134e64f86126d38c5902db1a5cc40feb729af761d8ed8b36a7998e8629719421",
+    "status": 200,
+    "text": "Sla over en ga naar de inhoud\nMinisterie van Defensie\nDefensie.nl\nInstalleer de app\nVoeg de app toe aan uw beginscherm voor snelle en makkelijke toegang.\nTik op\nKies 'Zet op beginscherm' of 'Add to Home Screen'\nBegrepen\nSla het kruimelpad over\nNieuws\nOnbekende Russische groep achter hacks Nederlandse doelen\nOnbekende Russische groep achter hacks Nederlandse doelen\n27-05-2025, 11:00\nEen tot nu toe onbekende Russische cybergroep zit achter de hacks op verschillende Nederlandse organisaties, waaronder de politie in september 2024. Bij de politie werden werkgerelateerde contactgegevens buitgemaakt. De diensten hebben niet kunnen vaststellen dat er ook andere gegevens zijn gestolen.\nDat blijkt uit onderzoek van de Nederlandse inlichtingen- en veiligheidsdiensten AIVD en MIVD.\nDe diensten noemen de betrokken hackersgroep Laundry Bear. Inmiddels zijn de onderkende Nederlandse getroffen organisaties geïnformeerd. Ook zijn ze geholpen bij het nemen van maatregelen tegen de hacks.\nDe cyberaanvallen tegen Nederlandse instanties zijn onderdeel van een grotere internationale cyberdreiging van de hackersgroep.\nUit het onderzoek blijkt ook dat Laundry Bear sinds tenminste 2024 verantwoordelijk is voor cyberoperaties tegen westerse overheden en andere instellingen. Ze hebben specifiek interesse in krijgsmachten, overheden, defensie(toe)leveranciers, sociaal-maatschappelijke organisaties en IT- en digitale dienstverleners.\nVerder heeft Laundry Bear cyberspionage-aanvallen uitgevoerd tegen bedrijven die hoogwaardige technologieën produceren. Door de huidige westerse sancties kan Rusland daar moeilijk aankomen.\nTechnisch advies helpt aanvallen te weerstaan\nLaundry Bear maakt gebruik van technieken, die lastig zijn te onderkennen. Zo weet deze hackersgroep lang onder de radar te blijven.\n“We hebben gezien dat deze hackersgroep succesvol toegang weet te krijgen tot gevoelige informatie van een groot aantal (overheids)organisaties en bedrijven wereldwijd. Ze hebben een specifieke interesse voor landen van de Europese Unie en de NAVO”, vertelt directeur MIVD viceadmiraal Peter Reesink. “Laundry Bear is uit op informatie over de aanschaf en productie van militair materieel door westerse overheden en westerse leveringen van wapens aan Oekraïne.”\nSlagingskans ingeperkt\n“We kiezen er bewust voor om hun werkwijze bloot te leggen,”, legt directeur-generaal Erik Akerboom van de AIVD uit. “Dat doen we door een technisch advies over de werkwijze van Laundry Bear openbaar te maken. Zo kunnen niet alleen overheden, maar ook fabrikanten, leveranciers en andere doelwitten zich wapenen tegen deze vorm van spionage. Hiermee wordt de slagingskans van Laundry Bear ingeperkt en kunnen digitale netwerken beter worden beschermd. Dit vergroot onze nationale weerbaarheid.”\nScherpe toename cyberdreiging\nDe AIVD en MIVD zien de laatste jaren steeds meer verschillende hackersgroepen die Nederland en bondgenoten aanvallen. Beide diensten moeten daar onderzoek naar doen. De dreiging tegen Nederland en de complexiteit van de aanvallen nemen hierdoor toe.\nSla de footer over\nService\nContact\nOver deze website\nPrivacy\nWerkenbij\nEnglish"
+   }
+  },
+  {
+   "url": "https://ncsc.govt.nz/news/ncscs-response-to-the-pco-and-parliamentary-service-cyber-incident",
+   "mode": "get",
+   "contract": "0x4Df422FcaE3311F41fC46B2cE9C1e66b16Ae1112",
+   "deploy_tx": "0x6f589cbb83230cffafc421b3cde4918eee99135c0af5832b59b7ae0673aee65e",
+   "tx": "0x254f08c0cc28b3878da0cade35f3f9dc0a4925330fe5d2ae03797a7254f34042",
+   "status": "ACCEPTED",
+   "at": "2026-12-08 19:14:38",
+   "result": {
+    "error": "",
+    "length": 1673,
+    "ok": false,
+    "sha256": "b7362735abb0a37b91d8b68768c79c1981c660fd6c8ed3a1e92963e4700cd54d",
+    "status": 404,
+    "text": "Printed 9 December 2026\nNews\nOwn Your Online\nSubscribe for updates\nReport it\nMō mātou\nWho we are\nĀ mātou mahi\nWhat we do\nNgā whakatūpatotanga\nAlerts\nTiakina tō whakahaere\nProtect your organisation\nNgā Tirohanga\nInsights\nSubscribe for updates\nNews\nOwn Your Online\nPage not found\nWe’re sorry — something’s gone wrong.\nYou're seeing this message because we can't find the page you’re looking for, or because there’s a problem with the site at the moment. Try these other options.\nIf you are looking for a link about password managers please visit Keep your data safe with a password manager - Own Your Online\nReport an incident\nWho we are\nWhat we do\nProtect your organisation includes our Cyber Security Framework, Critical Controls, Guidance, Joint Guidance and Minimum Standards\nNews some news categories have been moved to other parts of the site\nInsights\nAlerts includes alerts (CERT advisories) and joint advisories\nIf you're a consumer or own a small to medium business and are looking for information about being secure online, you can find out more on the Own Your Online website:\nOwn Your Online for individuals\nOwn Your Online for business\nContact us\nContact\nContact us\nSubscribe for updates\nFollow Own Your Online on LinkedIn\nFollow us\nReport it\nNZIC websites\nOwn Your Online\nGovernment Communications Security Bureau (GCSB)\nNew Zealand Information Security Manual (NZISM)\nNew Zealand Intelligence Community (NZIC)\nProtective Security Requirements (PSR)\nNew Zealand Security Intelligence Service (NZSIS)\nBeyond Ordinary Careers\nLegal, privacy and copyright\nNCSC responsible disclosure guidelines\nPage not found | NCSC NZ\nhttps://www.ncsc.govt.nz/404/\n>Glossary Term"
+   }
+  },
+  {
+   "url": "https://www.asd.gov.au/news/2024-01-23-cyber-sanction-imposed-russian-cybercriminal-2022-medibank-private-compromise",
+   "mode": "get",
+   "contract": "0xd110262301d7E7921763680E508ACFeAce56BCb9",
+   "deploy_tx": "0x589ee3e221e8371437289d82e82323c92b8ad045c17d290f8c505fab0298a799",
+   "tx": "0xe1a722b8d2fe3b61b573784627ff5276f642045f8fc0faab71f419f371489245",
+   "status": "ACCEPTED",
+   "at": "2026-12-08 19:14:38",
+   "result": {
+    "error": "{'causes': ['SENDING_REQUEST'], 'ctx': {'rust_error': 'error sending request for url (https://www.asd.gov.au/news/2024-01-23-cyber-sanction-imposed-russian-cybercriminal-2022-medibank-private-compromise)', 'url': 'https://www.asd.gov.au/news/2024-01-23-cyber-sanction-imposed-russian-cybercriminal-20",
+    "length": 0,
+    "ok": false,
+    "sha256": "",
+    "status": 0,
+    "text": ""
+   }
+  },
+  {
+   "url": "https://www.minister.defence.gov.au/media-releases/2024-01-23/cyber-sanction-response-medibank-private-cyber-attack",
+   "mode": "get",
+   "contract": "0xd3d917c2C4a3a25077Ee551Bc99297c4D2b29635",
+   "deploy_tx": "0x2bbc159697856b9295817a05bca63bf49f07c0dd3cf6c9526536c7e9d229ee81",
+   "tx": "0xffe117df5d77e25f148ccdeb47d78c108b7cc1ec7d262ca2d7ad5c167a98d133",
+   "status": "ACCEPTED",
+   "at": "2026-12-08 19:14:38",
+   "result": {
+    "error": "{'causes': ['SENDING_REQUEST'], 'ctx': {'rust_error': 'error sending request for url (https://www.minister.defence.gov.au/media-releases/2024-01-23/cyber-sanction-response-medibank-private-cyber-attack)', 'url': 'https://www.minister.defence.gov.au/media-releases/2024-01-23/cyber-sanction-response-m",
+    "length": 0,
+    "ok": false,
+    "sha256": "",
+    "status": 0,
+    "text": ""
+   }
+  },
+  {
+   "url": "https://minister.homeaffairs.gov.au/ClareONeil/Pages/cyber-sanctions-in-response-to-medibank-private-cyber-attack.aspx",
+   "mode": "get",
+   "contract": "0x672b3963f2e4a5cE07864B9327bD8732D98c4cA7",
+   "deploy_tx": "0xc456c95626f24c5b41e5d1444e19917a1ed05bc900969168d36dacf200608168",
+   "tx": "0xa090a9d959c1d81b68f20004939f1985e1d70b79b9809405d1e005196e8b6d7f",
+   "status": "ACCEPTED",
+   "at": "2026-12-08 19:14:44",
+   "result": {
+    "error": "",
+    "length": 4597,
+    "ok": true,
+    "sha256": "300f99c7f3d96af9ecbf12814731ccb8d7e4dc2a351299864f3613250e05bb6e",
+    "status": 200,
+    "text": "Skip to navigation\nSkip to main content\nMenu\n Menu\n\nBack\nPopular searches\nYour previous searches\nTuesday, 23 January 2024\nMedia release\nCyber sanctions in response to Medibank Private cyber attack\nJoint media release with the Hon Richard Marles MP and the Hon Penny Wong\nAustralia has today used cyber sanctions powers on a Russian individual for his role in the breach of the Medibank Private network.\nThis is the first use of Australia’s autonomous cyber sanctions framework and is a result of Australian Government efforts over the past 18 months to investigate and respond to this cyber incident.\nIn the attack, 9.7 million records were stolen. These records included names, dates of birth, Medicare numbers, and sensitive medical information. Some records were published on the dark web.\nThe Australian Signals Directorate and the Australian Federal Police, under Operation Aquila, together with other Commonwealth agencies and international partners, have worked tirelessly to link Russian citizen and cybercriminal Aleksandr Ermakov to the compromise of the Medibank Private network and continue to pursue other leads.\nThe Australian Government has imposed a targeted financial sanction and a travel ban on Aleksandr Ermakov. This sanction makes it a criminal offence, punishable by up to 10 years' imprisonment and heavy fines, to provide assets to Aleksandr Ermakov, or to use or deal with his assets, including through cryptocurrency wallets or ransomware payments.\nThis announcement highlights the Albanese Government’s commitment in the 2023‐2030 Australian Cyber Security Strategy to deter and respond to malicious cyber activity, including through the use of sanctions.\nWe encourage all Australians – including businesses – to be vigilant about their cyber security arrangements to help make Australia a harder target against increasing malicious cyber activity.\nThe Australian Government discourages businesses and individuals from paying ransoms or extortion claims to cyber criminals. If you are asked to pay a ransom you should:\nCall the Australian Cyber Security Hotline on 1300 CYBER1 (1300 292 371) for cyber security assistance; and\nReport the cybercrime, incident or vulnerability to the Australian Signals Directorate.\nQuotes attributable to the Deputy Prime Minister, the Hon Richard Marles MP:\n“In our current strategic circumstances we continue to see governments, critical infrastructure, businesses and households in Australia targeted by malicious cyber actors.\n“The Australian Signals Directorate and the Australian Federal Police have worked tirelessly over the past 18 months to unmask those responsible for the cyberattack on Medibank Private and to ensure Australians are protected from malicious cyber activity.\n“We continue to work with our friends and partners around the world to ensure cyber criminals are held to account for their actions and we will relentlessly pursue activities which disrupt their capability to target Australians in the cyber space.”\nQuotes attributable to the Minister for Foreign Affairs, the Hon Penny Wong:\n“The use of these powers sends a clear message – there are costs and consequences for targeting Australia and Australians.\n“The Albanese Government will continue to hold cybercriminals to account.\n“This is an incredible effort from our cyber and intelligence teams. We are using all elements of our national power to make Australia more secure at home and to keep Australians safe.”\nQuotes attributable to the Minister for Home Affairs and Minister for Cyber Security, the Hon Clare O’Neil MP:\n“The Australian Government condemns malicious cyber activity, and we will work with our partners and do everything in our power to punish individuals who attempt to perpetrate cyber crime in this country.\n“Through the 2023-2030 Australian Cyber Security Strategy, we are hardening our defences and putting layers of protection around Australians and Australian businesses. This includes working with industry to break the ransomware business model.\n“Our strong advice to businesses is never pay the ransom. Paying a ransom does not guarantee sensitive data will be recovered, prevent it from being sold or leaked online or prevent further attacks. It also makes Australia a more attractive target for criminal groups.”\nNeed a hand?\nCancel\nchat_bubble\nTell us what\nyou think of this page\nLast updated:\nPrint this page\nHOME AFFAIRS PORTFOLIO\nPARLIAMENT OF AUSTRALIA\nInformation publication scheme\nConditions of use\nWeb privacy statement\nAccessibility of this website\nAccess to information\nBack to top\n\nMedia Releases\nTranscripts"
+   }
+  },
+  {
+   "url": "https://www.auswaertiges-amt.de/en/newsroom/news/hacker-attack-bundestag/2345580",
+   "mode": "get",
+   "contract": "0xd110262301d7E7921763680E508ACFeAce56BCb9",
+   "deploy_tx": "0x589ee3e221e8371437289d82e82323c92b8ad045c17d290f8c505fab0298a799",
+   "tx": "0xe6ffaa88354bdebe039bb2056752836c6260cb6d12437c5a66012f57e18a4004",
+   "status": "ACCEPTED",
+   "at": "2026-12-08 19:14:45",
+   "result": {
+    "error": "",
+    "length": 2630,
+    "ok": true,
+    "sha256": "d945c07f1e95829bc3887f5c896874df51ae915afe6b2fb30d46d0c7acee70a0",
+    "status": 200,
+    "text": "Navigation and service\nStraight to:\nContent\nMain menu\nSearch\nFederal Foreign Office\nPage navigation\nMore languages\nDE\nEN\nFR\nWhat are you looking for?\nContent\nPlease enter a search term\nSearch\nNumber of results found\nNo suitable keywords found. Please enter your complete search term.\nClose search\nMenu\nclose\nMenu\nAbout us\nVisa & Service\nForeign & European Policy\nYou are here:\nNews\nStart search\nNavigation\nPage navigation\nMore languages\nWelcome\nBreadcrumbs\nFederal Foreign Office\nNews\nNewsroom\nFederal Foreign Office on the hacker attack on the German Bundestag\nFederal Foreign Office on the hacker attack on the German Bundestag\n28.05.2020 - Press release\nA Federal Foreign Office Spokesperson issued the following statement today (28 May):\nState Secretary of the Federal Foreign Office Miguel Berger invited Sergey J. Nechajev, the Ambassador of the Russian Federation, to the Federal Foreign Office for talks today. On behalf of the Federal Government, Mr Berger condemned the hacker attack on the German Bundestag in the strongest possible terms.\nThe Russian Ambassador was informed, with reference to the arrest warrant issued by the Investigating Magistrate of the Federal Court of Justice at the request of the Federal Public Prosecutor’s Office on 29 April 2020 against Russian national Dmitri Badin, that the Federal Government will call in Brussels for the EU’s cyber sanctions regime to be invoked with respect to those responsible for the attack on the German Bundestag, including Mr Badin.\nThe arrest warrant against Mr Badin was issued on the basis of the strong suspicion that the accused conspired with other hitherto anonymous persons to carry out intelligence activities against the Federal Republic of Germany on behalf of the secret service of a foreign power. The accused is strongly suspected of being responsible as a member of APT28 group for the hacker attack on the German Bundestag in April/May 2015. There is credible evidence that he was a member of the GRU military intelligence service at the time of the attack.\nThe Federal Government is assessing this incident also in the light of the ongoing investigation into the Tiergarten murder case and expressly reserves the right to take further measures.\nOverview \"Newsroom\"\nKeywords\nInternational cyber policy\nRussian Federation\nPrint page\nShare page\nShare page\nWhatsApp\nFacebook\nX\nMail\nTop of page\nFooter\nBluesky\nX\nFacebook\nInstagram\nYoutube\nFind a German mission abroad\nFrequently asked questions (FAQs)\nContact us\nImprint\nData privacy\nAccessibility statement\nReport an accessibility problem\nCopyright\n© 1995 – 2026\nFederal Foreign Office\nTop of page"
+   }
+  },
+  {
+   "url": "https://www.justice.gov/opa/pr/five-russian-gru-officers-and-one-civilian-charged-conspiring-hack-ukrainian-government",
+   "mode": "get",
+   "contract": "0x4Df422FcaE3311F41fC46B2cE9C1e66b16Ae1112",
+   "deploy_tx": "0x6f589cbb83230cffafc421b3cde4918eee99135c0af5832b59b7ae0673aee65e",
+   "tx": "0x2d5afb329252a3ceb8635072096457eb421e0459a3ee422664e556e38ac61771",
+   "status": "ACCEPTED",
+   "at": "2026-12-08 19:14:45",
+   "result": {
+    "error": "",
+    "length": 0,
+    "ok": false,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": 200,
+    "text": ""
+   }
+  },
+  {
+   "url": "https://www.gov.pl/web/diplomacy/statement-on-the-malicious-behavior-of-the-russian-federation-in-cyberspace",
+   "mode": "get",
+   "contract": "0xd3d917c2C4a3a25077Ee551Bc99297c4D2b29635",
+   "deploy_tx": "0x2bbc159697856b9295817a05bca63bf49f07c0dd3cf6c9526536c7e9d229ee81",
+   "tx": "0x8bd7aaff139cb6ffc98b52d619c4b33f11a972b4198ec310f051a756b9240d79",
+   "status": "ACCEPTED",
+   "at": "2026-12-08 19:14:46",
+   "result": {
+    "error": "",
+    "length": 2991,
+    "ok": true,
+    "sha256": "5bbd3f45910e1e5821ed32fed634dccb498c341e5a9d9ecba18440ba56555fa2",
+    "status": 200,
+    "text": "Skip to content\nPrzejdź do sekcji Kontakt\nGo to the Footer section\nMy Gov\nHome\nCouncil of Ministers\nThe Chancellery of the Prime Minister\nMinistries\nOffices, institutions\nand offices of the RP\nServices for citizens\nServices for business\nServices for officials\nServices for farmers\nTrusted profile\nKnowledge base\nCivil service\nСайт для громадян України – Service for Ukrainian citizens\nClose the GOV.pl menu\ngov.pl\nWebsite of the Republic of Poland\nSearch\nMy Gov\nEN\nPL - polski\nMENU\nMinistry\nMinistry\nBasic information\nSenior officials\nOrganisation\nPoland's missions abroad\nThe Internet Treaty Base\nPatronage of the Minister\nWhat we do\nWhat we do\nStrategy\nForeign policy topics\nDiplomatic Protocol\nVISAS\nCertification of documents\nCommittee for European Affairs\nSocial media and photos\nNews\nContact\nContact\nContact details\nFor the media\nOrganisational units\nSubmit a complaint or a proposal\nProcessing clause for personal data made available in electronic form\nEN\nPL - POLSKI\nClose the menu\nMinistry of Foreign Affairs Republic of Poland\nNews\nStatement on the malicious behavior of the Russian Federation in cyberspace\nBack\nStatement on the malicious behavior of the Russian Federation in cyberspace\n03.05.2024\nPoland stands in solidarity with Germany and with Czechia following the malicious cyber campaign against their political parties and democratic institutions. Both countries have publicly attributed the responsibility to the Advanced Persistent Threat 28 controlled by the Russian Federation.\nPoland, being also among targets of the APT 28, strongly condemns the repetitive and unacceptable malicious cyber campaigns conducted by the Russian actors.\nOur position is expressed in the statements of the European Union and NATO . We call on all States, particularly Russia, private sector and individuals to adhere to the principles of responsible behavior in cyberspace.\nGiven the continuous rise of the cyber threats, Poland is committed to protecting national critical infrastructure, building resilience and bolstering cyber defenses.\nMinistry of Foreign Affairs Republic of Poland\nADDRESS\nJ. Ch. Szucha 23\n00-580 Warsaw\nNIP 5262131556\nRegon 000177916\nCONTACT\nContact us\n+48 22 523 90 00\nOpen on working days at 8:15-16:15\nSOCIAL MEDIA:\nShortcuts\ngov.pl\nCookie policy\nCivil service\nTrusted profile\nPublic Information Bulletin\nCopyrights\nGov.pl accessibility declaration\nUstawienia prywatności\nPages available in the www.gov.pl domain may contain e-mail addresses. By clicking an e-mail address provided as a link, you consent to the processing of your data (e-mail address and other data provided on a voluntary basis in the message) in order for the recipient to send a response to the submitted questions. The details concerning processing of personal data by each unit can be found in their respective policies concerning the processing of personal data.\nAll content published on this website is covered by a Creative Commons Attribution 3.0 PL license, unless stated otherwise."
+   }
+  }
+ ],
+ "finished": "2026-12-08 19:14:46"
+}

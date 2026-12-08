@@ -1,0 +1,279 @@
+{
+ "tag": "fresh1",
+ "started": "2026-12-08 19:12:20",
+ "runs": [
+  {
+   "url": "https://mzv.gov.cz/jnp/en/issues_and_press/press_releases/statement_of_the_mfa_on_the_cyberattacks.html",
+   "mode": "get",
+   "contract": "0x0816F326F8e4C81493A83Fb78a5a53C3411399Bb",
+   "deploy_tx": "0xa9261a466dd72b03c1116704678d45ef014410a893d10102ddf059b6cf8bb7f2",
+   "tx": "0xc0e62453a9408d6620da757a0b4983ca57473396194e0fbfe30d4528a2e66d76",
+   "status": "ACCEPTED",
+   "at": "2026-12-08 19:12:46",
+   "result": {
+    "error": "",
+    "length": 2837,
+    "ok": true,
+    "sha256": "4b5a3e7560b161674723b55f5a1aa2c7b36b2f337ba5a294b5a0bbe74fa2955e",
+    "status": 200,
+    "text": "This webpage uses Cookies and JavaScript in order to work properly. We strongly recommend to enable those technologies in yur browser. In case of wrongly displayed content you can request necessary information at e-mail address wwwadmin@mzv.cz\nSkip to menu,\nSkip to content\nenglish\nčesky\nSearch\nAdvanced search\nSkip to menu\nThe Ministry >\nIssues and Press >\nPress Releases >\nStatement of the MFA on...\nPhoto: MZV ČR\nStatement of the MFA on the Cyberattacks Carried by Russian Actor APT28 on Czechia\n03.05.2024 / 12:53\nAktualizováno:\n03.05.2024 / 13:54\nCzechia jointly with Germany, the European Union, NATO and international partners strongly condemns activities of the Russian state-controlled actor APT28, who has been conducting a long-term cyber espionage campaign in European countries. APT28 is associated with Russian military intelligence service GRU.\nBased on information from intelligence services, some Czech institutions have also been the target of cyber attacks exploiting a previously unknown vulnerability in Microsoft Outlook from 2023. The mode of operation and the focus of these attacks matched the profile of the actor APT28.\nAffected subjects were offered technical recommendations and cooperation to enhance security measures. The actor APT28 has also been the subject to active measures in Czechia as part of the global operation Dying Ember.\nCzechia has long been targeted by the APT28. Such activities are in violation of the UN norms of responsible state behaviour in cyberspace and other international commitments. In the context of the upcoming European elections, national elections in a number of European countries and the ongoing Russian aggression against Ukraine, these acts are particularly serious and reprehensible. We call on the Russian Federation to refrain from such actions.\nCyber attacks targeting political entities, state institutions and critical infrastructure are not only a threat to national security, but also disrupt the democratic processes on which our free society is based. Czech authorities will continue to take steps to strengthen the resilience of public institutions and the private sector.\nCzechia is deeply concerned by these repeated cyber attacks by state actors. We are determined to respond strongly to this unacceptable behaviour together with our European and international partners.\nSkip to content\nHome\nForeign Relations\nEntry & Residence\nDiplomatic Missions\nIssues and Press\nAbout the Ministry\nMFA Statements\nPress Releases\nFactsheets\nActing spokesperson\nEEAS Statements\nVideogallery\nAccreditation of Foreign Journalists\nArchive\nEvent calendar\n◄\n►\nDecember 2026\n| Sun\n| Mon\n| Tue\n| Wed\n| Thu\n| Fri\n| Sat\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\nCzech Foreign Ministry|\nContacts\nSitemap\nWebmaster\nGDPR\nMobile version\nRSSXX"
+   }
+  },
+  {
+   "url": "https://www.defensie.nl/actueel/nieuws/2025/05/27/onbekende-russische-groep-achter-hacks-nederlandse-doelen",
+   "mode": "get",
+   "contract": "0x5642F3aC13ef67Ed1248998AB30439516687F008",
+   "deploy_tx": "0x09369496b400bcc1d9fe15f9fe8a065d0728c91c54f6eaa32dc3d52e6ffb28c2",
+   "tx": "0xe13cc361ece0c0b1a66b8e308ab30ba2e9216ac2bdc323575023d146c7b2f76e",
+   "status": "ACCEPTED",
+   "at": "2026-12-08 19:12:46",
+   "result": {
+    "error": "",
+    "length": 505,
+    "ok": false,
+    "sha256": "308de70a7581bed8f10fed4b15363e3c0985883cdf524a23a8852bd6bfcca6ab",
+    "status": 404,
+    "text": "Sla over en ga naar de inhoud\nMinisterie van Defensie\nDefensie.nl\nInstalleer de app\nVoeg de app toe aan uw beginscherm voor snelle en makkelijke toegang.\nTik op\nKies 'Zet op beginscherm' of 'Add to Home Screen'\nBegrepen\nSla het kruimelpad over\nDe pagina is niet gevonden\nDe pagina is niet gevonden\nMisschien vindt u de informatie via een andere route. Waar bent u naar op zoek?\nNieuws\nOnderwerpen\nDefensieonderdelen\nDocumenten\nSla de footer over\nService\nContact\nOver deze website\nPrivacy\nWerkenbij\nEnglish"
+   }
+  },
+  {
+   "url": "https://www.bmi.bund.de/SharedDocs/kurzmeldungen/EN/2024/05/schutzmassnahmen-cyberangriffe-en.html",
+   "mode": "get",
+   "contract": "0xa3f23D02122f53876eb2B23e879801d7B285F35B",
+   "deploy_tx": "0xffabcc46578546db9c0f735bff816d77b1d0556e396b063c4ad0c45ba26c9974",
+   "tx": "0x10f523821447c852c43ffa3aa8e5637f9cd19216784f3530a3143f5b3b66b172",
+   "status": "ACCEPTED",
+   "at": "2026-12-08 19:12:50",
+   "result": {
+    "error": "",
+    "length": 164,
+    "ok": false,
+    "sha256": "f9ba817305026215efa3b5ed88603428b1e1449e6f8210a968b7caf025726230",
+    "status": 400,
+    "text": "Zugriff nicht m�glich\nAus technischen Gr�nden steht diese Funktion derzeit nicht zur Verf�gung.\nIhre Request ID war: axhWrTlc6bzoFggmnl4N8AAQFg4\nzur�ck zur Homepage"
+   }
+  },
+  {
+   "url": "https://mzv.gov.cz/jnp/en/issues_and_press/press_releases/statement_by_the_government_of_the_czech.html",
+   "mode": "get",
+   "contract": "0x98351058e8881BdB930adC248e82ddfAde01C58c",
+   "deploy_tx": "0x3ea13f126d5b7b8e2028a9fe372ca5d48119829b8fd6194381fc9e23b7c769cf",
+   "tx": "0x900afcf4e65ca2149618ccc7ab01e660b098447f6301add4b8d7d8f53147065b",
+   "status": "ACCEPTED",
+   "at": "2026-12-08 19:12:51",
+   "result": {
+    "error": "",
+    "length": 2548,
+    "ok": true,
+    "sha256": "29092882b4b6e778d9880f85129df042455c3c84493aec96eb9b9af5b9a5b925",
+    "status": 200,
+    "text": "This webpage uses Cookies and JavaScript in order to work properly. We strongly recommend to enable those technologies in yur browser. In case of wrongly displayed content you can request necessary information at e-mail address wwwadmin@mzv.cz\nSkip to menu,\nSkip to content\nenglish\nčesky\nSearch\nAdvanced search\nSkip to menu\nThe Ministry >\nIssues and Press >\nPress Releases >\nStatement by the...\nPhoto: © Antonín Nádvorník\nStatement by the Government of the Czech Republic\n28.05.2025 / 10:25\nAktualizováno:\n28.05.2025 / 10:29\nStatement by the Government of the Czech Republic on the Cyber Attack from the People ́s Republic of China\nFollowing the national attribution process, the Government of the Czech Republic has identified the People ́s Republic of China as being responsible for malicious cyber campaign targeting one of the unclassified networks of the Czech Ministry of Foreign Affairs. The malicious activity, which lasted from 2022 and affected an institution designated as Czech critical infrastructure, was perpetrated by the cyberespionage actor APT31 that is publicly associated with the Ministry of State Security.\nAn extensive investigation into the incident, which led to a high degree of certainty about the responsible actor, was conducted jointly by the Security Information Service, Military Intelligence, Office for Foreign Relations and Information and National Cyber and Information Security Agency.\nThe Government of the Czech Republic strongly condemns this malicious cyber campaign against its critical infrastructure. Such behavior undermines the credibility of the People ́s Republic of China and contradicts its public declarations. These activities are contrary to the norms of responsible State behaviour in cyberspace as endorsed by all UN Members. We call on the People ́s Republic of China to adhere to these norms and principles, to refrain from such attacks and to take all appropriate measures to address this situation.\nThe EU and its Member States and NATO Allies express solidarity with Czechia following this cyber attack.\nSkip to content\nHome\nForeign Relations\nEntry & Residence\nDiplomatic Missions\nIssues and Press\nAbout the Ministry\nMFA Statements\nPress Releases\nFactsheets\nActing spokesperson\nEEAS Statements\nVideogallery\nAccreditation of Foreign Journalists\nArchive\nEvent calendar\n◄\n►\nDecember 2026\n| Sun\n| Mon\n| Tue\n| Wed\n| Thu\n| Fri\n| Sat\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\nCzech Foreign Ministry|\nContacts\nSitemap\nWebmaster\nGDPR\nMobile version\nRSSXX"
+   }
+  },
+  {
+   "url": "https://www.gov.uk/government/news/uk-and-allies-sanctions-russian-cyber-hacker",
+   "mode": "get",
+   "contract": "0x5642F3aC13ef67Ed1248998AB30439516687F008",
+   "deploy_tx": "0x09369496b400bcc1d9fe15f9fe8a065d0728c91c54f6eaa32dc3d52e6ffb28c2",
+   "tx": "0x9e9f033e37e274760d18363d37a96c9caecc5102086b1fe18770e49c42dd4bb4",
+   "status": "ACCEPTED",
+   "at": "2026-12-08 19:12:53",
+   "result": {
+    "error": "",
+    "length": 3667,
+    "ok": true,
+    "sha256": "c40a874e1f3bd5d753012cce3f795255b96a2abb2fc1ed10f1ff6d0eb3e00833",
+    "status": 200,
+    "text": "Skip to main content\nNavigation menu\nMenu\nSearch GOV.UK\nHome\nInternational\nForeign affairs\nNews story\nUK and allies sanctions Russian cyber hacker\nThe UK, US and Australia have sanctioned a Russia-based cyber hacker in coordinated action aimed at cracking down on international cyber crime.\nFrom:\nForeign, Commonwealth & Development Office and The Rt Hon Anne-Marie Trevelyan\nPublished:\n23 January 2024\nThis was first published under the 2022 to 2024 Sunak Conservative government\nThe UK, US and Australia have today (Tuesday 23 January) sanctioned a Russia-based cyber hacker in the latest wave of coordinated action aimed at cracking down on international cyber crime.\nToday’s sanctions target Russian national Aleksandr Ermakov who has been identified by the Australian Signals Directorate and Australian Federal Police along with international partners as a key actor in the Australia Medibank cyber attack in 2022.\nThe attack, largely considered one of the worst cyber incidents in Australia’s history saw 9.7 million customers’ records, containing medical and personal data, and data on over 480,000 health claims leaked on the dark web.\nThe data leaked contained highly sensitive medical information about individuals’ treatment, including records on mental health, sexual health and drug use.\nToday’s measures will hold the individual responsible for this atrocious attack accountable. Ermakov will now be subject to a series of asset freezes and travel bans.\nThe UK has sanctioned Aleksandr Ermakov as part of our wider commitment to cracking down on malicious cyber activity and working with our international partners to promote international security and stability in cyberspace.\nSanctions Minister, Anne-Marie Trevelyan said:\nWe stand with our allies in Australia and the US and will continue to hold cyber hackers to account for damaging cyber attacks designed to undermine global democracies.\nThese cynical and reckless attacks cause real damage to people’s lives and livelihoods. We must work together to call out and combat these malicious attacks.\nThese sanctions have been delivered jointly with Australia and the US and are the latest in our efforts to counter malicious cyber criminal activity emanating from Russia that seeks to undermine our, and our allies’, integrity and prosperity.\nMedia enquiries\nEmail newsdesk@fcdo.gov.uk\nTelephone 020 7008 3100\nEmail the FCDO Newsdesk (monitored 24 hours a day) in the first instance, and we will respond as soon as possible.\nShare this page\nThe following links open in a new tab\nShare on Facebook\n(opens in new tab)\nShare on X\n(opens in new tab)\nExplore the topic\nForeign affairs\nWorld locations\nAustralia\nRussia\nUSA\nHelp us improve GOV.UK\nTo help us improve GOV.UK, we’d like to know more about your visit today.\nPlease fill in this survey (opens in a new tab).\nCancel\nServices and information\nBenefits\nBirths, death, marriages and care\nBusiness and self-employed\nChildcare and parenting\nCitizenship and living in the UK\nCrime, justice and the law\nDisabled people\nDriving and transport\nEducation and learning\nEmploying people\nEnvironment and countryside\nHousing and local services\nMoney and tax\nPassports, travel and living abroad\nVisas and immigration\nWorking, jobs and pensions\nGovernment activity\nDepartments\nNews\nGuidance and regulation\nResearch and statistics\nPolicy papers and consultations\nTransparency\nHow government works\nGet involved\nSupport links\nHelp\nPrivacy\nCookies\nAccessibility statement\nContact\nTerms and conditions\nRhestr o Wasanaethau Cymraeg\nGovernment Digital Service\nAll content is available under the Open Government Licence v3.0, except where otherwise stated\n© Crown copyright"
+   }
+  },
+  {
+   "url": "https://www.foreignminister.gov.au/minister/penny-wong/media-release/cyber-sanctions-response-medibank-private-cyber-attack",
+   "mode": "get",
+   "contract": "0x0816F326F8e4C81493A83Fb78a5a53C3411399Bb",
+   "deploy_tx": "0xa9261a466dd72b03c1116704678d45ef014410a893d10102ddf059b6cf8bb7f2",
+   "tx": "0x4f6ffa371d60aa3b255c55ffdaf381f2e6c7f43d66fe6e7b8dcc6a9fa456fe0f",
+   "status": "ACCEPTED",
+   "at": "2026-12-08 19:12:53",
+   "result": {
+    "error": "{'causes': ['SENDING_REQUEST'], 'ctx': {'rust_error': 'error sending request for url (https://www.foreignminister.gov.au/minister/penny-wong/media-release/cyber-sanctions-response-medibank-private-cyber-attack)', 'url': 'https://www.foreignminister.gov.au/minister/penny-wong/media-release/cyber-sanc",
+    "length": 0,
+    "ok": false,
+    "sha256": "",
+    "status": 0,
+    "text": ""
+   }
+  },
+  {
+   "url": "https://www.cyber.gov.au/about-us/view-all-content/news-and-media/cyber-sanction-imposed-russian-cybercriminal-2022-medibank-private-compromise",
+   "mode": "get",
+   "contract": "0xa3f23D02122f53876eb2B23e879801d7B285F35B",
+   "deploy_tx": "0xffabcc46578546db9c0f735bff816d77b1d0556e396b063c4ad0c45ba26c9974",
+   "tx": "0x499f1fff66dea784ef623a258e53c41e2543aad2cc88d9e301dc55e6defeb1e5",
+   "status": "ACCEPTED",
+   "at": "2026-12-08 19:13:02",
+   "result": {
+    "error": "{'causes': ['SENDING_REQUEST'], 'ctx': {'rust_error': 'error sending request for url (https://www.cyber.gov.au/about-us/view-all-content/news-and-media/cyber-sanction-imposed-russian-cybercriminal-2022-medibank-private-compromise)', 'url': 'https://www.cyber.gov.au/about-us/view-all-content/news-and",
+    "length": 0,
+    "ok": false,
+    "sha256": "",
+    "status": 0,
+    "text": ""
+   }
+  },
+  {
+   "url": "https://www.ncsc.govt.nz/news/ncscs-response-to-the-pco-and-parliamentary-service-cyber-incident",
+   "mode": "get",
+   "contract": "0x98351058e8881BdB930adC248e82ddfAde01C58c",
+   "deploy_tx": "0x3ea13f126d5b7b8e2028a9fe372ca5d48119829b8fd6194381fc9e23b7c769cf",
+   "tx": "0xf394af9d5fea98239b915505ce1b4fe24f5fbbf61d95c45961d75b10dbd8c99d",
+   "status": "ACCEPTED",
+   "at": "2026-12-08 19:13:02",
+   "result": {
+    "error": "",
+    "length": 1673,
+    "ok": false,
+    "sha256": "b7362735abb0a37b91d8b68768c79c1981c660fd6c8ed3a1e92963e4700cd54d",
+    "status": 404,
+    "text": "Printed 9 December 2026\nNews\nOwn Your Online\nSubscribe for updates\nReport it\nMō mātou\nWho we are\nĀ mātou mahi\nWhat we do\nNgā whakatūpatotanga\nAlerts\nTiakina tō whakahaere\nProtect your organisation\nNgā Tirohanga\nInsights\nSubscribe for updates\nNews\nOwn Your Online\nPage not found\nWe’re sorry — something’s gone wrong.\nYou're seeing this message because we can't find the page you’re looking for, or because there’s a problem with the site at the moment. Try these other options.\nIf you are looking for a link about password managers please visit Keep your data safe with a password manager - Own Your Online\nReport an incident\nWho we are\nWhat we do\nProtect your organisation includes our Cyber Security Framework, Critical Controls, Guidance, Joint Guidance and Minimum Standards\nNews some news categories have been moved to other parts of the site\nInsights\nAlerts includes alerts (CERT advisories) and joint advisories\nIf you're a consumer or own a small to medium business and are looking for information about being secure online, you can find out more on the Own Your Online website:\nOwn Your Online for individuals\nOwn Your Online for business\nContact us\nContact\nContact us\nSubscribe for updates\nFollow Own Your Online on LinkedIn\nFollow us\nReport it\nNZIC websites\nOwn Your Online\nGovernment Communications Security Bureau (GCSB)\nNew Zealand Information Security Manual (NZISM)\nNew Zealand Intelligence Community (NZIC)\nProtective Security Requirements (PSR)\nNew Zealand Security Intelligence Service (NZSIS)\nBeyond Ordinary Careers\nLegal, privacy and copyright\nNCSC responsible disclosure guidelines\nPage not found | NCSC NZ\nhttps://www.ncsc.govt.nz/404/\n>Glossary Term"
+   }
+  },
+  {
+   "url": "https://www.cisa.gov/news-events/news/joint-statement-fbi-and-cisa-peoples-republic-china-prc-targeting-commercial-telecommunications",
+   "mode": "get",
+   "contract": "0x0816F326F8e4C81493A83Fb78a5a53C3411399Bb",
+   "deploy_tx": "0xa9261a466dd72b03c1116704678d45ef014410a893d10102ddf059b6cf8bb7f2",
+   "tx": "0x3d60fb03dca479964120b5e43a75b12f2c49c72525e420afba05dc76bc0f7037",
+   "status": "ACCEPTED",
+   "at": "2026-12-08 19:13:04",
+   "result": {
+    "error": "",
+    "length": 3178,
+    "ok": true,
+    "sha256": "cbd582d0535b53d0c6b5ae07cff6116e42bc87df2a5b7a09768e55f1e2e40502",
+    "status": 200,
+    "text": "Skip to main content\nAn official website of the United States government\nHere’s how you know\nOfficial websites use .gov\nA .gov website belongs to an official government organization in the United States.\nSecure .gov websites use HTTPS\nA lock () or https:// means you’ve safely connected to the .gov website. Share sensitive information only on official, secure websites.\nStaying Secure at Eventsno-cost Cyber ServicesKEV CatalogReport A Cyber Issue\nSearch\nMenu\nClose\nTopics\nSpotlight\nResources & Tools\nNews & Events\nCareers\nAbout\nStaying Secure at Eventsno-cost Cyber ServicesKEV CatalogReport A Cyber Issue\nBreadcrumb\nHome\nNews & Events\nNews\nJoint Statement from FBI and CISA on the People's Republic of China (PRC) Targeting of Commercial Telecommunications Infrastructure\nShare:\nOpens in a new window\nOpens in a new window\nOpens in a new window\nPress Release\nJoint Statement from FBI and CISA on the People's Republic of China (PRC) Targeting of Commercial Telecommunications Infrastructure\nReleased\nNovember 13, 2024\nRelated topics:\nCybersecurity Best Practices\nThe U.S. government's continued investigation into the People's Republic of China (PRC) targeting of commercial telecommunications infrastructure has revealed a broad and significant cyber espionage campaign.\nSpecifically, we have identified that PRC-affiliated actors have compromised networks at multiple telecommunications companies to enable the theft of customer call records data, the compromise of private communications of a limited number of individuals who are primarily involved in government or political activity, and the copying of certain information that was subject to U.S. law enforcement requests pursuant to court orders. We expect our understanding of these compromises to grow as the investigation continues.\nThe Federal Bureau of Investigation (FBI) and the Cybersecurity and Infrastructure Security Agency (CISA) continue to render technical assistance, rapidly share information to assist other potential victims, and work to strengthen cyber defenses across the commercial communications sector. We encourage any organization that believes it might be a victim to engage its local FBI Field Office or CISA.\nRelated Articles\nDec 02, 2026\nPress Release\nJoint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities\nNov 05, 2026\nPress Release\nCISA, FBI, HHS, USDA, and DOT Urge Critical Infrastructure To Strengthen Industrial Refrigeration and Cold Chain Monitoring Systems Cybersecurity\nOct 26, 2026\nPress Release\nCISA Unveils New Strategy to Strengthen National Cyber Defense and Critical Infrastructure Security\nOct 01, 2026\nPress Release\nCISA Launches Cybersecurity Awareness Month: Securing the Next 250\nReturn to top\nTopics\nSpotlight\nResources & Tools\nNews & Events\nCareers\nAbout\nCybersecurity & Infrastructure Security Agency\nFacebook\nX\nLinkedIn\nYouTube\nInstagram\nRSS\nCISA Central\n1-844-Say-CISA\ncontact@cisa.dhs.gov\nDHS Seal\nCISA.gov\nAn official website of the U.S. Department of Homeland Security\nAbout CISA\nBudget and Performance\nDHS.gov\nFOIA Requests\nNo FEAR Act\nOffice of Inspector General\nPrivacy Policy\nSubscribe\nThe White House\nUSA.gov\nWebsite Feedback"
+   }
+  },
+  {
+   "url": "https://www.mha.gov.sg/media-room/newsroom/csa-10th-anniversary-dinner-the-next-10-years-securing-our-cyberspace-and-digital-future/",
+   "mode": "get",
+   "contract": "0xa3f23D02122f53876eb2B23e879801d7B285F35B",
+   "deploy_tx": "0xffabcc46578546db9c0f735bff816d77b1d0556e396b063c4ad0c45ba26c9974",
+   "tx": "0xe1bf0235a1a2f2034dafaebe8492e07990fdec2f34828b72907c889028768d9f",
+   "status": "ACCEPTED",
+   "at": "2026-12-08 19:13:08",
+   "result": {
+    "error": "",
+    "length": 13837,
+    "ok": true,
+    "sha256": "68c401f98755e8866930d8cccef055026e448ec230157079c03ed6fe41530d10",
+    "status": 200,
+    "text": "Skip to main content\nA Singapore Government Agency Website How to identify\nOfficial website links end with .gov.sg\nGovernment agencies communicate via .gov.sg websites (e.g. go.gov.sg/open). Trusted websites\nSecure websites use HTTPS\nLook for a lock () or https:// as an added precaution. Share sensitive information only on official, secure websites.\nHome\nMedia room\nNewsroom\nCSA’s 10th Anniversary Dinner, “The Next 10 Years: Securing Our Cyberspace and Digital Future” – Speech by Mr K Shanmugam, Coordinating Minister for National Security and Minister for Home Affairs\nSpeeches\nCSA’s 10th Anniversary Dinner, “The Next 10 Years: Securing Our Cyberspace and Digital Future” – Speech by Mr K Shanmugam, Coordinating Minister for National Security and Minister for Home Affairs\n18 July 2025\nMr Teo Chee Hean,\nSenior Advisor, PMO\nMrs Josephine Teo,\nMinister for Digital Development and Information,\nand Minister-in-charge of Cybersecurity and Smart Nation\nMr Tan Kiat How,\nSenior Minister of State, MDDI\nMr David Koh, Commissioner of Cybersecurity\nand Chief Executive of the Cyber Security Agency of Singapore (CSA),\nDistinguished Guests, Ladies and Gentlemen,\n1. Very good evening to all of you.\n2. We are here to celebrate the Cyber Security Agency’s (CSA) 10th Anniversary. In the last 10 years, CSA has made significant progress.\nCSA’s Formation\n3. 10 years ago, Singapore was just starting on its Smart Nation journey. We were exploring how digital technology can transform our economy and our way of life.\n4. We knew then – we already had then, various malicious actors, cyber criminals, and they were exploiting cyberspace. There were state-linked actors who were conducting attacks against a wide array of targets, including critical information infrastructure (or CII); and data breaches, website defacement by hacktivist groups.\n5. Some of you will remember the cyber attacks by the hacktivist group called Anonymous. They defaced several government websites.\n6. It was clear that we needed to go digital. But we also needed to do so in a manner that was safe and secure.\n7. So, we set up CSA. It was, and is, a dedicated national authority, with centralised oversight of Singapore’s cybersecurity.\n8. CSA was placed under the Prime Minister’s Office.\n9. That reflected the national importance of cybersecurity, and that gave CSA a clear mandate to drive policy, and to coordinate efforts both in peacetime and during a crisis.\n10. CSA was managed by MDDI, because it would need to work with the digital industry, and MDDI engages the digital industry.\n11. Officers from security agencies including MINDEF and MHA were seconded to CSA. Many are here today, including founding and continuing Chief Executive David Koh.\n12. 10 years on, CSA has grown from its founding group of about 70 officers; today, to almost 500 officers. It has developed crucial partnerships both domestically and internationally; and it has significantly raised the cybersecurity posture of Singapore.\n13. I think we can say: well done to CSA, its management, and its officers; and I think they deserve a round of applause.\nA More Dangerous World\n14. The world today, if anything, has even more dangers in cyberspace, compared to 10 years ago.\n15. Malicious cyber actors are using new technologies. Cyber criminals are using AI to generate phishing emails and develop malware.\n16. It is no longer enough to only guard our most critical systems. Potential targets have increased. They include external vendors, suppliers, service providers along the entire supply chain. Even residential devices, like home routers, IP cameras, are now being exploited by cyber attackers.\n17. And that is in parallel with the tensions which are rising around the world. Conflicts in the physical domain today are always accompanied by attacks in the digital domain. Both state and non-state actors have launched several attacks on critical infrastructure.\nMalicious Cyber Activity in Singapore\n18. Singapore has not been spared. We have been and we continue to be attacked by cyber threat actors.\n19. A survey showed that nearly 80% of organisations have experienced some form of cyber attack. And most of these are by cyber criminals at relatively low level. For example, earlier this year, Toppan Next Tech experienced a ransomware attack. Customer information from financial institutions was extracted.\n20. ‘Hacktivists’ and foreign actors have also used cyber to promote their agendas. Agendas – both political and ideological agendas.\n21. In October last year, the Government blocked 10 inauthentic websites . These had been set up by foreign actors and they were masquerading as Singapore websites. And the websites, in our assessment, had the potential to be used for Hostile Information Campaigns against us and our interests.\nAdvanced Persistent Threats\n22. But moving on, tonight, I would like to speak about a very serious matter, a particular category of cyber threats.\n23. They are known as Advanced Persistent Threats , or APTs.\n24. APTs are highly sophisticated and well-resourced actors.\n25. They typically act on State objectives. They steal sensitive information, they disrupt essential services.\n26. APT groups have been identified from Sandworm, “Typhoons” cluster.\n27. They attack critical infrastructure like healthcare, telcos, water, transport, power.\n28. If you look at the example of Ukraine, cyber attacks were launched and caused a power outage. And the cyber attacks coincided with massive missile strikes.\n29. In April 2025, this year, there was a cyber attack on SK Telecom. SK Telecom is a major South Korean telecommunications company. The attack exposed the SIM data of nearly 27 million users. It caused widespread concern across SouthKorea.\n30. Singapore has been attacked as well. We are a relevant country geopolitically. We are a digital and data hub that connects the world. People want to get into our systems, to both influence us and threaten us.\n31. There have been several attacks. We don’t make all of them public for National Security Reasons.\n32. I will refer to some of these attacks, to give a sense of the threat.\n33. More than 10 years ago in 2014, an attacker likely linked to a foreign Government gained access into MFA’s IT systems. The attacker tried to steal sensitive information.\n34. In 2017, an APT likely linked to a foreign Government breached the IT networks of NUS and NTU. The objective was probably to steal information related to Government and research.\n35. In 2018, attackers likely linked to a foreign Government infiltrated SingHealth’s system andstole more than 1.5 million patient records.\n36. Last year, attackers likely linked to foreign Government infected over 2,700 Singapore devices, such as baby monitors and routers.\n37. These devices formed part of a global botnet. It comprised hundreds of thousands of everyday devices.\n38. This botnet could have been used to disrupt critical services.\n39. And we do have to recognise that, of course, these sorts of activities are not confined to the digital sphere. We have also been consistently targeted in the physical world since our independence, and even before independence. In simple language: our people are targeted, recruited, to work for foreign Governments. There are also constant attempts to influence Singaporeans in a variety of ways. Some will recall, in 2017, we identified an “agent of influence” of a foreign country, and his permanent residence (PR) status was revoked.\n40. Now I have shared a very small number of examples of the cyber attacks, attempts to influence, that we have been dealing with.\n41. There are several more that we have not disclosed publicly for national security reasons, as I have said.\n42. What I can say is that the number of APT attacks has been increasing. In four years, from 2021 to 2024, suspected APT attacks on Singapore increased more than four-fold.\n43. I listed some of the APT incidents in Singapore, in an Annex to my speech.\n44. One of the APT groups conducting such attacks is UNC3886 .\n45. The “UNC” label stands for “uncategorised” or “unclassified”.\n46. It simply means that industry analysts have not formally classified it but\n47. that does not mean it is any less of a threat.\n48. The industry has identified UNC3886 as a highly sophisticated threat actor. It deploys advanced tools to compromise systems.\n49. It is also able to evade detection and maintain persistent access in victim networks.\n50. Industry has associated UNC3886 with cyber attacks against critical areas, such as defence, telcos, and technology organisations in the United States and in Asia.\n51. The intent of this threat actor in attacking Singapore is quite clear. They are going after high value, strategic targets. Vital infrastructure that delivers our essential services. If it succeeds, it can conduct espionage, and it can cause major disruption to Singapore and Singaporeans.\n52. UNC3886 poses a serious threat to us, and has the potential to undermine our national security.\n53. Even as we speak, UNC3886 is attacking our Critical Infrastructure, right now.\n54. CSA and relevant agencies are actively dealing with the attack and they are working with the relevant CII owners.\n55. It is not in our security interests to disclose further details of this attack at this point in time. But I can say that it is serious and it is ongoing. And it has been identified to be UNC3886.\n56. We will assess whether it is in our interest to disclose more details, later. I also have in an Annex to the speech, set out more details on UNC3886.\nA Serious Threat to our National Security\n57. The takeaway for all of us is that Singapore has been, and Singapore continues to be, under attack by APTs and foreign actors.\n58. They seriously threaten our national security.\n59. Let me explain with an illustration.\n60. Say there is a cyber attack on our power system. This can disrupt our electricity supply. The knock-on implications: other essential services, like water supply, transport, medical services – in fact, everything that depends on power, everything will all be affected.\n61. There are also economic implications. Our banks, airport, and industries would not be able to operate. Our economy can be substantially affected.\n62. Not just power systems. Attacks to our telco systems and payment systems can have very serious consequences.\n63. Attacks on our systems and infrastructure will then impact on how we do business.\n64. Who will be our vendors, what will be our supply chains. All that will have to be relooked at. And if we decide that we cannot trust them, we may choose not to use them.\n65. And at the same time, trust and confidence in Singapore as a whole, can also be affected. Businesses may shy away if they are unsure about our systems – whether the systems are clean, resilient, safe.\nCyber Defence: A Vigilant and Unified Response\n66. We will act in Singapore’s interests and defend Singapore’s cyberspace.\n67. I earlier shared about a global botnet.\n68. Upon discovery, Singapore participated in a global operation to disrupt it. This is just one example. There are many others.\n69. But we have to be realistic as well. We are up against very sophisticated actors – some backed by countries, countries with vast - unlimited almost - resources, and resources both in manpower and in technology.\n70. They can deploy resources at a formidable scale.\n71. Even countries at the frontier of technology have not been able to prevent APT attacks on their systems.\n72. So realistically, we have to accept that some attacks at least, will get through.\n73. And in the face of such threats, we have to continue to strengthen Singapore’s cyber defences, focus on not just preventing the attack, but preventing successful attacks, but also contain the threat, when the attackers penetrate the system.\n74. CSA and other security agencies have been coordinated and united in national cyber defence.\n75. They are on constant alert, working hard together to detect and contain cyber threats, and defend our systems.\n76. CSA will continue to work with partners like CII owners to strengthen the protection of our Critical Infrastructure.\n77. We will also continue to look at improving our crisis response capabilities and readiness. Cybersecurity exercises, like Exercise Cyber Star, help. We will also update our Cybersecurity Act to give more powers to deal with the threats.\n78. Beyond owners of CII, CSA will continue to build up our digital ecosystem, and help companies raise their cybersecurity posture.\n79. And on the international stage, Singapore will continue to do our part to preserve a secure and rules-based cyberspace.\n80. We recently concluded our chairing of the 2nd UN Open-Ended Working Group on Security of and in the use of ICTs.\n81. The Singapore International Cyber Week (SICW), is also an important platform for governments and industry players from around the world to come together, have important conversations, and deepen partnerships on cybersecurity.\nConclusion\n82. Let me end by saying, I have tried to give a sense of the cyber threats facing Singapore.\n83. The road ahead will be challenging. We have to stay agile, adapt to the emerging threats. We need collective will and commitment to try and do our best to secure our cyberspace; and from CSA’s perspective, these are not just broad statements, but the 10 year track record shows that that commitment will be translated into reality.\n84. Once again, congratulations to CSA on your 10th Anniversary. I wish you every success in the years to come.\nBack to top\nMinistry of Home Affairs\nWho we areWhat we doCareersGet involvedOur storiesMedia roome-ServicesFAQs\nReach us\nContactFeedback\n© 2026 Government of Singapore, last updated on 8 December 2026\nReport VulnerabilityPrivacy StatementTerms of UseREACH\nMade with\nBuilt by"
+   }
+  },
+  {
+   "url": "https://www.mha.gov.sg/media-room/newsroom/transcript-of-media-doorstop-on-cybersecurity-incident-by-mr-k-shanmugam-coordinating-minister-for-national-security-and-minister-for-home-affairs-on-the-sidelines-of-a-community-event-in-chong-pang/",
+   "mode": "get",
+   "contract": "0x5642F3aC13ef67Ed1248998AB30439516687F008",
+   "deploy_tx": "0x09369496b400bcc1d9fe15f9fe8a065d0728c91c54f6eaa32dc3d52e6ffb28c2",
+   "tx": "0xe33be7ddc6bf52ff86f668af368a3e9a29bd30e84d877da3f1efa89aab7955ec",
+   "status": "ACCEPTED",
+   "at": "2026-12-08 19:13:09",
+   "result": {
+    "error": "",
+    "length": 2615,
+    "ok": true,
+    "sha256": "b3358473b22a866cd497d7d8836551d46c83e38c09b183b720923a6b9b08ff3f",
+    "status": 200,
+    "text": "Skip to main content\nA Singapore Government Agency Website How to identify\nOfficial website links end with .gov.sg\nGovernment agencies communicate via .gov.sg websites (e.g. go.gov.sg/open). Trusted websites\nSecure websites use HTTPS\nLook for a lock () or https:// as an added precaution. Share sensitive information only on official, secure websites.\nHome\nMedia room\nNewsroom\nTranscript of Media Doorstop on Cybersecurity Incident by Mr K Shanmugam, Coordinating Minister for National Security and Minister for Home Affairs, on the Sidelines of a Community Event in Chong Pang\nSpeeches\nTranscript of Media Doorstop on Cybersecurity Incident by Mr K Shanmugam, Coordinating Minister for National Security and Minister for Home Affairs, on the Sidelines of a Community Event in Chong Pang\n19 July 2025\nQuestion: With regard to cyber security, you mentioned yesterday – you revealed the UNC3886, and you also mentioned that the Government does not usually disclose all the cyber attacks because of national security reasons. So why are we readily – why is there a change in position such that we are naming a group for the first time?\nMinister: Well, we have named in the past. Maybe not groups, but when incidents occurred, we have made them public. For example, when the health records were stolen, and when Ministry of Foreign Affairs was attacked. So what I said is, we don’t disclose all the incidents. The number of incidents we disclose are far smaller than the actual number of attacks, and we don’t disclose because of national security or public interest reasons. This time round, our assessment was that we can disclose these details. I released very little, very few details. And also, we have confidence as to who the attacker was. So we thought that that is appropriate to disclose.\nQuestion: Mandiant actually linked UNC3886 to China. Are we afraid of some retaliation if we call them out?\nMinister: No I think that’s speculative. What Mandiant does is what Mandiant does. As far as the Singapore Government is concerned, we can say we are confident that it is this particular organisation. Who they are linked to, and how they operate, is not something I want to go into.\nQuestion: Any strategic advantage for us in naming them?\nMinister: We thought that Singaporeans ought to know where the attack was coming from. Thank you.\nBack to top\nMinistry of Home Affairs\nWho we areWhat we doCareersGet involvedOur storiesMedia roome-ServicesFAQs\nReach us\nContactFeedback\n© 2026 Government of Singapore, last updated on 8 December 2026\nReport VulnerabilityPrivacy StatementTerms of UseREACH\nMade with\nBuilt by"
+   }
+  },
+  {
+   "url": "https://www.cisa.gov/news-events/news/joint-statement-fbi-and-cisa-prc-activity-targeting-telecommunications",
+   "mode": "get",
+   "contract": "0x98351058e8881BdB930adC248e82ddfAde01C58c",
+   "deploy_tx": "0x3ea13f126d5b7b8e2028a9fe372ca5d48119829b8fd6194381fc9e23b7c769cf",
+   "tx": "0x4646dd574ae908f13f790472d94906bfa6d3be81d3b2732f077a6ef3bb8c396a",
+   "status": "ACCEPTED",
+   "at": "2026-12-08 19:13:09",
+   "result": {
+    "error": "",
+    "length": 2760,
+    "ok": true,
+    "sha256": "75f2f2895eb4147037d63e92d78da91c79e9716a1d871a1192f08cfd93f79a9c",
+    "status": 200,
+    "text": "Skip to main content\nAn official website of the United States government\nHere’s how you know\nOfficial websites use .gov\nA .gov website belongs to an official government organization in the United States.\nSecure .gov websites use HTTPS\nA lock () or https:// means you’ve safely connected to the .gov website. Share sensitive information only on official, secure websites.\nStaying Secure at Eventsno-cost Cyber ServicesKEV CatalogReport A Cyber Issue\nSearch\nMenu\nClose\nTopics\nSpotlight\nResources & Tools\nNews & Events\nCareers\nAbout\nStaying Secure at Eventsno-cost Cyber ServicesKEV CatalogReport A Cyber Issue\nBreadcrumb\nHome\nNews & Events\nNews\nJoint Statement by FBI and CISA on PRC Activity Targeting Telecommunications\nShare:\nOpens in a new window\nOpens in a new window\nOpens in a new window\nPress Release\nJoint Statement by FBI and CISA on PRC Activity Targeting Telecommunications\nReleased\nOctober 25, 2024\nRelated topics:\nCybersecurity Best Practices\nWASHINGTON: The U.S. Government is investigating the unauthorized access to commercial telecommunications infrastructure by actors affiliated with the People’s Republic of China.\nAfter the FBI identified specific malicious activity targeting the sector, the FBI and the Cybersecurity and Infrastructure Security Agency (CISA) immediately notified affected companies, rendered technical assistance, and rapidly shared information to assist other potential victims. The investigation is ongoing, and we encourage any organization that believes it might be a victim to engage its local FBI field office or CISA.\nAgencies across the U.S. Government are collaborating to aggressively mitigate this threat and are coordinating with our industry partners to strengthen cyber defenses across the commercial communications sector.\n###\nRelated Articles\nDec 02, 2026\nPress Release\nJoint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities\nNov 05, 2026\nPress Release\nCISA, FBI, HHS, USDA, and DOT Urge Critical Infrastructure To Strengthen Industrial Refrigeration and Cold Chain Monitoring Systems Cybersecurity\nOct 26, 2026\nPress Release\nCISA Unveils New Strategy to Strengthen National Cyber Defense and Critical Infrastructure Security\nOct 01, 2026\nPress Release\nCISA Launches Cybersecurity Awareness Month: Securing the Next 250\nReturn to top\nTopics\nSpotlight\nResources & Tools\nNews & Events\nCareers\nAbout\nCybersecurity & Infrastructure Security Agency\nFacebook\nX\nLinkedIn\nYouTube\nInstagram\nRSS\nCISA Central\n1-844-Say-CISA\ncontact@cisa.dhs.gov\nDHS Seal\nCISA.gov\nAn official website of the U.S. Department of Homeland Security\nAbout CISA\nBudget and Performance\nDHS.gov\nFOIA Requests\nNo FEAR Act\nOffice of Inspector General\nPrivacy Policy\nSubscribe\nThe White House\nUSA.gov\nWebsite Feedback"
+   }
+  },
+  {
+   "url": "https://ssu.gov.ua/en/novyny/sbu-dopomohla-vidbyty-novi-kiberataky-rf-na-kyivstar-illia-vitiuk",
+   "mode": "get",
+   "contract": "0x0816F326F8e4C81493A83Fb78a5a53C3411399Bb",
+   "deploy_tx": "0xa9261a466dd72b03c1116704678d45ef014410a893d10102ddf059b6cf8bb7f2",
+   "tx": "0x1532f2f80d22b06cf2eae21896733839b9bee44a4cf40f9e9ac75a3335e50b58",
+   "status": "ACCEPTED",
+   "at": "2026-12-08 19:13:12",
+   "result": {
+    "error": "",
+    "length": 265,
+    "ok": false,
+    "sha256": "d1f85941bf9d0f904ad9dc7a138b6f157720249db2816962fed2f9365535b998",
+    "status": 403,
+    "text": "Access Denied\nYou don't have permission to access \"http://ssu.gov.ua/en/novyny/sbu-dopomohla-vidbyty-novi-kiberataky-rf-na-kyivstar-illia-vitiuk\" on this server.\nReference #18.95721102.1796757189.3131cffc\nhttps://errors.edgesuite.net/18.95721102.1796757189.3131cffc"
+   }
+  },
+  {
+   "url": "https://www.foreignminister.gov.au/minister/penny-wong/media-release/further-cyber-sanctions-response-medibank-private-cyberattack",
+   "mode": "get",
+   "contract": "0xa3f23D02122f53876eb2B23e879801d7B285F35B",
+   "deploy_tx": "0xffabcc46578546db9c0f735bff816d77b1d0556e396b063c4ad0c45ba26c9974",
+   "tx": "0xc246dcfbc4f66851cf214515771f46af95cf011da74c6da85c68b42932e2fb53",
+   "status": "ACCEPTED",
+   "at": "2026-12-08 19:13:15",
+   "result": {
+    "error": "{'causes': ['SENDING_REQUEST'], 'ctx': {'rust_error': 'error sending request for url (https://www.foreignminister.gov.au/minister/penny-wong/media-release/further-cyber-sanctions-response-medibank-private-cyberattack)', 'url': 'https://www.foreignminister.gov.au/minister/penny-wong/media-release/fur",
+    "length": 0,
+    "ok": false,
+    "sha256": "",
+    "status": 0,
+    "text": ""
+   }
+  },
+  {
+   "url": "https://ssu.gov.ua/en/novyny/sbu-identyfikuvala-khakeriv-rosiiskoho-hru-yaki-atakuvaly-kyivstar-i-peredast-materialy-spravy-v-haahu-illia-vitiuk",
+   "mode": "get",
+   "contract": "0x98351058e8881BdB930adC248e82ddfAde01C58c",
+   "deploy_tx": "0x3ea13f126d5b7b8e2028a9fe372ca5d48119829b8fd6194381fc9e23b7c769cf",
+   "tx": "0x684391d5b536956323f79e30f8f3878b6d711d76a0f4e1e7043ffb1ec1c44b7d",
+   "status": "ACCEPTED",
+   "at": "2026-12-08 19:13:16",
+   "result": {
+    "error": "",
+    "length": 315,
+    "ok": false,
+    "sha256": "2017236259f6cce2e418f8b735d18ee78a33bb9ab647d266058dda045b7609d4",
+    "status": 403,
+    "text": "Access Denied\nYou don't have permission to access \"http://ssu.gov.ua/en/novyny/sbu-identyfikuvala-khakeriv-rosiiskoho-hru-yaki-atakuvaly-kyivstar-i-peredast-materialy-spravy-v-haahu-illia-vitiuk\" on this server.\nReference #18.55822c17.1796757194.18eab1dc\nhttps://errors.edgesuite.net/18.55822c17.1796757194.18eab1dc"
+   }
+  },
+  {
+   "url": "https://nukib.gov.cz/en/infoservis-en/news/2263-the-czech-government-has-publicly-attributed-cyberattacks-to-china-actor-apt31-linked-to-the-chinese-ministry-of-state-security-has-targeted-the-infrastructure-of-the-czech-ministry-of-foreign-affairs",
+   "mode": "get",
+   "contract": "0x5642F3aC13ef67Ed1248998AB30439516687F008",
+   "deploy_tx": "0x09369496b400bcc1d9fe15f9fe8a065d0728c91c54f6eaa32dc3d52e6ffb28c2",
+   "tx": "0xf9f2157b4c4b3a554b5c2189e4995cb7d8c967a7ef13dd30465b95f99004ea6c",
+   "status": "ACCEPTED",
+   "at": "2026-12-08 19:13:20",
+   "result": {
+    "error": "",
+    "length": 5918,
+    "ok": true,
+    "sha256": "1ac9470a89099cb2956b8b1bd7fc3eac0d6e749e72886ff98b5ea2580283d97e",
+    "status": 200,
+    "text": "About NÚKIB\nInfoservis\nNotice Board\nCyber Security\nProtection of CI\nGalileo PRS\nContacts\nCZ / EN\nCZ EN\nThe Czech Government Has Publicly Attributed Cyberattacks to China: Actor APT31 Linked to the Chinese Ministry of State Security Has Targeted the Infrastructure of the Czech Ministry of Foreign Affairs\n28 May 2025\nOn 28 May 2025, the Government of the Czech Republic announced a national attribution of a malicious cyber campaign conducted by actor APT31, which is associated with the Chinese Ministry of State Security. Since at least 2022, this group has been attacking one of the unclassified networks of the Czech Ministry of Foreign Affairs.\n‘As this institution is considered to be critical national infrastructure, NÚKIB together with all three Czech intelligence services conducted a comprehensive and thorough investigation. Its goal was to both identify the origin of the attack and, in cooperation with the Czech Ministry of Foreign Affairs, secure their compromised network and prevent similar incidents in the future,’ stated Lukáš Kintr, Director of the National Cyber and Information Security Agency (NÚKIB).\nThe conclusions of the analysis conducted by NÚKIB, Military Intelligence, the Office for Foreign Relations and Information, and the Security Information Service clearly indicate that the People’s Republic of China is behind this long-term malicious campaign, most likely through the actor APT31 (also known as Zirconium or Judgment Panda), which has been linked to numerous attacks against foreign political and other targets, among others, in EU and NATO countries.\nThe Czech Republic has also been cooperating with international partners in this area for a long time. Following intensive consultations, EU Member States and NATO Allies expressed solidarity with the Czech Republic in response to the revealed malicious campaign. Both organizations also unanimously called on the People’s Republic of China to behave responsibly and to adhere to the UN norms it had voluntarily committed to.\n‘Cyber threats know no borders, and that is why international cooperation is such a key element of our response. It is an essential foundation of cybersecurity and of any effective defense against increasingly sophisticated cyberattacks. The serious, malicious activity we faced in this case reflects a repeated pattern of behavior by the Chinese group APT31, which had previously targeted our Allies. That is why we shared relevant information about the incident with our partners in the EU and NATO, but also with key partners in the Indo-Pacific, particularly through our network of cyber attachés. We deeply appreciate the cooperation and support we received from them,’ added the Director of NÚKIB.\nStatement by the Government of the Czech Republic\nJoint Statement by the EU\nJoint Statement by NATO\nNews\nPublications & Documents\nConferences\nNews\nNÚKIB outlines the tactics used by Russian state-sponsored actors and ways to defend against them\nThe National Cyber and Information Security Agency (NÚKIB) has published a new analysis focusing on the tactics used by Russian state-sponsored actors in cyberspace. In their operations, these actors do not rely solely on technically advanced tools. They also frequently exploit known vulnerabilities, poorly secured accounts and devices, or a lack of user awareness. In addition to describing the most common attack techniques, the analysis provides recommendations on how to reduce the risk of a successful compromise.\nPhishing is one of the common methods used to gain initial access. It most often takes the form of fraudulent emails, links or login pages designed to obtain credentials or trick users into running malicious content.\nAnother method involves exploiting vulnerabilities in commonly used software and internet-facing devices. These include email services and clients, VPNs, firewalls and routers. Attackers exploit not only newly discovered vulnerabilities but also flaws for which security updates have been available for some time.\nIn addition to vulnerabilities, attackers also exploit weaknesses in organisations’ security. Weak or default passwords, the absence of multi-factor authentication, and services or administrative interfaces unnecessarily exposed to the internet can all help attackers gain access.\nMany of the attacks described in the analysis can be prevented by installing security updates promptly, using multi-factor authentication, consistently managing accounts and access permissions, and limiting the services directly accessible from the internet. Network segmentation and continuous monitoring for suspicious activity also play an important role, helping organisations detect attacks early and limit potential damage. User education is equally important. Examples of awareness initiatives include nePINdej, the Virtual Prevention Centre of the Police of the Czech Republic (Virtuální centrum prevence Policie ČR), which includes the Velké odhalení project, and the Pro podnikavé website.\nA more detailed description of the techniques used, specific vulnerabilities and recommended mitigation measures is provided in the full NÚKIB analysis. Given the broad range of intended readers and their varying levels of cybersecurity knowledge and experience, the analysis places particular emphasis on accessibility and is therefore written predominantly in non-technical language.\nRelated document: https://nukib.gov.cz/download/publications_en/Russian-State-sponsored-Actors-Exploit-Vulnerabilities-and-Users-Lack-of-Vigilance.pdf\nCelá zpráva\n2026-11-26\nNÚKIB Brno – Mučednická:\nMučednická 1125/31\n616 00 Brno-Žabovřesky\nTel: +420 541 110 111\nNÚKIB Brno – Cejl:\nCejl 478/10\n602 00 Brno\nTel: +420 541 110 630\nNÚKIB Praha – Olšanská:\nOlšanská 38/9\n130 00 Praha 3\ntel.: +420 245 004 300\nE-mail NCKB: nckb@nukib.gov.cz\nE-mail GovCERT: cert@nukib.gov.cz\nMain Page\nContact to Webmaster\nContacts\nSitemap\nText version"
+   }
+  }
+ ],
+ "finished": "2026-12-08 19:13:20"
+}

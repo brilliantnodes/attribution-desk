@@ -1,0 +1,70 @@
+{
+ "desk_sha256": "962b041341e3fea81d3cd923e307ab381885e4802db661977b3bea628cf73d59",
+ "registry": "PUBLIC_REGISTRY",
+ "kind": "try",
+ "tag": "t4",
+ "started": "2026-12-08 19:14:49",
+ "contracts": {
+  "desk": {
+   "address": "0x8781d10c784602a023baE5bE96A57f7442cfeA28",
+   "tx": "0xafb9e10be76e9f1427f6eaa6de47bdf2acdd7fdf50ed9cd268ef15009ffdda40",
+   "code_sha256": "962b041341e3fea81d3cd923e307ab381885e4802db661977b3bea628cf73d59",
+   "at": "2026-12-08 19:14:57"
+  }
+ },
+ "rows": [
+  {
+   "id": "create-LANTERN",
+   "fn": "create_incident",
+   "args": [
+    "LANTERN",
+    "{\"name\": \"Lantern Grid outage\", \"names\": [\"Lantern Grid outage\", \"Lantern Grid\", \"Lantern Grid Company\"], \"first_seen\": \"2026-11-03\", \"location_states\": [\"CAL\", \"ORV\"], \"description\": \"Control systems of the Lantern Grid Company, a power-grid operator, went offline in Calder and at its Orvanda substations.\"}"
+   ],
+   "contract": "0x8781d10c784602a023baE5bE96A57f7442cfeA28",
+   "tx": "0xfea48c122338b47e9b52f1f322a1f416fcdde3438c546baffc4dca2706129735",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 19:14:59",
+   "execution": "SUCCESS",
+   "result": {
+    "config_sha256": "8013f6986eac66a854fd960b4676b4f472306453317809dc06ed8363531b4934",
+    "created_at": "2026-12-08T19:14Z",
+    "id": "LANTERN"
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "done": "2026-12-08 19:15:04"
+  },
+  {
+   "id": "create-HARBOR",
+   "fn": "create_incident",
+   "args": [
+    "HARBOR",
+    "{\"name\": \"Harbor Rail ticketing outage\", \"names\": [\"Harbor Rail\", \"Harbor Rail outage\", \"Harbor Rail Authority\"], \"first_seen\": \"2026-10-12\", \"location_states\": [\"LUM\"], \"description\": \"Ticketing and signalling servers of the Harbor Rail Authority were wiped in the Lumen Isles.\"}"
+   ],
+   "contract": "0x8781d10c784602a023baE5bE96A57f7442cfeA28",
+   "tx": "0x5c93408eb1d01634659428ae9fe07de80a1567330d46b0d5b9406fe50b43bd29",
+   "status": "ACCEPTED",
+   "sent": "2026-12-08 19:15:06",
+   "execution": "SUCCESS",
+   "result": {
+    "config_sha256": "b657bf1a5eaefb1700567d3f42705aa10e178898dc07de4ffe3d27dcd12901d9",
+    "created_at": "2026-12-08T19:15Z",
+    "id": "HARBOR"
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "agree"
+   },
+   "done": "2026-12-08 19:15:11"
+  }
+ ],
+ "finished": "2026-12-08 19:15:11"
+}

@@ -1,0 +1,52 @@
+About NÚKIB
+Infoservis
+Notice Board
+Cyber Security
+Protection of CI
+Galileo PRS
+Contacts
+CZ / EN
+CZ EN
+The Czech Government Has Publicly Attributed Cyberattacks to China: Actor APT31 Linked to the Chinese Ministry of State Security Has Targeted the Infrastructure of the Czech Ministry of Foreign Affairs
+28 May 2025
+On 28 May 2025, the Government of the Czech Republic announced a national attribution of a malicious cyber campaign conducted by actor APT31, which is associated with the Chinese Ministry of State Security. Since at least 2022, this group has been attacking one of the unclassified networks of the Czech Ministry of Foreign Affairs.
+‘As this institution is considered to be critical national infrastructure, NÚKIB together with all three Czech intelligence services conducted a comprehensive and thorough investigation. Its goal was to both identify the origin of the attack and, in cooperation with the Czech Ministry of Foreign Affairs, secure their compromised network and prevent similar incidents in the future,’ stated Lukáš Kintr, Director of the National Cyber and Information Security Agency (NÚKIB).
+The conclusions of the analysis conducted by NÚKIB, Military Intelligence, the Office for Foreign Relations and Information, and the Security Information Service clearly indicate that the People’s Republic of China is behind this long-term malicious campaign, most likely through the actor APT31 (also known as Zirconium or Judgment Panda), which has been linked to numerous attacks against foreign political and other targets, among others, in EU and NATO countries.
+The Czech Republic has also been cooperating with international partners in this area for a long time. Following intensive consultations, EU Member States and NATO Allies expressed solidarity with the Czech Republic in response to the revealed malicious campaign. Both organizations also unanimously called on the People’s Republic of China to behave responsibly and to adhere to the UN norms it had voluntarily committed to.
+‘Cyber threats know no borders, and that is why international cooperation is such a key element of our response. It is an essential foundation of cybersecurity and of any effective defense against increasingly sophisticated cyberattacks. The serious, malicious activity we faced in this case reflects a repeated pattern of behavior by the Chinese group APT31, which had previously targeted our Allies. That is why we shared relevant information about the incident with our partners in the EU and NATO, but also with key partners in the Indo-Pacific, particularly through our network of cyber attachés. We deeply appreciate the cooperation and support we received from them,’ added the Director of NÚKIB.
+Statement by the Government of the Czech Republic
+Joint Statement by the EU
+Joint Statement by NATO
+News
+Publications & Documents
+Conferences
+News
+NÚKIB outlines the tactics used by Russian state-sponsored actors and ways to defend against them
+The National Cyber and Information Security Agency (NÚKIB) has published a new analysis focusing on the tactics used by Russian state-sponsored actors in cyberspace. In their operations, these actors do not rely solely on technically advanced tools. They also frequently exploit known vulnerabilities, poorly secured accounts and devices, or a lack of user awareness. In addition to describing the most common attack techniques, the analysis provides recommendations on how to reduce the risk of a successful compromise.
+Phishing is one of the common methods used to gain initial access. It most often takes the form of fraudulent emails, links or login pages designed to obtain credentials or trick users into running malicious content.
+Another method involves exploiting vulnerabilities in commonly used software and internet-facing devices. These include email services and clients, VPNs, firewalls and routers. Attackers exploit not only newly discovered vulnerabilities but also flaws for which security updates have been available for some time.
+In addition to vulnerabilities, attackers also exploit weaknesses in organisations’ security. Weak or default passwords, the absence of multi-factor authentication, and services or administrative interfaces unnecessarily exposed to the internet can all help attackers gain access.
+Many of the attacks described in the analysis can be prevented by installing security updates promptly, using multi-factor authentication, consistently managing accounts and access permissions, and limiting the services directly accessible from the internet. Network segmentation and continuous monitoring for suspicious activity also play an important role, helping organisations detect attacks early and limit potential damage. User education is equally important. Examples of awareness initiatives include nePINdej, the Virtual Prevention Centre of the Police of the Czech Republic (Virtuální centrum prevence Policie ČR), which includes the Velké odhalení project, and the Pro podnikavé website.
+A more detailed description of the techniques used, specific vulnerabilities and recommended mitigation measures is provided in the full NÚKIB analysis. Given the broad range of intended readers and their varying levels of cybersecurity knowledge and experience, the analysis places particular emphasis on accessibility and is therefore written predominantly in non-technical language.
+Related document: https://nukib.gov.cz/download/publications_en/Russian-State-sponsored-Actors-Exploit-Vulnerabilities-and-Users-Lack-of-Vigilance.pdf
+Celá zpráva
+2026-11-26
+NÚKIB Brno – Mučednická:
+Mučednická 1125/31
+616 00 Brno-Žabovřesky
+Tel: +420 541 110 111
+NÚKIB Brno – Cejl:
+Cejl 478/10
+602 00 Brno
+Tel: +420 541 110 630
+NÚKIB Praha – Olšanská:
+Olšanská 38/9
+130 00 Praha 3
+tel.: +420 245 004 300
+E-mail NCKB: nckb@nukib.gov.cz
+E-mail GovCERT: cert@nukib.gov.cz
+Main Page
+Contact to Webmaster
+Contacts
+Sitemap
+Text version

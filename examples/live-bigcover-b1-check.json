@@ -1,0 +1,47 @@
+{
+ "record": "live-bigcover-b1.json",
+ "rows": [
+  {
+   "id": "create-LANTERN",
+   "round": null,
+   "tx": "0x82fa471fd558d28dedb7b83850e29ff6fba49ccd422a6256323be019c7c99aba",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "assess-before",
+   "round": null,
+   "tx": "0xf75f22a3ac76d67bbd04a131df0b44cfa4de4ebff7b92fa11d8f881d4384fdc1",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "read-g01",
+   "round": null,
+   "tx": "0x47c6b405af98b3abc3fde5ab6f309709ad33dc68a5211f29f901994707cc53bd",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "assess-after",
+   "round": null,
+   "tx": "0xd9b504ee4a7b186b0e96d922f877edbe5a62b29eb0821418378fbe0bdd704fda",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  }
+ ],
+ "contracts": {
+  "0x66f39a1729d08cbE82697F3ABbB711BD8B838a02": true,
+  "0x80b472f145f69a6984F705C3e1407119EaDc1236": true
+ },
+ "ok": true,
+ "checked": 4
+}

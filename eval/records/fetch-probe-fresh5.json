@@ -1,0 +1,24 @@
+{
+ "tag": "fresh5",
+ "started": "2026-12-08 19:16:37",
+ "runs": [
+  {
+   "url": "https://www.gcsb.govt.nz/news/ncscs-response-to-the-pco-and-parliamentary-service-cyber-incident",
+   "mode": "render",
+   "contract": "0x8C97EF4eA495f729E53339A9e1e36790A5CaE637",
+   "deploy_tx": "0xb184e786d57ae460007314c329d58b024c867736cc73cb9a5d9a2756b9bf03c9",
+   "tx": "0x3c9a0e923d1653c835cba8cd79b442af8bb190ad41de4898bac04c44dfbe0215",
+   "status": "ACCEPTED",
+   "at": "2026-12-08 19:16:56",
+   "result": {
+    "error": "",
+    "length": 0,
+    "ok": false,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "status": 200,
+    "text": ""
+   }
+  }
+ ],
+ "finished": "2026-12-08 19:16:56"
+}

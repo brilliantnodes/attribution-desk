@@ -1,0 +1,264 @@
+{
+ "name": "Attribution Desk fresh held-out registry (real governments)",
+ "note": "For the fresh held-out evaluation of 8 Dec 2026 only. Official sources as listed; fetch mode per source as tested from Studio.",
+ "governments": {
+  "US": {
+   "name": "United States",
+   "names": [
+    "United States",
+    "U.S.",
+    "United States Government",
+    "U.S. Government",
+    "Department of Justice",
+    "Justice Department",
+    "FBI",
+    "Federal Bureau of Investigation",
+    "White House",
+    "CISA",
+    "Cybersecurity and Infrastructure Security Agency",
+    "Department of the Treasury",
+    "State Department",
+    "National Security Council"
+   ],
+   "scale": "ICD203",
+   "sources": [
+    {
+     "prefix": "https://www.justice.gov/opa/",
+     "fetch": "render"
+    },
+    {
+     "prefix": "https://www.fbi.gov/news/",
+     "fetch": "render"
+    },
+    {
+     "prefix": "https://trumpwhitehouse.archives.gov/briefings-statements/",
+     "fetch": "get"
+    },
+    {
+     "prefix": "https://bidenwhitehouse.archives.gov/briefing-room/",
+     "fetch": "get"
+    },
+    {
+     "prefix": "https://www.cisa.gov/news-events/",
+     "fetch": "get"
+    },
+    {
+     "prefix": "https://home.treasury.gov/news/",
+     "fetch": "get"
+    }
+   ]
+  },
+  "UK": {
+   "name": "United Kingdom",
+   "names": [
+    "United Kingdom",
+    "UK",
+    "U.K.",
+    "UK Government",
+    "HM Government",
+    "British government",
+    "Foreign Office",
+    "Foreign, Commonwealth & Development Office",
+    "Foreign & Commonwealth Office",
+    "National Cyber Security Centre",
+    "NCSC",
+    "Foreign Secretary",
+    "National Crime Agency"
+   ],
+   "scale": "PHIA",
+   "sources": [
+    {
+     "prefix": "https://www.gov.uk/government/news/",
+     "fetch": "get"
+    },
+    {
+     "prefix": "https://www.ncsc.gov.uk/news/",
+     "fetch": "get"
+    },
+    {
+     "prefix": "https://www.nationalcrimeagency.gov.uk/news/",
+     "fetch": "get"
+    }
+   ]
+  },
+  "UA": {
+   "name": "Ukraine",
+   "names": [
+    "Ukraine",
+    "Ukrainian Government",
+    "Government of Ukraine"
+   ],
+   "scale": "NONE",
+   "sources": [
+    {
+     "prefix": "https://mfa.gov.ua/en/news/",
+     "fetch": "get"
+    }
+   ]
+  },
+  "DE": {
+   "name": "Germany",
+   "names": [
+    "Germany",
+    "Federal Republic of Germany",
+    "German Government",
+    "Federal Government of Germany",
+    "Federal Foreign Office",
+    "Auswärtiges Amt"
+   ],
+   "scale": "NONE",
+   "sources": [
+    {
+     "prefix": "https://www.auswaertiges-amt.de/en/newsroom/",
+     "fetch": "get"
+    }
+   ]
+  },
+  "CZ": {
+   "name": "Czech Republic",
+   "names": [
+    "Czech Republic",
+    "Czechia",
+    "Government of the Czech Republic",
+    "Czech Government",
+    "Ministry of Foreign Affairs of the Czech Republic",
+    "Czech Ministry of Foreign Affairs",
+    "National Cyber and Information Security Agency",
+    "NÚKIB",
+    "NUKIB"
+   ],
+   "scale": "NONE",
+   "sources": [
+    {
+     "prefix": "https://mzv.gov.cz/jnp/en/",
+     "fetch": "get"
+    },
+    {
+     "prefix": "https://nukib.gov.cz/en/",
+     "fetch": "get"
+    }
+   ]
+  },
+  "PL": {
+   "name": "Poland",
+   "names": [
+    "Poland",
+    "Republic of Poland",
+    "Polish Government",
+    "Government of Poland",
+    "Ministry of Foreign Affairs of the Republic of Poland",
+    "Polish Ministry of Foreign Affairs"
+   ],
+   "scale": "NONE",
+   "sources": [
+    {
+     "prefix": "https://www.gov.pl/web/diplomacy/",
+     "fetch": "get"
+    }
+   ]
+  },
+  "NL": {
+   "name": "Netherlands",
+   "names": [
+    "Netherlands",
+    "Kingdom of the Netherlands",
+    "Nederland",
+    "Dutch Government",
+    "Nederlandse regering",
+    "Ministerie van Defensie",
+    "Ministry of Defence of the Netherlands",
+    "AIVD",
+    "MIVD"
+   ],
+   "scale": "NONE",
+   "sources": [
+    {
+     "prefix": "https://www.defensie.nl/nieuws/",
+     "fetch": "get"
+    }
+   ]
+  },
+  "AU": {
+   "name": "Australia",
+   "names": [
+    "Australia",
+    "Commonwealth of Australia",
+    "Australian Government",
+    "Government of Australia",
+    "Minister for Home Affairs",
+    "Australian Signals Directorate",
+    "Australian Federal Police"
+   ],
+   "scale": "NONE",
+   "sources": [
+    {
+     "prefix": "https://minister.homeaffairs.gov.au/",
+     "fetch": "get"
+    }
+   ]
+  },
+  "SG": {
+   "name": "Singapore",
+   "names": [
+    "Singapore",
+    "Republic of Singapore",
+    "Singapore Government",
+    "Government of Singapore",
+    "Ministry of Home Affairs",
+    "Coordinating Minister for National Security",
+    "Cyber Security Agency of Singapore"
+   ],
+   "scale": "NONE",
+   "sources": [
+    {
+     "prefix": "https://www.mha.gov.sg/media-room/",
+     "fetch": "get"
+    }
+   ]
+  }
+ },
+ "states": {
+  "RU": {
+   "name": "Russian Federation",
+   "names": [
+    "Russian Federation",
+    "Russia",
+    "Russian",
+    "Kremlin",
+    "GRU",
+    "SVR"
+   ]
+  },
+  "CN": {
+   "name": "People's Republic of China",
+   "names": [
+    "People's Republic of China",
+    "China",
+    "Chinese",
+    "PRC",
+    "Ministry of State Security",
+    "MSS"
+   ]
+  },
+  "KP": {
+   "name": "Democratic People's Republic of Korea",
+   "names": [
+    "Democratic People's Republic of Korea",
+    "North Korea",
+    "North Korean",
+    "DPRK"
+   ]
+  },
+  "IR": {
+   "name": "Islamic Republic of Iran",
+   "names": [
+    "Islamic Republic of Iran",
+    "Iran",
+    "Iranian",
+    "Ministry of Intelligence and Security",
+    "MOIS",
+    "Tehran"
+   ]
+  }
+ }
+}

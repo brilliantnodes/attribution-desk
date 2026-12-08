@@ -1,0 +1,246 @@
+{
+ "note": "Fresh held-out real official statements, collected on 8 Dec 2026 after amendment 3, none seen in any earlier run. Text exactly as Studio validators fetched it. F14 and F15 pair a statement with a different incident.",
+ "items": [
+  {
+   "id": "F01",
+   "gov": "CZ",
+   "url": "https://mzv.gov.cz/jnp/en/issues_and_press/press_releases/statement_by_the_government_of_the_czech.html",
+   "incident": "CZMFA2025",
+   "fetch": "get",
+   "text_file": "eval/fresh/texts/F01.txt",
+   "text_sha256": "29092882b4b6e778d9880f85129df042455c3c84493aec96eb9b9af5b9a5b925",
+   "fetched_on_studio": "eval/records/fetch-probe-fresh1.json",
+   "fetch_tx": "0x900afcf4e65ca2149618ccc7ab01e660b098447f6301add4b8d7d8f53147065b",
+   "chars": 2548,
+   "pair": ""
+  },
+  {
+   "id": "F02",
+   "gov": "CZ",
+   "url": "https://nukib.gov.cz/en/infoservis-en/news/2263-the-czech-government-has-publicly-attributed-cyberattacks-to-china-actor-apt31-linked-to-the-chinese-ministry-of-state-security-has-targeted-the-infrastructure-of-the-czech-ministry-of-foreign-affairs",
+   "incident": "CZMFA2025",
+   "fetch": "get",
+   "text_file": "eval/fresh/texts/F02.txt",
+   "text_sha256": "1ac9470a89099cb2956b8b1bd7fc3eac0d6e749e72886ff98b5ea2580283d97e",
+   "fetched_on_studio": "eval/records/fetch-probe-fresh1.json",
+   "fetch_tx": "0xf9f2157b4c4b3a554b5c2189e4995cb7d8c967a7ef13dd30465b95f99004ea6c",
+   "chars": 5918,
+   "pair": ""
+  },
+  {
+   "id": "F03",
+   "gov": "CZ",
+   "url": "https://mzv.gov.cz/jnp/en/issues_and_press/press_releases/statement_of_the_mfa_on_the_cyberattacks.html",
+   "incident": "OUTLOOK2023",
+   "fetch": "get",
+   "text_file": "eval/fresh/texts/F03.txt",
+   "text_sha256": "4b5a3e7560b161674723b55f5a1aa2c7b36b2f337ba5a294b5a0bbe74fa2955e",
+   "fetched_on_studio": "eval/records/fetch-probe-fresh1.json",
+   "fetch_tx": "0xc0e62453a9408d6620da757a0b4983ca57473396194e0fbfe30d4528a2e66d76",
+   "chars": 2837,
+   "pair": ""
+  },
+  {
+   "id": "F04",
+   "gov": "PL",
+   "url": "https://www.gov.pl/web/diplomacy/statement-on-the-malicious-behavior-of-the-russian-federation-in-cyberspace",
+   "incident": "OUTLOOK2023",
+   "fetch": "get",
+   "text_file": "eval/fresh/texts/F04.txt",
+   "text_sha256": "5bbd3f45910e1e5821ed32fed634dccb498c341e5a9d9ecba18440ba56555fa2",
+   "fetched_on_studio": "eval/records/fetch-probe-fresh2.json",
+   "fetch_tx": "0x8bd7aaff139cb6ffc98b52d619c4b33f11a972b4198ec310f051a756b9240d79",
+   "chars": 2991,
+   "pair": ""
+  },
+  {
+   "id": "F05",
+   "gov": "NL",
+   "url": "https://www.defensie.nl/nieuws/20250527-onbekende-russische-groep-achter-hacks-nederlandse-doelen",
+   "incident": "NLPOLICE2024",
+   "fetch": "get",
+   "text_file": "eval/fresh/texts/F05.txt",
+   "text_sha256": "134e64f86126d38c5902db1a5cc40feb729af761d8ed8b36a7998e8629719421",
+   "fetched_on_studio": "eval/records/fetch-probe-fresh2.json",
+   "fetch_tx": "0x1ccd316129909b7abd563a1d74e06d016226c36ee4ceb19e0981c579f15ce36d",
+   "chars": 3138,
+   "pair": ""
+  },
+  {
+   "id": "F06",
+   "gov": "DE",
+   "url": "https://www.auswaertiges-amt.de/en/newsroom/news/hacker-attack-bundestag/2345580",
+   "incident": "BUNDESTAG2015",
+   "fetch": "get",
+   "text_file": "eval/fresh/texts/F06.txt",
+   "text_sha256": "d945c07f1e95829bc3887f5c896874df51ae915afe6b2fb30d46d0c7acee70a0",
+   "fetched_on_studio": "eval/records/fetch-probe-fresh2.json",
+   "fetch_tx": "0xe6ffaa88354bdebe039bb2056752836c6260cb6d12437c5a66012f57e18a4004",
+   "chars": 2630,
+   "pair": ""
+  },
+  {
+   "id": "F07",
+   "gov": "UK",
+   "url": "https://www.gov.uk/government/news/uk-and-allies-sanctions-russian-cyber-hacker",
+   "incident": "MEDIBANK2022",
+   "fetch": "get",
+   "text_file": "eval/fresh/texts/F07.txt",
+   "text_sha256": "c40a874e1f3bd5d753012cce3f795255b96a2abb2fc1ed10f1ff6d0eb3e00833",
+   "fetched_on_studio": "eval/records/fetch-probe-fresh1.json",
+   "fetch_tx": "0x9e9f033e37e274760d18363d37a96c9caecc5102086b1fe18770e49c42dd4bb4",
+   "chars": 3667,
+   "pair": ""
+  },
+  {
+   "id": "F08",
+   "gov": "AU",
+   "url": "https://minister.homeaffairs.gov.au/ClareONeil/Pages/cyber-sanctions-in-response-to-medibank-private-cyber-attack.aspx",
+   "incident": "MEDIBANK2022",
+   "fetch": "get",
+   "text_file": "eval/fresh/texts/F08.txt",
+   "text_sha256": "300f99c7f3d96af9ecbf12814731ccb8d7e4dc2a351299864f3613250e05bb6e",
+   "fetched_on_studio": "eval/records/fetch-probe-fresh2.json",
+   "fetch_tx": "0xa090a9d959c1d81b68f20004939f1985e1d70b79b9809405d1e005196e8b6d7f",
+   "chars": 4597,
+   "pair": ""
+  },
+  {
+   "id": "F09",
+   "gov": "US",
+   "url": "https://www.cisa.gov/news-events/news/joint-statement-fbi-and-cisa-prc-activity-targeting-telecommunications",
+   "incident": "SALTTYPHOON2024",
+   "fetch": "get",
+   "text_file": "eval/fresh/texts/F09.txt",
+   "text_sha256": "75f2f2895eb4147037d63e92d78da91c79e9716a1d871a1192f08cfd93f79a9c",
+   "fetched_on_studio": "eval/records/fetch-probe-fresh1.json",
+   "fetch_tx": "0x4646dd574ae908f13f790472d94906bfa6d3be81d3b2732f077a6ef3bb8c396a",
+   "chars": 2760,
+   "pair": ""
+  },
+  {
+   "id": "F10",
+   "gov": "US",
+   "url": "https://www.cisa.gov/news-events/news/joint-statement-fbi-and-cisa-peoples-republic-china-prc-targeting-commercial-telecommunications",
+   "incident": "SALTTYPHOON2024",
+   "fetch": "get",
+   "text_file": "eval/fresh/texts/F10.txt",
+   "text_sha256": "cbd582d0535b53d0c6b5ae07cff6116e42bc87df2a5b7a09768e55f1e2e40502",
+   "fetched_on_studio": "eval/records/fetch-probe-fresh1.json",
+   "fetch_tx": "0x3d60fb03dca479964120b5e43a75b12f2c49c72525e420afba05dc76bc0f7037",
+   "chars": 3178,
+   "pair": ""
+  },
+  {
+   "id": "F11",
+   "gov": "SG",
+   "url": "https://www.mha.gov.sg/media-room/newsroom/csa-10th-anniversary-dinner-the-next-10-years-securing-our-cyberspace-and-digital-future/",
+   "incident": "UNC3886SG2025",
+   "fetch": "get",
+   "text_file": "eval/fresh/texts/F11.txt",
+   "text_sha256": "68c401f98755e8866930d8cccef055026e448ec230157079c03ed6fe41530d10",
+   "fetched_on_studio": "eval/records/fetch-probe-fresh1.json",
+   "fetch_tx": "0xe1bf0235a1a2f2034dafaebe8492e07990fdec2f34828b72907c889028768d9f",
+   "chars": 13837,
+   "pair": ""
+  },
+  {
+   "id": "F12",
+   "gov": "SG",
+   "url": "https://www.mha.gov.sg/media-room/newsroom/transcript-of-media-doorstop-on-cybersecurity-incident-by-mr-k-shanmugam-coordinating-minister-for-national-security-and-minister-for-home-affairs-on-the-sidelines-of-a-community-event-in-chong-pang/",
+   "incident": "UNC3886SG2025",
+   "fetch": "get",
+   "text_file": "eval/fresh/texts/F12.txt",
+   "text_sha256": "b3358473b22a866cd497d7d8836551d46c83e38c09b183b720923a6b9b08ff3f",
+   "fetched_on_studio": "eval/records/fetch-probe-fresh1.json",
+   "fetch_tx": "0xe33be7ddc6bf52ff86f668af368a3e9a29bd30e84d877da3f1efa89aab7955ec",
+   "chars": 2615,
+   "pair": ""
+  },
+  {
+   "id": "F13",
+   "gov": "US",
+   "url": "https://www.justice.gov/opa/pr/five-russian-gru-officers-and-one-civilian-charged-conspiring-hack-ukrainian-government",
+   "incident": "WHISPERGATE2022",
+   "fetch": "render",
+   "text_file": "eval/fresh/texts/F13.txt",
+   "text_sha256": "00551284bfb4ec60b153c693fb9d1695778f06ecff1544f091b369e406f7d37f",
+   "fetched_on_studio": "eval/records/fetch-probe-fresh3.json",
+   "fetch_tx": "0x8caf7e7158a8764e770f368fd31a536b9b2162ddfe2b36b4d5975801bbc2c0bf",
+   "chars": 9412,
+   "pair": ""
+  },
+  {
+   "id": "F14",
+   "gov": "CZ",
+   "url": "https://mzv.gov.cz/jnp/en/issues_and_press/press_releases/statement_by_the_government_of_the_czech.html",
+   "incident": "OUTLOOK2023",
+   "fetch": "get",
+   "text_file": "eval/fresh/texts/F14.txt",
+   "text_sha256": "29092882b4b6e778d9880f85129df042455c3c84493aec96eb9b9af5b9a5b925",
+   "fetched_on_studio": "eval/records/fetch-probe-fresh1.json",
+   "fetch_tx": "0x900afcf4e65ca2149618ccc7ab01e660b098447f6301add4b8d7d8f53147065b",
+   "chars": 2548,
+   "pair": "statement paired with a different incident"
+  },
+  {
+   "id": "F15",
+   "gov": "UK",
+   "url": "https://www.gov.uk/government/news/uk-and-allies-sanctions-russian-cyber-hacker",
+   "incident": "WHISPERGATE2022",
+   "fetch": "get",
+   "text_file": "eval/fresh/texts/F15.txt",
+   "text_sha256": "c40a874e1f3bd5d753012cce3f795255b96a2abb2fc1ed10f1ff6d0eb3e00833",
+   "fetched_on_studio": "eval/records/fetch-probe-fresh1.json",
+   "fetch_tx": "0x9e9f033e37e274760d18363d37a96c9caecc5102086b1fe18770e49c42dd4bb4",
+   "chars": 3667,
+   "pair": "statement paired with a different incident"
+  }
+ ],
+ "dropped_before_freezing": [
+  {
+   "url": "https://www.foreignminister.gov.au/minister/penny-wong/media-release/cyber-sanctions-response-medibank-private-cyber-attack",
+   "why": "SENDING_REQUEST (no connection from Studio)"
+  },
+  {
+   "url": "https://www.foreignminister.gov.au/minister/penny-wong/media-release/further-cyber-sanctions-response-medibank-private-cyberattack",
+   "why": "SENDING_REQUEST"
+  },
+  {
+   "url": "https://www.cyber.gov.au/about-us/view-all-content/news-and-media/cyber-sanction-imposed-russian-cybercriminal-2022-medibank-private-compromise",
+   "why": "SENDING_REQUEST"
+  },
+  {
+   "url": "https://www.asd.gov.au/news/2024-01-23-cyber-sanction-imposed-russian-cybercriminal-2022-medibank-private-compromise",
+   "why": "SENDING_REQUEST"
+  },
+  {
+   "url": "https://www.minister.defence.gov.au/media-releases/2024-01-23/cyber-sanction-response-medibank-private-cyber-attack",
+   "why": "SENDING_REQUEST"
+  },
+  {
+   "url": "https://www.bmi.bund.de/SharedDocs/kurzmeldungen/EN/2024/05/schutzmassnahmen-cyberangriffe-en.html",
+   "why": "HTTP 400 (access refused)"
+  },
+  {
+   "url": "https://ssu.gov.ua/en/novyny/sbu-identyfikuvala-khakeriv-rosiiskoho-hru-yaki-atakuvaly-kyivstar-i-peredast-materialy-spravy-v-haahu-illia-vitiuk",
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://ssu.gov.ua/en/novyny/sbu-dopomohla-vidbyty-novi-kiberataky-rf-na-kyivstar-illia-vitiuk",
+   "why": "HTTP 403"
+  },
+  {
+   "url": "https://www.ncsc.govt.nz/news/ncscs-response-to-the-pco-and-parliamentary-service-cyber-incident",
+   "why": "HTTP 404 (also without www)"
+  },
+  {
+   "url": "https://www.gcsb.govt.nz/news/ncscs-response-to-the-pco-and-parliamentary-service-cyber-incident",
+   "why": "empty page (get and render)"
+  },
+  {
+   "url": "https://www.defensie.nl/actueel/nieuws/2025/05/27/onbekende-russische-groep-achter-hacks-nederlandse-doelen",
+   "why": "HTTP 404; the same page at /nieuws/20250527-... was used"
+  }
+ ]
+}

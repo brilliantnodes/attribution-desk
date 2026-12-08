@@ -1,0 +1,147 @@
+{
+ "record": "live-story-s2.json",
+ "rows": [
+  {
+   "id": "create-LANTERN",
+   "round": null,
+   "tx": "0x24fd33166f3d333f721e7ca825583afb038f4c2f4bcceb3b38e0508dfbb2055e",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "assess-2023-before",
+   "round": null,
+   "tx": "0x33451806ad98b3c0ec79a4101a37de3df78053a8739001c992ce036f9d74eaf1",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "assess-2021-before",
+   "round": null,
+   "tx": "0x7ba160db071f6641e9b931deac840ef9fe83e9bef1ca6b9dd553654287aef23a",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "read-g16",
+   "round": null,
+   "tx": "0x8e21fb38743226045790a60a3c648936d3c90ab00d31b96bcb00b3e380521f1a",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "assess-2023-after-g16",
+   "round": null,
+   "tx": "0x52dee497910a59d10aa45970f7054afa84684b7b94052e2423da0948c289d543",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "assess-2021-after-g16",
+   "round": null,
+   "tx": "0x5087d0b4c3da0ff0553b3c469de791bfdb570bdc6273f45dfb6bde5eb9b99571",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "read-g07",
+   "round": null,
+   "tx": "0xb870827428bb304945e690c0269128213001fa2aeaf1c069446d5bb321454816",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "assess-2023-after-g07",
+   "round": null,
+   "tx": "0x26cd5077767a047cdc927098b31a10021bec9f93190d422641954814426274d5",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "assess-2021-after-g07",
+   "round": null,
+   "tx": "0x0bc7b772ff1cae7be9f18e47faedfbf7b67426a9627582ded95a446f3dc47410",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "read-g01",
+   "round": null,
+   "tx": "0x9b8932d7d758f1fcb63f485d13e1be2e15d3cb4eaa69a87171ee5ceadfd0c40c",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "assess-2023-after-g01",
+   "round": null,
+   "tx": "0x0ca3bd8c942b2dea97e779ee50133a88baf2d45eca356af038b35f26b3fe6df1",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "assess-2021-after-g01",
+   "round": null,
+   "tx": "0x5aa1cd3c9f8ee2bbc27755e1d4356d81a2f5fd8bbeec2ec76c11e822c635e21e",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "read-g02",
+   "round": null,
+   "tx": "0x071a5eedff729ff449410c97dadb2990f7c8f6c52780049d9d898a2c2f03a6ac",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "assess-2023-after-g02",
+   "round": null,
+   "tx": "0x178d0e74e02e5e8eb3ac62a498d0b6ed1bd6b1b6e22a8aafdbaa010a1be04063",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "assess-2021-after-g02",
+   "round": null,
+   "tx": "0x36d1eab338d6f6271c7ba7d1558da2446d630c82b2d31d78cbe90c5945fe148d",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  }
+ ],
+ "contracts": {
+  "0xAC7eF571090820B7f57ff104EF02552e7696A6AE": true,
+  "0x1c01635419193f82484a35f74FE0E20ca5E4D96B": true,
+  "0x293533C36E13a2C295CCd88144b182B9131A2e62": true
+ },
+ "ok": true,
+ "checked": 15
+}

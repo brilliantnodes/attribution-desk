@@ -1,0 +1,109 @@
+{
+ "CZMFA2025": {
+  "name": "Czech Ministry of Foreign Affairs network compromise",
+  "first_seen": "2022-01-01",
+  "location_states": [
+   "CZ"
+  ],
+  "names": [
+   "Czech Ministry of Foreign Affairs network compromise",
+   "Czech Ministry of Foreign Affairs",
+   "Ministry of Foreign Affairs of the Czech Republic"
+  ],
+  "description": "Long-running intrusion into an unclassified network of the Czech foreign ministry, active from 2022 and disclosed on 28 May 2025."
+ },
+ "OUTLOOK2023": {
+  "name": "2023 Outlook vulnerability attacks on Czech and German institutions",
+  "first_seen": "2023-03-14",
+  "location_states": [
+   "CZ",
+   "DE"
+  ],
+  "names": [
+   "Outlook vulnerability attacks of 2023",
+   "vulnerability in Microsoft Outlook",
+   "CVE-2023-23397",
+   "SPD email compromise"
+  ],
+  "description": "Intrusions into Czech institutions and German party email accounts through a Microsoft Outlook flaw patched on 14 March 2023."
+ },
+ "NLPOLICE2024": {
+  "name": "Dutch police data breach (September 2024)",
+  "first_seen": "2024-09-27",
+  "location_states": [
+   "NL"
+  ],
+  "names": [
+   "Dutch police data breach",
+   "politie",
+   "Dutch police",
+   "Nationale Politie"
+  ],
+  "description": "Work contact details of Dutch police staff were stolen in a breach discovered in late September 2024."
+ },
+ "BUNDESTAG2015": {
+  "name": "German Bundestag hack (2015)",
+  "first_seen": "2015-05-08",
+  "location_states": [
+   "DE"
+  ],
+  "names": [
+   "German Bundestag hack",
+   "hacker attack on the German Bundestag",
+   "Bundestag"
+  ],
+  "description": "Intrusion into the German parliament's computer network in April and May 2015."
+ },
+ "MEDIBANK2022": {
+  "name": "Medibank Private breach (2022)",
+  "first_seen": "2022-10-12",
+  "location_states": [
+   "AU"
+  ],
+  "names": [
+   "Medibank",
+   "Medibank Private",
+   "Medibank Private network"
+  ],
+  "description": "Theft and publication of 9.7 million customer records of an Australian health insurer from October 2022."
+ },
+ "SALTTYPHOON2024": {
+  "name": "Salt Typhoon telecommunications compromise",
+  "first_seen": "2024-09-25",
+  "location_states": [
+   "US"
+  ],
+  "names": [
+   "Salt Typhoon",
+   "Salt Typhoon telecommunications compromise",
+   "US telecommunications networks compromise"
+  ],
+  "description": "Intrusions into the networks of several US telecommunications companies, reported from late September 2024."
+ },
+ "UNC3886SG2025": {
+  "name": "UNC3886 attack on Singapore's critical infrastructure",
+  "first_seen": "2025-07-18",
+  "location_states": [
+   "SG"
+  ],
+  "names": [
+   "UNC3886",
+   "UNC3886 attack on Singapore's critical infrastructure",
+   "attack on Singapore's critical information infrastructure"
+  ],
+  "description": "Ongoing attack on Singapore's critical information infrastructure, disclosed by the government on 18 July 2025."
+ },
+ "WHISPERGATE2022": {
+  "name": "WhisperGate wiper attacks on Ukraine",
+  "first_seen": "2022-01-13",
+  "location_states": [
+   "UA"
+  ],
+  "names": [
+   "WhisperGate",
+   "WhisperGate attack",
+   "WhisperGate campaign"
+  ],
+  "description": "Destructive malware disguised as ransomware that wiped Ukrainian government systems from 13 January 2022."
+ }
+}

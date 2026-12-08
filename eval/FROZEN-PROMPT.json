@@ -27,13 +27,14 @@
   },
   {
    "n": 3,
-   "at_utc": "2026-12-08T21:00Z",
+   "at_utc": "2026-12-08T19:09Z",
    "prompt_changed": true,
    "change": "After the independent audit of 8 Dec 2026. Prompt: the incident's names and description are fenced like page text, with a note that they were written by whoever opened the incident and are not instructions; DECLINES now says that a withdrawal of an earlier attribution without naming anyone else is DECLINES with retracts, even if the page adds that the investigation continues, and NO_ATTRIBUTION says the same. Code: a NO_ATTRIBUTION reading that sets retracts is recorded as DECLINES; an attribution sentence whose likelihood word is at or below even odds, or whose likelihood or confidence words are negated, is refused (Q_HEDGED); negation is seen up to five words before a term in the same clause, or 'not' right after it; ICD 203 gains 'remote' (1-5%) and 'improbable', 'nearly certain'; each band carries its words (band_text); the injection tripwire trips only on text that speaks to an AI reader or validator; the incident's names and description are refused if they instruct the reader; address variants share one cooldown key; a duplicate is the same reading from the same government at any address; at most 50 statements per incident per government, checked after the reading, and a withdrawal is always recorded (N_CAP); new views attribution_status_issued and attribution_statuses_issued go by the date on the statement.",
    "why": "Audit findings H2 (withdrawal plus 'investigation continues' not recorded), H3 (as_of counts from recording, not the statement date), M1 (address variants, cap could block a withdrawal), M2 (negation and low likelihood), M6 (creator text unchecked in the prompt), L1 (tripwire too broad). Made after every earlier run; all results after this change are reported separately. The fresh held-out set of real statements (eval/fresh/) was collected and frozen after this amendment and read once on this contract.",
    "contract_sha256": "962b041341e3fea81d3cd923e307ab381885e4802db661977b3bea628cf73d59",
    "probe_sha256": "35ca4efcda5460a93b4d9b1735816e09e03968c35fe8b49bf964bf910b7898e7",
-   "cover_sha256": "e2ca0846ee3b22a30e551ae69847c652222d451d7773014b408f7affa003cc81"
+   "cover_sha256": "e2ca0846ee3b22a30e551ae69847c652222d451d7773014b408f7affa003cc81",
+   "commit": "0fc183b"
   }
  ]
 }

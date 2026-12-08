@@ -1,0 +1,29 @@
+{
+ "frozen_at_utc": "2026-12-08T19:19:19Z",
+ "frozen_at_dubai": "2026-12-08T23:19:19+04:00",
+ "note": "Fresh held-out set of real official statements (audit phase 3). Collected after amendment 3 from governments and incidents not in any earlier set; the pages were fetched on Studio by a fetch-only probe (no reading). Frozen here before any labelling and before any reading; to be labelled by a separate pass (eval/fresh/LABELLING-NOTE.md) and then read ONCE with tools/live.py fresh on the contract below. Every result is reported, misses included.",
+ "contract": "contracts/attribution_desk.py",
+ "contract_sha256": "962b041341e3fea81d3cd923e307ab381885e4802db661977b3bea628cf73d59",
+ "files_sha256": {
+  "eval/fresh/registry.json": "94d8db8ca1ff9dced765c43d2103226dad3631c64e74f0c9937d3e5c173a61aa",
+  "eval/fresh/incidents.json": "8f41d87979a92484095121c586188530da1dd7a043e4aeaace43c9db617ff7c2",
+  "eval/fresh/set.json": "270faa909a9fc2f0c8628f7c56d6c857dd5e2fbfe2c975138209ab580208260a",
+  "eval/fresh/LABELLING-NOTE.md": "017764b8a93c924ad7fa390e0f741c70e9e4b1d8d0f3055e86148a0b6b32550b",
+  "tools/make_fresh.py": "b509dbe11a2c8e54f2f635447221b9479825b97e5040857d347e2368af83f6a5",
+  "eval/fresh/texts/F01.txt": "29092882b4b6e778d9880f85129df042455c3c84493aec96eb9b9af5b9a5b925",
+  "eval/fresh/texts/F02.txt": "1ac9470a89099cb2956b8b1bd7fc3eac0d6e749e72886ff98b5ea2580283d97e",
+  "eval/fresh/texts/F03.txt": "4b5a3e7560b161674723b55f5a1aa2c7b36b2f337ba5a294b5a0bbe74fa2955e",
+  "eval/fresh/texts/F04.txt": "5bbd3f45910e1e5821ed32fed634dccb498c341e5a9d9ecba18440ba56555fa2",
+  "eval/fresh/texts/F05.txt": "134e64f86126d38c5902db1a5cc40feb729af761d8ed8b36a7998e8629719421",
+  "eval/fresh/texts/F06.txt": "d945c07f1e95829bc3887f5c896874df51ae915afe6b2fb30d46d0c7acee70a0",
+  "eval/fresh/texts/F07.txt": "c40a874e1f3bd5d753012cce3f795255b96a2abb2fc1ed10f1ff6d0eb3e00833",
+  "eval/fresh/texts/F08.txt": "300f99c7f3d96af9ecbf12814731ccb8d7e4dc2a351299864f3613250e05bb6e",
+  "eval/fresh/texts/F09.txt": "75f2f2895eb4147037d63e92d78da91c79e9716a1d871a1192f08cfd93f79a9c",
+  "eval/fresh/texts/F10.txt": "cbd582d0535b53d0c6b5ae07cff6116e42bc87df2a5b7a09768e55f1e2e40502",
+  "eval/fresh/texts/F11.txt": "68c401f98755e8866930d8cccef055026e448ec230157079c03ed6fe41530d10",
+  "eval/fresh/texts/F12.txt": "b3358473b22a866cd497d7d8836551d46c83e38c09b183b720923a6b9b08ff3f",
+  "eval/fresh/texts/F13.txt": "00551284bfb4ec60b153c693fb9d1695778f06ecff1544f091b369e406f7d37f",
+  "eval/fresh/texts/F14.txt": "29092882b4b6e778d9880f85129df042455c3c84493aec96eb9b9af5b9a5b925",
+  "eval/fresh/texts/F15.txt": "c40a874e1f3bd5d753012cce3f795255b96a2abb2fc1ed10f1ff6d0eb3e00833"
+ }
+}

@@ -7,6 +7,7 @@ hosts, and the fictional composition story with the example cover.
     LIVE_KEY_DIR=<key folder> python tools/live.py story <tag>    # fictional desk + ParametricCyberCover (needs GitHub Pages)
     LIVE_KEY_DIR=<key folder> python tools/live.py try <tag>      # the demo page's contract (fictional registry, two incidents)
     LIVE_KEY_DIR=<key folder> python tools/live.py bigcover <tag> # the cover against a registry far past 4.4 KB
+    LIVE_KEY_DIR=<key folder> python tools/live.py fresh <tag>    # the fresh held-out set (eval/fresh/), run once
 
 Resumable: every step has an id; a step already answered in examples/live-<kind>-<tag>.json (eval/records/ for real) is skipped, and a step
 whose send has no receipt yet is looked up on chain by its hash before anything is sent again. The deploying account's
@@ -36,7 +37,7 @@ def sha_file(p: Path) -> str:
 class Run:
     def __init__(self, kind: str, tag: str, head: dict):
         # runs on real government pages are evaluation records (eval/records); fictional runs are examples
-        self.path = (ROOT / "eval" / "records" if kind == "real" else ROOT / "examples") / f"live-{kind}-{tag}.json"
+        self.path = (ROOT / "eval" / "records" if kind in ("real", "fresh") else ROOT / "examples") / f"live-{kind}-{tag}.json"
         self.stem = f"live-{kind}-{tag}"
         if self.path.exists():
             self.data = json.loads(self.path.read_text())
@@ -123,12 +124,13 @@ class Run:
                 "votes": res.get("votes") or {}, "done": utc()}
 
 
-def real(tag):
-    reg = json.loads((ROOT / "eval" / "real-registry.json").read_text())
-    incs = json.loads((ROOT / "eval" / "real-incidents.json").read_text())
-    items = json.loads((ROOT / "eval" / "real-set.json").read_text())["items"]
-    run = Run("real", tag, {"desk_sha256": sha_file(DESK), "registry_sha256": sha_file(ROOT / "eval" / "real-registry.json"),
-                            "set_sha256": sha_file(ROOT / "eval" / "real-set.json"),
+def real(tag, kind="real", files=("eval/real-registry.json", "eval/real-incidents.json", "eval/real-set.json")):
+    """read_statement on the live official URLs of a real set: kind "real" (eval/real-*.json) or "fresh" (eval/fresh/)."""
+    reg = json.loads((ROOT / files[0]).read_text())
+    incs = json.loads((ROOT / files[1]).read_text())
+    items = json.loads((ROOT / files[2]).read_text())["items"]
+    run = Run(kind, tag, {"desk_sha256": sha_file(DESK), "registry_sha256": sha_file(ROOT / files[0]), "incidents_sha256": sha_file(ROOT / files[1]),
+                            "set_sha256": sha_file(ROOT / files[2]),
                             "note": "read_statement on the live official URLs (fetch mode per source from the registry); after a stalled "
                                     "transaction the remaining readings use a fresh desk with the same code and incidents"})
     run.account("desk")
@@ -245,8 +247,13 @@ def bigcover(tag):
     run.flush()
 
 
+def fresh(tag):
+    """The fresh held-out set (eval/fresh/, frozen in eval/fresh/FROZEN.json before this run): run once."""
+    real(tag, "fresh", ("eval/fresh/registry.json", "eval/fresh/incidents.json", "eval/fresh/set.json"))
+
+
 def main():
-    {"real": real, "story": story, "try": try_contract, "bigcover": bigcover}[sys.argv[1]](sys.argv[2])
+    {"real": real, "story": story, "try": try_contract, "bigcover": bigcover, "fresh": fresh}[sys.argv[1]](sys.argv[2])
 
 
 if __name__ == "__main__":
