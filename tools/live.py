@@ -213,6 +213,11 @@ def try_contract(tag):
     desk = run.deploy("desk", "desk", DESK, [json.dumps(W.PUBLIC_REGISTRY)])
     run.step("create-LANTERN", "desk", desk, "create_incident", ["LANTERN", json.dumps(W.PUBLIC_LANTERN)])
     run.step("create-HARBOR", "desk", desk, "create_incident", ["HARBOR", json.dumps(W.HARBOR)])
+    if tag not in ("t1", "t2", "t3", "t4"):
+        # the audit's H2 case on the live contract: an attribution, then a withdrawal that adds "the investigation continues"
+        run.step("read-g01", "desk", desk, "read_statement", ["LANTERN", W.SITE + "gov/calder/gallery/g01.html"])
+        run.step("read-withdrawal-continues", "desk", desk, "read_statement", ["LANTERN", W.SITE + "gov/calder/notes/2026-12-03-lantern-withdrawal.html"])
+        run.data["views"] = {"statuses": S.view(desk, "attribution_statuses", ["LANTERN", 0])}
     run.data["finished"] = utc()
     run.flush()
 
