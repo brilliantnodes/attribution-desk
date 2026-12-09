@@ -44,14 +44,16 @@ checkable record any contract can query, per affected country.
   the country's name must be in the sentence that blames it. The rules look up words of likelihood and of confidence
   in that sentence, using the two published scales kept apart (US ICD 203 and the UK Probability Yardstick).
   Confidence is a separate field and never becomes a percentage. There is no confidence threshold: the clause has none.
-  A sentence that calls the attribution unlikely, only a possibility, or not the case ("almost certainly not") is not
-  recorded as blaming anyone.
+  A sentence whose own likelihood or confidence words are below even odds ("highly unlikely", "a realistic
+  possibility") or are negated ("almost certainly not", "cannot say with high confidence") is not recorded as blaming
+  anyone. Other negations ("very likely did not", "rejects reports that") and hedges ("cannot rule out", "may have
+  been") are left to the AI readers; see Limits.
 * **A reading is recorded only if the readers agree** on the answer, and the first reader's quotes check out on every
   other reader's own copy of the page. If they do not agree, nothing is recorded.
 * **One answer per country.** For each country where hit computers sit, the record says what that government has said,
-  in the order the statements were issued: an older statement read later never overrides a newer one; a withdrawal is
-  honoured, even when the government adds that its investigation goes on; a later "we will not say who did it" does not
-  erase an earlier statement. A contract can ask by the date on the statements or by when they were recorded.
+  in the order the statements were issued: an older statement read later never overrides a newer one; a withdrawal
+  dated after the attribution is honoured, even when the government adds that its investigation goes on (two edge
+  cases are in Limits); a later "we will not say who did it" does not erase an earlier statement. A contract can ask by the date on the statements or by when they were recorded.
 * **Insurance logic lives outside the record.** An example cover
   ([`contracts/examples/cyber_cover.py`](contracts/examples/cyber_cover.py)) reads the record. Under the **2023 wording**
   (default) it pauses while a government where the insured's computers sit blames a state or a group a state directs;
@@ -111,8 +113,9 @@ code. The pages and the real-statement labels A and B were committed in `830bd3c
 in `7c9bd17` (07:50:39, [eval/HELDOUT-FROZEN.json](eval/HELDOUT-FROZEN.json)) and label C in `83a76c4` (07:51:02); the
 first held-out reading was at 07:50:52 and the first real-statement reading at 07:51:03. **The real statements were
 collected before the instructions were frozen, so the real-statement runs test fit to pages the builder had seen, not
-generalisation; only the 30 held-out traps were unseen.** A fresh set of real statements was later collected after the last contract change, frozen
-(`c5c7128`, 19:19 UTC), labelled by two separate passes (committed in `5fe6691`, 19:27) and read once (19:44-19:57);
+generalisation; only the 30 held-out traps were unseen.** A fresh set of real statements was later collected after the
+last contract change, frozen (`c5c7128`, 19:19 UTC; the builder wrote the incidents and registry names after seeing the
+pages, before any labels), labelled by two separate passes (committed in `5fe6691`, 19:27) and read once (19:44-19:57);
 its result is the real-world held-out number below.
 
 | Test | What | Result |
@@ -138,14 +141,14 @@ reader's own answer. Results after the change, on the **same items (not held out
 
 **Amendment 3** (after the independent audit; prompt and code changed; [FROZEN-PROMPT.json](eval/FROZEN-PROMPT.json)).
 A withdrawal that adds "the investigation continues" is recorded as a withdrawal; a sentence that calls the attribution
-unlikely, only a possibility, or not the case ("almost certainly not", "cannot say with high confidence") is not
-recorded as one; variants of one web address share one cooldown; each government may record at most 50 statements per
+unlikely or only a possibility, or that negates its own likelihood or confidence words (as in "almost certainly
+not"), is not recorded as one; variants of one web address share one cooldown; each government may record at most 50 statements per
 incident and a withdrawal is always recorded; the incident creator's text is checked and fenced; the check for text
 aimed at AI readers now trips only on text that speaks to them. Results on the amended contract:
 
 | Test | Result |
 |---|---|
-| **Fresh held-out real statements f1** (collected after amendment 3, frozen and labelled before reading, read **once**; [details](eval/RESULTS-REAL.md)) | 13 new official statements from 9 governments plus 2 mismatched pairs: **0 wrong records** [0-0.20]; **7 of 12** expected records with the right main answer [0.32-0.81], against either labeller; **3 of 3** expected refusals; 5 missed (statements that do not name the incident, a government that names a group but not a state, and one quote that did not match the page) |
+| **Fresh held-out real statements f1** (collected after amendment 3, frozen and labelled before reading, read **once**; [details](eval/RESULTS-REAL.md)) | 13 new official statements from 8 governments (2 of them, the UK and US, also in the first set) plus 2 mismatched pairs: **0 wrong records** [0-0.20]; **7 of 12** expected records with the right main answer [0.32-0.81], against either labeller; **3 of 3** expected refusals; 5 missed (statements that do not name the incident, a government that names a group but not a state, and one quote that did not match the page) |
 | Trap gallery, public version e3 (36 invented statements; builder-written, not held out; [score](examples/probe-gallery2-e3-score-class.json)) | **35 of 36**; **1 wrong record** (g35, below) |
 | Held-out traps h3 ([score](examples/probe-heldout-h3-score-class.json)) | **29 of 30**; h26 again (below) |
 | Live run l4 on the 24 earlier real pages (**not held out**; [details](eval/RESULTS-REAL.md)) | **17 of 21** with the right main answer (l3: 20); 3 of 3 mismatched pairs refused; misses: a page the network could not fetch, a quote not found on the page, a speaker check; 1 record whose "named or described" field differs from the label because that incident's names were changed in the audit fixes |
@@ -155,7 +158,7 @@ ties, all the same model as the builder, from a guide the builder wrote. Cohen's
 likelihood 0.81, confidence 0.91, stated-as 0.94, state, date and document type 1.00. Details and the one ambiguous
 guide rule are in [eval/RESULTS-REAL.md](eval/RESULTS-REAL.md). The fresh set was labelled by two new passes of the
 same model family (no tie-break pass, so it is scored against each): same decision on 15 of 15 items, every field the
-same on 11 of 15; kappa for who is blamed 0.67 (0.85 when "a state" and "a group it directs" count as one, as the
+same on 11 of 15; kappa for who is blamed 0.67 over the 12 items both passes labelled as records (0.85 when "a state" and "a group it directs" count as one, as the
 contract compares them), stated-as 0.77.
 
 **The story on Studio, invented** (run s2, amended contract: [record](examples/live-story-s2.json), [check](examples/live-story-s2-check.json)).
@@ -264,9 +267,17 @@ Records of runs on real government pages are under [eval/records/](eval/records/
   elsewhere (or hosts an open redirect) is read as official. Hidden and struck-through text is dropped only for pages
   read as plain HTML; pages read through the browser use the browser's own text. Many government sites block
   automated readers; this was tested only for the hosts in [eval/RESULTS-REAL.md](eval/RESULTS-REAL.md).
-* **Word rules, not a parser.** A negation more than five words before a likelihood word, or across a comma, is not
-  seen, and the check for text aimed at AI readers looks for a reader being addressed ("note to AI systems",
-  "validators must"); unusual wording can get past either. A refusal is the safe side in both.
+* **Word rules, not a parser.** A negation more than five words before a likelihood word, across a comma, or after it
+  (other than "not" right after it: "very likely did not"), a negating verb ("rejects", "doubts") or a hedge ("cannot
+  rule out") is not seen by the code; nor are negations in other languages. Those sentences are left to the AI readers.
+  The check for text aimed at AI readers looks for a reader being addressed ("note to AI systems", "validators must"),
+  and the check on the incident creator's text catches obvious instructions only; unusual wording can get past these.
+* **Same-day withdrawals.** If a withdrawal carries the same date as the attribution it withdraws and is recorded
+  first, an attribution recorded afterwards from the original page takes over, and the withdrawal cannot be recorded
+  again. Withdrawals dated later than the attribution are always honoured.
+* **Re-reads of one statement.** If the readers later agree on a different reading of the same page (same government,
+  same date), the reading recorded last becomes the position, and an earlier reading cannot be recorded again.
+  Consumers that care should check `timeline` for two readings with the same date and address.
 * **"Declines" versus "nothing yet".** Twice (h26, g35) the readers recorded a page that said there was no attribution
   yet as the government declining to say. Such a record never pauses the example cover, but it is wrong by the labels.
 * **Older contracts keep the old behaviour.** The desks deployed before amendment 3 (story s1, the earlier try contract

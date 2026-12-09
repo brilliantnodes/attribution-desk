@@ -68,7 +68,7 @@ function drawStory() {
   const anyLoc = STORY.some((x) => x.loc && x.d <= k);
   const p = $("profiles"); p.replaceChildren();
   const box = (title, paused, label, why) => { const b = el("div", "card prof " + (paused ? "paused" : "pay")); b.append(el("h3", null, title), el("div", "dec", label), el("p", "small", why)); p.append(b); };
-  box("Example cover, 2023 wording (the current Lloyd's market clause)", anyLoc, anyLoc ? "Paused" : "Not paused",
+  box("Example cover, 2023 wording (the LMA's 2023 model clause, LMA5567A)", anyLoc, anyLoc ? "Paused" : "Not paused",
     anyLoc ? "A government where the hit computers sit has blamed a state. The clause says the parties may consider that as evidence, so this example cover pauses for review." :
       "No government where the hit computers sit has blamed a state. The insurer may still try to prove the exclusion on other evidence. The Lumen Isles' view does not count here: their computers were not hit.");
   box("Example cover, 2021 wording (earlier clause, withdrawn in January 2023)", anyLoc || k < 30, anyLoc ? "Paused" : (k < 30 ? "Paused (waiting)" : "Not paused"),
@@ -164,7 +164,11 @@ function leaderAnswer(tx) {
 const EXPLAIN = { OK: "recorded", M_NO_ATTRIBUTION: "not recorded: the page blames no one", M_NOT_ABOUT: "not recorded: not about this attack", Q_SPEAKER: "not recorded: another government is speaking",
   I_INJECTION: "not recorded: the page addresses AI readers", W_BEFORE_INCIDENT: "not recorded: dated before the attack", N_DUPLICATE: "not recorded again: the same statement is already on record",
   Q_HEDGED: "not recorded: the sentence says it is unlikely, only a possibility, or not the case", M_UNCLEAR: "not recorded: the readers could not tell",
-  N_CAP: "not recorded: this government already has 50 statements on this incident (withdrawals are always recorded)", F_FETCH: "not recorded: the page could not be fetched" };
+  N_CAP: "not recorded: this government already has 50 statements on this incident (withdrawals are always recorded)", F_FETCH: "not recorded: the page could not be fetched",
+  Q_INCIDENT: "not recorded: the quote does not name this attack or give its date", Q_NOT_ON_PAGE: "not recorded: a quoted sentence is not on the page",
+  Q_DATE: "not recorded: no date with its year", Q_STATE: "not recorded: the blamed country is not named in that sentence",
+  S_STATE: "not recorded: the readers named a country outside the list", W_FUTURE: "not recorded: dated in the future", F_EMPTY: "not recorded: the page was empty",
+  F_TOO_LONG: "not recorded: the page is too long", S_SHAPE: "not recorded: the readers' answer was incomplete" };
 let busy = false;
 async function send(functionName, args, what) {
   if (busy) return null; if (!ADDRESS) { err("The try contract is not live yet."); return null; } if (!me) { err("Make the test account first."); return null; }

@@ -21,12 +21,17 @@ and what changed:
 **High**
 * **H1. Real names outside `eval/`, including a victim the government release does not name.** Real countries,
   agencies, companies and incidents now appear only in [eval/RESULTS-REAL.md](eval/RESULTS-REAL.md) and the eval data
-  files; the README gives counts. The March 2026 medical-technology firm is never named (incident MEDTECH2026); the
-  labellers' free-text mention was redacted. Records of runs on real pages moved to eval/records/.
+  files; the README gives counts. The March 2026 medical-technology firm is not named in the README, the site or the
+  results tables (incident MEDTECH2026); the labellers' free-text mention was redacted. Run records made before the
+  rename (eval/records/live-real-l1 to l3, probe-real-e1), the note in eval/real-set.json and the matching Studio
+  transactions keep the earlier working id, which named the firm; they are frozen records (eval/real-set.json's hash is
+  pinned in a later run record) and cannot be changed. Records of runs on real pages moved to eval/records/.
 * **H2. A withdrawal that adds "the investigation continues" was refused, so a stale attribution kept covers paused.**
   Fixed in code (amendment 3): the prompt counts such a withdrawal as DECLINES with retracts, and a reading of
-  NO_ATTRIBUTION that sets retracts is recorded as DECLINES. Tests in tests/direct/test_amendment3.py; on Studio the
-  withdrawal page was recorded as a withdrawal in the try-it click-through (examples/live-try-t4-clickthrough.json).
+  NO_ATTRIBUTION that sets retracts is recorded as DECLINES. Tests in tests/direct/test_amendment3.py cover the
+  "investigation continues" case; on Studio a plain withdrawal page (g15, without that clause) was recorded as a
+  withdrawal in the try-it click-through (examples/live-try-t4-clickthrough.json). The exact H2 page has not been read
+  live.
 * **H3. The story and README described `as_of` as the statement's date; the contract uses recording time.** New views
   `attribution_status_issued` and `attribution_statuses_issued` answer by the date on the statement; the README, the
   site and DESIGN say which view does what. Story run s2 shows both (examples/live-story-s2.json).
@@ -37,7 +42,8 @@ and what changed:
   reading from the same government at any address; the per-incident cap became 50 statements per government, checked
   after the reading, and a withdrawal is always recorded (N_CAP).
 * **M2. Negation and low likelihood broke the likelihood and confidence fields.** An attribution sentence whose
-  likelihood word is at or below even odds, or whose likelihood or confidence words are negated, is refused (Q_HEDGED).
+  likelihood word is at or below even odds, or whose own likelihood or confidence words are negated, is refused
+  (Q_HEDGED); other negations ("very likely did not") are left to the validators.
   Negation is seen up to five words before a term in the same clause, or "not" right after it; the limits are stated in
   DESIGN and the README.
 * **M3. The cover said "PAYABLE", and the clause framing had three errors.** Outcomes are now PAUSED / NOT_PAUSED with
@@ -49,8 +55,9 @@ and what changed:
 * **M5. Redirects and render-mode text get around two defences.** Disclosed in DESIGN (threat model) and the README
   Limits; registry deployers are told to list only prefixes without redirectors.
 * **M6. The incident creator's text went into the prompt unchecked.** The names and description are refused if they
-  instruct the reader (the tripwire plus a list of instruction words, and no "=") and are fenced in the prompt like page
-  text.
+  contain obvious instructions (the tripwire plus a list of instruction words; no "=" in the description) and are
+  fenced in the prompt like page text. Declarative phrasing can get past the word list, so the fence and the code
+  checks are the defence, and consumers must pin the creator.
 * **M7. Jargon on the website.** Rewritten in plain words; function calls and protocol terms moved to fine print.
 * **M8. The evaluation framing overstated what was held out.** The real-statement runs e2 and l3 and their tile are
   labelled "not held out", and the README says the real pages predate the prompt freeze. A fresh held-out set of real

@@ -62,8 +62,10 @@ governments in the demo, tests and trap gallery; real governments only in the ev
 ## After the independent audit (verdict "ready after fixes"), Tue 8 Dec evening
 
 - Phase 1, text and site: real companies, incidents and countries moved out of the README into eval/RESULTS-REAL.md
-  (counts only in the README; the March 2026 medical-technology firm is never named, since the release does not name
-  it; incident renamed MEDTECH2026; the labellers' free-text mention redacted); records of real-page runs moved to
+  (counts only in the README; the March 2026 medical-technology firm is not named in the README, the site or the
+  results tables, since the release does not name it; incident renamed MEDTECH2026; the labellers' free-text mention
+  redacted; run records made before the rename, the note in eval/real-set.json and the Studio transactions keep the
+  earlier working id, which named the firm, as frozen records); records of real-page runs moved to
   eval/records/. The public fictional "Ostmark" (a real historical name, with a copied agency name) replaced by the
   invented Republic of Orvanda in every public text (gallery version 2 pages under docs/gov/orvanda/; version 1 pages
   kept unchanged in eval/archive/gallery-v1/). Not-held-out labels on the real runs, the live run and the 19/21 tile;
@@ -93,3 +95,15 @@ governments in the demo, tests and trap gallery; real governments only in the ev
   (`ede1875`); read once 19:44-19:57 (one gateway error at 19:50 before F08 was sent; the same run resumed, nothing read
   twice). Result: 0 wrong records, 7 of 12 expected records right, 3 of 3 refusals, 5 missed.
 
+
+## After the final independent check (verdict "ready after small fixes"), Wed 9 Dec
+
+- Phase 1, wording: the negation claim narrowed to what the code checks (a sentence whose own likelihood or confidence
+  words are negated or below even odds), other negations left to the AI readers and listed in Limits; Limits and
+  DESIGN lines for a same-day withdrawal recorded before the attribution and for a page read two ways; "never named"
+  corrected (the earlier working id survives in frozen records under eval/); fresh set described as 8 governments,
+  2 also in the first set, with the incidents written after seeing the pages; the withdrawal evidence on Studio
+  corrected (g15 has no "investigation continues" clause); headline tile "7 of 12 expected records (10 attributions,
+  2 refusals to attribute)"; tools/make_fresh.py moved to eval/fresh/ (same bytes; FROZEN.json keeps the old path);
+  clause naming on the site; plain words for every refusal code in try-it; DESIGN lines on the 2021 cover and
+  withdrawals, the cooldown and the creator-text check; note that pre-8-Dec records use the retired name Ostmark.

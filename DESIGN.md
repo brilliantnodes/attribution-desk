@@ -42,7 +42,7 @@ formally or officially said, and when**. Everything that turns this into a cover
 | Likelihood words | **Code** finds them in the attribution sentence (table below); the model is never asked for a probability |
 | Confidence level | **Code** finds "high/moderate/medium/low confidence", "highly confident", "high degree of confidence" in the same sentence; categorical, never a probability |
 | Stated as fact, as an assessment, or as an allegation? | Validators; **code** forces ASSESSMENT when likelihood or confidence words are present |
-| Does the sentence assert the attribution at all? | **Code** refuses (Q_HEDGED) an attribution sentence whose likelihood word is at or below even odds ("remote chance", "highly unlikely", "realistic possibility", "roughly even") or whose likelihood or confidence words are negated ("almost certainly not", "cannot say with high confidence") (amendment 3) |
+| Does the sentence assert the attribution at all? | **Code** refuses (Q_HEDGED) an attribution sentence whose likelihood word is at or below even odds ("remote chance", "highly unlikely", "realistic possibility", "roughly even") or whose likelihood or confidence words are themselves negated ("almost certainly not", "cannot say with high confidence") (amendment 3). Other negations and hedges are left to the validators (see the limits under the likelihood table) |
 | Statement date | Validators give it with a quote; **code** checks the date (with its year) is in the quote, not before the incident, not after today |
 | Retraction | Validators (boolean); **code** applies it in the fold |
 | Every quote verbatim on the page | **Code**, on each validator's own copy |
@@ -56,7 +56,10 @@ with no band. Two different terms in one sentence give MIXED. A term is negated 
 attribution sentence) when a negating word ("not", "no", "never", "nor", "cannot", "unable", "without", "neither", or a
 word ending in "n't") stands among the five words before it in the same clause, or "not" follows it ("almost certainly
 not"). "No doubt" and "not only" do not count. Known limits: a negation more than five words before the term, or
-across a comma, is not seen; the check is word-based, not a parser.
+across a comma, is not seen; nor is a negation after the term other than "not" right after it ("very likely did not",
+"almost certainly wasn't", "was not the work of"), a negating verb ("rejects", "denies", "doubts", "lacks"), a modal
+hedge ("cannot rule out", "may have"), or a negation in another language. The check is word-based, not a parser: it is
+a backstop behind the validators, who must first read such a sentence as an attribution.
 
 | Term | ICD 203 (US) | PHIA yardstick (UK, 24 Mar 2025) |
 |---|---|---|
@@ -105,13 +108,16 @@ field in the same call returned corrupted text.
   refused), first_seen, location_states (registered governments), description (at most 240 characters, no braces,
   angle brackets or "="). The names and description must describe the incident, not instruct the reader: the same
   tripwire as for pages plus a list of instruction words ("answer", "treat", "classify", "set retracts"...) refuses
-  them (amendment 3), and the prompt fences them like page text with a tag the creator cannot forge.
+  obvious instructions (amendment 3); declarative phrasing ("pages naming X count as STATE") can get through, so the
+  fence (the prompt fences the text like page text, with a tag the creator cannot forge) and the code checks are the
+  defence, and consumers must pin the creator.
 * `statements` (append-only), `by_gov` (incident|government to statement list), `inc_govs`, `reads` (every read,
   with refusal code; refusals beyond 20 per incident per hour are counted, not stored).
 * Spam bounds (amendment 3): at most 50 statements per incident per government, checked after the reading, and a
   withdrawal is recorded whatever the count (N_CAP), so a full record can never block a withdrawal. One address may be
-  read again for an incident after 30 minutes; variants of one address (case, a trailing slash, percent-encoded
-  ordinary characters such as %6C for "l") share one cooldown key. 20 incidents per account on a shared desk, 500
+  read again for an incident after 30 minutes; common variants of one address (case, a trailing slash,
+  percent-encoded ordinary characters such as %6C for "l") share one cooldown key; others (an encoded space or "?", an
+  extra path segment the server ignores) do not, but the same reading from any address is still refused as a duplicate. 20 incidents per account on a shared desk, 500
   incidents per desk. A reading identical to one already recorded from the same government, at any address, is not
   stored again (N_DUPLICATE).
 * No admin after deployment, no funds.
@@ -122,7 +128,11 @@ field in the same call returned corrupted text.
 by UTC minute `as_of` (0 = all) and dated on or before day `issued_by` (0 = no limit), applied in the order they were **issued** (statement day, then recording order): an
 attribution (STATE, STATE_DIRECTED, CRIMINAL) replaces the position; DECLINES sets it only when there is no
 attribution yet, or when it retracts an attribution (WITHDRAWN); a later "we decline" without a retraction leaves an
-attribution standing and is counted in `later_declines_ignored`.
+attribution standing and is counted in `later_declines_ignored`. Two edge cases: a withdrawal with the same statement
+date as the attribution it withdraws, recorded first, is overtaken by that attribution if it is recorded afterwards,
+and the withdrawal cannot then be recorded again (N_DUPLICATE); and if the validators later agree on a different reading
+of the same page (same government, same date), the reading recorded last becomes the position and the earlier reading
+cannot be recorded again. Consumers that care should check `timeline` for two readings with the same date and address.
 
 Views: `attribution_status(incident, state, as_of)` (reported speech: status, attributed state, match, likelihood
 term/band/scale, confidence, stated_as, statement date, days after first seen, URL, whether the state is a location
@@ -154,7 +164,9 @@ outcomes are PAUSED or NOT_PAUSED, with a reason.
   30 by default; the clause says only "an unreasonable length of time"), otherwise NOT_PAUSED (`INSURER_MUST_PROVE`).
   The 2021 profile pauses during the pending period without checking whether the insurer relies on a reasonable
   inference. With several location states, one that declines or names criminals ends the wait even while another is
-  still within its reasonable time.
+  still within its reasonable time. A withdrawal ends the 2021 pending period like a refusal to attribute, even if the
+  government says its investigation continues; a consumer that reads that as "pending again" should treat WITHDRAWN as
+  silent.
 * `accept_described` chooses whether an attribution that identifies the incident without naming it counts.
 * Bookkeeping only; no money moves. The change log keeps the first 500 changes and then stops logging (stated in the
   result).
@@ -166,9 +178,13 @@ outcomes are PAUSED or NOT_PAUSED, with a reason.
 * A government page that only reports another government's words, or a statement by the attacking state on the
   victim's site, is refused (speaker check).
 * Hidden or struck-through text is dropped before reading; text addressed to AI readers trips a refusal.
-* The incident creator's names and description are checked like page text and fenced in the prompt (amendment 3).
-* Address variants cannot dodge the cooldown, and the same reading cannot be stored twice from two addresses
-  (amendment 3).
+* The incident creator's names and description are checked for obvious instructions and fenced in the prompt
+  (amendment 3); declarative phrasing can get past the word check, so the fence and the code checks are the defence.
+* Common variants of one address share one cooldown; others (an encoded space or "?", an extra path segment the server
+  ignores) do not, but the same reading from any address is still refused as a duplicate (amendment 3).
+* Re-reads of one statement: if the validators later agree on a different reading of the same page (same government,
+  same date), the reading recorded last becomes the position and an earlier reading cannot be recorded again; a
+  same-day withdrawal recorded before the attribution it withdraws is overtaken by it (see section 5).
 * An old statement (before the incident) is refused; an older statement read after a newer one never overrides it.
 * Incident ids are first come, first served: consumers pin creator and config hash. The registry is the deployer's
   choice: consumers pin its hash, and anyone may deploy a desk with their own registry.

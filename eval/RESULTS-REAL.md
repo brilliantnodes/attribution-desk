@@ -168,9 +168,11 @@ applied (that would be relabelling after the fact). Fields that depend on it are
 
 ## Fresh held-out set (collected after amendment 3, read once)
 
-**What.** 13 official statements not used in any earlier run, from governments and incidents not in the first set
-(Czechia x3, Poland, the Netherlands, Germany, the United Kingdom, Australia, the United States x3, Singapore x2), on 8
-incidents, plus 2 pages paired with a different incident (F14, F15): 15 items ([set.json](fresh/set.json),
+**What.** 13 official statements not used in any earlier run, on incidents not in the first set; 8 governments, 6 of
+them new (Czechia x3, Poland, the Netherlands, Germany, Australia, Singapore x2) and 2 also in the first set, on the
+same websites (the United Kingdom, F07; the United States x3, F09, F10, F13). The FROZEN.json note's "governments …
+not in any earlier set" is corrected here. On 8 incidents, plus 2 pages paired with a different incident (F14, F15):
+15 items ([set.json](fresh/set.json),
 [texts/](fresh/texts/), [incidents.json](fresh/incidents.json), [registry.json](fresh/registry.json)). The builder
 found the pages by web search after amendment 3 and fetched them on Studio with a fetch-only probe that does no reading
 ([records/fetch-probe-fresh1.json](records/fetch-probe-fresh1.json) to fresh5). Eleven candidates were dropped before

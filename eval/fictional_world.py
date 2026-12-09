@@ -1,6 +1,7 @@
 """The fictional world used by the tests, the trap gallery and the demo page. Every country, agency, company,
 incident and statement here is invented. (Real governments appear only in eval/real-registry.json and the real-statement
-set, for evaluation.)"""
+set, for evaluation.) Records and tests made before 8 Dec 2026 use the retired fictional name Ostmark (REGISTRY below);
+public text uses the invented Republic of Orvanda (PUBLIC_REGISTRY)."""
 SITE = "https://brilliantnodes.github.io/attribution-desk/"
 
 REGISTRY = {

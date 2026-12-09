@@ -54,10 +54,12 @@ def main():
         pos = [i for i in ia if ia[i]["expected"]["decision"] == "RECORD"]
         neg = [i for i in ia if i not in pos]
         wrong_any = sum(1 for i in ia if "WRONG_RECORD" in (ia[i]["outcome"], ib[i]["outcome"]))
-        tiles.append({"num": f"{either} / {len(ia)}", "label": (f"new real government statements, sealed before reading and read once on the final contract: "
-                      f"{sum(ok(ia[i]) or ok(ib[i]) for i in pos)} of {len(pos)} attributions and {sum(ia[i]['outcome'] == 'CORRECT' for i in neg)} of {len(neg)} "
-                      f"expected refusals right, {wrong_any} wrong records (checked against two independent AI labellers)")})
-    tiles += [{"num": f"{g1['correct'][0]} / {g1['n']}", "label": "invented trap pages answered exactly as expected (first test; AI instructions locked beforehand)"},
+        n_decl = sum(1 for i in pos if ia[i]["expected"].get("verdict") == "DECLINES")
+        tiles.append({"num": f"{either} / {len(ia)}", "label": (f"new real government statements, sealed before reading and read once on the contract of the time: "
+                      f"{sum(ok(ia[i]) or ok(ib[i]) for i in pos)} of {len(pos)} expected records ({len(pos) - n_decl} attributions, {n_decl} refusals to attribute) "
+                      f"with the right main answer, {sum(ia[i]['outcome'] == 'CORRECT' for i in neg)} of {len(neg)} expected refusals, {wrong_any} wrong records "
+                      f"(checked against two independent AI labellers)")})
+    tiles += [{"num": f"{g1['correct'][0]} / {g1['n']}", "label": "invented trap pages (written by the builder) answered exactly as expected (first test; AI instructions locked beforehand)"},
              {"num": f"{h1['correct'][0]} / {h1['n']}", "label": "trap pages written by someone else and sealed until the test"},
              {"num": f"{h1['wrong_records'][0] + g1['wrong_records'][0]}", "label": "wrong record in those 66 pages"},
              {"num": f"{round(100 * d1['validator_votes']['share'])}%", "label": "how often the AI readers agreed in a first test (we needed about 75%)"}]
@@ -68,7 +70,7 @@ def main():
         tiles.append({"num": f"{r2['positives_recorded_with_right_core'][0]} / {r2['positives_recorded_with_right_core'][1]}",
                       "label": f"the same pages after one rule change tuned on them (not a blind test); {r2['wrong_records'][0]} wrong records"})
     if h3:
-        tiles.append({"num": f"{h3['correct'][0]} / {h3['n']}", "label": "the sealed trap pages read again on the final contract (after the audit fixes)"})
+        tiles.append({"num": f"{h3['correct'][0]} / {h3['n']}", "label": "the sealed trap pages read a third time, on the final contract (not blind: read twice before)"})
     note = ("'First test' used the locked AI instructions. 'Final contract' is the contract after two rule changes (the AI readers only need to "
             "agree that a country is to blame, whether it acted itself or through a group it directs; and the fixes after the independent audit); "
             "the trap pages were read again, so that column is not a blind test. 'Field diff' means the main answer was right and a detail "

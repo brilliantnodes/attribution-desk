@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Attribution Desk: what governments officially said about a cyber attack</title>
 <meta name="description" content="A GenLayer Intelligent Contract that keeps a shared record of what governments officially said about who was behind a cyber attack. Research only. Fictional countries in this demo.">
-  <script type="module" crossorigin src="./assets/main-aRIWa-m8.js"></script>
+  <script type="module" crossorigin src="./assets/main-Fn83Fy3x.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/main-CfVEaveW.css">
 </head>
 <body>
@@ -19,7 +19,7 @@
 <section class="hero wrap">
   <p class="kicker">GenLayer Intelligent Contract · Brilliant Nodes · December 2026</p>
   <h1>A shared record of what governments officially said about who was behind a cyber attack.</h1>
-  <p class="lede">Cyber insurance often excludes attacks carried out for a state. The standard clause says the parties may take into account an official statement by the government of the country where the hit computers sit. Those statements come late, hedge, name a group but not the attack, or come from a different government. Attribution Desk keeps one shared record of <strong>what each of those governments officially said, and when</strong>, so that any contract can read it.</p>
+  <p class="lede">Cyber insurance often excludes attacks carried out for a state. The Lloyd's Market Association's 2023 model clause says the parties may take into account an official statement by the government of the country where the hit computers sit. Those statements come late, hedge, name a group but not the attack, or come from a different government. Attribution Desk keeps one shared record of <strong>what each of those governments officially said, and when</strong>, so that any contract can read it.</p>
   <p class="lede"><strong>It records what was said. It never decides who did it, and it never decides whether an insurance policy pays.</strong></p>
   <details class="fine"><summary>For developers</summary><div class="call" id="hero-call"></div></details>
 </section>
@@ -40,7 +40,7 @@
     <div class="card"><h3>Several independent AI readers each read the page</h3>
       <ul><li>Which government is speaking, and not just being quoted</li><li>Is it about <em>this</em> attack, by name or by victim and date? Or another attack, or a hacking group in general?</li><li>What the government blames: a named country, a group it says a country directs, criminals, or no one (it declines, or withdraws an earlier statement)</li><li>Stated as fact, as an assessment, or as an allegation</li><li>The exact sentences that say so</li></ul></div>
     <div class="card"><h3>Fixed rules check every answer</h3>
-      <ul><li>The page must sit at one of that government's official web addresses, on a list fixed when the record was set up. An AI never decides what is official</li><li>Every quoted sentence must really be on the page; the date must be written with its year, not before the attack and not in the future</li><li>The attack's name or date must be in the quote about the attack; the country's name must be in the sentence that blames it</li><li>Words of likelihood ("almost certainly") and of confidence ("with high confidence") are looked up in fixed tables, not guessed</li><li>A sentence that calls it unlikely, only a possibility, or not the case ("almost certainly not") is not recorded as blaming anyone; a withdrawal is recorded even if the investigation goes on</li><li>An older statement never overrides a newer one</li></ul></div>
+      <ul><li>The page must sit at one of that government's official web addresses, on a list fixed when the record was set up. An AI never decides what is official</li><li>Every quoted sentence must really be on the page; the date must be written with its year, not before the attack and not in the future</li><li>The attack's name or date must be in the quote about the attack; the country's name must be in the sentence that blames it</li><li>Words of likelihood ("almost certainly") and of confidence ("with high confidence") are looked up in fixed tables, not guessed</li><li>A sentence that says it is unlikely or only a possibility, or that negates its own likelihood words ("almost certainly not"), is not recorded as blaming anyone; other negations are left to the AI readers. A withdrawal is recorded even if the investigation goes on</li><li>An older statement never overrides a newer one</li></ul></div>
   </div>
   <p class="dim small">Fine print: each reading is a GenLayer transaction. One validator (the leader) reads first; the others check its quotes on their own copy of the page and read it themselves; a reading is recorded only if they agree. Redirects from an official address are not detected (see DESIGN.md).</p>
   <h3 class="mt">Likelihood and confidence are kept apart</h3>
