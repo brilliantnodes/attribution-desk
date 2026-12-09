@@ -55,7 +55,7 @@ checkable record any contract can query, per affected country.
   in the order the statements were issued, whatever the order in which they were read: an older statement read later
   never overrides a newer one; a withdrawal is honoured, even when it carries the same date as the attribution or the
   government adds that its investigation goes on; a later "we will not say who did it" does not erase an earlier
-  statement. If one day's statements disagree on who is to blame (for example one page read two ways), that day is
+  statement (one dated the same day as an attribution makes that day contested). If one day's statements disagree on who is to blame (for example one page read two ways), that day is
   marked **contested** and no attribution is in force from it. A contract can ask by the date on the statements or by when they were recorded.
 * **Insurance logic lives outside the record.** An example cover
   ([`contracts/examples/cyber_cover.py`](contracts/examples/cyber_cover.py)) reads the record. Under the **2023 wording**
@@ -167,7 +167,7 @@ marked contested with no attribution in force. **The fresh held-out run above wa
 changes only these rule-based checks, the ordering and the handling of conflicts; re-checked offline with the new rules
 ([tools/recheck_rules.py](tools/recheck_rules.py), [result](eval/records/recheck-amendment4.json)), none of the 178
 readings recorded in the earlier runs, including the 7 of the fresh run, would be refused, and no government's position
-changes, so the fresh result would be the same. That re-check is not a new held-out result. Results on amendment 4:
+changes, so given the same AI readings the fresh result would be the same. That re-check is not a new held-out result. Results on amendment 4:
 
 | Test | Result |
 |---|---|
@@ -293,8 +293,10 @@ Records of runs on real government pages are under [eval/records/](eval/records/
   automated readers; this was tested only for the hosts in [eval/RESULTS-REAL.md](eval/RESULTS-REAL.md).
 * **Word rules, not a parser.** The code's negation and hedge rules are word lists: a negation more than five words
   before a likelihood word (other than a denying verb such as "rejects", which counts anywhere earlier in the clause),
-  unusual wording, and negation in languages other than English, German, French and Dutch are not seen, and are left to
-  the AI readers. The rules refuse some sentences that do blame a state ("... the work of Varn and of no other actor"),
+  unusual wording, and negation in languages other than English, German, French and Dutch (for example Spanish and
+  Italian) are not seen, and are left to the AI readers' agreement. Families the code still misses include "does not
+  believe / has not concluded / cannot confirm / does not assess", "disagrees with / contradicts / is unconvinced / has
+  ruled out", "an actor other than X", and "is investigating whether / it is unclear whether". The rules refuse some sentences that do blame a state ("... the work of Varn and of no other actor"),
   which is the safe side. The check for text aimed at AI readers looks for a reader being addressed ("note to AI
   systems", "validators must"), and the check on the incident creator's text catches instructions written with the
   answer's own words ("count as STATE", "retracts") but not every paraphrase; the prompt fences that text and consumers
