@@ -3,7 +3,7 @@
  "tiles": [
   {
    "num": "10 / 15",
-   "label": "new real government statements, sealed before reading and read once on the contract of the time: 7 of 12 expected records (10 attributions, 2 refusals to attribute) with the right main answer, 3 of 3 expected refusals, 0 wrong records (checked against two independent AI labellers)"
+   "label": "new real government statements, sealed before reading and read once (on amendment 3): 7 of 12 expected records (10 attributions, 2 refusals to attribute) with the right main answer, 3 of 3 expected refusals, 0 wrong records (checked against two independent AI labellers)"
   },
   {
    "num": "36 / 36",
@@ -31,7 +31,7 @@
   },
   {
    "num": "29 / 30",
-   "label": "the sealed trap pages read a third time, on the final contract (not blind: read twice before)"
+   "label": "the sealed trap pages read a fourth time, on the final contract (not blind: read three times before); 0 wrong records"
   }
  ],
  "trap_types": [
@@ -120,5 +120,5 @@
    "e2": "2 of 3 (wrong record)"
   }
  ],
- "note": "'First test' used the locked AI instructions. 'Final contract' is the contract after two rule changes (the AI readers only need to agree that a country is to blame, whether it acted itself or through a group it directs; and the fixes after the independent audit); the trap pages were read again, so that column is not a blind test. 'Field diff' means the main answer was right and a detail differed. The real statements are reported, with the governments named, in eval/RESULTS-REAL.md in the repository. The two labellers of the new statements are AI passes of the same model family as the builder."
+ "note": "'First test' used the locked AI instructions. 'Final contract' is the contract after the later rule changes (the AI readers only need to agree that a country is to blame, whether it acted itself or through a group it directs; and the fixes after the two independent audits); the trap pages were read again, so that column is not a blind test. 'Field diff' means the main answer was right and a detail differed. The real statements are reported, with the governments named, in eval/RESULTS-REAL.md in the repository. The two labellers of the new statements are AI passes of the same model family as the builder."
 }

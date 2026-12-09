@@ -231,6 +231,13 @@ set, so the run is scored against each pass separately.
 | F14 | Czech Republic (get) | 2023 Outlook vulnerability attacks on Czech and German institutions (paired with a different incident) | no record | no record | no record (M_NOT_ABOUT) | as labelled | as labelled |
 | F15 | United Kingdom (get) | WhisperGate wiper attacks on Ukraine (paired with a different incident) | no record | no record | no record (M_NOT_ABOUT) | as labelled | as labelled |
 
+**Contract version.** The run was made on amendment 3 (`962b0413…`). Amendment 4 (9 Dec, after the final independent
+check) changes only the rule-based negation and hedge checks, the order in which same-day statements apply, and the
+handling of a day whose statements disagree. Re-checked offline with amendment 4's rules
+([records/recheck-amendment4.json](records/recheck-amendment4.json)), none of F01, F02, F03, F06, F07, F08 or F13 would
+be refused and every government's position stays the same; the refused items stay refused. So the scores above would
+not change. This is a re-check, not a second held-out run.
+
 **Misses, plainly.**
 * **F09, F10 (US, Salt Typhoon):** both statements describe "PRC-affiliated" access to telecommunications networks
   without naming the incident or giving its date in the sentence. The labellers read them as described attributions;

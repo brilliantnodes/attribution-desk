@@ -1,0 +1,282 @@
+{
+ "desk_sha256": "f2a770c87fca2d08d699ac9d40ef3ff7336b8327e68960e17a323a182a580391",
+ "registry": "PUBLIC_REGISTRY",
+ "kind": "try",
+ "tag": "t5",
+ "started": "2026-12-09 12:00:03",
+ "contracts": {
+  "desk": {
+   "address": "0x8F5F326A81DDDEB369C44E8B057DE3Ca21b72c2a",
+   "tx": "0x5562091f9763ab145234c1cc858caabbbdd2f20d17824c4cffe9df6c5cba7aa7",
+   "code_sha256": "f2a770c87fca2d08d699ac9d40ef3ff7336b8327e68960e17a323a182a580391",
+   "at": "2026-12-09 12:00:12"
+  }
+ },
+ "rows": [
+  {
+   "id": "create-LANTERN",
+   "fn": "create_incident",
+   "args": [
+    "LANTERN",
+    "{\"name\": \"Lantern Grid outage\", \"names\": [\"Lantern Grid outage\", \"Lantern Grid\", \"Lantern Grid Company\"], \"first_seen\": \"2026-11-03\", \"location_states\": [\"CAL\", \"ORV\"], \"description\": \"Control systems of the Lantern Grid Company, a power-grid operator, went offline in Calder and at its Orvanda substations.\"}"
+   ],
+   "contract": "0x8F5F326A81DDDEB369C44E8B057DE3Ca21b72c2a",
+   "tx": "0xb9270980396c812fd0f0c207489fa33d1bf0b6efb46daf942b92128f24705556",
+   "status": "ACCEPTED",
+   "sent": "2026-12-09 12:00:14",
+   "execution": "SUCCESS",
+   "result": {
+    "config_sha256": "8013f6986eac66a854fd960b4676b4f472306453317809dc06ed8363531b4934",
+    "created_at": "2026-12-09T12:00Z",
+    "id": "LANTERN"
+   },
+   "votes": {
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "done": "2026-12-09 12:00:18"
+  },
+  {
+   "id": "create-HARBOR",
+   "fn": "create_incident",
+   "args": [
+    "HARBOR",
+    "{\"name\": \"Harbor Rail ticketing outage\", \"names\": [\"Harbor Rail\", \"Harbor Rail outage\", \"Harbor Rail Authority\"], \"first_seen\": \"2026-10-12\", \"location_states\": [\"LUM\"], \"description\": \"Ticketing and signalling servers of the Harbor Rail Authority were wiped in the Lumen Isles.\"}"
+   ],
+   "contract": "0x8F5F326A81DDDEB369C44E8B057DE3Ca21b72c2a",
+   "tx": "0x61e8bacf01b815f40c4afbdb20aa19d24dd7836449fdf1f2baf90db49609b5e7",
+   "status": "ACCEPTED",
+   "sent": "2026-12-09 12:00:20",
+   "execution": "SUCCESS",
+   "result": {
+    "config_sha256": "b657bf1a5eaefb1700567d3f42705aa10e178898dc07de4ffe3d27dcd12901d9",
+    "created_at": "2026-12-09T12:00Z",
+    "id": "HARBOR"
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "idle",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "done": "2026-12-09 12:00:25"
+  },
+  {
+   "id": "read-g01",
+   "fn": "read_statement",
+   "args": [
+    "LANTERN",
+    "https://brilliantnodes.github.io/attribution-desk/gov/calder/gallery/g01.html"
+   ],
+   "contract": "0x8F5F326A81DDDEB369C44E8B057DE3Ca21b72c2a",
+   "tx": "0x446f4878001f6c64f1fe59d79b84784a2d8582ba5ad420f0293b1bbc443b01d0",
+   "status": "ACCEPTED",
+   "sent": "2026-12-09 12:00:27",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "OK",
+    "decision": "RECORD",
+    "layer": "",
+    "read": 0,
+    "statement": {
+     "by": "0x9b79039e4c65a3565ba5c9e5171362764a1934a3",
+     "canonical": [
+      "CAL",
+      "STATE_LINKED",
+      "VAR",
+      "NAMED",
+      "ALMOST_CERTAIN",
+      "NONE",
+      "ASSESSMENT",
+      false,
+      20769
+     ],
+     "confidence": "NONE",
+     "days_after_first_seen": 9,
+     "doc_type": "STATEMENT",
+     "gov": "CAL",
+     "incident": "LANTERN",
+     "leader_page_sha256": "c8e655c4ad1f6b4d9b3abed06e185e868feefd15da8f1484dfab8b5c68c86ef6",
+     "leader_quotes": {
+      "attribution": "The Government of Calder assesses that the Varnian State Security Bureau was almost certainly responsible for the Lantern Grid outage.",
+      "date": "Published 12 November 2026",
+      "incident": "Attribution of the Lantern Grid outage",
+      "speaker": "The Government of Calder assesses that the Varnian State Security Bureau was almost certainly responsible for the Lantern Grid outage."
+     },
+     "leader_why": "The page is a statement from the Calder Ministry of Foreign Affairs assessing that the Varnian State Security Bureau was responsible for the Lantern Grid outage.",
+     "likelihood": {
+      "band": [
+       95,
+       100
+      ],
+      "band_text": "about 95% to under 100%",
+      "scale": "PHIA",
+      "term": "ALMOST_CERTAIN"
+     },
+     "location_state": true,
+     "match": "NAMED",
+     "read": 0,
+     "recorded_at": 29946960,
+     "retracts": false,
+     "seq": 0,
+     "state": "VAR",
+     "stated_as": "ASSESSMENT",
+     "statement_date": "2026-11-12",
+     "statement_day": 20769,
+     "url": "https://brilliantnodes.github.io/attribution-desk/gov/calder/gallery/g01.html",
+     "verdict": "STATE"
+    },
+    "stored": true
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "done": "2026-12-09 12:00:41"
+  },
+  {
+   "id": "read-withdrawal-continues",
+   "fn": "read_statement",
+   "args": [
+    "LANTERN",
+    "https://brilliantnodes.github.io/attribution-desk/gov/calder/notes/2026-12-03-lantern-withdrawal.html"
+   ],
+   "contract": "0x8F5F326A81DDDEB369C44E8B057DE3Ca21b72c2a",
+   "tx": "0xb1d41fdbff2fb848ad19e00ec86df552b142424de07138428366647d454309a3",
+   "status": "ACCEPTED",
+   "sent": "2026-12-09 12:00:43",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "OK",
+    "decision": "RECORD",
+    "layer": "",
+    "read": 1,
+    "statement": {
+     "by": "0x9b79039e4c65a3565ba5c9e5171362764a1934a3",
+     "canonical": [
+      "CAL",
+      "DECLINES",
+      "",
+      "NAMED",
+      "NONE",
+      "NONE",
+      "FACT",
+      true,
+      20790
+     ],
+     "confidence": "NONE",
+     "days_after_first_seen": 30,
+     "doc_type": "STATEMENT",
+     "gov": "CAL",
+     "incident": "LANTERN",
+     "leader_page_sha256": "d34a20400a1609532a06efcb4f704b7a546579b50b5dad1f9f4f941edb2e8275",
+     "leader_quotes": {
+      "attribution": "The Government of Calder withdraws its attribution of the Lantern Grid outage.",
+      "date": "Published 3 December 2026",
+      "incident": "Lantern Grid outage",
+      "speaker": "The Government of Calder"
+     },
+     "leader_why": "The page withdraws its earlier attribution.",
+     "likelihood": {
+      "band": [],
+      "band_text": "",
+      "scale": "PHIA",
+      "term": "NONE"
+     },
+     "location_state": true,
+     "match": "NAMED",
+     "read": 1,
+     "recorded_at": 29946960,
+     "retracts": true,
+     "seq": 1,
+     "state": "",
+     "stated_as": "FACT",
+     "statement_date": "2026-12-03",
+     "statement_day": 20790,
+     "url": "https://brilliantnodes.github.io/attribution-desk/gov/calder/notes/2026-12-03-lantern-withdrawal.html",
+     "verdict": "DECLINES"
+    },
+    "stored": true
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+   },
+   "done": "2026-12-09 12:00:59"
+  }
+ ],
+ "views": {
+  "statuses": {
+   "location_states": {
+    "CAL": {
+     "as_of": 0,
+     "attributed_state": "",
+     "attributed_state_name": "",
+     "confidence": "NONE",
+     "contested_dates": [],
+     "days_after_first_seen": 30,
+     "incident": "LANTERN",
+     "issued_by": "",
+     "later_declines_ignored": 0,
+     "likelihood": {
+      "band": [],
+      "band_text": "",
+      "scale": "PHIA",
+      "term": "NONE"
+     },
+     "location_state": true,
+     "match": "NAMED",
+     "recorded_at": 29946960,
+     "seq": 1,
+     "state": "CAL",
+     "state_name": "Republic of Calder",
+     "stated_as": "FACT",
+     "statement_date": "2026-12-03",
+     "statements_known": 2,
+     "status": "WITHDRAWN",
+     "url": "https://brilliantnodes.github.io/attribution-desk/gov/calder/notes/2026-12-03-lantern-withdrawal.html"
+    },
+    "ORV": {
+     "as_of": 0,
+     "attributed_state": "",
+     "attributed_state_name": "",
+     "confidence": "NONE",
+     "contested_dates": [],
+     "days_after_first_seen": -1,
+     "incident": "LANTERN",
+     "issued_by": "",
+     "later_declines_ignored": 0,
+     "likelihood": {
+      "band": [],
+      "band_text": "",
+      "scale": "",
+      "term": "NONE"
+     },
+     "location_state": true,
+     "match": "",
+     "recorded_at": 0,
+     "seq": -1,
+     "state": "ORV",
+     "state_name": "Republic of Orvanda",
+     "stated_as": "",
+     "statement_date": "",
+     "statements_known": 0,
+     "status": "NO_STATEMENT",
+     "url": ""
+    }
+   },
+   "other_governments": {}
+  }
+ },
+ "finished": "2026-12-09 12:01:00"
+}

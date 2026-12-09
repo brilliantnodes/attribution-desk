@@ -169,11 +169,14 @@ def test_model_answer_inside_prose(mod):
 
 
 def test_declines_and_criminal_do_not_agree(env):
-    body = "<p>The Government of Calder will not attribute the Lantern Grid outage, which criminals may have carried out.</p>"
+    body = ("<p>The Government of Calder will not attribute the Lantern Grid outage to any state.</p>"
+            "<p>The Lantern Grid outage was carried out by a criminal group.</p>")
     html = page(body)
-    q = "The Government of Calder will not attribute the Lantern Grid outage"
+    q = "The Government of Calder will not attribute the Lantern Grid outage to any state"
     dec = ans(attribution="DECLINES", state="", attribution_quote=q, incident_quote=q, stated_as="FACT")
     r = read(env, html=html, model=dec)
     assert r["decision"] == "RECORD"
-    serve(env, html=html, model=dict(dec, attribution="CRIMINAL"))
-    assert env.vm.run_validator() is False
+    q2 = "The Lantern Grid outage was carried out by a criminal group"
+    crim = dict(dec, attribution="CRIMINAL", attribution_quote=q2, incident_quote=q2)
+    serve(env, html=html, model=crim)
+    assert env.vm.run_validator() is False                 # the classes differ, nothing else does

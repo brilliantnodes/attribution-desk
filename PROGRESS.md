@@ -107,3 +107,18 @@ governments in the demo, tests and trap gallery; real governments only in the ev
   2 refusals to attribute)"; tools/make_fresh.py moved to eval/fresh/ (same bytes; FROZEN.json keeps the old path);
   clause naming on the site; plain words for every refusal code in try-it; DESIGN lines on the 2021 cover and
   withdrawals, the cooldown and the creator-text check; note that pre-8-Dec records use the retired name Ostmark.
+- Phase 2, amendment 4 (code only; prompt unchanged), committed `52b936c`: negation after the likelihood word, denying
+  words, comma parentheses, hedges, denials and German/French/Dutch negation refused; withdrawals apply last on their
+  day; a day whose statements disagree on who is blamed is CONTESTED (no attribution in force); the example cover
+  treats CONTESTED as not paused (2023) and silent (2021); creator text refuses the answer's field names and
+  declarative rules, and "=" in names; get_rules publishes the word lists. Offline re-check of every earlier recorded
+  reading with the new rules (tools/recheck_rules.py): 0 of 178 would be refused, no position changes, so the fresh
+  held-out result (run on amendment 3) would not change. 493 tests; the auditor's 14 mutants added to tools/mutate.py.
+- 11:56-12:08 UTC on Studio: story s3 (desk 0x77A920561DF3Bc43E7bfC78943A0e7123814FDf3, covers
+  0x6F2a11DaC41e143B4dFA872142484Cf934dD696e and 0xD7aB68216497C160164D2c85bFbEca1fc124DDb1), every call agreed; try
+  contract t5 0x8F5F326A81DDDEB369C44E8B057DE3Ca21b72c2a, where a fictional withdrawal that adds "the investigation
+  continues" was recorded as a withdrawal (3 of 3); gallery v2 e4 35 of 36 (g35 again); held-out h4 29 of 30 exact,
+  30 of 30 right main answer, 0 wrong records (h26 refused this time). All verified on chain.
+- Full mutation run on amendment 4 (background, nohup; the first attempt was stopped and restarted after one earlier
+  test was rewritten, see REVIEWS F11): 223 of 223 caught (204 desk, 19 cover). README, DESIGN, REVIEWS section 3,
+  RESULTS-REAL (fresh run was on amendment 3; offline re-check unchanged), site tiles and screenshots updated.

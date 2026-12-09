@@ -1,0 +1,46 @@
+{
+ "record": "live-try-t5.json",
+ "rows": [
+  {
+   "id": "create-LANTERN",
+   "round": null,
+   "tx": "0xb9270980396c812fd0f0c207489fa33d1bf0b6efb46daf942b92128f24705556",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "create-HARBOR",
+   "round": null,
+   "tx": "0x61e8bacf01b815f40c4afbdb20aa19d24dd7836449fdf1f2baf90db49609b5e7",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "read-g01",
+   "round": null,
+   "tx": "0x446f4878001f6c64f1fe59d79b84784a2d8582ba5ad420f0293b1bbc443b01d0",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "read-withdrawal-continues",
+   "round": null,
+   "tx": "0xb1d41fdbff2fb848ad19e00ec86df552b142424de07138428366647d454309a3",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  }
+ ],
+ "contracts": {
+  "0x8F5F326A81DDDEB369C44E8B057DE3Ca21b72c2a": true
+ },
+ "ok": true,
+ "checked": 4
+}

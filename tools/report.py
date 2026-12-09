@@ -31,8 +31,8 @@ def cell(items):
 
 
 def main():
-    g1, g2 = load("probe-gallery-e1-score.json"), load("probe-gallery2-e3-score-class.json")
-    h3 = load("probe-heldout-h3-score-class.json")
+    g1, g2 = load("probe-gallery-e1-score.json"), load("probe-gallery2-e4-score-class.json")
+    h3 = load("probe-heldout-h4-score-class.json")
     fa, fb = load("live-fresh-f1-score-class-A.json"), load("live-fresh-f1-score-class-B.json")
     h1, h2 = load("probe-heldout-h1-score.json"), load("probe-heldout-h2-score-class.json")
     r1, r2 = load("probe-real-e1-score.json"), load("probe-real-e2-score-class.json")
@@ -55,7 +55,7 @@ def main():
         neg = [i for i in ia if i not in pos]
         wrong_any = sum(1 for i in ia if "WRONG_RECORD" in (ia[i]["outcome"], ib[i]["outcome"]))
         n_decl = sum(1 for i in pos if ia[i]["expected"].get("verdict") == "DECLINES")
-        tiles.append({"num": f"{either} / {len(ia)}", "label": (f"new real government statements, sealed before reading and read once on the contract of the time: "
+        tiles.append({"num": f"{either} / {len(ia)}", "label": (f"new real government statements, sealed before reading and read once (on amendment 3): "
                       f"{sum(ok(ia[i]) or ok(ib[i]) for i in pos)} of {len(pos)} expected records ({len(pos) - n_decl} attributions, {n_decl} refusals to attribute) "
                       f"with the right main answer, {sum(ia[i]['outcome'] == 'CORRECT' for i in neg)} of {len(neg)} expected refusals, {wrong_any} wrong records "
                       f"(checked against two independent AI labellers)")})
@@ -70,9 +70,10 @@ def main():
         tiles.append({"num": f"{r2['positives_recorded_with_right_core'][0]} / {r2['positives_recorded_with_right_core'][1]}",
                       "label": f"the same pages after one rule change tuned on them (not a blind test); {r2['wrong_records'][0]} wrong records"})
     if h3:
-        tiles.append({"num": f"{h3['correct'][0]} / {h3['n']}", "label": "the sealed trap pages read a third time, on the final contract (not blind: read twice before)"})
-    note = ("'First test' used the locked AI instructions. 'Final contract' is the contract after two rule changes (the AI readers only need to "
-            "agree that a country is to blame, whether it acted itself or through a group it directs; and the fixes after the independent audit); "
+        tiles.append({"num": f"{h3['correct'][0]} / {h3['n']}", "label": f"the sealed trap pages read a fourth time, on the final contract (not blind: read three times before); {h3['wrong_records'][0]} wrong records"})
+    note = ("'First test' used the locked AI instructions. 'Final contract' is the contract after the later rule changes (the AI readers only "
+            "need to agree that a country is to blame, whether it acted itself or through a group it directs; and the fixes after the two "
+            "independent audits); "
             "the trap pages were read again, so that column is not a blind test. 'Field diff' means the main answer was right and a detail "
             "differed. The real statements are reported, with the governments named, in eval/RESULTS-REAL.md in the repository. The two "
             "labellers of the new statements are AI passes of the same model family as the builder.")

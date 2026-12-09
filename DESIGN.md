@@ -42,7 +42,7 @@ formally or officially said, and when**. Everything that turns this into a cover
 | Likelihood words | **Code** finds them in the attribution sentence (table below); the model is never asked for a probability |
 | Confidence level | **Code** finds "high/moderate/medium/low confidence", "highly confident", "high degree of confidence" in the same sentence; categorical, never a probability |
 | Stated as fact, as an assessment, or as an allegation? | Validators; **code** forces ASSESSMENT when likelihood or confidence words are present |
-| Does the sentence assert the attribution at all? | **Code** refuses (Q_HEDGED) an attribution sentence whose likelihood word is at or below even odds ("remote chance", "highly unlikely", "realistic possibility", "roughly even") or whose likelihood or confidence words are themselves negated ("almost certainly not", "cannot say with high confidence") (amendment 3). Other negations and hedges are left to the validators (see the limits under the likelihood table) |
+| Does the sentence assert the attribution at all? | **Code** refuses (Q_HEDGED) an attribution sentence whose likelihood word is at or below even odds ("remote chance", "highly unlikely", "realistic possibility", "roughly even") or whose likelihood or confidence words are negated ("almost certainly not", "very likely did not", "cannot say with high confidence") (amendment 3, widened by amendment 4), or that hedges ("cannot rule out", "may have"), denies ("was not responsible", "no evidence") or, in German, French or Dutch, contains a negation (amendment 4) |
 | Statement date | Validators give it with a quote; **code** checks the date (with its year) is in the quote, not before the incident, not after today |
 | Retraction | Validators (boolean); **code** applies it in the fold |
 | Every quote verbatim on the page | **Code**, on each validator's own copy |
@@ -53,13 +53,20 @@ formally or officially said, and when**. Everything that turns this into a cover
 The speaking government's registry entry names the scale it publishes (`ICD203`, `PHIA` or `NONE`). A term maps to a
 band only on that scale; a term the scale does not have (for example "highly likely" in a US statement) is recorded
 with no band. Two different terms in one sentence give MIXED. A term is negated (and refused, Q_HEDGED, in an
-attribution sentence) when a negating word ("not", "no", "never", "nor", "cannot", "unable", "without", "neither", or a
-word ending in "n't") stands among the five words before it in the same clause, or "not" follows it ("almost certainly
-not"). "No doubt" and "not only" do not count. Known limits: a negation more than five words before the term, or
-across a comma, is not seen; nor is a negation after the term other than "not" right after it ("very likely did not",
-"almost certainly wasn't", "was not the work of"), a negating verb ("rejects", "denies", "doubts", "lacks"), a modal
-hedge ("cannot rule out", "may have"), or a negation in another language. The check is word-based, not a parser: it is
-a backstop behind the validators, who must first read such a sentence as an attribution.
+attribution sentence) when, in the same clause, a negating word ("not", "no", "never", "nor", "cannot", "unable",
+"without", "neither", a word ending in "n't", or the German, French and Dutch "nicht", "kein(e)", "nie", "ne", "pas",
+"jamais", "aucun(e)", "niet", "geen", "nooit") stands among the five words before it; a denying word ("rejects",
+"denies", "disputes", "doubts", "lacks", "false", "baseless"...) stands anywhere before it; or a negating word follows
+it ("almost certainly not", "very likely did not", "almost certainly wasn't", "probably never", "likely uninvolved").
+A term set off by commas at the start of a clause ("Varn, almost certainly, did not ...") is checked against the clause
+after the comma. "No doubt" and "not only" do not count. Amendment 4 also refuses an attribution sentence that
+hedges ("cannot rule out", "may have", "possibly", "it is possible", "if confirmed"), denies ("not responsible", "not
+behind", "not the work of", "no evidence"), or is in German, French or Dutch and contains a negation; the word lists are
+published by `get_rules`. Known limits: a plain negating word more than five words before the term, wording outside
+the lists, and other languages are not seen; some sentences that do assert the attribution are refused ("... the work of
+Varn and of no other actor"). The check is word-based, not a parser: a backstop behind the validators, who must first
+read such a sentence as an attribution. Re-checked offline (tools/recheck_rules.py), the amendment 4 rules refuse none
+of the 178 readings recorded in earlier runs.
 
 | Term | ICD 203 (US) | PHIA yardstick (UK, 24 Mar 2025) |
 |---|---|---|
@@ -108,9 +115,11 @@ field in the same call returned corrupted text.
   refused), first_seen, location_states (registered governments), description (at most 240 characters, no braces,
   angle brackets or "="). The names and description must describe the incident, not instruct the reader: the same
   tripwire as for pages plus a list of instruction words ("answer", "treat", "classify", "set retracts"...) refuses
-  obvious instructions (amendment 3); declarative phrasing ("pages naming X count as STATE") can get through, so the
-  fence (the prompt fences the text like page text, with a tag the creator cannot forge) and the code checks are the
-  defence, and consumers must pin the creator.
+  obvious instructions (amendment 3) and, since amendment 4, the answer's own field names and values ("retracts",
+  "no_attribution", "state_directed") and declarative rules ("count as", "pages naming", "any withdrawal"); names may not
+  contain braces, angle brackets or "=". A paraphrase can still get through, so the fence (the prompt fences the text
+  like page text, with a tag the creator cannot forge) and the code checks are the defence, and consumers must pin the
+  creator.
 * `statements` (append-only), `by_gov` (incident|government to statement list), `inc_govs`, `reads` (every read,
   with refusal code; refusals beyond 20 per incident per hour are counted, not stored).
 * Spam bounds (amendment 3): at most 50 statements per incident per government, checked after the reading, and a
@@ -125,14 +134,21 @@ field in the same call returned corrupted text.
 ## 5. The fold and the views
 
 `position(statements, as_of, issued_by)` gives one government's position on one incident from the statements recorded
-by UTC minute `as_of` (0 = all) and dated on or before day `issued_by` (0 = no limit), applied in the order they were **issued** (statement day, then recording order): an
+by UTC minute `as_of` (0 = all) and dated on or before day `issued_by` (0 = no limit), applied day by day in the order
+they were **issued**, whatever the order in which they were read (amendment 4): an
 attribution (STATE, STATE_DIRECTED, CRIMINAL) replaces the position; DECLINES sets it only when there is no
 attribution yet, or when it retracts an attribution (WITHDRAWN); a later "we decline" without a retraction leaves an
-attribution standing and is counted in `later_declines_ignored`. Two edge cases: a withdrawal with the same statement
-date as the attribution it withdraws, recorded first, is overtaken by that attribution if it is recorded afterwards,
-and the withdrawal cannot then be recorded again (N_DUPLICATE); and if the validators later agree on a different reading
-of the same page (same government, same date), the reading recorded last becomes the position and the earlier reading
-cannot be recorded again. Consumers that care should check `timeline` for two readings with the same date and address.
+attribution standing and is counted in `later_declines_ignored`. Within one day, statements that are not withdrawals
+apply first and withdrawals last, so a withdrawal beats an attribution of the same date whichever was recorded first.
+If one day's statements that are not withdrawals disagree on who is blamed (verdict class or state), for example one
+page read two ways or two pages that contradict each other, the day is **CONTESTED**: no attribution is in force from
+it, the status says CONTESTED with no attributed state, and `contested_dates` lists the days. A later day's statement
+settles it; a withdrawal on or after that day gives WITHDRAWN. Same-day statements that agree on who is blamed but
+differ in detail (likelihood words, for example) are not contested; the one recorded last is reported. Because the
+result does not depend on the order of reading, refusing an identical re-read (N_DUPLICATE) can never change a
+position. This replaces the amendment 3 behaviour, in which a same-day withdrawal recorded first could be overtaken and
+the reading recorded last of a page read two ways became the position. Fail-safe choice: a contested page cancels, it
+never decides.
 
 Views: `attribution_status(incident, state, as_of)` (reported speech: status, attributed state, match, likelihood
 term/band/scale, confidence, stated_as, statement date, days after first seen, URL, whether the state is a location
@@ -166,7 +182,8 @@ outcomes are PAUSED or NOT_PAUSED, with a reason.
   inference. With several location states, one that declines or names criminals ends the wait even while another is
   still within its reasonable time. A withdrawal ends the 2021 pending period like a refusal to attribute, even if the
   government says its investigation continues; a consumer that reads that as "pending again" should treat WITHDRAWN as
-  silent.
+  silent. A CONTESTED location state (amendment 4) puts no attribution in force: under the 2023 profile the cover is
+  not paused by it, and under the 2021 profile it counts as silent (still within the reasonable time: pending).
 * `accept_described` chooses whether an attribution that identifies the incident without naming it counts.
 * Bookkeeping only; no money moves. The change log keeps the first 500 changes and then stops logging (stated in the
   result).
@@ -182,9 +199,9 @@ outcomes are PAUSED or NOT_PAUSED, with a reason.
   (amendment 3); declarative phrasing can get past the word check, so the fence and the code checks are the defence.
 * Common variants of one address share one cooldown; others (an encoded space or "?", an extra path segment the server
   ignores) do not, but the same reading from any address is still refused as a duplicate (amendment 3).
-* Re-reads of one statement: if the validators later agree on a different reading of the same page (same government,
-  same date), the reading recorded last becomes the position and an earlier reading cannot be recorded again; a
-  same-day withdrawal recorded before the attribution it withdraws is overtaken by it (see section 5).
+* Re-reads of one statement cannot lock in a reading: a page read two ways makes its day CONTESTED (no attribution in
+  force), and a same-day withdrawal beats the attribution whichever was read first (amendment 4, section 5). A wrong
+  reading agreed by the validators can cancel a right one; it cannot replace it.
 * An old statement (before the incident) is refused; an older statement read after a newer one never overrides it.
 * Incident ids are first come, first served: consumers pin creator and config hash. The registry is the deployer's
   choice: consumers pin its hash, and anyone may deploy a desk with their own registry.

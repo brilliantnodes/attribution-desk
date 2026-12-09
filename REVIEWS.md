@@ -91,3 +91,61 @@ eval/RESULTS-REAL.md. The labellers are AI passes of the same model family as th
 "declines" and "nothing yet" (h26, g35); unnamed incidents are refused unless the quote states their time (F09, F10);
 a group named without a state (F11, F12) is not recorded; redirects and render-mode text (M5); desks deployed before
 amendment 3 keep the old behaviour.
+
+## 3. Final independent check (9 Dec 2026): "ready after small fixes"
+
+A second auditor, new to the project, re-ran the tests and the full mutation check, recomputed the fresh held-out scores
+and kappa from the raw files, read transactions and views on chain (including `check_preview` on the try contract),
+added 14 mutants of their own, and reviewed the site. The report is kept outside this repository. Every finding and
+what changed:
+
+* **F1 (Medium). The negation backstop missed negation after the likelihood word ("very likely did not"), and the public
+  text overclaimed.** Phase 1 narrowed the wording. Amendment 4 then widened the code: a negating word after the term in
+  the same clause, denying words anywhere earlier in the clause ("rejects ... reports that"), comma parentheses, hedges
+  ("cannot rule out", "may have"), denials ("not responsible", "no evidence") and German, French and Dutch negation are
+  refused. Every example in the audit's table is now refused (tests/direct/test_amendment4.py). Re-checked offline, the
+  new rules refuse none of the 178 readings recorded in earlier runs. The remaining limits (a plain negation more than
+  five words back, wording outside the lists, other languages) are in Limits and DESIGN.
+* **F2 (Medium). A same-day withdrawal read before the attribution lost for good.** Fixed in amendment 4: within a day,
+  withdrawals apply last, so a withdrawal wins whichever is read first (test, and the auditor's mutant E).
+* **F3 (Medium). A page read two ways: the reading recorded last won and the first could never return.** Fixed in
+  amendment 4 with the fail-safe option: a day whose statements disagree on who is blamed is CONTESTED and no attribution
+  is in force from it; the status lists `contested_dates`; the example cover is not paused by it under 2023 and treats it
+  as silent under 2021. The result no longer depends on the order of reading, so refusing an identical re-read can never
+  change a position. A wrong agreed reading can cancel a right one but cannot replace it (stated in Limits).
+* **F4 (Medium, accuracy). "Never named".** Corrected in REVIEWS and PROGRESS: the earlier working id survives in frozen
+  records under eval/ and in the Studio transactions.
+* **F5, F13 (Low). Fresh-set framing.** "13 new official statements from 8 governments (2 of them, the UK and US, also
+  in the first set)"; RESULTS-REAL corrected; the README says the builder wrote the incidents after seeing the pages.
+* **F6 (Low). The H2 evidence on Studio was overstated.** Corrected; then a fictional page that withdraws the
+  attribution and adds "the investigation continues" was read on the amendment 4 try contract: recorded as a
+  withdrawal, 3 of 3 (examples/live-try-t5.json).
+* **F7 (Low). The creator-text check was easy to get around.** DESIGN and REVIEWS softened; amendment 4 also refuses the
+  answer's own field names and declarative rules ("count as", "pages naming", "retracts") and "=" in names. A paraphrase
+  can still pass; the fence and the code checks are the defence.
+* **F8 (Low). Cooldown wording.** DESIGN now says which variants share a cooldown and that duplicates are refused anyway.
+* **F9 (Low). Tile wording.** "7 of 12 expected records (10 attributions, 2 refusals to attribute)"; the gallery tile
+  says the pages were written by the builder; the re-read tile says how many times the pages were read before.
+* **F10 (Low). Real names in tools/make_fresh.py.** Moved to eval/fresh/ (same bytes; FROZEN.json keeps the old path).
+* **F11 (Low). Seven of the auditor's 14 mutants survived.** Tests added for each (same-day ordering, the cap exemption,
+  later declines after a withdrawal, the five-word limit, the by-date view for other governments, combined negation, a
+  repeat attribution on a later day); all 14 mutants are now in tools/mutate.py. One earlier test stopped telling
+  "criminals" from "declines" because amendment 4 refuses its hedged sentence; it was rewritten.
+* **F12 (Low). Kappa wording.** "over the 12 items both passes labelled as records".
+* **F14 (Low). Clause naming.** "The Lloyd's Market Association's 2023 model clause", "the LMA's 2023 model clause,
+  LMA5567A".
+* **F15 (Low). Raw codes in try-it.** Every refusal code now has plain words; the CONTESTED status too.
+* **F16 (Low). How the 2021 example treats a withdrawal.** Stated in DESIGN section 7.
+* **F17 (Info). "Ostmark" in frozen records.** Noted in eval/fictional_world.py.
+
+**After the fixes** (amendment 4, contract `f2a770c8…`). 493 direct tests pass; 223 of 223 hand-written mutants are
+caught (204 desk, 19 cover), including all 14 of the auditor's. Story s3: every call agreed. Trap gallery (public
+version) e4: 35 of 36 (g35 again, recorded as "declines"); held-out traps h4: 29 of 30 exactly as labelled, the 30th
+with the right main answer, 0 wrong records (h26 refused). The audit's withdrawal case read live on the try contract:
+recorded as a withdrawal. The fresh held-out run stays the amendment 3 result (0 wrong records, 7 of 12 expected records,
+3 of 3 refusals); the offline re-check with amendment 4's rules leaves it unchanged.
+
+**Still open** (stated in the README Limits): the word rules are lists, not a parser; "declines" versus "nothing yet"
+(g35); unnamed incidents and groups named without a state are not recorded; redirects and render-mode text; a wrong
+agreed reading can cancel a right one through CONTESTED; desks deployed before amendment 4 keep their old rules.
+

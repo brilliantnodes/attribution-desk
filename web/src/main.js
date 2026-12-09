@@ -211,7 +211,8 @@ async function myStatus() {
         const c = el("div", "lamp " + (s.status === "NO_STATEMENT" ? "off" : "on"));
         c.append(el("div", "lamp-h", `${cap(NAMES[g] || g)} · ${grp}`));
         const bt = s.likelihood.band_text || bandText(s.likelihood.scale, s.likelihood.term);
-        const txt = { NO_STATEMENT: "No official statement recorded.", DECLINED: "Declines to say who did it.", WITHDRAWN: "Withdrew its statement.", ATTRIBUTED_TO_CRIMINALS: "Says: criminals." }[s.status]
+        const txt = { NO_STATEMENT: "No official statement recorded.", DECLINED: "Declines to say who did it.", WITHDRAWN: "Withdrew its statement.", ATTRIBUTED_TO_CRIMINALS: "Says: criminals.",
+          CONTESTED: "Its statements of one day disagree (or one page was read two ways): no one is blamed from that day." }[s.status]
           || `Says: ${s.attributed_state_name}${s.likelihood.term !== "NONE" ? " (" + words(s.likelihood.term) + (bt ? ", " + bt : "") + ")" : ""}, statement of ${s.statement_date}.`;
         c.append(el("div", "lamp-b", txt)); box.append(c);
       }
