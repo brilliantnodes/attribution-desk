@@ -1,0 +1,57 @@
+{
+ "contract_sha256": "f2a770c87fca2d08d699ac9d40ef3ff7336b8327e68960e17a323a182a580391",
+ "note": "Offline re-check of earlier Studio readings with the current contract's code checks (no transactions, no AI). For\nevery recorded reading in the given records, the leader's own answer is checked again by the current engine on the same\npage text. Shows which recorded readings the current rules would refuse (amendment 4: wider negation, hedges,\nnon-English negation), so a rule change can be judged on real data before any new run. Readings that were refused stay\nrefused (the rules only add refusals). A re-check is not a new held-out result.",
+ "records": {
+  "probe-gallery-e1": {
+   "recorded_readings": 14,
+   "now_refused": []
+  },
+  "probe-gallery-e2": {
+   "recorded_readings": 14,
+   "now_refused": []
+  },
+  "probe-gallery2-e3": {
+   "recorded_readings": 15,
+   "now_refused": []
+  },
+  "probe-heldout-h1": {
+   "recorded_readings": 14,
+   "now_refused": []
+  },
+  "probe-heldout-h2": {
+   "recorded_readings": 13,
+   "now_refused": []
+  },
+  "probe-heldout-h3": {
+   "recorded_readings": 14,
+   "now_refused": []
+  },
+  "probe-real-e1": {
+   "recorded_readings": 18,
+   "now_refused": []
+  },
+  "probe-real-e2": {
+   "recorded_readings": 20,
+   "now_refused": []
+  },
+  "live-real-l3": {
+   "recorded_readings": 20,
+   "now_refused": [],
+   "fold_changes": []
+  },
+  "live-real-l4": {
+   "recorded_readings": 18,
+   "now_refused": [],
+   "fold_changes": []
+  },
+  "live-fresh-f1": {
+   "recorded_readings": 7,
+   "now_refused": [],
+   "fold_changes": []
+  },
+  "probe-day1-d1": {
+   "recorded_readings": 11,
+   "now_refused": []
+  }
+ }
+}

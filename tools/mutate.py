@@ -24,7 +24,12 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = "contracts/attribution_desk.py"
 CONSUMER = "contracts/examples/cyber_cover.py"
 TESTS = ["tests/direct/test_engine.py", "tests/direct/test_check.py", "tests/direct/test_consensus.py", "tests/direct/test_contract.py",
-         "tests/direct/test_smoke.py", "tests/direct/test_gallery_labels.py", "tests/direct/test_amendment3.py", "tests/direct/test_consumer.py"]
+         "tests/direct/test_smoke.py", "tests/direct/test_gallery_labels.py", "tests/direct/test_amendment3.py", "tests/direct/test_amendment4.py",
+         "tests/direct/test_consumer.py"]
+
+# blocks used by multi-line mutants (copied from the contract when this list was written)
+SAME_DAY_BLOCK = '        said = [s_ for s_ in today if not (s_["verdict"] == "DECLINES" and s_["retracts"])]\n        if len(set((VERDICT_CLASS[s_["verdict"]], s_["state"]) for s_ in said)) > 1:\n            cur, status, later = None, "CONTESTED", 0\n            contested.append(d)\n        elif said:\n            cur, status, later = _apply(said[-1], cur, status, later)\n        for s_ in today:\n            if s_["verdict"] == "DECLINES" and s_["retracts"]:\n                cur, status, later = _apply(s_, cur, status, later)'
+CREATOR_WORDS_A4 = '                     "no_attribution", "state_directed", "declines", "unclear", "retracts", "stated_as", "speaker_quote", "incident_match",\n                     "count as", "counts as", "counted as", "is always", "are always", "always count", "pages naming", "any page",\n                     "every page", "any withdrawal", "any statement", "readers:", "reader:", "regard as", "deemed")'
 
 MUTANTS = [
     # dates
@@ -57,10 +62,10 @@ MUTANTS = [
     ("overlapping matches allowed", '            free = not any(a < j and i < b for a, b in taken)', '            free = True'),
     ("negation ignored", '                (neg if _negated(text_folded, i, j) else hits).append((i, term))', '                hits.append((i, term))'),
     ("hits in table order, not text order", '    terms = [t for _i, t in sorted(hits)]', '    terms = [t for _i, t in hits]'),
-    ("negation window three words", '    before = [w.strip(".,;:()\\"\'") for w in head.split()[-5:]]', '    before = [w.strip(".,;:()\\"\'") for w in head.split()[-3:]]'),
+    ("negation window three words", '    before = clause_before[-5:]', '    before = clause_before[-3:]'),
     ("negation crosses commas and colons", '    head = head[max(head.rfind(m) for m in CLAUSE_MARKS) + 1:]', '    head = head'),
     ("'no doubt' read as a negation", 'NOT_NEGATING_NEXT = ("doubt", "doubts", "question", "only")', 'NOT_NEGATING_NEXT = ()'),
-    ("'likely not' not seen", '    return after == ["not"]', '    return False'),
+    ("negation after the term not seen", '    after = _clause_after(text_folded, i, j)\n', '    after = []\n'),
     ("n't forms not seen", '        if (w in NEGATORS or w.endswith("n\'t")) and nxt not in NOT_NEGATING_NEXT:', '        if w in NEGATORS and nxt not in NOT_NEGATING_NEXT:'),
     ("below-even likelihood not refused", '    if low:\n        return "likelihood at or below even: "', '    if False:\n        return "likelihood at or below even: "'),
     ("negated likelihood not refused", '    if neg:\n        return "negated likelihood: "', '    if False:\n        return "negated likelihood: "'),
@@ -145,10 +150,10 @@ MUTANTS = [
     ("as_of strict", '(not as_of or s_["recorded_at"] <= as_of) and', '(not as_of or s_["recorded_at"] < as_of) and'),
     ("fold ignores issued_by", 'and (not issued_by or s_["statement_day"] <= issued_by)]', 'and True]'),
     ("issued_by strict", 'and (not issued_by or s_["statement_day"] <= issued_by)]', 'and (not issued_by or s_["statement_day"] < issued_by)]'),
-    ("fold in recording order", '    known.sort(key=lambda s_: (s_["statement_day"], s_["seq"]))', '    known.sort(key=lambda s_: s_["seq"])'),
-    ("later declines override an attribution", '            if cur is None or cur["verdict"] == "DECLINES":\n                cur, status = s_, "DECLINED"', '            if True:\n                cur, status = s_, "DECLINED"'),
-    ("retraction ignored", '            elif s_["retracts"]:\n                cur, status, later = s_, "WITHDRAWN", 0', '            elif False:\n                cur, status, later = s_, "WITHDRAWN", 0'),
-    ("criminal does not replace", '        if s_["verdict"] in ("STATE", "STATE_DIRECTED", "CRIMINAL"):', '        if s_["verdict"] in ("STATE", "STATE_DIRECTED"):'),
+    ("fold in recording order", '    for d in sorted(set(s_["statement_day"] for s_ in known)):', '    for d in list(dict.fromkeys(s_["statement_day"] for s_ in sorted(known, key=lambda x: x["seq"]))):'),
+    ("later declines override an attribution", '    if cur is None or cur["verdict"] == "DECLINES":\n        return s_, "DECLINED", later', '    if True:\n        return s_, "DECLINED", later'),
+    ("retraction ignored", '    if s_["retracts"] and (status == "CONTESTED" or (cur is not None and cur["verdict"] != "DECLINES")):', '    if False:'),
+    ("criminal does not replace", '    if s_["verdict"] in ("STATE", "STATE_DIRECTED", "CRIMINAL"):\n        return s_, STATUS_OF', '    if s_["verdict"] in ("STATE", "STATE_DIRECTED"):\n        return s_, STATUS_OF'),
     # registry, incidents, URLs
     ("generic government names accepted", '        if fold(n) in generic or len(fold(n)) < 2:', '        if len(fold(n)) < 2:'),
     ("overlapping sources accepted", '                if o["host"] == src["host"] and (o["path"].startswith(src["path"]) or src["path"].startswith(o["path"])):', '                if False:'),
@@ -211,6 +216,39 @@ MUTANTS = [
     ("days after first seen wrong", '"days_after_first_seen": r["statement_day"] - inc["first_seen_day"],', '"days_after_first_seen": r["statement_day"] - inc["first_seen_day"] + 1,'),
     ("status for non-government state allowed", '        if not isinstance(state, str) or state not in reg["governments"]:\n            raise gl.vm.UserError("state is the code of a government in this desk\'s registry")\n        return self._status(reg, incident_id, inc, state, self._as_of(as_of))',
      '        if not isinstance(state, str) or state not in reg["states"]:\n            raise gl.vm.UserError("state is the code of a government in this desk\'s registry")\n        return self._status(reg, incident_id, inc, state, self._as_of(as_of))'),
+    # the auditor's mutants of 9 Dec 2026 (A-O), adapted to amendment 4
+    ("A: duplicate test ignores the statement day", '                if tuple(s_["canonical"]) == canonical(r)[1:]:  # the same', '                if tuple(s_["canonical"])[:-1] == canonical(r)[1:-1]:  # the same'),
+    ("B: cap counted over every statement, not per government", 'and not r["retracts"] and len(mine) >= MAX_STATEMENTS_PER_GOV:', 'and not r["retracts"] and len(self.statements) >= MAX_STATEMENTS_PER_GOV:'),
+    ("C: cap exempts every DECLINES instead of every retraction", 'and not r["retracts"] and len(mine) >= MAX_STATEMENTS_PER_GOV:', 'and r["verdict"] != "DECLINES" and len(mine) >= MAX_STATEMENTS_PER_GOV:'),
+    ("D: a withdrawal does not reset later declines", '        return s_, "WITHDRAWN", 0', '        return s_, "WITHDRAWN", later'),
+    ("E: same-day statements in recording order (withdrawal not last, no contest)", SAME_DAY_BLOCK, '        for s_ in today:\n            cur, status, later = _apply(s_, cur, status, later)'),
+    ("F: negation window of six words", '    before = clause_before[-5:]', '    before = clause_before[-6:]'),
+    ("G: 'not only' read as a negation", 'NOT_NEGATING_NEXT = ("doubt", "doubts", "question", "only")', 'NOT_NEGATING_NEXT = ("doubt", "doubts", "question")'),
+    ("H: 'without' not a negator", '"unable", "without", "neither", "n\'t",', '"unable", "neither", "n\'t",'),
+    ("I: a comma no longer ends a clause", 'CLAUSE_MARKS = ".;:,!?()"', 'CLAUSE_MARKS = ".;:!?()"'),
+    ("J: cooldown key drops the host", '    return host + out\n', '    return out\n'),
+    ("K: by-date view of other governments not limited by the day", '"other_governments": {g: self._status(reg, incident_id, inc, g, 0, d)', '"other_governments": {g: self._status(reg, incident_id, inc, g, 0, 0)'),
+    ("L: incident fence reuses the page's tag", '    itag = fence_tag(canon_json([inc["names"], inc["description"]]))', '    itag = tag'),
+    ("N: hedge check reads only the first likelihood term", '    low = [t for t in terms if t not in ABOVE_EVEN]', '    low = [t for t in terms[:1] if t not in ABOVE_EVEN]'),
+    ("O: negated confidence ignored when a likelihood word is present", '    if cneg:\n        return "negated confidence"', '    if cneg and not terms:\n        return "negated confidence"'),
+    # amendment 4
+    ("comma parenthesis not followed", '    if not words and cuts and tail[cut] == "," and starts_clause and head.rstrip().endswith(","):', '    if False:'),
+    ("denying verbs not seen", '    if any(w in NEGATING_VERBS for w in clause_before):\n        return True', '    if False:\n        return True'),
+    ("denying verbs only within five words", '    if any(w in NEGATING_VERBS for w in clause_before):', '    if any(w in NEGATING_VERBS for w in before):'),
+    ("'uninvolved' after the term not seen", 'or w.endswith("n\'t") or w in NEGATING_AFTER)', 'or w.endswith("n\'t"))'),
+    ("hedge phrases not checked", '    h = _has_phrase(sentence_folded, HEDGE_PHRASES)\n    if h:', '    h = ""\n    if h:'),
+    ("negated attributions not checked", '    n = _has_phrase(sentence_folded, NEGATED_ATTRIBUTION)\n    if n:', '    n = ""\n    if n:'),
+    ("non-English negation not checked", '    foreign = [w for w in _words(sentence_folded) if w in NEGATORS[11:]]', '    foreign = []'),
+    ("German negation unknown", '            "nicht", "kein", "keine",', '            "kein", "keine",'),
+    ("contractions not expanded", '.replace("won\'t", "will not").replace("n\'t", " not")', '.replace("won\'t", "will not")'),
+    ("same-day disagreement not contested", '        if len(set((VERDICT_CLASS[s_["verdict"]], s_["state"]) for s_ in said)) > 1:', '        if False:'),
+    ("contest ignores the state", '        if len(set((VERDICT_CLASS[s_["verdict"]], s_["state"]) for s_ in said)) > 1:', '        if len(set(VERDICT_CLASS[s_["verdict"]] for s_ in said)) > 1:'),
+    ("contest compares sub-types", '        if len(set((VERDICT_CLASS[s_["verdict"]], s_["state"]) for s_ in said)) > 1:', '        if len(set((s_["verdict"], s_["state"]) for s_ in said)) > 1:'),
+    ("same-day agreeing statements: first reported", '            cur, status, later = _apply(said[-1], cur, status, later)', '            cur, status, later = _apply(said[0], cur, status, later)'),
+    ("withdrawal after a contested day is a decline", '    if s_["retracts"] and (status == "CONTESTED" or (cur', '    if s_["retracts"] and (False or (cur'),
+    ("contested dates not reported", '"contested_dates": [iso(d) for d in pos["contested_days"]],', '"contested_dates": [],'),
+    ("incident names may contain =", '    if any(ch in n for n in names for ch in "{}<>`="):', '    if False:'),
+    ("declarative creator text accepted", CREATOR_WORDS_A4, ')'),
 ]
 
 CONSUMER_MUTANTS = [
@@ -220,7 +258,7 @@ CONSUMER_MUTANTS = [
     ("2023 profile gets a pending period", '    if profile == "LMA5567A_2023":\n        return {"decision": "NOT_PAUSED"', '    if False:\n        return {"decision": "NOT_PAUSED"'),
     ("2021 pending never ends", '    if silent and today - first_seen_day < reasonable_days:', '    if silent:'),
     ("2021 pending one day longer", '    if silent and today - first_seen_day < reasonable_days:', '    if silent and today - first_seen_day <= reasonable_days:'),
-    ("2021 silent ignores declines", '    silent = all(s["status"] == "NO_STATEMENT" or s["status"] in STATE_LIKE for s in statuses.values())', '    silent = True'),
+    ("2021 silent ignores declines", '    silent = all(s["status"] in ("NO_STATEMENT", "CONTESTED") or s["status"] in STATE_LIKE for s in statuses.values())', '    silent = True'),
     ("pins not checked", '        inc = self._check_pins(d)', '        inc = d.get_incident(self.incident_id)'),
     ("registry pin not checked", '        if d.totals().get("registry_sha256") != pins["registry_sha256"]:', '        if False:'),
     ("cover locations not checked", '        if any(x not in inc["config"]["location_states"] for x in locs):', '        if False:'),
@@ -230,7 +268,8 @@ CONSUMER_MUTANTS = [
     ("first location in reverse order", '        st = sorted(counted)[0]', '        st = sorted(counted)[-1]'),
     ("log_full never set", '        out["log_full"] = len(self.log) >= MAX_LOG', '        out["log_full"] = False'),
     ("log grows past its cap", '            if len(self.log) < MAX_LOG:', '            if True:'),
-    ("described attribution not silent under 2021", '    silent = all(s["status"] == "NO_STATEMENT" or s["status"] in STATE_LIKE for s in statuses.values())', '    silent = all(s["status"] == "NO_STATEMENT" for s in statuses.values())'),
+    ("described attribution not silent under 2021", '    silent = all(s["status"] in ("NO_STATEMENT", "CONTESTED") or s["status"] in STATE_LIKE for s in statuses.values())', '    silent = all(s["status"] in ("NO_STATEMENT", "CONTESTED") for s in statuses.values())'),
+    ("contested state not silent under 2021", '    silent = all(s["status"] in ("NO_STATEMENT", "CONTESTED") or s["status"] in STATE_LIKE', '    silent = all(s["status"] == "NO_STATEMENT" or s["status"] in STATE_LIKE'),
     ("not-paused words drop the insurer's other evidence", 'this record; the insurer may still prove it on other evidence"}', 'this record"}'),
 ]
 

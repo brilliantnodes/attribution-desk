@@ -76,8 +76,9 @@ def decide(profile: str, statuses: dict, first_seen_day: int, today: int, reason
         return {"decision": "NOT_PAUSED", "reason": "NO_STATE_ATTRIBUTION_ON_RECORD", "by": "", "attributed_state": "",
                 "words": "no attribution to a state on record from a government where the computers sit: the exclusion is not triggered by "
                          "this record; the insurer may still prove it on other evidence"}
-    # a location state is silent if it has no statement, or only a described attribution the cover does not accept
-    silent = all(s["status"] == "NO_STATEMENT" or s["status"] in STATE_LIKE for s in statuses.values())
+    # a location state is silent if it has no statement, only a described attribution the cover does not accept, or
+    # only contested readings (amendment 4: a page read two ways puts no attribution in force)
+    silent = all(s["status"] in ("NO_STATEMENT", "CONTESTED") or s["status"] in STATE_LIKE for s in statuses.values())
     if silent and today - first_seen_day < reasonable_days:
         return {"decision": "PAUSED", "reason": "PENDING", "by": "", "attributed_state": "",
                 "words": f"no location state has spoken; {reasonable_days - (today - first_seen_day)} days left of the reasonable time"}

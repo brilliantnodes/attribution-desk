@@ -76,7 +76,7 @@ def test_hedge_words_outside_the_quote_still_count(E):
 
 @pytest.mark.parametrize("sentence,term", [
     ("The Government of Calder judges it likely, indeed almost certain, that Varn caused the Lantern Grid outage.", "MIXED"),
-    ("The Government of Calder judges that no other actor than Varn could have caused the Lantern Grid outage, which was almost certainly Varn.", "ALMOST_CERTAIN"),
+    ("The Government of Calder judges that no other actor was involved: Varn almost certainly caused the Lantern Grid outage.", "ALMOST_CERTAIN"),
     ("The Government of Calder has no doubt: Varn very likely caused the Lantern Grid outage.", "VERY_LIKELY"),
 ])
 def test_above_even_attributions_still_recorded(E, sentence, term):

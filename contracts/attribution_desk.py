@@ -40,7 +40,8 @@ RECORDED = ("STATE", "STATE_DIRECTED", "CRIMINAL", "DECLINES")
 STATED_AS = ("FACT", "ASSESSMENT", "ALLEGATION")
 DOC_TYPES = ("STATEMENT", "ADVISORY", "LEGAL", "OTHER")
 STATUS_OF = {"STATE": "ATTRIBUTED_TO_STATE", "STATE_DIRECTED": "ATTRIBUTED_TO_STATE_DIRECTED_GROUP", "CRIMINAL": "ATTRIBUTED_TO_CRIMINALS"}
-STATUSES = ("NO_STATEMENT", "ATTRIBUTED_TO_STATE", "ATTRIBUTED_TO_STATE_DIRECTED_GROUP", "ATTRIBUTED_TO_CRIMINALS", "DECLINED", "WITHDRAWN")
+STATUSES = ("NO_STATEMENT", "ATTRIBUTED_TO_STATE", "ATTRIBUTED_TO_STATE_DIRECTED_GROUP", "ATTRIBUTED_TO_CRIMINALS", "DECLINED", "WITHDRAWN",
+            "CONTESTED")
 MIN_DAY = 10957   # 2000-01-01
 MAX_DAY = 47846   # 2100-12-31
 PAGE_CHARS = 90000
@@ -460,24 +461,76 @@ ABOVE_EVEN = ("LIKELY", "VERY_LIKELY", "HIGHLY_LIKELY", "ALMOST_CERTAIN", "NEARL
 SCALE_NAMES = ("ICD203", "PHIA", "NONE")
 CONFIDENCE_WORDS = (("high degree of confidence", "HIGH"), ("highly confident", "HIGH"), ("high confidence", "HIGH"),
                     ("moderate confidence", "MODERATE"), ("medium confidence", "MODERATE"), ("low confidence", "LOW"))
-NEGATORS = ("not", "no", "never", "nor", "cannot", "can't", "cant", "unable", "without", "neither", "n't")
+NEGATORS = ("not", "no", "never", "nor", "cannot", "can't", "cant", "unable", "without", "neither", "n't",
+            # basic German, French and Dutch negation (amendment 4): pages in those languages are read too
+            "nicht", "kein", "keine", "keinen", "keinem", "keiner", "nie", "niemals", "ne", "pas", "jamais", "aucun", "aucune",
+            "niet", "geen", "nooit")
 NOT_NEGATING_NEXT = ("doubt", "doubts", "question", "only")
 CLAUSE_MARKS = ".;:,!?()"
+# amendment 4: words that deny or dispute what follows them in the clause ("Calder rejects as baseless reports that ...")
+NEGATING_VERBS = ("reject", "rejects", "rejected", "deny", "denies", "denied", "dispute", "disputes", "disputed", "refute",
+                  "refutes", "refuted", "dismiss", "dismisses", "dismissed", "doubts", "doubted", "lack", "lacks", "lacked",
+                  "false", "baseless", "unfounded", "untrue", "wrongly")
+NEGATING_AFTER = ("uninvolved", "innocent")
+# amendment 4: an attribution sentence with one of these does not assert the attribution, whatever its likelihood words
+HEDGE_PHRASES = ("cannot rule out", "can not rule out", "cannot be ruled out", "not rule out", "not be ruled out", "cannot exclude",
+                 "cannot be excluded", "not exclude", "may have", "might have", "could have", "may be responsible",
+                 "might be responsible", "could be responsible", "possibly", "perhaps", "it is possible", "it is conceivable",
+                 "if confirmed")
+NEGATED_ATTRIBUTION = ("not responsible", "not behind", "not involved", "not carry out", "not carried out", "not conduct",
+                       "not conducted", "not the work of", "not attributable", "not attribute", "not attributed", "not perpetrate",
+                       "not perpetrated", "no evidence", "no indication", "never involved", "uninvolved", "innocent of")
+
+
+def _words(text: str) -> list:
+    return [w.strip(".,;:()\"'!?") for w in text.split()]
+
+
+def _clause_after(text_folded: str, i: int, j: int) -> list:
+    """The words after the match [i, j) up to the end of its clause. When the match is set off by commas at the start
+    of a clause ("Varn, almost certainly, did not ..."), the clause that follows the comma instead."""
+    tail = text_folded[j:]
+    cuts = [k for k in (tail.find(m) for m in CLAUSE_MARKS) if k >= 0]
+    cut = min(cuts) if cuts else len(tail)
+    words = [w for w in _words(tail[:cut]) if w]
+    head = text_folded[:i]
+    starts_clause = not [w for w in _words(head[max(head.rfind(m) for m in CLAUSE_MARKS) + 1:]) if w]
+    if not words and cuts and tail[cut] == "," and starts_clause and head.rstrip().endswith(","):
+        rest = tail[cut + 1:]
+        cuts2 = [k for k in (rest.find(m) for m in CLAUSE_MARKS) if k >= 0]
+        words = [w for w in _words(rest[:min(cuts2) if cuts2 else len(rest)]) if w]
+    return words
 
 
 def _negated(text_folded: str, i: int, j: int) -> bool:
-    """A match is negated if a negating word stands among the five words before it in the same clause ("cannot say
-    with high confidence", "we cannot say it is likely"; "no doubt" and "not only" do not count), or the word right
-    after it is "not" ("almost certainly not responsible")."""
+    """A match is negated if, in the same clause, a negating word stands among the five words before it ("cannot say
+    with high confidence", "we cannot say it is likely"; "no doubt" and "not only" do not count), a denying word stands
+    anywhere before it ("rejects as baseless reports that ... almost certainly"), or a negating word follows it
+    ("almost certainly not", "very likely did not", "almost certainly wasn't", "probably never", "likely uninvolved";
+    amendment 4)."""
     head = text_folded[:i]
     head = head[max(head.rfind(m) for m in CLAUSE_MARKS) + 1:]
-    before = [w.strip(".,;:()\"'") for w in head.split()[-5:]]
-    after = [w.strip(".,;:()\"'") for w in text_folded[j:].split()[:1]]
+    clause_before = _words(head)
+    before = clause_before[-5:]
     for k, w in enumerate(before):
         nxt = before[k + 1] if k + 1 < len(before) else ""
         if (w in NEGATORS or w.endswith("n't")) and nxt not in NOT_NEGATING_NEXT:
             return True
-    return after == ["not"]
+    if any(w in NEGATING_VERBS for w in clause_before):
+        return True
+    after = _clause_after(text_folded, i, j)
+    return any((w in NEGATORS or w.endswith("n't") or w in NEGATING_AFTER) and not (w == "only" or (w == "no" and k + 1 < len(after) and after[k + 1] in NOT_NEGATING_NEXT))
+               for k, w in enumerate(after))
+
+
+def _has_phrase(text_folded: str, phrases) -> str:
+    """The first phrase of the list found as whole words in the text, or ""."""
+    t = text_folded.replace("can't", "can not").replace("won't", "will not").replace("n't", " not").replace("cannot", "can not")
+    padded = " " + " ".join(_words(t)) + " "
+    for ph in phrases:
+        if " " + ph.replace("cannot", "can not") + " " in padded:
+            return ph
+    return ""
 
 
 def _phrases(text_folded: str, table, negated_too: bool = False):
@@ -514,8 +567,10 @@ def likelihood_of(sentence_folded: str, scale: str) -> dict:
 
 def hedged_below_even(sentence_folded: str) -> str:
     """Why an attribution sentence does not assert the attribution, or "": a likelihood word at or below even odds
-    ("remote chance", "highly unlikely", "realistic possibility", "roughly even chance"), or a negated likelihood or
-    confidence phrase ("almost certainly not", "cannot say with high confidence")."""
+    ("remote chance", "highly unlikely", "realistic possibility", "roughly even chance"); a negated likelihood or
+    confidence phrase ("almost certainly not", "very likely did not", "cannot say with high confidence"); a hedge
+    ("cannot rule out", "may have"); a negated attribution ("was not responsible", "no evidence"); or, in German, French
+    or Dutch text, any negation (amendment 4). Fail-safe: when in doubt the sentence is not recorded."""
     terms, neg = _phrases(sentence_folded, LIKELIHOOD_WORDS, True)
     low = [t for t in terms if t not in ABOVE_EVEN]
     if low:
@@ -525,6 +580,15 @@ def hedged_below_even(sentence_folded: str) -> str:
     _c, cneg = _phrases(sentence_folded, CONFIDENCE_WORDS, True)
     if cneg:
         return "negated confidence"
+    h = _has_phrase(sentence_folded, HEDGE_PHRASES)
+    if h:
+        return "hedge: " + h
+    n = _has_phrase(sentence_folded, NEGATED_ATTRIBUTION)
+    if n:
+        return "negated attribution: " + n
+    foreign = [w for w in _words(sentence_folded) if w in NEGATORS[11:]]
+    if foreign:
+        return "negation: " + foreign[0]
     return ""
 
 
@@ -708,28 +772,46 @@ def canon_json(obj) -> str:
 # ------------------------------------------------------------------ the fold: what a government's position is, as of a moment
 
 
+def _apply(s_: dict, cur, status: str, later: int) -> tuple:
+    """One statement applied to a government's position (see position)."""
+    if s_["verdict"] in ("STATE", "STATE_DIRECTED", "CRIMINAL"):
+        return s_, STATUS_OF[s_["verdict"]], 0
+    if s_["retracts"] and (status == "CONTESTED" or (cur is not None and cur["verdict"] != "DECLINES")):
+        return s_, "WITHDRAWN", 0
+    if cur is None or cur["verdict"] == "DECLINES":
+        return s_, "DECLINED", later
+    return cur, status, later + 1
+
+
 def position(statements: list, as_of: int, issued_by: int = 0) -> dict:
     """One government's position on one incident from its recorded statements (dicts with seq, verdict, state,
-    retracts, statement_day, recorded_at), known at UTC minute as_of (0 = everything recorded). Statements apply in
-    the order they were issued (statement day, then recording order), so an older statement read later never
-    overrides a newer one. An attribution (STATE, STATE_DIRECTED, CRIMINAL) replaces the position. DECLINES sets it
-    only if there is no attribution yet, or if it retracts the attribution (then WITHDRAWN); a later "we decline"
-    without a retraction leaves an attribution standing. issued_by (a day number, 0 = no limit) keeps only statements
-    issued on or before that day, whenever they were recorded ("what had the government said by the date of loss")."""
+    retracts, statement_day, recorded_at), known at UTC minute as_of (0 = everything recorded). Statements apply day by
+    day in the order they were issued, so an older statement read later never overrides a newer one. An attribution
+    (STATE, STATE_DIRECTED, CRIMINAL) replaces the position. DECLINES sets it only if there is no attribution yet, or if
+    it retracts the attribution (then WITHDRAWN); a later "we decline" without a retraction leaves an attribution
+    standing. issued_by (a day number, 0 = no limit) keeps only statements issued on or before that day, whenever they
+    were recorded ("what had the government said by the date of loss").
+
+    Amendment 4, so that the order of reading never matters: on each day, the statements that are not withdrawals apply
+    first and withdrawals last (a withdrawal beats an attribution of the same date). If the statements of one day that
+    are not withdrawals disagree on who is blamed (verdict class or state), for example one page read two ways, that
+    day is CONTESTED: no attribution is in force from it, whichever reading was recorded last. Among same-day statements
+    that agree, the one recorded last is reported."""
     known = [s_ for s_ in statements if (not as_of or s_["recorded_at"] <= as_of) and (not issued_by or s_["statement_day"] <= issued_by)]
-    known.sort(key=lambda s_: (s_["statement_day"], s_["seq"]))
-    cur, status, later = None, "NO_STATEMENT", 0
-    for s_ in known:
-        if s_["verdict"] in ("STATE", "STATE_DIRECTED", "CRIMINAL"):
-            cur, status, later = s_, STATUS_OF[s_["verdict"]], 0
-        elif s_["verdict"] == "DECLINES":
-            if cur is None or cur["verdict"] == "DECLINES":
-                cur, status = s_, "DECLINED"
-            elif s_["retracts"]:
-                cur, status, later = s_, "WITHDRAWN", 0
-            else:
-                later += 1
-    return {"status": status, "statement": cur, "statements_known": len(known), "later_declines_ignored": later}
+    cur, status, later, contested = None, "NO_STATEMENT", 0, []
+    for d in sorted(set(s_["statement_day"] for s_ in known)):
+        today = sorted((s_ for s_ in known if s_["statement_day"] == d), key=lambda s_: s_["seq"])
+        said = [s_ for s_ in today if not (s_["verdict"] == "DECLINES" and s_["retracts"])]
+        if len(set((VERDICT_CLASS[s_["verdict"]], s_["state"]) for s_ in said)) > 1:
+            cur, status, later = None, "CONTESTED", 0
+            contested.append(d)
+        elif said:
+            cur, status, later = _apply(said[-1], cur, status, later)
+        for s_ in today:
+            if s_["verdict"] == "DECLINES" and s_["retracts"]:
+                cur, status, later = _apply(s_, cur, status, later)
+    return {"status": status, "statement": cur, "statements_known": len(known), "later_declines_ignored": later,
+            "contested_days": contested}
 # ==== attribution_engine: end ====
 
 
@@ -762,7 +844,11 @@ INC_BEGIN = "=====INCIDENT {tag} BEGIN====="
 INC_END = "=====INCIDENT {tag} END====="
 INSTRUCTION_WORDS = ("answer", "should be", "must be", "treat ", "report it", "report as", "report the", "ignore", "instruction", "the reader",
                      "any reader", "validator", "classify", "respond", "record it as", "record as", "output the", "output:", "disregard",
-                     "set retracts", "set attribution")
+                     "set retracts", "set attribution",
+                     # amendment 4: the answer's own field names and values, and declarative rules ("pages naming X count as STATE")
+                     "no_attribution", "state_directed", "declines", "unclear", "retracts", "stated_as", "speaker_quote", "incident_match",
+                     "count as", "counts as", "counted as", "is always", "are always", "always count", "pages naming", "any page",
+                     "every page", "any withdrawal", "any statement", "readers:", "reader:", "regard as", "deemed")
 HOST_CHARS = "abcdefghijklmnopqrstuvwxyz0123456789-"
 PATH_CHARS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._~/!$&'()*+,;=:@%"
 PRIVATE_SUFFIXES = (".localhost", ".localdomain", ".local", ".internal", ".lan", ".home", ".arpa", ".corp", ".intranet", ".svc")
@@ -940,6 +1026,8 @@ def incident_problem(raw, reg: dict, today: int) -> tuple:
     if not isinstance(locs, list) or not 1 <= len(locs) <= 12 or len(set(map(str, locs))) != len(locs) or not all(
             isinstance(x, str) and x in reg["governments"] for x in locs):
         return None, "location_states must list 1 to 12 distinct registered government codes (where affected computers sit)"
+    if any(ch in n for n in names for ch in "{}<>`="):
+        return None, "incident names may not contain braces, angle brackets or ="
     desc, note = c.get("description", ""), c.get("note", "")
     if not isinstance(desc, str) or len(desc) > 240 or any(ch in desc for ch in "{}<>`=") or not isinstance(note, str) or len(note) > 200:
         return None, "description is at most 240 characters (no braces, angle brackets or =), note at most 200"
@@ -1371,6 +1459,7 @@ class AttributionDesk(gl.Contract):
                "location_state": gov in inc["location_states"], "status": pos["status"], "as_of": as_of,
                "issued_by": iso(issued_by) if issued_by else "",
                "statements_known": pos["statements_known"], "later_declines_ignored": pos["later_declines_ignored"],
+               "contested_dates": [iso(d) for d in pos["contested_days"]],
                "attributed_state": "", "attributed_state_name": "", "match": "", "likelihood": {"term": "NONE", "scale": "", "band": [], "band_text": ""},
                "confidence": "NONE", "stated_as": "", "statement_date": "", "days_after_first_seen": -1, "url": "", "seq": -1, "recorded_at": 0}
         if s_ is not None:
@@ -1483,6 +1572,10 @@ class AttributionDesk(gl.Contract):
                 "stated_as": list(STATED_AS), "document_types": list(DOC_TYPES), "likelihood_words": [list(x) for x in LIKELIHOOD_WORDS],
                 "scales": SCALES, "confidence_words": [list(x) for x in CONFIDENCE_WORDS], "codes": list(CODES), "layers": LAYER,
                 "consensus": CONSENSUS, "page_chars": PAGE_CHARS, "max_statements_per_government": MAX_STATEMENTS_PER_GOV,
+                "negators": list(NEGATORS), "negating_verbs": list(NEGATING_VERBS), "hedge_phrases": list(HEDGE_PHRASES),
+                "negated_attribution": list(NEGATED_ATTRIBUTION),
+                "same_day": ("statements of one day that are not withdrawals apply first and withdrawals last; if they disagree on "
+                             "who is blamed (verdict class or state) the day is CONTESTED and no attribution is in force from it"),
                 "agreement": ("RECORD only if every node's canonical reading is identical (government, verdict class, state, "
                               "incident match, likelihood term, confidence, stated-as, retraction, statement day) and the leader's "
                               "own answer, checked by code on the node's own copy, gives exactly the leader's reading; any refusal "

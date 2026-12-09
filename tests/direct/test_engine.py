@@ -171,8 +171,10 @@ def test_position_attribution_replaces(E):
 def test_position_ordered_by_statement_day_not_recording(E):
     s = [st(0, "STATE", 20, 100, "VAR"), st(1, "STATE_DIRECTED", 12, 200, "KES")]   # older statement read later
     assert E.position(s, 0)["statement"]["seq"] == 0
-    s2 = [st(0, "STATE", 12, 100, "VAR"), st(1, "STATE", 12, 200, "KES")]           # same day: recording order
-    assert E.position(s2, 0)["statement"]["seq"] == 1
+    s2 = [st(0, "STATE", 12, 100, "VAR"), st(1, "STATE", 12, 200, "KES")]           # same day, different states: contested (amendment 4)
+    assert E.position(s2, 0)["status"] == "CONTESTED" and E.position(s2, 0)["statement"] is None
+    s3 = [st(0, "STATE", 12, 100, "VAR"), st(1, "STATE_DIRECTED", 12, 200, "VAR")]  # same day, same class and state: the later recorded
+    assert E.position(s3, 0)["statement"]["seq"] == 1 and E.position(s3, 0)["contested_days"] == []
 
 
 def test_position_as_of_filters_by_recording(E):

@@ -35,6 +35,16 @@
    "probe_sha256": "35ca4efcda5460a93b4d9b1735816e09e03968c35fe8b49bf964bf910b7898e7",
    "cover_sha256": "e2ca0846ee3b22a30e551ae69847c652222d451d7773014b408f7affa003cc81",
    "commit": "0fc183b"
+  },
+  {
+   "n": 4,
+   "at_utc": "2026-12-09T11:55Z",
+   "prompt_changed": false,
+   "change": "After the final independent check of 9 Dec 2026; code only, the AI instructions unchanged. Negation: a negating word after the likelihood or confidence words in the same clause ('very likely did not', 'almost certainly wasn't'), a denying word anywhere earlier in the clause ('rejects ... reports that'), a comma parenthesis ('Varn, almost certainly, did not'); an attribution sentence that hedges ('cannot rule out', 'may have'), denies ('not responsible', 'no evidence') or, in German, French or Dutch, contains a negation is refused (Q_HEDGED). The fold: within one day, withdrawals apply after the other statements, so a same-day withdrawal wins whatever the reading order; a day whose other statements disagree on who is blamed is CONTESTED (no attribution in force). The incident creator's text is also refused if it uses the answer's own field names or declarative rules ('count as'); names may not contain '='. get_rules publishes the word lists.",
+   "why": "Final-check findings F1 (negation after the term), F2 (same-day withdrawal read first lost), F3 (a page read two ways: the reading recorded last won and the first could never return), F7 (declarative creator text), F11 (seven surviving targeted mutants). The fresh held-out run f1 was on amendment 3; re-checked offline with these rules (tools/recheck_rules.py), none of its 7 recorded readings would be refused and no government's position changes.",
+   "contract_sha256": "f2a770c87fca2d08d699ac9d40ef3ff7336b8327e68960e17a323a182a580391",
+   "probe_sha256": "4109e6fe4082da5ae0580fd5c99ac7e80961e5df5072be7d7e978aa5b7b6d287",
+   "cover_sha256": "d82738100c5a9f38752848c398c88cf5e392af9179b60335aa84b79be539546b"
   }
  ]
 }

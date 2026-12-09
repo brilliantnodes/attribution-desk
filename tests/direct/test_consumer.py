@@ -142,7 +142,8 @@ def test_2021_attribution_and_declines(direct_vm, direct_deploy):
                                      incident_quote="will not attribute the Lantern Grid outage", stated_as="FACT"))
     r = w.cover.assess()
     assert r["decision"] == "NOT_PAUSED" and r["reason"] == "INSURER_MUST_PROVE" and "spoken" in r["words"]
-    desk_read(w, url=CAL_URL.replace(".html", "-2.html"))
+    later = CAL_PAGE.replace("Published 12 November 2026", "Published 20 November 2026")
+    desk_read(w, html=later, model=ans(statement_date="2026-11-20", date_quote="Published 20 November 2026"), url=CAL_URL.replace(".html", "-2.html"))
     assert w.cover.assess()["reason"] == "PRIMARY_FACTOR"
 
 
@@ -246,3 +247,16 @@ def test_not_paused_words_and_log_full(w):
         assert json.loads(w.cover.status()["last"] if isinstance(w.cover.status()["last"], str) else json.dumps(w.cover.status()["last"]))["log_full"] is True
     finally:
         mod.MAX_LOG = keep
+
+
+def test_contested_location_state_does_not_pause(direct_vm, direct_deploy):
+    """Amendment 4: a page read two ways puts no attribution in force; under the 2021 profile the state counts as silent."""
+    for profile, want in (("LMA5567A_2023", ("NOT_PAUSED", "NO_STATE_ATTRIBUTION_ON_RECORD")), ("LMA5567_2021", ("PAUSED", "PENDING"))):
+        w = make(direct_vm, direct_deploy, profile=profile, days=60)
+        desk_read(w)
+        assert w.cover.assess()["decision"] == "PAUSED"
+        warp(w.desk_env, 1860)
+        desk_read(w, model=ans(attribution="CRIMINAL", state=""))
+        assert on_desk(w, lambda: w.desk.attribution_status("LANTERN", "CAL", 0))["status"] == "CONTESTED"
+        a = w.cover.assess()
+        assert (a["decision"], a["reason"]) == want, (profile, a)
