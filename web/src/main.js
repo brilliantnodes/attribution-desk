@@ -144,7 +144,7 @@ async function faucet() {
   const j = await (await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body })).json();
   if (j.error) throw new Error(j.error.message || "faucet error");
 }
-const STEPS = [["SENT", "Sent", "Signed here and sent."], ["PENDING", "Queued", "Waiting for a reader."], ["PROPOSING", "First reader", "One AI reader fetches the page and answers."],
+const STEPS = [["SENT", "Sent", "Signed here and sent."], ["PENDING", "Queued", "Waiting for a reader."], ["PROPOSING", "First reader", "One Artificial Intelligence Agent fetches the page and answers."],
   ["COMMITTING", "Others check", "The others check its quotes on their own copy and read the page themselves."], ["REVEALING", "Answers revealed", "Each reader's agreement is opened."],
   ["ACCEPTED", "Agreed", "Most readers agreed."], ["FINALIZED", "Final", "The time to challenge it has passed."]];
 const ORDER = STEPS.map((s) => s[0]);
@@ -162,7 +162,7 @@ function leaderAnswer(tx) {
   return null;
 }
 const EXPLAIN = { OK: "recorded", M_NO_ATTRIBUTION: "not recorded: the page blames no one", M_NOT_ABOUT: "not recorded: not about this attack", Q_SPEAKER: "not recorded: another government is speaking",
-  I_INJECTION: "not recorded: the page addresses AI readers", W_BEFORE_INCIDENT: "not recorded: dated before the attack", N_DUPLICATE: "not recorded again: the same statement is already on record",
+  I_INJECTION: "not recorded: the page addresses the Artificial Intelligence Agents", W_BEFORE_INCIDENT: "not recorded: dated before the attack", N_DUPLICATE: "not recorded again: the same statement is already on record",
   Q_HEDGED: "not recorded: the sentence says it is unlikely, only a possibility, or not the case", M_UNCLEAR: "not recorded: the readers could not tell",
   N_CAP: "not recorded: this government already has 50 statements on this incident (withdrawals are always recorded)", F_FETCH: "not recorded: the page could not be fetched",
   Q_INCIDENT: "not recorded: the quote does not name this attack or give its date", Q_NOT_ON_PAGE: "not recorded: a quoted sentence is not on the page",
@@ -192,7 +192,7 @@ async function send(functionName, args, what) {
   if (!fin) { $("life-note").textContent = "Not settled after eight minutes; check the explorer."; return null; }
   if (!fin.ok) { drawSteps(last, true); $("life-note").textContent = BAD[fin.st]; return null; }
   const v = Object.values(fin.tx?.consensus_data?.votes || {}); const voted = v.filter((x) => x !== "idle");
-  if (voted.length) $("life-votes").textContent = `AI readers agreeing: ${voted.filter((x) => x === "agree").length} of ${voted.length}.`;
+  if (voted.length) $("life-votes").textContent = `Artificial Intelligence Agents agreeing: ${voted.filter((x) => x === "agree").length} of ${voted.length}.`;
   const a = leaderAnswer(fin.tx);
   if (a && a.reverted) $("life-note").textContent = `Refused before anyone read it: ${a.reverted}`;
   else if (a && a.decision) {

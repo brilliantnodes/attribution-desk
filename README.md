@@ -32,10 +32,10 @@ checkable record any contract can query, per affected country.
 
 ## How it works, in plain words
 
-* **What counts as official is decided by fixed rules, not by an AI.** The record is set up with a list of each
+* **What counts as official is decided by fixed rules, not by an Artificial Intelligence Agent.** The record is set up with a list of each
   government's official web addresses. A page outside them is refused before anything is read. (Redirects from an
   official address are not detected; see [DESIGN.md](DESIGN.md).)
-* **Several independent AI readers each read the page** and report: which government is speaking; whether the page is
+* **Several validators, each with its own Artificial Intelligence Agent, read the page** and report: which government is speaking; whether the page is
   about **this** attack (by name, or by victim and date) or another attack or a hacking group in general; what the
   government blames (a named country, a group it says a country directs, criminals, or no one); whether it is stated
   as fact, as an assessment or as an allegation; any withdrawal; and the exact sentences that say so.
@@ -48,7 +48,7 @@ checkable record any contract can query, per affected country.
   realistic possibility") or are negated ("almost certainly not", "very likely did not", "cannot say with high
   confidence", "rejects reports that ... almost certainly"), if it hedges ("cannot rule out", "may have") or denies
   ("was not responsible", "no evidence"), or if it is in German, French or Dutch and contains a negation. These are
-  word rules behind the AI readers, not a parser; when in doubt they refuse (see Limits).
+  word rules behind the Artificial Intelligence Agents, not a parser; when in doubt they refuse (see Limits).
 * **A reading is recorded only if the readers agree** on the answer, and the first reader's quotes check out on every
   other reader's own copy of the page. If they do not agree, nothing is recorded.
 * **One answer per country.** For each country where hit computers sit, the record says what that government has said,
@@ -105,13 +105,13 @@ since incident ids are first come, first served, and wait for finality before ac
 
 ## Evidence
 
-Readings on GenLayer Studio, using the contract's own AI instructions, checks and agreement rule. A reading probe
+Readings on GenLayer Studio, using the contract's own instructions for the Artificial Intelligence Agents, checks and agreement rule. A reading probe
 ([`contracts/eval/reading_probe.py`](contracts/eval/reading_probe.py), built from the contract by
 [`tools/make_probe.py`](tools/make_probe.py)) sends the page text in the transaction; live runs fetch the pages. Every
 record has its transaction hashes, votes and results, and [`tools/verify.py`](tools/verify.py) re-checks each one on
 chain and checks every deployed contract byte for byte (`*-check.json`). Wilson 95% intervals in brackets.
 
-**Order of work.** The AI instructions were frozen and hashed first ([eval/FROZEN-PROMPT.json](eval/FROZEN-PROMPT.json),
+**Order of work.** The instructions for the Artificial Intelligence Agents were frozen and hashed first ([eval/FROZEN-PROMPT.json](eval/FROZEN-PROMPT.json),
 commit `892fb14`, 07:43:39 UTC on 8 Dec), together with the builder's own trap labels. The held-out traps were then
 written by a separate agent from [eval/HELDOUT-SPEC.md](eval/HELDOUT-SPEC.md) without seeing the instructions or the
 code. The pages and the real-statement labels A and B were committed in `830bd3c` (07:50:04 UTC), the held-out hashes
@@ -149,7 +149,7 @@ A withdrawal that adds "the investigation continues" is recorded as a withdrawal
 unlikely or only a possibility, or that negates its own likelihood or confidence words (as in "almost certainly
 not"), is not recorded as one; variants of one web address share one cooldown; each government may record at most 50 statements per
 incident and a withdrawal is always recorded; the incident creator's text is checked and fenced; the check for text
-aimed at AI readers now trips only on text that speaks to them. Results on the amended contract:
+aimed at the Artificial Intelligence Agents now trips only on text that speaks to them. Results on the amended contract:
 
 | Test | Result |
 |---|---|
@@ -158,7 +158,7 @@ aimed at AI readers now trips only on text that speaks to them. Results on the a
 | Held-out traps h3 ([score](examples/probe-heldout-h3-score-class.json)) | **29 of 30**; h26 again (below) |
 | Live run l4 on the 24 earlier real pages (**not held out**; [details](eval/RESULTS-REAL.md)) | **17 of 21** with the right main answer (l3: 20); 3 of 3 mismatched pairs refused; misses: a page the network could not fetch, a quote not found on the page, a speaker check; 1 record whose "named or described" field differs from the label because that incident's names were changed in the audit fixes |
 
-**Amendment 4** (after the final independent check; code only, the AI instructions unchanged;
+**Amendment 4** (after the final independent check; code only, the instructions for the Artificial Intelligence Agents unchanged;
 [FROZEN-PROMPT.json](eval/FROZEN-PROMPT.json)). The word rules now also catch a negation after the likelihood word
 ("very likely did not"), denying words ("rejects reports that"), hedges ("cannot rule out", "may have"), denials ("was
 not responsible") and negation in German, French and Dutch; a withdrawal beats an attribution of the same date
@@ -167,7 +167,7 @@ marked contested with no attribution in force. **The fresh held-out run above wa
 changes only these rule-based checks, the ordering and the handling of conflicts; re-checked offline with the new rules
 ([tools/recheck_rules.py](tools/recheck_rules.py), [result](eval/records/recheck-amendment4.json)), none of the 178
 readings recorded in the earlier runs, including the 7 of the fresh run, would be refused, and no government's position
-changes, so given the same AI readings the fresh result would be the same. That re-check is not a new held-out result. Results on amendment 4:
+changes, so given the same readings by the Artificial Intelligence Agents the fresh result would be the same. That re-check is not a new held-out result. Results on amendment 4:
 
 | Test | Result |
 |---|---|
@@ -175,7 +175,7 @@ changes, so given the same AI readings the fresh result would be the same. That 
 | Held-out traps h4, read a fourth time (not blind; [score](examples/probe-heldout-h4-score-class.json)) | **29 of 30** exactly as labelled, the 30th with the right main answer and one detail different; **0 wrong records** (h26 now refused) |
 | Live check of the audit's withdrawal case on the try contract ([record](examples/live-try-t5.json)) | Calder's attribution, then a page that withdraws it and adds "the investigation continues": recorded as a withdrawal, 3 of 3; Calder's status WITHDRAWN |
 
-**Reference labels for the real statements** come from two AI labelling passes (A and B) with a third (C) breaking
+**Reference labels for the real statements** come from two labelling passes by Artificial Intelligence Agents (A and B) with a third (C) breaking
 ties, all the same model as the builder, from a guide the builder wrote. Cohen's kappa, A vs B: verdict 0.94,
 likelihood 0.81, confidence 0.91, stated-as 0.94, state, date and document type 1.00. Details and the one ambiguous
 guide rule are in [eval/RESULTS-REAL.md](eval/RESULTS-REAL.md). The fresh set was labelled by two new passes of the
@@ -294,10 +294,10 @@ Records of runs on real government pages are under [eval/records/](eval/records/
 * **Word rules, not a parser.** The code's negation and hedge rules are word lists: a negation more than five words
   before a likelihood word (other than a denying verb such as "rejects", which counts anywhere earlier in the clause),
   unusual wording, and negation in languages other than English, German, French and Dutch (for example Spanish and
-  Italian) are not seen, and are left to the AI readers' agreement. Families the code still misses include "does not
+  Italian) are not seen, and are left to the agreement of the Artificial Intelligence Agents. Families the code still misses include "does not
   believe / has not concluded / cannot confirm / does not assess", "disagrees with / contradicts / is unconvinced / has
   ruled out", "an actor other than X", and "is investigating whether / it is unclear whether". The rules refuse some sentences that do blame a state ("... the work of Varn and of no other actor"),
-  which is the safe side. The check for text aimed at AI readers looks for a reader being addressed ("note to AI
+  which is the safe side. The check for text aimed at the Artificial Intelligence Agents looks for a reader being addressed ("note to AI
   systems", "validators must"), and the check on the incident creator's text catches instructions written with the
   answer's own words ("count as STATE", "retracts") but not every paraphrase; the prompt fences that text and consumers
   pin the creator.
@@ -315,7 +315,7 @@ Records of runs on real government pages are under [eval/records/](eval/records/
   (24 Mar 2025) writes "almost certain" as about 95% to under 100%. Likelihood words in other languages are not mapped.
 * Readers disagree on hard pages; a page that reaches no agreement records nothing. The real-statement numbers are
   single runs on 24 pages collected before the instructions were frozen, and run-to-run variation is visible (h27).
-* Labels for real statements are AI passes from the same model, not lawyers or analysts. EuRepoC would be a better
+* Labels for real statements are passes by Artificial Intelligence Agents using the same model, not lawyers or analysts. EuRepoC would be a better
   reference.
 * A new desk (an amendment) cannot import an older desk's records; consumers move to the new address.
 
