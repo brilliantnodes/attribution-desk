@@ -54,9 +54,14 @@ checkable record any contract can query, per affected country.
 * **One answer per country.** For each country where hit computers sit, the record says what that government has said,
   in the order the statements were issued, whatever the order in which they were read: an older statement read later
   never overrides a newer one; a withdrawal is honoured, even when it carries the same date as the attribution or the
-  government adds that its investigation goes on; a later "we will not say who did it" does not erase an earlier
-  statement (one dated the same day as an attribution makes that day contested). If one day's statements disagree on who is to blame (for example one page read two ways), that day is
-  marked **contested** and no attribution is in force from it. A contract can ask by the date on the statements or by when they were recorded.
+  government adds that its investigation goes on; once withdrawn, a further withdrawal or a "we will not say who did
+  it" keeps it withdrawn (steward review, 16 December 2026), and only a new attribution replaces it; a later "we will
+  not say who did it" does not erase an earlier attribution, and a page that repeats the attribution in force is never
+  cancelled by a "we decline" of the same day. If one day's statements would leave different positions (two pages that
+  blame different parties, one page read two ways, or an attribution and a decline while nothing is in force), that day
+  is marked **contested** and no attribution is in force from it. A correction (an attribution that retracts an
+  earlier one) applies after the other statements of its day. The incident counts as **named** while any statement of
+  the attribution in force names it. A contract can ask by the date on the statements or by when they were recorded.
 * **Insurance logic lives outside the record.** An example cover
   ([`contracts/examples/cyber_cover.py`](contracts/examples/cyber_cover.py)) reads the record. Under the **2023 wording**
   (default) it pauses while a government where the insured's computers sit blames a state or a group a state directs;
@@ -174,6 +179,7 @@ changes, so given the same readings by the Artificial Intelligence Agents the fr
 | Trap gallery, public version e4 ([score](examples/probe-gallery2-e4-score-class.json)) | **35 of 36**; g35 again (below) |
 | Held-out traps h4, read a fourth time (not blind; [score](examples/probe-heldout-h4-score-class.json)) | **29 of 30** exactly as labelled, the 30th with the right main answer and one detail different; **0 wrong records** (h26 now refused) |
 | Live check of the audit's withdrawal case on the try contract ([record](examples/live-try-t5.json)) | Calder's attribution, then a page that withdraws it and adds "the investigation continues": recorded as a withdrawal, 3 of 3; Calder's status WITHDRAWN |
+| Live check of the steward's case on the try contract ([record](examples/live-try-t6.json)) | Calder's attribution, a withdrawal, then a second page that withdraws it again: Calder's status stays WITHDRAWN (it became DECLINED before the 16 December fix) |
 
 **Reference labels for the real statements** come from two labelling passes by Artificial Intelligence Agents (A and B) with a third (C) breaking
 ties, all the same model as the builder, from a guide the builder wrote. Cohen's kappa, A vs B: verdict 0.94,
@@ -218,12 +224,12 @@ all 3 of 3) and [examples/live-try-t3.json](examples/live-try-t3.json).
   say who did it, where the label says no record. Like h26, it is a "declines" record (which never pauses the example
   cover), and it sits on the line between "we will not say" and "we have nothing yet".
 
-**Tests.** 493 direct-mode tests (`pytest`, genlayer-test 0.29.2): every refusal path, misbehaving first readers (each
+**Tests.** 504 direct-mode tests (`pytest`, genlayer-test 0.29.2): every refusal path, misbehaving first readers (each
 compared field, invented quotes, malformed results), readers that answer differently, injection pages and incident
 text, negated, hedged and low-likelihood sentences (English, German, French, Dutch), withdrawals and same-day ordering,
 contested days, address variants and registry rules, spam limits, the order of statements, "as of" and by-date
-history, the cover under both wordings and against a long registry. **Mutation check: 223 of 223 hand-written
-mutants caught** (204 in the desk, 19 in the example cover; [examples/mutation-result.txt](examples/mutation-result.txt), run on the final
+history, the cover under both wordings and against a long registry. **Mutation check: 239 of 239 hand-written
+mutants caught** (220 in the desk, 19 in the example cover; [examples/mutation-result.txt](examples/mutation-result.txt), run on the final
 files), including the 14 an independent auditor wrote against amendment 3; one equivalent mutant is left out and named
 in [tools/mutate.py](tools/mutate.py).
 

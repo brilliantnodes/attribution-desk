@@ -149,3 +149,29 @@ recorded as a withdrawal. The fresh held-out run stays the amendment 3 result (0
 (g35); unnamed incidents and groups named without a state are not recorded; redirects and render-mode text; a wrong
 agreed reading can cancel a right one through CONTESTED; desks deployed before amendment 4 keep their old rules.
 
+
+## 4. Portal steward review and two independent checks (16 Dec 2026)
+
+The GenLayer portal steward rejected the 13 December submission with one case: an attribution, then two dated
+statements that each explicitly withdraw it, with no attribution between. The first withdrawal gave WITHDRAWN; the
+second turned the position into DECLINED although it only reaffirms the withdrawal. Fix: once withdrawn, a further
+withdrawal keeps WITHDRAWN (the newest one is reported), and so does a later plain "we decline" (counted in
+`later_declines_ignored`); only a new attribution replaces it. The steward's case is the first test in
+`test_second_withdrawal_keeps_withdrawn`, with every reading order, `as_of` and `issued_by` cut.
+
+Two independent checks by separate Artificial Intelligence Agents (not the one that wrote the fix) then searched every
+short sequence of statements exhaustively, in every reading order, against stated invariants, and ran the desk and the
+cover end to end. What they found and what changed:
+
+| Finding | Change |
+|---|---|
+| A withdrawal after a contested day and a plain decline gave DECLINED (same class as the steward's case; in HEAD too) | a withdrawal gives WITHDRAWN whenever an attribution, contested or not, was made on or before its day |
+| A later page that agrees but only *describes* the incident un-named it, so the cover went from PAUSED to NOT_PAUSED; with two same-day pages the result depended on reading order (in HEAD too) | the views' `match` is NAMED while any statement of the attribution in force names the incident |
+| A page that repeats the attribution in force, beside a "we decline" of the same day, made the day CONTESTED and un-paused the cover (in HEAD too) | a day is CONTESTED only when its statements, each applied alone, would leave different positions; with nothing in force an attribution and a decline of one day stay contested |
+| A same-day correction (an attribution that retracts an earlier one) was CONTESTED, while a same-day withdrawal wins (in HEAD too) | corrections apply after the other statements of their day and before withdrawals; two corrections that disagree are contested |
+| `later_declines_ignored` counted days, not statements | counts statements |
+| Not changed | a plain decline after a contested day gives DECLINED (pinned by `test_contested_day`, a design choice); on one day STATE vs STATE_DIRECTED for the same state is labelled by the page read last (same class, same cover decision) |
+
+Results: 504 direct-mode tests (the checks' cases are tests in `test_engine.py`, `test_review_16dec.py` and
+`test_review_16dec_e2e.py`); mutation check 239 of 239 caught (220 desk, 19 cover), 16 of them new for these rules.
+Live check of the steward's case on Studio: `examples/live-try-t6.json`.

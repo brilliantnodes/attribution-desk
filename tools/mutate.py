@@ -25,7 +25,7 @@ SRC = "contracts/attribution_desk.py"
 CONSUMER = "contracts/examples/cyber_cover.py"
 TESTS = ["tests/direct/test_engine.py", "tests/direct/test_check.py", "tests/direct/test_consensus.py", "tests/direct/test_contract.py",
          "tests/direct/test_smoke.py", "tests/direct/test_gallery_labels.py", "tests/direct/test_amendment3.py", "tests/direct/test_amendment4.py",
-         "tests/direct/test_consumer.py"]
+         "tests/direct/test_consumer.py", "tests/direct/test_review_16dec.py", "tests/direct/test_review_16dec_e2e.py"]
 
 # blocks used by multi-line mutants (copied from the contract when this list was written)
 SAME_DAY_BLOCK = '        said = [s_ for s_ in today if not (s_["verdict"] == "DECLINES" and s_["retracts"])]\n        if len(set((VERDICT_CLASS[s_["verdict"]], s_["state"]) for s_ in said)) > 1:\n            cur, status, later = None, "CONTESTED", 0\n            contested.append(d)\n        elif said:\n            cur, status, later = _apply(said[-1], cur, status, later)\n        for s_ in today:\n            if s_["verdict"] == "DECLINES" and s_["retracts"]:\n                cur, status, later = _apply(s_, cur, status, later)'
@@ -152,7 +152,7 @@ MUTANTS = [
     ("issued_by strict", 'and (not issued_by or s_["statement_day"] <= issued_by)]', 'and (not issued_by or s_["statement_day"] < issued_by)]'),
     ("fold in recording order", '    for d in sorted(set(s_["statement_day"] for s_ in known)):', '    for d in list(dict.fromkeys(s_["statement_day"] for s_ in sorted(known, key=lambda x: x["seq"]))):'),
     ("later declines override an attribution", '    if cur is None or cur["verdict"] == "DECLINES":\n        return s_, "DECLINED", later', '    if True:\n        return s_, "DECLINED", later'),
-    ("retraction ignored", '    if s_["retracts"] and (status == "CONTESTED" or (cur is not None and cur["verdict"] != "DECLINES")):', '    if False:'),
+    ("retraction ignored", '    if s_["retracts"] and attributed:', '    if False:'),
     ("criminal does not replace", '    if s_["verdict"] in ("STATE", "STATE_DIRECTED", "CRIMINAL"):\n        return s_, STATUS_OF', '    if s_["verdict"] in ("STATE", "STATE_DIRECTED"):\n        return s_, STATUS_OF'),
     # registry, incidents, URLs
     ("generic government names accepted", '        if fold(n) in generic or len(fold(n)) < 2:', '        if len(fold(n)) < 2:'),
@@ -221,7 +221,23 @@ MUTANTS = [
     ("B: cap counted over every statement, not per government", 'and not r["retracts"] and len(mine) >= MAX_STATEMENTS_PER_GOV:', 'and not r["retracts"] and len(self.statements) >= MAX_STATEMENTS_PER_GOV:'),
     ("C: cap exempts every DECLINES instead of every retraction", 'and not r["retracts"] and len(mine) >= MAX_STATEMENTS_PER_GOV:', 'and r["verdict"] != "DECLINES" and len(mine) >= MAX_STATEMENTS_PER_GOV:'),
     ("D: a withdrawal does not reset later declines", '        return s_, "WITHDRAWN", 0', '        return s_, "WITHDRAWN", later'),
-    ("E: same-day statements in recording order (withdrawal not last, no contest)", SAME_DAY_BLOCK, '        for s_ in today:\n            cur, status, later = _apply(s_, cur, status, later)'),
+    ("D: a plain decline undoes a withdrawal", '    if status == "WITHDRAWN":\n        return cur, status, later + 1', '    if False:\n        return cur, status, later + 1'),
+    ("D: a decline after a withdrawal is not counted", '        return cur, status, later + 1  # a plain', '        return cur, status, later  # a plain'),
+    ("D: a reaffirming withdrawal is not the one reported", '        return s_, "WITHDRAWN", 0  # a second', '        return (cur if status == "WITHDRAWN" else s_), "WITHDRAWN", 0  # a second'),
+    ("D: a withdrawal after a contested day and a decline is a decline", '    if s_["retracts"] and attributed:', '    if s_["retracts"] and status == "CONTESTED":'),
+    ("D: an attribution never marks the record attributed", '        if attrs:\n            attributed = True', '        if False:\n            attributed = True'),
+    ("F: a correction never marks the record attributed", '            attributed = True\n        for s_ in withdrawals:', '            pass\n        for s_ in withdrawals:'),
+    ("D: an agreeing description takes back a named incident", '            again = in_force == (VERDICT_CLASS[attrs[-1]["verdict"]], attrs[-1]["state"])\n            named = (named and again) or any(', '            again = in_force == (VERDICT_CLASS[attrs[-1]["verdict"]], attrs[-1]["state"])\n            named = any('),
+    ("D: named carries over to a different attribution", '            again = in_force == (VERDICT_CLASS[attrs[-1]["verdict"]], attrs[-1]["state"])\n            named = (named and again) or any(', '            again = in_force == (VERDICT_CLASS[attrs[-1]["verdict"]], attrs[-1]["state"])\n            named = named or any('),
+    ("D: the view ignores the fold's match", '"match": pos["match"] or s_["match"]', '"match": s_["match"]'),
+    ("F: a decline beside a reaffirming attribution contests it", '            outcomes.add(in_force if in_force is not None else ("DECLINES", ""))', '            outcomes.add(("DECLINES", ""))'),
+    ("F: an attribution beside a decline with nothing in force is not contested", '            outcomes.add(in_force if in_force is not None else ("DECLINES", ""))', '            outcomes.add(in_force) if in_force is not None else None'),
+    ("F: same-day declines beside an attribution are not counted", '            for s_ in declines:\n                cur, status, later = _apply(s_, cur, status, later, attributed)\n        elif declines:', '            pass\n        elif declines:'),
+    ("F: only the last decline of a day applies", '        elif declines:\n            for s_ in declines:\n                cur, status, later = _apply(s_, cur, status, later, attributed)', '        elif declines:\n            cur, status, later = _apply(declines[-1], cur, status, later, attributed)'),
+    ("F: corrections ignored", '                cur, status, later = _apply(corrections[-1], cur, status, later, attributed)', '                pass'),
+    ("F: disagreeing corrections not contested", '            if len(set((VERDICT_CLASS[s_["verdict"]], s_["state"]) for s_ in corrections)) > 1:', '            if False:'),
+    ("F: corrections in recording order with the rest", '        attrs = [s_ for s_ in today if s_["verdict"] != "DECLINES" and not s_["retracts"]]', '        attrs = [s_ for s_ in today if s_["verdict"] != "DECLINES"]'),
+    ('E: same-day statements in recording order (withdrawal not last, no contest)', '        for s_ in withdrawals:\n            cur, status, later = _apply(s_, cur, status, later, attributed)', '        pass'),
     ("F: negation window of six words", '    before = clause_before[-5:]', '    before = clause_before[-6:]'),
     ("G: 'not only' read as a negation", 'NOT_NEGATING_NEXT = ("doubt", "doubts", "question", "only")', 'NOT_NEGATING_NEXT = ("doubt", "doubts", "question")'),
     ("H: 'without' not a negator", '"unable", "without", "neither", "n\'t",', '"unable", "neither", "n\'t",'),
@@ -241,11 +257,11 @@ MUTANTS = [
     ("non-English negation not checked", '    foreign = [w for w in _words(sentence_folded) if w in NEGATORS[11:]]', '    foreign = []'),
     ("German negation unknown", '            "nicht", "kein", "keine",', '            "kein", "keine",'),
     ("contractions not expanded", '.replace("won\'t", "will not").replace("n\'t", " not")', '.replace("won\'t", "will not")'),
-    ("same-day disagreement not contested", '        if len(set((VERDICT_CLASS[s_["verdict"]], s_["state"]) for s_ in said)) > 1:', '        if False:'),
-    ("contest ignores the state", '        if len(set((VERDICT_CLASS[s_["verdict"]], s_["state"]) for s_ in said)) > 1:', '        if len(set(VERDICT_CLASS[s_["verdict"]] for s_ in said)) > 1:'),
-    ("contest compares sub-types", '        if len(set((VERDICT_CLASS[s_["verdict"]], s_["state"]) for s_ in said)) > 1:', '        if len(set((s_["verdict"], s_["state"]) for s_ in said)) > 1:'),
-    ("same-day agreeing statements: first reported", '            cur, status, later = _apply(said[-1], cur, status, later)', '            cur, status, later = _apply(said[0], cur, status, later)'),
-    ("withdrawal after a contested day is a decline", '    if s_["retracts"] and (status == "CONTESTED" or (cur', '    if s_["retracts"] and (False or (cur'),
+    ('same-day disagreement not contested', '        if len(outcomes) > 1:', '        if False:'),
+    ('contest ignores the state', '        outcomes = set((VERDICT_CLASS[s_["verdict"]], s_["state"]) for s_ in attrs)', '        outcomes = set((VERDICT_CLASS[s_["verdict"]], "") for s_ in attrs)'),
+    ('contest compares sub-types', '        outcomes = set((VERDICT_CLASS[s_["verdict"]], s_["state"]) for s_ in attrs)', '        outcomes = set((s_["verdict"], s_["state"]) for s_ in attrs)'),
+    ('same-day agreeing statements: first reported', '            cur, status, later = _apply(attrs[-1], cur, status, later, attributed)', '            cur, status, later = _apply(attrs[0], cur, status, later, attributed)'),
+    ('withdrawal after a contested day is a decline', '        if attrs:\n            attributed = True', '        if attrs and len(outcomes) == 1:\n            attributed = True'),
     ("contested dates not reported", '"contested_dates": [iso(d) for d in pos["contested_days"]],', '"contested_dates": [],'),
     ("incident names may contain =", '    if any(ch in n for n in names for ch in "{}<>`="):', '    if False:'),
     ("declarative creator text accepted", CREATOR_WORDS_A4, ')'),
@@ -323,7 +339,7 @@ def main() -> int:
         print(f"resuming: {len(done)} mutants already run", flush=True)
     with ThreadPoolExecutor(max_workers=jobs) as ex:
         futs = [ex.submit(run, i, label, src, old, new, tmp, env) for i, label, old, new in todo]
-        futs += [ex.submit(run, k, "ParametricCyberCover: " + label, csrc, o, n, tmp, env, "AD_CONSUMER", ["tests/direct/test_consumer.py"])
+        futs += [ex.submit(run, k, "ParametricCyberCover: " + label, csrc, o, n, tmp, env, "AD_CONSUMER", ["tests/direct/test_consumer.py", "tests/direct/test_review_16dec.py", "tests/direct/test_review_16dec_e2e.py"])
                  for k, label, o, n in ctodo]
         for f in futs:
             i, label, ok = f.result()

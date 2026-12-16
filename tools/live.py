@@ -217,6 +217,10 @@ def try_contract(tag):
         # the audit's H2 case on the live contract: an attribution, then a withdrawal that adds "the investigation continues"
         run.step("read-g01", "desk", desk, "read_statement", ["LANTERN", W.SITE + "gov/calder/gallery/g01.html"])
         run.step("read-withdrawal-continues", "desk", desk, "read_statement", ["LANTERN", W.SITE + "gov/calder/notes/2026-12-03-lantern-withdrawal.html"])
+        if tag not in ("t5",):
+            # the steward's case (16 Dec 2026): a second page that withdraws the attribution again keeps WITHDRAWN
+            run.step("read-second-withdrawal", "desk", desk, "read_statement",
+                     ["LANTERN", W.SITE + "gov/calder/notes/2026-12-10-lantern-withdrawal-reaffirmed.html"])
         run.data["views"] = {"statuses": S.view(desk, "attribution_statuses", ["LANTERN", 0])}
     run.data["finished"] = utc()
     run.flush()

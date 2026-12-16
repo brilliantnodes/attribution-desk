@@ -122,3 +122,10 @@ governments in the demo, tests and trap gallery; real governments only in the ev
 - Full mutation run on amendment 4 (background, nohup; the first attempt was stopped and restarted after one earlier
   test was rewritten, see REVIEWS F11): 223 of 223 caught (204 desk, 19 cover). README, DESIGN, REVIEWS section 3,
   RESULTS-REAL (fresh run was on amendment 3; offline re-check unchanged), site tiles and screenshots updated.
+
+## Portal rejection and fix, Wed 16 Dec
+
+- 12:35 UTC portal steward rejected the entry: a second explicit withdrawal turned WITHDRAWN into DECLINED.
+- Fixed in `_apply`/`position`; two independent checks found four more cases of the same family (all already in the
+  13 Dec version); all fixed (REVIEWS section 4). 504 tests, 239 of 239 mutants caught. New fictional page
+  `docs/gov/calder/notes/2026-12-10-lantern-withdrawal-reaffirmed.html`; try contract run t6 on Studio.
