@@ -207,8 +207,9 @@ governments), past the length at which Studio once corrupted a second read of on
 Calder's statement and every view answered (run b1: [record](examples/live-bigcover-b1.json)).
 
 **Try it** on the demo page uses the try contract
-[`0x8F5F326A81DDDEB369C44E8B057DE3Ca21b72c2a`](https://explorer-studio.genlayer.com/address/0x8F5F326A81DDDEB369C44E8B057DE3Ca21b72c2a)
-(amendment 4; [record](examples/live-try-t5.json)). Click-throughs on the live page against the earlier try contracts
+[`0x686e3d533E21E8886463a1cAFff0C21EE66E5453`](https://explorer-studio.genlayer.com/address/0x686e3d533E21E8886463a1cAFff0C21EE66E5453)
+(the 16 December fix; [record](examples/live-try-t6.json): Calder's attribution, a withdrawal, a second withdrawal, status
+WITHDRAWN). The amendment 4 try contract was `0x8F5F326A81DDDEB369C44E8B057DE3Ca21b72c2a` ([record](examples/live-try-t5.json)). Click-throughs on the live page against the earlier try contracts
 are recorded in [examples/live-try-t4-clickthrough.json](examples/live-try-t4-clickthrough.json) (amendment 3:
 incident opened, attribution recorded, withdrawal recorded as a withdrawal, "investigation under way" not recorded,
 all 3 of 3) and [examples/live-try-t3.json](examples/live-try-t3.json).
