@@ -192,8 +192,42 @@ def test_position_declines(E):
     assert w["status"] == "WITHDRAWN" and w["statement"]["seq"] == 1 and w["later_declines_ignored"] == 0
     d2 = E.position([st(0, "DECLINES", 10, 100), st(1, "DECLINES", 12, 200)], 0)
     assert d2["status"] == "DECLINED" and d2["statement"]["seq"] == 1
+    # a plain "we decline" after a withdrawal does not undo it (steward review, 16 Dec 2026)
     back = E.position([st(0, "STATE", 10, 100, "VAR"), st(1, "DECLINES", 11, 150, retracts=True), st(2, "DECLINES", 12, 200)], 0)
-    assert back["status"] == "DECLINED" and back["statement"]["seq"] == 2
+    assert back["status"] == "WITHDRAWN" and back["statement"]["seq"] == 1 and back["later_declines_ignored"] == 1
+
+
+def test_second_withdrawal_keeps_withdrawn(E):
+    """Steward review (16 Dec 2026): an attribution, then two dated statements that each explicitly withdraw it, with
+    no attribution between. The first gives WITHDRAWN; the second reaffirms it and must not turn it into DECLINED."""
+    s = [st(0, "STATE", 10, 100, "VAR"), st(1, "DECLINES", 12, 200, retracts=True), st(2, "DECLINES", 14, 300, retracts=True)]
+    p = E.position(s, 0)
+    assert p["status"] == "WITHDRAWN" and p["statement"]["seq"] == 2 and p["later_declines_ignored"] == 0
+    # whatever the order of reading
+    for order in ([s[2], s[0], s[1]], [s[1], s[2], s[0]], [s[2], s[1], s[0]]):
+        assert E.position(order, 0)["status"] == "WITHDRAWN"
+    # as of each moment: before, between and after the withdrawals
+    assert E.position(s, 150)["status"] == "ATTRIBUTED_TO_STATE"
+    assert E.position(s, 250)["status"] == "WITHDRAWN" and E.position(s, 250)["statement"]["seq"] == 1
+    assert E.position(s, 300)["status"] == "WITHDRAWN"
+    # by issue date
+    assert E.position(s, 0, 13)["status"] == "WITHDRAWN"
+    # three withdrawals, two of them on the same day
+    s3 = s + [st(3, "DECLINES", 14, 400, retracts=True)]
+    assert E.position(s3, 0)["status"] == "WITHDRAWN"
+    # a withdrawal, a plain decline, then another withdrawal: still WITHDRAWN
+    s4 = [s[0], s[1], st(2, "DECLINES", 13, 250), st(3, "DECLINES", 14, 300, retracts=True)]
+    assert E.position(s4, 0)["status"] == "WITHDRAWN"
+    # a new attribution after the withdrawals replaces them, and a withdrawal of that gives WITHDRAWN again
+    s5 = s + [st(3, "CRIMINAL", 16, 400)]
+    assert E.position(s5, 0)["status"] == "ATTRIBUTED_TO_CRIMINALS"
+    assert E.position(s5 + [st(4, "DECLINES", 17, 500, retracts=True)], 0)["status"] == "WITHDRAWN"
+    # a contested day, then two withdrawals
+    c = [st(0, "STATE", 10, 100, "VAR"), st(1, "CRIMINAL", 10, 110), st(2, "DECLINES", 12, 200, retracts=True),
+         st(3, "DECLINES", 13, 300, retracts=True)]
+    assert E.position(c, 0)["status"] == "WITHDRAWN"
+    # with no attribution ever, a "withdrawal" is only a decline
+    assert E.position([st(0, "DECLINES", 10, 100, retracts=True), st(1, "DECLINES", 12, 200, retracts=True)], 0)["status"] == "DECLINED"
 
 
 def test_position_attribution_after_declines(E):
@@ -255,3 +289,85 @@ def test_empty_name_never_matches(E):
 def test_sentence_ends_at_question_mark(E):
     page = E.Page("It is almost certain that Varn did it? Then more text follows here.")
     assert page.sentence_of("that Varn did it") == "it is almost certain that varn did it?"
+
+
+def test_withdrawal_after_a_contested_day_and_a_plain_decline(E):
+    """Independent check after the steward review (16 Dec 2026): once an attribution has been made, even on a
+    contested day, an explicit withdrawal gives WITHDRAWN, whatever plain declines came between."""
+    c = [st(0, "STATE", 10, 100, "VAR"), st(1, "CRIMINAL", 10, 110)]
+    assert E.position(c + [st(2, "DECLINES", 12, 200), st(3, "DECLINES", 14, 300, retracts=True)], 0)["status"] == "WITHDRAWN"
+    # the steward's shape with a contest in it
+    s = [st(0, "STATE", 10, 100, "VAR"), st(1, "STATE", 12, 150, "VAR"), st(2, "CRIMINAL", 12, 160), st(3, "DECLINES", 13, 200),
+         st(4, "DECLINES", 14, 300, retracts=True), st(5, "DECLINES", 15, 400, retracts=True)]
+    assert E.position(s, 0)["status"] == "WITHDRAWN"
+    # the attribution day itself contested by a decline, then a decline and a withdrawal on one day
+    s = [st(0, "STATE", 12, 100, "VAR"), st(1, "DECLINES", 12, 110), st(2, "DECLINES", 13, 200), st(3, "DECLINES", 13, 210, retracts=True)]
+    assert E.position(s, 0)["status"] == "WITHDRAWN"
+    # an earlier withdrawal, a new contested attribution, a decline, then a withdrawal
+    s = [st(0, "STATE", 10, 100, "VAR"), st(1, "DECLINES", 12, 200, retracts=True), st(2, "STATE", 14, 300, "VAR"), st(3, "CRIMINAL", 14, 310),
+         st(4, "DECLINES", 15, 400), st(5, "DECLINES", 16, 500, retracts=True)]
+    assert E.position(s, 0)["status"] == "WITHDRAWN"
+    # a withdrawal dated before any attribution is only a decline, and an attribution after it replaces it
+    s = [st(0, "DECLINES", 10, 100, retracts=True), st(1, "STATE", 12, 200, "VAR")]
+    assert E.position(s, 0)["status"] == "ATTRIBUTED_TO_STATE"
+
+
+def _m(seq, day, rec, match, verdict="STATE", state="VAR"):
+    x = st(seq, verdict, day, rec, state)
+    x["match"] = match
+    return x
+
+
+def test_named_incident_is_not_taken_back_by_an_agreeing_description(E):
+    """Independent check (16 Dec 2026): the incident counts as named while any statement of the attribution in force
+    names it, whatever the order of reading; a later agreeing statement that only describes it does not take it back."""
+    a, b = _m(0, 12, 100, "NAMED"), _m(1, 12, 200, "DESCRIBED")
+    for order in ([a, b], [b, a]):
+        assert E.position(order, 0)["match"] == "NAMED"
+    assert E.position([a, _m(1, 20, 200, "DESCRIBED")], 0)["match"] == "NAMED"
+    # a different attribution starts afresh
+    assert E.position([a, _m(1, 20, 200, "DESCRIBED", "CRIMINAL", "")], 0)["match"] == "DESCRIBED"
+    assert E.position([a, _m(1, 20, 200, "DESCRIBED", "STATE", "KES")], 0)["match"] == "DESCRIBED"
+    # a withdrawal in between ends it
+    w = st(1, "DECLINES", 15, 150, retracts=True)
+    assert E.position([a, w, _m(2, 20, 200, "DESCRIBED")], 0)["match"] == "DESCRIBED"
+    assert E.position([_m(0, 12, 100, "DESCRIBED")], 0)["match"] == "DESCRIBED"
+    assert E.position([st(0, "DECLINES", 12, 100)], 0)["match"] == ""
+
+
+def test_reaffirming_page_beside_a_same_day_decline(E):
+    """Second independent check (16 Dec 2026): a "we decline" beside an attribution that agrees with the one in
+    force changes nothing, so a reaffirming page never cancels the attribution; with nothing in force, an
+    attribution and a decline of the same day are still CONTESTED."""
+    a = _m(0, 12, 100, "NAMED")
+    s = [a, st(1, "DECLINES", 20, 200), _m(2, 20, 300, "DESCRIBED")]
+    for order in (s, [s[2], s[1], s[0]], [s[0], s[2], s[1]]):
+        p = E.position(order, 0)
+        assert p["status"] == "ATTRIBUTED_TO_STATE" and p["match"] == "NAMED" and p["contested_days"] == [], (order, p)
+    assert E.position(s + [st(3, "DECLINES", 25, 400)], 0)["status"] == "ATTRIBUTED_TO_STATE"
+    # without the reaffirming page the decline is ignored the same way
+    assert E.position(s[:2], 0)["status"] == "ATTRIBUTED_TO_STATE"
+    # a different attribution beside a decline, while VAR is in force, is contested
+    assert E.position([a, st(1, "DECLINES", 20, 200), st(2, "CRIMINAL", 20, 300)], 0)["status"] == "CONTESTED"
+    # nothing in force: still contested
+    assert E.position([st(0, "STATE", 12, 100, "VAR"), st(1, "DECLINES", 12, 200)], 0)["status"] == "CONTESTED"
+    # each ignored decline is counted
+    assert E.position([a, st(1, "DECLINES", 20, 200), st(2, "DECLINES", 20, 300)], 0)["later_declines_ignored"] == 2
+    assert E.position(s, 0)["later_declines_ignored"] == 1
+
+
+def test_same_day_correction(E):
+    """Second independent check: an attribution that retracts an earlier one (a correction) applies after the
+    other statements of its day, as a withdrawal does, so a page corrected in place keeps its date and wins."""
+    s = [st(0, "STATE", 12, 100, "VAR"), st(1, "STATE", 12, 200, "KES", retracts=True)]
+    for order in (s, s[::-1]):
+        p = E.position(order, 0)
+        assert p["status"] == "ATTRIBUTED_TO_STATE" and p["statement"]["state"] == "KES" and p["contested_days"] == [], p
+    # a correction is an attribution: a withdrawal of the same day withdraws it
+    assert E.position([s[1], st(2, "DECLINES", 12, 300, retracts=True)], 0)["status"] == "WITHDRAWN"
+    s = [st(0, "STATE", 12, 100, "VAR"), st(1, "CRIMINAL", 12, 200, retracts=True)]
+    assert E.position(s, 0)["status"] == "ATTRIBUTED_TO_CRIMINALS"
+    # two corrections that disagree are contested; a withdrawal still applies last
+    s = [st(0, "STATE", 10, 50, "VAR"), st(1, "STATE", 12, 100, "KES", retracts=True), st(2, "CRIMINAL", 12, 200, retracts=True)]
+    assert E.position(s, 0)["status"] == "CONTESTED"
+    assert E.position(s + [st(3, "DECLINES", 12, 300, retracts=True)], 0)["status"] == "WITHDRAWN"

@@ -138,7 +138,17 @@ by UTC minute `as_of` (0 = all) and dated on or before day `issued_by` (0 = no l
 they were **issued**, whatever the order in which they were read (amendment 4): an
 attribution (STATE, STATE_DIRECTED, CRIMINAL) replaces the position; DECLINES sets it only when there is no
 attribution yet, or when it retracts an attribution (WITHDRAWN); a later "we decline" without a retraction leaves an
-attribution standing and is counted in `later_declines_ignored`. Within one day, statements that are not withdrawals
+attribution standing and is counted in `later_declines_ignored`. **Steward review, 16 December 2026**: once an attribution has been
+made (contested or not), a withdrawal gives WITHDRAWN; a further withdrawal keeps WITHDRAWN (the newest one is
+reported), and so does a later plain "we decline" (counted in `later_declines_ignored`); only a new attribution
+replaces it. Before, the second of two withdrawals turned WITHDRAWN into DECLINED. Two independent checks after the
+fix added: a withdrawal after a contested day and a plain decline is still WITHDRAWN; a day is CONTESTED only when its
+statements, each applied alone, would leave different positions, so a page that repeats the attribution in force beside
+a "we decline" of the same day keeps it (with nothing in force, an attribution and a decline of one day stay
+contested); a correction (an attribution with `retracts`) applies after the other statements of its day and before
+withdrawals; `later_declines_ignored` counts statements, not days; and the views' `match` is NAMED while any
+statement of the attribution in force names the incident, so an agreeing page that only describes it, read later or
+first, never un-names it (this changed the example cover's decision in those cases). Within one day, statements that are not withdrawals
 apply first and withdrawals last, so a withdrawal beats an attribution of the same date whichever was recorded first.
 If one day's statements that are not withdrawals disagree on who is blamed (verdict class or state), for example one
 page read two ways or two pages that contradict each other, the day is **CONTESTED**: no attribution is in force from

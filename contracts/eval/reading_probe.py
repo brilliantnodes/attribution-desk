@@ -1,5 +1,5 @@
 # { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
-"""READING PROBE built by tools/make_probe.py from contracts/attribution_desk.py (sha256 f2a770c87fca2d08d699ac9d40ef3ff7336b8327e68960e17a323a182a580391).\n\nAttribution Desk: a shared record of what governments have officially said about who was behind a cyber incident.
+"""READING PROBE built by tools/make_probe.py from contracts/attribution_desk.py (sha256 7d2bebe07b11aff483cee1fba7344d30539b0e08e6b8a3121f86d86105906ff0).\n\nAttribution Desk: a shared record of what governments have officially said about who was behind a cyber incident.
 
 Brilliant Nodes, December 2026. A reusable Intelligent Contract primitive. Research only: not legal or insurance
 advice. Test GEN only.
@@ -772,12 +772,15 @@ def canon_json(obj) -> str:
 # ------------------------------------------------------------------ the fold: what a government's position is, as of a moment
 
 
-def _apply(s_: dict, cur, status: str, later: int) -> tuple:
-    """One statement applied to a government's position (see position)."""
+def _apply(s_: dict, cur, status: str, later: int, attributed: bool = False) -> tuple:
+    """One statement applied to a government's position (see position). attributed: an attribution (contested or
+    not) was made on or before this statement's day."""
     if s_["verdict"] in ("STATE", "STATE_DIRECTED", "CRIMINAL"):
         return s_, STATUS_OF[s_["verdict"]], 0
-    if s_["retracts"] and (status == "CONTESTED" or (cur is not None and cur["verdict"] != "DECLINES")):
-        return s_, "WITHDRAWN", 0
+    if s_["retracts"] and attributed:  # contested or not, anything since: an attribution was made
+        return s_, "WITHDRAWN", 0  # a second withdrawal reaffirms the first: still WITHDRAWN, newest one reported
+    if status == "WITHDRAWN":
+        return cur, status, later + 1  # a plain "we decline" after a withdrawal does not undo it
     if cur is None or cur["verdict"] == "DECLINES":
         return s_, "DECLINED", later
     return cur, status, later + 1
@@ -789,7 +792,10 @@ def position(statements: list, as_of: int, issued_by: int = 0) -> dict:
     day in the order they were issued, so an older statement read later never overrides a newer one. An attribution
     (STATE, STATE_DIRECTED, CRIMINAL) replaces the position. DECLINES sets it only if there is no attribution yet, or if
     it retracts the attribution (then WITHDRAWN); a later "we decline" without a retraction leaves an attribution
-    standing. issued_by (a day number, 0 = no limit) keeps only statements issued on or before that day, whenever they
+    standing. Once an attribution has been made (contested or not), a withdrawal gives WITHDRAWN, and a further
+    withdrawal or decline keeps it WITHDRAWN (steward review, 16 Dec 2026); only a new attribution replaces it. The
+    returned match is NAMED while any statement of the attribution in force names the incident.
+    issued_by (a day number, 0 = no limit) keeps only statements issued on or before that day, whenever they
     were recorded ("what had the government said by the date of loss").
 
     Amendment 4, so that the order of reading never matters: on each day, the statements that are not withdrawals apply
@@ -799,19 +805,55 @@ def position(statements: list, as_of: int, issued_by: int = 0) -> dict:
     that agree, the one recorded last is reported."""
     known = [s_ for s_ in statements if (not as_of or s_["recorded_at"] <= as_of) and (not issued_by or s_["statement_day"] <= issued_by)]
     cur, status, later, contested = None, "NO_STATEMENT", 0, []
+    attributed, named = False, False
     for d in sorted(set(s_["statement_day"] for s_ in known)):
         today = sorted((s_ for s_ in known if s_["statement_day"] == d), key=lambda s_: s_["seq"])
-        said = [s_ for s_ in today if not (s_["verdict"] == "DECLINES" and s_["retracts"])]
-        if len(set((VERDICT_CLASS[s_["verdict"]], s_["state"]) for s_ in said)) > 1:
+        withdrawals = [s_ for s_ in today if s_["verdict"] == "DECLINES" and s_["retracts"]]
+        declines = [s_ for s_ in today if s_["verdict"] == "DECLINES" and not s_["retracts"]]
+        attrs = [s_ for s_ in today if s_["verdict"] != "DECLINES" and not s_["retracts"]]
+        corrections = [s_ for s_ in today if s_["verdict"] != "DECLINES" and s_["retracts"]]
+        # the day is CONTESTED only when its statements, each applied alone, would leave different positions: two
+        # attributions that disagree on who is blamed, or an attribution beside a "we decline" while no
+        # attribution is in force. A "we decline" beside an attribution that agrees with the one in force changes
+        # nothing (it would be ignored either way), so a reaffirming page never cancels it (independent check,
+        # 16 Dec 2026). Corrections (an attribution that retracts an earlier one) apply after the other
+        # statements of their day, withdrawals last.
+        in_force = (VERDICT_CLASS[cur["verdict"]], cur["state"]) if cur is not None and status in STATUS_OF.values() else None
+        outcomes = set((VERDICT_CLASS[s_["verdict"]], s_["state"]) for s_ in attrs)
+        if declines:
+            outcomes.add(in_force if in_force is not None else ("DECLINES", ""))
+        if len(outcomes) > 1:
             cur, status, later = None, "CONTESTED", 0
             contested.append(d)
-        elif said:
-            cur, status, later = _apply(said[-1], cur, status, later)
-        for s_ in today:
-            if s_["verdict"] == "DECLINES" and s_["retracts"]:
-                cur, status, later = _apply(s_, cur, status, later)
+        elif attrs:
+            cur, status, later = _apply(attrs[-1], cur, status, later, attributed)
+            again = in_force == (VERDICT_CLASS[attrs[-1]["verdict"]], attrs[-1]["state"])
+            named = (named and again) or any(x.get("match") == "NAMED" for x in attrs)
+            for s_ in declines:
+                cur, status, later = _apply(s_, cur, status, later, attributed)
+        elif declines:
+            for s_ in declines:
+                cur, status, later = _apply(s_, cur, status, later, attributed)
+        if attrs:
+            attributed = True
+        if corrections:
+            if len(set((VERDICT_CLASS[s_["verdict"]], s_["state"]) for s_ in corrections)) > 1:
+                cur, status, later = None, "CONTESTED", 0
+                if d not in contested:
+                    contested.append(d)
+            else:
+                in_force = (VERDICT_CLASS[cur["verdict"]], cur["state"]) if cur is not None and status in STATUS_OF.values() else None
+                cur, status, later = _apply(corrections[-1], cur, status, later, attributed)
+                again = in_force == (VERDICT_CLASS[corrections[-1]["verdict"]], corrections[-1]["state"])
+                named = (named and again) or any(x.get("match") == "NAMED" for x in corrections)
+            attributed = True
+        for s_ in withdrawals:
+            cur, status, later = _apply(s_, cur, status, later, attributed)
+    match = ""
+    if cur is not None and status in STATUS_OF.values() and cur["verdict"] != "DECLINES":
+        match = "NAMED" if named else cur.get("match", "")
     return {"status": status, "statement": cur, "statements_known": len(known), "later_declines_ignored": later,
-            "contested_days": contested}
+            "contested_days": contested, "match": match}
 # ==== attribution_engine: end ====
 
 
