@@ -98,12 +98,19 @@ is no `min_band` threshold: neither clause has one.
 checks. Each validator: re-checks the leader's result shape; fetches the page itself; runs the code checks on the
 **leader's answer** against its own copy (no model), which must give exactly the leader's canonical reading (an
 invented quote fails here); then reads the page with its own model and accepts only if its own canonical reading is
-identical. Canonical reading: `(government, verdict class, state, match, likelihood term, confidence, stated_as,
-retracts, statement day)`, where STATE and STATE_DIRECTED are one class (amendment 1: both clause wordings treat a state
-and those acting at its direction or under its control alike). The sub-type and the document type are the leader's
-reading: every validator re-checks by code that the leader's own answer gives exactly the leader's whole record, but
-does not compare them with its own model's reading. Any refusal agrees with any refusal (asymmetric: recording needs
-exact agreement, not recording needs only agreement that nothing should be recorded).
+identical. Canonical reading: `(government, verdict, state, match, likelihood term, confidence, stated_as, retracts,
+statement day, document type)`: every field a record stores from the reading. STATE and STATE_DIRECTED are different
+verdicts, so a validator whose own model reads "a group a state directs" never accepts a leader's "a state", and the
+reverse (amendment 5, portal steward review of 17 Dec 2026). Amendment 1 had compared only the class (both clause
+wordings treat a state and those acting at its direction alike) and left the sub-type and the document type to the
+leader; the steward showed that this lets the leader choose who the government is recorded as having blamed, so no
+field of the reading (what the views report and consumers act on) is left to the leader alone. The likelihood band,
+scale and band text follow from the term and the registry. Every validator also re-checks by code that the leader's own
+answer gives exactly the leader's reading, every field above included. Any refusal agrees with any refusal (asymmetric: recording needs exact agreement,
+not recording needs only agreement that nothing should be recorded). Beside the reading the desk keeps the leader's page
+hash, its "why" and its quotes; every validator checks their shape and length (a 64-character lowercase hex hash, at
+most 200 characters of "why", no detail on a record) and the quotes by code on its own copy. Cost: a page that readers
+split on ("a state" or "a group it directs") now records nothing; README gives the measured effect on the real pages.
 
 The registry is read from storage once per call and passed on (amendment 2): on Studio a second read of a long string
 field in the same call returned corrupted text.
@@ -150,11 +157,16 @@ withdrawals; `later_declines_ignored` counts statements, not days; and the views
 statement of the attribution in force names the incident, so an agreeing page that only describes it, read later or
 first, never un-names it (this changed the example cover's decision in those cases). Within one day, statements that are not withdrawals
 apply first and withdrawals last, so a withdrawal beats an attribution of the same date whichever was recorded first.
-If one day's statements that are not withdrawals disagree on who is blamed (verdict class or state), for example one
+If one day's statements that are not withdrawals disagree on who is blamed (verdict or state), for example one
 page read two ways or two pages that contradict each other, the day is **CONTESTED**: no attribution is in force from
 it, the status says CONTESTED with no attributed state, and `contested_dates` lists the days. A later day's statement
 settles it; a withdrawal on or after that day gives WITHDRAWN. Same-day statements that agree on who is blamed but
-differ in detail (likelihood words, for example) are not contested; the one recorded last is reported. Because the
+differ in detail (likelihood words, for example) are not contested; the one recorded last is reported. Since
+amendment 5 the verdict is compared exactly; same-day statements that blame one state, some as the state itself and
+some as a group it directs (counting the attribution in force when a "we decline" stands beside them), give
+**ATTRIBUTED_TO_STATE_OR_STATE_DIRECTED_GROUP**: that state is blamed, the desk does not claim which of the two, the day
+is listed in `split_dates`, and the example cover treats it like either sub-type. A later statement that blames the
+same state with either sub-type keeps the incident NAMED, like a repeat of the attribution in force. Because the
 result does not depend on the order of reading, refusing an identical re-read (N_DUPLICATE) can never change a
 position. This replaces the amendment 3 behaviour, in which a same-day withdrawal recorded first could be overtaken and
 the reading recorded last of a page read two ways became the position. Fail-safe choice: a contested page cancels, it

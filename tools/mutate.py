@@ -25,10 +25,15 @@ SRC = "contracts/attribution_desk.py"
 CONSUMER = "contracts/examples/cyber_cover.py"
 TESTS = ["tests/direct/test_engine.py", "tests/direct/test_check.py", "tests/direct/test_consensus.py", "tests/direct/test_contract.py",
          "tests/direct/test_smoke.py", "tests/direct/test_gallery_labels.py", "tests/direct/test_amendment3.py", "tests/direct/test_amendment4.py",
-         "tests/direct/test_consumer.py", "tests/direct/test_review_16dec.py", "tests/direct/test_review_16dec_e2e.py"]
+         "tests/direct/test_consumer.py", "tests/direct/test_review_16dec.py", "tests/direct/test_review_16dec_e2e.py", "tests/direct/test_review_17dec.py"]
 
 # blocks used by multi-line mutants (copied from the contract when this list was written)
-SAME_DAY_BLOCK = '        said = [s_ for s_ in today if not (s_["verdict"] == "DECLINES" and s_["retracts"])]\n        if len(set((VERDICT_CLASS[s_["verdict"]], s_["state"]) for s_ in said)) > 1:\n            cur, status, later = None, "CONTESTED", 0\n            contested.append(d)\n        elif said:\n            cur, status, later = _apply(said[-1], cur, status, later)\n        for s_ in today:\n            if s_["verdict"] == "DECLINES" and s_["retracts"]:\n                cur, status, later = _apply(s_, cur, status, later)'
+A_NAMED = ('            cur, status, later = _apply(attrs[-1], cur, status, later, attributed)\n            again = in_force is not None and '
+           '_same_blame(in_force, (attrs[-1]["verdict"], attrs[-1]["state"]))\n            named = (named and again) or any(')
+S_NAMED = ('            again = in_force is not None and _same_blame(in_force, (attrs[-1]["verdict"], attrs[-1]["state"]))\n'
+           '            named = (named and again) or any(x.get("match") == "NAMED" for x in attrs)\n            cur, status, later = attrs[-1], SPLIT_STATUS')
+C_NAMED = ('                cur, status, later = _apply(corrections[-1], cur, status, later, attributed)\n'
+           '                named = (named and again) or any(')
 CREATOR_WORDS_A4 = '                     "no_attribution", "state_directed", "declines", "unclear", "retracts", "stated_as", "speaker_quote", "incident_match",\n                     "count as", "counts as", "counted as", "is always", "are always", "always count", "pages naming", "any page",\n                     "every page", "any withdrawal", "any statement", "readers:", "reader:", "regard as", "deemed")'
 
 MUTANTS = [
@@ -136,12 +141,14 @@ MUTANTS = [
     ("likelihood scanned in the quote only", '        like, conf = likelihood_of(sentence, govs[gov]["scale"]), confidence_of(sentence)', '        like, conf = likelihood_of(fold(aq), govs[gov]["scale"]), confidence_of(fold(aq))'),
     ("hedge words do not force assessment", '        if like["term"] != "NONE" or conf != "NONE":\n            stated = "ASSESSMENT"', '        if False:\n            stated = "ASSESSMENT"'),
     ("scale of the wrong government", '        like, conf = likelihood_of(sentence, govs[gov]["scale"])', '        like, conf = likelihood_of(sentence, "PHIA")'),
-    ("canonical ignores the state", ' r["gov"], VERDICT_CLASS[r["verdict"]], r["state"], r["match"],', ' r["gov"], VERDICT_CLASS[r["verdict"]], "", r["match"],'),
-    ("canonical ignores the verdict class", ' r["gov"], VERDICT_CLASS[r["verdict"]], r["state"], r["match"],', ' r["gov"], "", r["state"], r["match"],'),
+    ("canonical ignores the state", ' r["gov"], r["verdict"], r["state"], r["match"],', ' r["gov"], r["verdict"], "", r["match"],'),
+    ("canonical ignores the verdict", ' r["gov"], r["verdict"], r["state"], r["match"],', ' r["gov"], "", r["state"], r["match"],'),
+    ("canonical compares only the verdict class (steward case, 17 Dec)", ' r["gov"], r["verdict"], r["state"], r["match"],', ' r["gov"], {"STATE_DIRECTED": "STATE"}.get(r["verdict"], r["verdict"]), r["state"], r["match"],'),
+    ("canonical ignores the document type", '            r["stated_as"], r["retracts"], r["statement_day"], r["doc_type"])', '            r["stated_as"], r["retracts"], r["statement_day"], "")'),
     ("canonical ignores the likelihood term", ' r["state"], r["match"], r["likelihood"]["term"], r["confidence"],', ' r["state"], r["match"], "", r["confidence"],'),
-    ("canonical ignores the statement day", '            r["stated_as"], r["retracts"], r["statement_day"])', '            r["stated_as"], r["retracts"], 0)'),
-    ("canonical ignores the match", ' VERDICT_CLASS[r["verdict"]], r["state"], r["match"], r["likelihood"]["term"]', ' VERDICT_CLASS[r["verdict"]], r["state"], "", r["likelihood"]["term"]'),
-    ("criminal and declines in one class", '"CRIMINAL": "CRIMINAL", "DECLINES": "DECLINES"}', '"CRIMINAL": "OTHER", "DECLINES": "OTHER"}'),
+    ("canonical ignores the statement day", '            r["stated_as"], r["retracts"], r["statement_day"], r["doc_type"])', '            r["stated_as"], r["retracts"], 0, r["doc_type"])'),
+    ("canonical ignores the match", ' r["verdict"], r["state"], r["match"], r["likelihood"]["term"]', ' r["verdict"], r["state"], "", r["likelihood"]["term"]'),
+    ("criminal and declines in one class", ' r["gov"], r["verdict"], r["state"], r["match"],', ' r["gov"], {"CRIMINAL": "OTHER", "DECLINES": "OTHER"}.get(r["verdict"], r["verdict"]), r["state"], r["match"],'),
     ("leader check ignores the sub-type and document type", 'AGREED_BY_CODE = ("gov", "verdict", "state", "match", "likelihood", "confidence", "stated_as", "retracts", "statement_day", "doc_type")',
      'AGREED_BY_CODE = ("gov", "state", "match", "likelihood", "confidence", "stated_as", "retracts", "statement_day")'),
     ("leader check accepts a refusing own answer", '    return mine["decision"] == "RECORD" and all(mine[k] == leader[k] for k in AGREED_BY_CODE)', '    return mine["decision"] != "RECORD" or all(mine[k] == leader[k] for k in AGREED_BY_CODE)'),
@@ -217,7 +224,8 @@ MUTANTS = [
     ("status for non-government state allowed", '        if not isinstance(state, str) or state not in reg["governments"]:\n            raise gl.vm.UserError("state is the code of a government in this desk\'s registry")\n        return self._status(reg, incident_id, inc, state, self._as_of(as_of))',
      '        if not isinstance(state, str) or state not in reg["states"]:\n            raise gl.vm.UserError("state is the code of a government in this desk\'s registry")\n        return self._status(reg, incident_id, inc, state, self._as_of(as_of))'),
     # the auditor's mutants of 9 Dec 2026 (A-O), adapted to amendment 4
-    ("A: duplicate test ignores the statement day", '                if tuple(s_["canonical"]) == canonical(r)[1:]:  # the same', '                if tuple(s_["canonical"])[:-1] == canonical(r)[1:-1]:  # the same'),
+    ("A: duplicate test ignores the statement day", '                if tuple(s_["canonical"]) == canonical(r)[1:]:  # the same', '                if tuple(s_["canonical"])[:-2] + tuple(s_["canonical"])[-1:] == canonical(r)[1:-2] + canonical(r)[-1:]:  # the same'),
+    ("duplicate test ignores the document type (17 Dec)", '                if tuple(s_["canonical"]) == canonical(r)[1:]:  # the same', '                if tuple(s_["canonical"])[:-1] == canonical(r)[1:-1]:  # the same'),
     ("B: cap counted over every statement, not per government", 'and not r["retracts"] and len(mine) >= MAX_STATEMENTS_PER_GOV:', 'and not r["retracts"] and len(self.statements) >= MAX_STATEMENTS_PER_GOV:'),
     ("C: cap exempts every DECLINES instead of every retraction", 'and not r["retracts"] and len(mine) >= MAX_STATEMENTS_PER_GOV:', 'and r["verdict"] != "DECLINES" and len(mine) >= MAX_STATEMENTS_PER_GOV:'),
     ("D: a withdrawal does not reset later declines", '        return s_, "WITHDRAWN", 0', '        return s_, "WITHDRAWN", later'),
@@ -227,15 +235,15 @@ MUTANTS = [
     ("D: a withdrawal after a contested day and a decline is a decline", '    if s_["retracts"] and attributed:', '    if s_["retracts"] and status == "CONTESTED":'),
     ("D: an attribution never marks the record attributed", '        if attrs:\n            attributed = True', '        if False:\n            attributed = True'),
     ("F: a correction never marks the record attributed", '            attributed = True\n        for s_ in withdrawals:', '            pass\n        for s_ in withdrawals:'),
-    ("D: an agreeing description takes back a named incident", '            again = in_force == (VERDICT_CLASS[attrs[-1]["verdict"]], attrs[-1]["state"])\n            named = (named and again) or any(', '            again = in_force == (VERDICT_CLASS[attrs[-1]["verdict"]], attrs[-1]["state"])\n            named = any('),
-    ("D: named carries over to a different attribution", '            again = in_force == (VERDICT_CLASS[attrs[-1]["verdict"]], attrs[-1]["state"])\n            named = (named and again) or any(', '            again = in_force == (VERDICT_CLASS[attrs[-1]["verdict"]], attrs[-1]["state"])\n            named = named or any('),
+    ("D: an agreeing description takes back a named incident", A_NAMED, A_NAMED.replace("named = (named and again) or any(", "named = any(")),
+    ("D: named carries over to a different attribution", A_NAMED, A_NAMED.replace("named = (named and again) or any(", "named = named or any(")),
     ("D: the view ignores the fold's match", '"match": pos["match"] or s_["match"]', '"match": s_["match"]'),
     ("F: a decline beside a reaffirming attribution contests it", '            outcomes.add(in_force if in_force is not None else ("DECLINES", ""))', '            outcomes.add(("DECLINES", ""))'),
     ("F: an attribution beside a decline with nothing in force is not contested", '            outcomes.add(in_force if in_force is not None else ("DECLINES", ""))', '            outcomes.add(in_force) if in_force is not None else None'),
     ("F: same-day declines beside an attribution are not counted", '            for s_ in declines:\n                cur, status, later = _apply(s_, cur, status, later, attributed)\n        elif declines:', '            pass\n        elif declines:'),
     ("F: only the last decline of a day applies", '        elif declines:\n            for s_ in declines:\n                cur, status, later = _apply(s_, cur, status, later, attributed)', '        elif declines:\n            cur, status, later = _apply(declines[-1], cur, status, later, attributed)'),
     ("F: corrections ignored", '                cur, status, later = _apply(corrections[-1], cur, status, later, attributed)', '                pass'),
-    ("F: disagreeing corrections not contested", '            if len(set((VERDICT_CLASS[s_["verdict"]], s_["state"]) for s_ in corrections)) > 1:', '            if False:'),
+    ("F: disagreeing corrections not contested", '            elif len(fixes) > 1:', '            elif False:'),
     ("F: corrections in recording order with the rest", '        attrs = [s_ for s_ in today if s_["verdict"] != "DECLINES" and not s_["retracts"]]', '        attrs = [s_ for s_ in today if s_["verdict"] != "DECLINES"]'),
     ('E: same-day statements in recording order (withdrawal not last, no contest)', '        for s_ in withdrawals:\n            cur, status, later = _apply(s_, cur, status, later, attributed)', '        pass'),
     ("F: negation window of six words", '    before = clause_before[-5:]', '    before = clause_before[-6:]'),
@@ -257,19 +265,35 @@ MUTANTS = [
     ("non-English negation not checked", '    foreign = [w for w in _words(sentence_folded) if w in NEGATORS[11:]]', '    foreign = []'),
     ("German negation unknown", '            "nicht", "kein", "keine",', '            "kein", "keine",'),
     ("contractions not expanded", '.replace("won\'t", "will not").replace("n\'t", " not")', '.replace("won\'t", "will not")'),
-    ('same-day disagreement not contested', '        if len(outcomes) > 1:', '        if False:'),
-    ('contest ignores the state', '        outcomes = set((VERDICT_CLASS[s_["verdict"]], s_["state"]) for s_ in attrs)', '        outcomes = set((VERDICT_CLASS[s_["verdict"]], "") for s_ in attrs)'),
-    ('contest compares sub-types', '        outcomes = set((VERDICT_CLASS[s_["verdict"]], s_["state"]) for s_ in attrs)', '        outcomes = set((s_["verdict"], s_["state"]) for s_ in attrs)'),
+    ('same-day disagreement not contested', '        elif len(outcomes) > 1:', '        elif False:'),
+    ('contest ignores the state', '        outcomes = set((s_["verdict"], s_["state"]) for s_ in attrs)', '        outcomes = set((s_["verdict"], "") for s_ in attrs)'),
+    ('a sub-type split compares only the verdict class (17 Dec)', '        outcomes = set((s_["verdict"], s_["state"]) for s_ in attrs)', '        outcomes = set(({"STATE_DIRECTED": "STATE"}.get(s_["verdict"], s_["verdict"]), s_["state"]) for s_ in attrs)'),
     ('same-day agreeing statements: first reported', '            cur, status, later = _apply(attrs[-1], cur, status, later, attributed)', '            cur, status, later = _apply(attrs[0], cur, status, later, attributed)'),
     ('withdrawal after a contested day is a decline', '        if attrs:\n            attributed = True', '        if attrs and len(outcomes) == 1:\n            attributed = True'),
     ("contested dates not reported", '"contested_dates": [iso(d) for d in pos["contested_days"]],', '"contested_dates": [],'),
+    # amendment 5 (portal steward and the independent check of the fix, 17 Dec 2026)
+    ("a same-state sub-type split is contested (17 Dec check)", '        if len(outcomes) > 1 and _sub_type_split(outcomes):', '        if False:'),
+    ("sub-type split ignores the state", '    return len(set(st for _v, st in outcomes)) == 1 and all(', '    return all('),
+    ("split status not in force", 'IN_FORCE_STATUSES = tuple(STATUS_OF.values()) + (SPLIT_STATUS,)', 'IN_FORCE_STATUSES = tuple(STATUS_OF.values())'),
+    ("split: declines beside it not counted", '            cur, status, later = attrs[-1], SPLIT_STATUS, len(declines)', '            cur, status, later = attrs[-1], SPLIT_STATUS, 0'),
+    ("split: first recorded reported", '            cur, status, later = attrs[-1], SPLIT_STATUS, len(declines)', '            cur, status, later = attrs[0], SPLIT_STATUS, len(declines)'),
+    ("split: named never carried over", S_NAMED, S_NAMED.replace("named = (named and again) or any(", "named = any(")),
+    ("split days not reported", '"split_dates": [iso(d) for d in pos["split_days"]],', '"split_dates": [],'),
+    ("split corrections contested", '            if len(fixes) > 1 and _sub_type_split(fixes):', '            if False:'),
+    ("same blame ignores the state", '    return a == b or (a[1] == b[1] and bool(a[1]) and', '    return a == b or (True and'),
+    ("same blame is exact only (17 Dec check)", '    return a == b or (a[1] == b[1] and bool(a[1]) and', '    return a == b or (False and'),
+    ("correction: named carries over to another state", C_NAMED, C_NAMED.replace("named = (named and again) or any(", "named = named or any(")),
+    ("well_formed: leader's page hash unchecked", '    if not isinstance(ps, str) or len(ps) != 64 or any(c not in "0123456789abcdef" for c in ps):\n        raise ValueError("page")', '    if False:\n        raise ValueError("page")'),
+    ("well_formed: leader's why unbounded", 'or len(r["answer"].get("why", "")) > 200:', 'or len(r["answer"].get("why", "")) > 2000000:'),
+    ("well_formed: detail allowed on a record", '    if r.get("detail", "") or not isinstance(r["answer"].get("why", ""), str)', '    if not isinstance(r["answer"].get("why", ""), str)'),
     ("incident names may contain =", '    if any(ch in n for n in names for ch in "{}<>`="):', '    if False:'),
     ("declarative creator text accepted", CREATOR_WORDS_A4, ')'),
 ]
 
 CONSUMER_MUTANTS = [
-    ("2023 profile pauses on criminals", 'STATE_LIKE = ("ATTRIBUTED_TO_STATE", "ATTRIBUTED_TO_STATE_DIRECTED_GROUP")', 'STATE_LIKE = ("ATTRIBUTED_TO_STATE", "ATTRIBUTED_TO_STATE_DIRECTED_GROUP", "ATTRIBUTED_TO_CRIMINALS")'),
-    ("state-directed groups do not pause", 'STATE_LIKE = ("ATTRIBUTED_TO_STATE", "ATTRIBUTED_TO_STATE_DIRECTED_GROUP")', 'STATE_LIKE = ("ATTRIBUTED_TO_STATE",)'),
+    ("2023 profile pauses on criminals", '"ATTRIBUTED_TO_STATE_OR_STATE_DIRECTED_GROUP")', '"ATTRIBUTED_TO_STATE_OR_STATE_DIRECTED_GROUP", "ATTRIBUTED_TO_CRIMINALS")'),
+    ("state-directed groups do not pause", 'STATE_LIKE = ("ATTRIBUTED_TO_STATE", "ATTRIBUTED_TO_STATE_DIRECTED_GROUP", ', 'STATE_LIKE = ("ATTRIBUTED_TO_STATE", '),
+    ("a sub-type split does not pause (17 Dec check)", ', "ATTRIBUTED_TO_STATE_OR_STATE_DIRECTED_GROUP")', ')'),
     ("described always accepted", '        if s["status"] in STATE_LIKE and (accept_described or s.get("match") == "NAMED"):', '        if s["status"] in STATE_LIKE:'),
     ("2023 profile gets a pending period", '    if profile == "LMA5567A_2023":\n        return {"decision": "NOT_PAUSED"', '    if False:\n        return {"decision": "NOT_PAUSED"'),
     ("2021 pending never ends", '    if silent and today - first_seen_day < reasonable_days:', '    if silent:'),
@@ -291,7 +315,8 @@ CONSUMER_MUTANTS = [
 
 
 # Left out as equivalent (no test can tell them apart): "leader check passes when the validator cannot fetch" (a
-# validator that cannot fetch also refuses in its own reading, so it rejects a RECORD either way).
+# validator that cannot fetch also refuses in its own reading, so it rejects a RECORD either way); "sub-type split takes
+# in criminals" (a CRIMINAL reading has no state, so the one-state condition already keeps it out of a split).
 
 
 def run(i, label, src, old, new, tmp, env, var="AD_CONTRACT", tests=None):
@@ -339,7 +364,7 @@ def main() -> int:
         print(f"resuming: {len(done)} mutants already run", flush=True)
     with ThreadPoolExecutor(max_workers=jobs) as ex:
         futs = [ex.submit(run, i, label, src, old, new, tmp, env) for i, label, old, new in todo]
-        futs += [ex.submit(run, k, "ParametricCyberCover: " + label, csrc, o, n, tmp, env, "AD_CONSUMER", ["tests/direct/test_consumer.py", "tests/direct/test_review_16dec.py", "tests/direct/test_review_16dec_e2e.py"])
+        futs += [ex.submit(run, k, "ParametricCyberCover: " + label, csrc, o, n, tmp, env, "AD_CONSUMER", ["tests/direct/test_consumer.py", "tests/direct/test_review_16dec.py", "tests/direct/test_review_16dec_e2e.py", "tests/direct/test_review_17dec.py"])
                  for k, label, o, n in ctodo]
         for f in futs:
             i, label, ok = f.result()

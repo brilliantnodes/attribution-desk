@@ -38,12 +38,20 @@ January 2024 on confidential terms
 | e2 ([record](records/probe-real-e2.json), [score](records/probe-real-e2-score-class.json)) | after amendment 1 | no (same pages; the change was made after seeing e1) | **19** | 0 | 1 | 3 of 3 |
 | live l3 ([record](records/live-real-l3.json), [score](records/live-real-l3-score-class.json), [check](records/live-real-l3-check.json)) | final contract at the time (amendments 1 and 2), `read_statement` fetching the live pages | no (same pages) | **20** | 0 | 0 | 3 of 3 |
 | live l4 ([record](records/live-real-l4.json), [score](records/live-real-l4-score-class.json), [check](records/live-real-l4-check.json)) | final contract (amendments 1 to 3), `read_statement` fetching the live pages | no (same pages) | **17** | 1 by the labels' "named or described" field (R11, see below) | 0 | 3 of 3 |
+| live l5 ([record](records/live-real-l5.json), [score](records/live-real-l5-score-class.json), [check](records/live-real-l5-check.json)) | amendment 5: every stored field compared (exact agreement), `read_statement` fetching the live pages | no (same pages) | **11** | 0 | 8 of 24 | 3 of 3 |
 
 Live runs l1 and l2 ([l1](records/live-real-l1.json), [l2](records/live-real-l2.json)) are kept: two Justice
 Department pages read at the same minute crashed GenVM's web module ("SENDING_REQUEST", state rolled back) and the
 next transaction on that desk stayed pending, so the runner moved to a fresh desk and retried once. Their final views
 failed because of a Studio storage bug (a second read of the long registry string in one call returned corrupted
 text at offset 4352), fixed by amendment 2.
+
+Run l5 (17 Dec, amendment 5) measures the cost of exact agreement, which the portal steward asked for: 8 readings
+found no agreement because at least one validator's reading differed from the leader's in some stored field, so
+nothing was recorded for them. R11, the wrong record of l4, is one of them. R12 and R18 were recorded as "a state" by
+every reader where the labels say "a group it directs" (a field difference by class). R17 failed in GenVM's web
+module (STATUS_NOT_OK) and was not retried, because the runner's rule retries only a failed request
+(SENDING_REQUEST, which happened to R18 and was read on its retry); R20 was not served by fbi.gov, as in l3 and l4.
 
 ### Run e2, item by item (reference = labels A/B, ties by C)
 

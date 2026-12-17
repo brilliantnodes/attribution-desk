@@ -213,7 +213,8 @@ async function myStatus() {
         const bt = s.likelihood.band_text || bandText(s.likelihood.scale, s.likelihood.term);
         const txt = { NO_STATEMENT: "No official statement recorded.", DECLINED: "Declines to say who did it.", WITHDRAWN: "Withdrew its statement.", ATTRIBUTED_TO_CRIMINALS: "Says: criminals.",
           CONTESTED: "Its statements of one day disagree (or one page was read two ways): no one is blamed from that day." }[s.status]
-          || `Says: ${s.attributed_state_name}${s.likelihood.term !== "NONE" ? " (" + words(s.likelihood.term) + (bt ? ", " + bt : "") + ")" : ""}, statement of ${s.statement_date}.`;
+          || `Says: ${{ ATTRIBUTED_TO_STATE_DIRECTED_GROUP: "a group directed by " + s.attributed_state_name,
+            ATTRIBUTED_TO_STATE_OR_STATE_DIRECTED_GROUP: s.attributed_state_name + " or a group it directs (its statements of one day differ on which)" }[s.status] || s.attributed_state_name}${s.likelihood.term !== "NONE" ? " (" + words(s.likelihood.term) + (bt ? ", " + bt : "") + ")" : ""}, statement of ${s.statement_date}.`;
         c.append(el("div", "lamp-b", txt)); box.append(c);
       }
     }

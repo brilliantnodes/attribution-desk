@@ -129,3 +129,21 @@ governments in the demo, tests and trap gallery; real governments only in the ev
 - Fixed in `_apply`/`position`; two independent checks found four more cases of the same family (all already in the
   13 Dec version); all fixed (REVIEWS section 4). 504 tests, 239 of 239 mutants caught. New fictional page
   `docs/gov/calder/notes/2026-12-10-lantern-withdrawal-reaffirmed.html`; try contract run t6 on Studio.
+
+## Portal rejection and fix, Thu 17 Dec
+
+- 08:41 UTC portal steward rejected the 16 Dec resubmission: a validator reading "a group a state directs" accepted a
+  leader's "a state" (amendment 1 compared only the class).
+- Amendment 5: every stored field compared, the verdict's sub-type and the document type included. Try run t7 on Studio
+  (21:22 UTC, desk 0x51a673AE45dd97dE4664cc997AfBAe9f5f05FB7C) agreed on the steward's page as STATE_DIRECTED, 3 of 3.
+- Independent check of the fix (separate agent): same-state sub-type splits now give
+  ATTRIBUTED_TO_STATE_OR_STATE_DIRECTED_GROUP instead of CONTESTED (the cover stays paused); named carry-over across a
+  sub-type refinement; leader-only fields bounded; tests and mutants for every changed comparison (REVIEWS section 5).
+- A real-page run l5 was started at 21:25 UTC on the first fix and stopped before any reading, because a comment in the
+  contract then changed; its record was discarded and the run was made again on the final file.
+- Final file on Studio: try t8 (desk 0xF083b7307AFb0e92307d793141fB29Cc0EB592f8), story s4, real-page run l5; demo page
+  points at t8. 537 tests; mutation 257 of 257.
+- l5 result (21:46 to 21:58 UTC, desk 0xd4e61dab827253510D7E9863A3D193a82A0b572e): 11 of 21 attributions with the
+  right main answer, 0 wrong records, 8 with no agreement, R17 GenVM web-module error (not retried by the rule), R20
+  page not served; records checked against the chain (`tools/verify.py`).
+

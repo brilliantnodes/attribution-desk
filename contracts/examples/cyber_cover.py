@@ -34,7 +34,9 @@ from genlayer import *
 import json
 
 PROFILES = ("LMA5567A_2023", "LMA5567_2021")
-STATE_LIKE = ("ATTRIBUTED_TO_STATE", "ATTRIBUTED_TO_STATE_DIRECTED_GROUP")
+# both clause wordings treat a state and those acting at its direction alike; the third status is the desk's amendment 5
+# (17 Dec 2026): agreed readings of one day blamed the same state, some as the state and some as a group it directs
+STATE_LIKE = ("ATTRIBUTED_TO_STATE", "ATTRIBUTED_TO_STATE_DIRECTED_GROUP", "ATTRIBUTED_TO_STATE_OR_STATE_DIRECTED_GROUP")
 MAX_LOG = 500
 
 

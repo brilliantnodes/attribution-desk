@@ -36,13 +36,12 @@ def test_validator_reading_differently_rejects(env, kw):
 
 
 @pytest.mark.parametrize("kw", [{"attribution": "STATE_DIRECTED"}, {"document_type": "LEGAL"}])
-def test_leader_only_fields_do_not_split_consensus(env, kw):
-    """Amendment 1: STATE vs STATE_DIRECTED (one class) and the document type are the leader's reading, not compared."""
-    r, _ld = first(env)
+def test_verdict_sub_type_and_document_type_split_consensus(env, kw):
+    """Portal steward, 17 Dec 2026 (replaces amendment 1): STATE vs STATE_DIRECTED and the document type are compared
+    like every other field. A validator whose own model reads them differently rejects the leader's record."""
+    first(env)
     serve(env, model=ans(**kw))
-    assert env.vm.run_validator() is True
-    assert r["statement"]["verdict"] == "STATE" and r["statement"]["doc_type"] == "STATEMENT"
-    assert r["statement"]["canonical"][1] == "STATE_LINKED"
+    assert env.vm.run_validator() is False
 
 
 def test_validator_seeing_changed_page_rejects(env):
@@ -107,7 +106,7 @@ def test_leader_whose_answer_gives_another_reading_rejected(env):
 
 GOOD = {"decision": "RECORD", "code": "OK", "layer": "", "verdict": "STATE", "detail": "", "gov": "CAL", "state": "VAR", "match": "NAMED",
         "likelihood": {"term": "NONE", "scale": "PHIA", "band": []}, "confidence": "NONE", "stated_as": "FACT", "retracts": False,
-        "statement_day": 20769, "doc_type": "STATEMENT", "answer": {}}
+        "statement_day": 20769, "doc_type": "STATEMENT", "answer": {}, "page_sha256": "ab" * 32}
 
 
 def g(**kw):
@@ -123,6 +122,8 @@ def g(**kw):
     g(likelihood={"term": "LIKELY", "scale": "XYZ", "band": []}), g(likelihood={"term": "LIKELY", "scale": "PHIA", "band": [55]}),
     g(likelihood={"term": "LIKELY", "scale": "PHIA", "band": [55, 175]}), g(likelihood={"term": "LIKELY", "scale": "PHIA", "band": "x"}),
     g(confidence="SURE"), g(retracts="no"), g(statement_day=5), g(answer="x"), g(detail="x" * 161),
+    # leader-only fields beside the agreed reading are bounded (independent check, 17 Dec 2026)
+    g(detail="x"), g(answer={"why": "x" * 201}), g(answer={"why": 5}), g(page_sha256=""), g(page_sha256="AB" * 32), g(page_sha256="ab" * 33),
     {"decision": "REFUSE", "code": "Z_MADE_UP", "layer": "model"}, {"decision": "REFUSE", "code": "Q_DATE", "layer": "model"},
     {"decision": "REFUSE", "code": "M_UNCLEAR", "layer": "model", "verdict": "PERHAPS"}, {"decision": "REFUSE"},
 ])
