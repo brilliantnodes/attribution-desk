@@ -1,0 +1,64 @@
+{
+ "record": "live-try-t7.json",
+ "rows": [
+  {
+   "id": "create-LANTERN",
+   "round": null,
+   "tx": "0xff6631b9b9a2e65d27459b43eb3eff8ab2c92f30c8f54e08b54d1be8ef79199d",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "create-HARBOR",
+   "round": null,
+   "tx": "0xd27abebacd9c3c23f8b3b80a47cc3577f9bcdc79bca51ac28f100e70384c599f",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "read-g04-directed-group",
+   "round": null,
+   "tx": "0x7b3b00f8c10e10aed7ab3e15f7afd9765d3ce975d156616e1f91c4dd84109ed8",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "read-g01",
+   "round": null,
+   "tx": "0x2183a26503ba9ef66adfe9d3a8252fcbe2a311f2670966227db16daa5c62c04d",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "read-withdrawal-continues",
+   "round": null,
+   "tx": "0x3e09de2cca989993e0b39b23fc96d30213b45eac56fc4b8d3285d53b31be8a2c",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  },
+  {
+   "id": "read-second-withdrawal",
+   "round": null,
+   "tx": "0x949a5a9fed646f82ce1381bc008d446e9ac6d646851a6f155636aa5ce09ee39c",
+   "status_chain": "FINALIZED",
+   "result_name": "MAJORITY_AGREE",
+   "status_ok": true,
+   "result_ok": true
+  }
+ ],
+ "contracts": {
+  "0x51a673AE45dd97dE4664cc997AfBAe9f5f05FB7C": true
+ },
+ "ok": true,
+ "checked": 6
+}

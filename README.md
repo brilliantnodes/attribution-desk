@@ -49,8 +49,10 @@ checkable record any contract can query, per affected country.
   confidence", "rejects reports that ... almost certainly"), if it hedges ("cannot rule out", "may have") or denies
   ("was not responsible", "no evidence"), or if it is in German, French or Dutch and contains a negation. These are
   word rules behind the Artificial Intelligence Agents, not a parser; when in doubt they refuse (see Limits).
-* **A reading is recorded only if the readers agree** on the answer, and the first reader's quotes check out on every
-  other reader's own copy of the page. If they do not agree, nothing is recorded.
+* **A reading is recorded only if the readers agree** on every field the record keeps (who spoke, whether they blamed a
+  state or a group a state directs, which state, the likelihood and confidence words, the date and the document type),
+  and the first reader's quotes check out on every other reader's own copy of the page. If they do not agree, nothing
+  is recorded.
 * **One answer per country.** For each country where hit computers sit, the record says what that government has said,
   in the order the statements were issued, whatever the order in which they were read: an older statement read later
   never overrides a newer one; a withdrawal is honoured, even when it carries the same date as the attribution or the
@@ -135,7 +137,7 @@ its result is the real-world held-out number below.
 | **Held-out traps h1** (frozen instructions; separate writer, sealed) | 30 invented statements, 10 kinds x 3 ([score](examples/probe-heldout-h1-score.json)) | **29 of 30** [0.83-0.99]; **1 wrong record** (h26, below); 13 of 13 expected records (10 attributions, 3 refusals to attribute) with the right main answer |
 | **Real official statements e1** (frozen instructions; **not held out**) | 24 pages from two governments' websites ([details](eval/RESULTS-REAL.md)) | **12 of 21** attributions with the right main answer; 0 wrong records; **7 of 24 reached no agreement**; 3 of 3 pages paired with the wrong attack refused |
 
-**Amendment 1** (after e1 and h1; a code change, the instructions unchanged; [FROZEN-PROMPT.json](eval/FROZEN-PROMPT.json)).
+**Amendment 1** (after e1 and h1; a code change, the instructions unchanged; [FROZEN-PROMPT.json](eval/FROZEN-PROMPT.json); **reversed by amendment 5 on 17 December 2026**, below).
 In e1 most failures to agree were readers splitting between "a state" and "a group a state directs", and once on the
 document type. Both clause wordings treat a state and its proxies alike (2023: "those acting at its direction or under
 its control"; 2021: "those acting on its behalf"), so readers now only need to agree on that class; which of the two,
@@ -181,13 +183,34 @@ changes, so given the same readings by the Artificial Intelligence Agents the fr
 | Live check of the audit's withdrawal case on the try contract ([record](examples/live-try-t5.json)) | Calder's attribution, then a page that withdraws it and adds "the investigation continues": recorded as a withdrawal, 3 of 3; Calder's status WITHDRAWN |
 | Live check of the steward's case on the try contract ([record](examples/live-try-t6.json)) | Calder's attribution, a withdrawal, then a second page that withdraws it again: Calder's status stays WITHDRAWN (it became DECLINED before the 16 December fix) |
 
+**Amendment 5** (portal steward review and an independent check, 17 December 2026; code only, the instructions for
+the Artificial Intelligence Agents unchanged; [FROZEN-PROMPT.json](eval/FROZEN-PROMPT.json)). The steward showed that,
+because amendment 1 compared only the class, a validator whose own reading was "a group a state directs" accepted a
+leader's "a state", so the first reader chose who the government was recorded as having blamed. Readers must now agree
+on **every field the record keeps**: the verdict (STATE and STATE_DIRECTED differ) and the document type included; every
+validator also checks the shape and length of what the desk keeps from the leader beside the reading (its page hash,
+its "why", the detail). An independent check of that fix then showed that an agreed re-read with the other sub-type
+made the day CONTESTED and un-paused the example cover, although both readings blame the same state. Such a day now
+gives **ATTRIBUTED_TO_STATE_OR_STATE_DIRECTED_GROUP** (the government blamed that state; the desk does not claim which
+of the two) with the day in `split_dates`, the example cover pauses on it under both wordings, and a later statement
+blaming the same state keeps the incident named. **The cost:** this reverses amendment 1, so a page on which the readers
+split between "a state" and "a group it directs" now records nothing; the earlier e2, l3 and l4 results were measured
+with class agreement and are not results for amendment 5. Results on amendment 5 (try and story runs and the real-page
+run use one leader per transaction, `consensus_max_rotations` 0):
+
+| Test | Result |
+|---|---|
+| Live check of the steward's case on the try contract ([record](examples/live-try-t8.json)) | g04 (Calder: "a group operating at the direction of" Varn's security bureau), first read: recorded as ATTRIBUTED_TO_STATE_DIRECTED_GROUP, 3 of 3; then the attribution, the withdrawal that adds "the investigation continues" and the second withdrawal, each 3 of 3; Calder's status WITHDRAWN |
+| The story on Studio, run s4 ([record](examples/live-story-s4.json)) | 15 calls, all accepted with no rotation: 14 with 3 of 3 validators agreeing, the refusal of g16 3 to 1; the covers' decisions are the same as in s3 |
+| Real-page run l5 on the 24 earlier pages (**not held out**; [record](eval/records/live-real-l5.json)) | **11 of 21** attributions recorded with the right main answer (l4: 17); **0 wrong records** (l4: 1, R11, which now finds no agreement); the 3 pages that blame no one refused. Missed: 8 readings on which the validators did not agree with the leader on every field (nothing recorded), R20 (fbi.gov did not serve the page, as in l3 and l4) and R17 (GenVM's web module failed; the pre-registered rule retries only a failed request, which saved R18). R12 and R18 were recorded as "a state" by all readers where the labels say "a group it directs" ([score](eval/records/live-real-l5-score-class.json), [check](eval/records/live-real-l5-check.json)) |
+
 **Reference labels for the real statements** come from two labelling passes by Artificial Intelligence Agents (A and B) with a third (C) breaking
 ties, all the same model as the builder, from a guide the builder wrote. Cohen's kappa, A vs B: verdict 0.94,
 likelihood 0.81, confidence 0.91, stated-as 0.94, state, date and document type 1.00. Details and the one ambiguous
 guide rule are in [eval/RESULTS-REAL.md](eval/RESULTS-REAL.md). The fresh set was labelled by two new passes of the
 same model family (no tie-break pass, so it is scored against each): same decision on 15 of 15 items, every field the
 same on 11 of 15; kappa for who is blamed 0.67 over the 12 items both passes labelled as records (0.85 when "a state" and "a group it directs" count as one, as the
-contract compares them), stated-as 0.77.
+contract compared them from amendment 1 until amendment 5), stated-as 0.77.
 
 **The story on Studio, invented** (run s3, amendment 4: [record](examples/live-story-s3.json), [check](examples/live-story-s3-check.json)).
 Desk [`0x77A920561DF3Bc43E7bfC78943A0e7123814FDf3`](https://explorer-studio.genlayer.com/address/0x77A920561DF3Bc43E7bfC78943A0e7123814FDf3),
@@ -198,7 +221,12 @@ and under the 2021 wording
 Three deployments and 15 calls, every call agreed with no validator against. Calder's "investigation under way" page: nothing recorded. The Lumen Isles
 blame Varn: recorded, but the covers do not pause, because the Lumen Isles' computers were not hit. Calder blames Varn:
 recorded, and both covers pause. Orvanda blames Kestria: recorded. By the date on the statements, on 15 Nov Calder had
-spoken and Orvanda had not; by 30 Nov both had, as the story above shows. (Earlier runs are kept: s2 on amendment 3,
+spoken and Orvanda had not; by 30 Nov both had, as the story above shows. The same story on amendment 5 (run s4, one leader per transaction:
+desk [`0x2B34Fd5fB4052Ce1D1D60Cd49F3Baa1876D0db85`](https://explorer-studio.genlayer.com/address/0x2B34Fd5fB4052Ce1D1D60Cd49F3Baa1876D0db85),
+covers [`0x231F2144Ea842b6FE6C1f89BBF03B8be1934B06b`](https://explorer-studio.genlayer.com/address/0x231F2144Ea842b6FE6C1f89BBF03B8be1934B06b)
+(2023) and [`0xca654bB35061251fC74C6F489DbF0CA36b58b712`](https://explorer-studio.genlayer.com/address/0xca654bB35061251fC74C6F489DbF0CA36b58b712)
+(2021); [record](examples/live-story-s4.json)) gave the same decisions; 14 of its 15 calls had 3 of 3 validators
+agreeing and the refusal of Calder's "investigation under way" page was 3 to 1. (Earlier runs are kept: s2 on amendment 3,
 [examples/live-story-s2.json](examples/live-story-s2.json), and s1 before the first audit,
 [examples/live-story-s1.json](examples/live-story-s1.json).)
 
@@ -207,9 +235,10 @@ governments), past the length at which Studio once corrupted a second read of on
 Calder's statement and every view answered (run b1: [record](examples/live-bigcover-b1.json)).
 
 **Try it** on the demo page uses the try contract
-[`0x686e3d533E21E8886463a1cAFff0C21EE66E5453`](https://explorer-studio.genlayer.com/address/0x686e3d533E21E8886463a1cAFff0C21EE66E5453)
-(the 16 December fix; [record](examples/live-try-t6.json): Calder's attribution, a withdrawal, a second withdrawal, status
-WITHDRAWN). The amendment 4 try contract was `0x8F5F326A81DDDEB369C44E8B057DE3Ca21b72c2a` ([record](examples/live-try-t5.json)). Click-throughs on the live page against the earlier try contracts
+[`0xF083b7307AFb0e92307d793141fB29Cc0EB592f8`](https://explorer-studio.genlayer.com/address/0xF083b7307AFb0e92307d793141fB29Cc0EB592f8)
+(amendment 5; [record](examples/live-try-t8.json): the steward's state-directed group recorded as such, then an
+attribution, a withdrawal and a second withdrawal, status WITHDRAWN). The 16 December try contract was
+`0x686e3d533E21E8886463a1cAFff0C21EE66E5453` ([record](examples/live-try-t6.json)); the amendment 4 try contract was `0x8F5F326A81DDDEB369C44E8B057DE3Ca21b72c2a` ([record](examples/live-try-t5.json)). Click-throughs on the live page against the earlier try contracts
 are recorded in [examples/live-try-t4-clickthrough.json](examples/live-try-t4-clickthrough.json) (amendment 3:
 incident opened, attribution recorded, withdrawal recorded as a withdrawal, "investigation under way" not recorded,
 all 3 of 3) and [examples/live-try-t3.json](examples/live-try-t3.json).
@@ -225,13 +254,14 @@ all 3 of 3) and [examples/live-try-t3.json](examples/live-try-t3.json).
   say who did it, where the label says no record. Like h26, it is a "declines" record (which never pauses the example
   cover), and it sits on the line between "we will not say" and "we have nothing yet".
 
-**Tests.** 504 direct-mode tests (`pytest`, genlayer-test 0.29.2): every refusal path, misbehaving first readers (each
+**Tests.** 537 direct-mode tests (`pytest`, genlayer-test 0.29.2): every refusal path, misbehaving first readers (each
 compared field, invented quotes, malformed results), readers that answer differently, injection pages and incident
 text, negated, hedged and low-likelihood sentences (English, German, French, Dutch), withdrawals and same-day ordering,
-contested days, address variants and registry rules, spam limits, the order of statements, "as of" and by-date
-history, the cover under both wordings and against a long registry. **Mutation check: 239 of 239 hand-written
-mutants caught** (220 in the desk, 19 in the example cover; [examples/mutation-result.txt](examples/mutation-result.txt), run on the final
-files), including the 14 an independent auditor wrote against amendment 3; one equivalent mutant is left out and named
+contested and split days, address variants and registry rules, spam limits, the order of statements, "as of" and by-date
+history, the cover under both wordings and against a long registry. **Mutation check: 257 of 257 hand-written
+mutants caught** (237 in the desk, 20 in the example cover; [examples/mutation-result.txt](examples/mutation-result.txt), run on the final
+files), including the 14 an independent auditor wrote against amendment 3 and those written for the 17 December
+independent check; two equivalent mutants are left out and named
 in [tools/mutate.py](tools/mutate.py).
 
 ## Run it
@@ -310,12 +340,17 @@ Records of runs on real government pages are under [eval/records/](eval/records/
   pin the creator.
 * **Contested days.** If one government's statements of one day disagree on who is to blame, or one page is read two
   ways, the record shows CONTESTED and no attribution is in force from that day until the government says something on
-  a later day. A wrong reading agreed by the validators can therefore cancel a right one (it cannot replace it).
+  a later day. A wrong reading agreed by the validators can therefore cancel a right one (it cannot replace it). If
+  they differ only in "a state" versus "a group it directs" for the same state, the record shows
+  ATTRIBUTED_TO_STATE_OR_STATE_DIRECTED_GROUP instead (amendment 5).
+* **Exact agreement costs records.** Since amendment 5 the readers must agree on the verdict's sub-type and the
+  document type too; a page where they split records nothing. On the 24 real pages (run l5) this cut the attributions recorded
+  with the right main answer from 17 to 11 of 21, with 0 wrong records instead of 1.
 * **"Declines" versus "nothing yet".** The readers have recorded a page that said there was no attribution yet as the
   government declining to say (g35 in e3 and e4; h26 in h1 to h3). Such a record never pauses the example cover, but it is wrong by the labels.
-* **Older contracts keep the old behaviour.** Desks deployed before amendment 4 (stories s1 and s2, the earlier try
-  contracts, the real-statement desks up to l4 and the fresh-run desk) stay on Studio as records of those runs, with
-  the rules of their time. Use the amendment 4 addresses above.
+* **Older contracts keep the old behaviour.** Desks deployed before amendment 5 (stories s1 to s3, the try contracts
+  up to t7, the real-statement desks up to l4 and the fresh-run desk) stay on Studio as records of those runs, with the
+  rules of their time; they compare only the verdict class. Use the amendment 5 addresses (try contract t8, story s4).
 * Statements that identify an attack without naming it are accepted only when the quote states its time; vague
   descriptions are refused (conservative).
 * Two scales only. ICD 203 bands were checked against the signed directive (2 Jan 2015, D.6.e(2)(a)); the UK yardstick

@@ -175,3 +175,35 @@ cover end to end. What they found and what changed:
 Results: 504 direct-mode tests (the checks' cases are tests in `test_engine.py`, `test_review_16dec.py` and
 `test_review_16dec_e2e.py`); mutation check 239 of 239 caught (220 desk, 19 cover), 16 of them new for these rules.
 Live check of the steward's case on Studio: `examples/live-try-t6.json`.
+
+
+## 5. Portal steward review and an independent check (17 Dec 2026)
+
+The GenLayer portal steward rejected the 16 December resubmission with one case: on the first read of a statement that
+blames a group a state directs, a validator whose own model read STATE_DIRECTED accepted a leader's STATE for the same
+state, because amendment 1 compared only the class. The desk could then report ATTRIBUTED_TO_STATE instead of
+ATTRIBUTED_TO_STATE_DIRECTED_GROUP, changing who the government is recorded as having blamed. Fix (amendment 5): the
+canonical reading compared by every validator is now every field the record keeps from a reading, the verdict and the
+document type included; nothing the desk reports is left to the leader alone. The steward's case is
+`test_steward_case_validator_reading_state_directed_rejects_a_state_leader` (both directions) in
+`tests/direct/test_review_17dec.py`, and it was read live on Studio (`examples/live-try-t8.json`: recorded as
+ATTRIBUTED_TO_STATE_DIRECTED_GROUP, 3 of 3).
+
+An independent check by a separate Artificial Intelligence Agent (not the one that wrote the fix), given the code and
+the steward's text only, found:
+
+| Finding | Change |
+|---|---|
+| An agreed re-read of the same page with the other sub-type (or a "we decline" beside a sub-type refinement) made the day CONTESTED and un-paused the example cover, although both readings blame the same state (medium-high; needs a majority, not a lone leader) | such a day gives ATTRIBUTED_TO_STATE_OR_STATE_DIRECTED_GROUP with the day in `split_dates`; the cover pauses on it under both wordings; a later day settles it |
+| A later statement refining "a state" to "a group it directs" that only describes the incident un-named it, and a cover that accepts only named incidents un-paused | a later statement blaming the same state (either sub-type) keeps the incident named |
+| Four changed comparisons (duplicate check, named carry-over, decline beside the attribution in force, same-day corrections) were not pinned by tests | tests for each in `test_review_17dec.py`; new mutants in `tools/mutate.py` |
+| The probe file and the t7 live run were built from an earlier copy of the contract (only a comment differed) | probe rebuilt; try run t8, story s4 and real-page run l5 on the final file |
+| Docs: no amendment 5 section or measured cost, stale counts and addresses, a kappa note that was no longer true | README amendment 5 section, Limits, try address, counts; DESIGN section 3 and the fold |
+| Already in main, no effect on statuses: the leader alone chose its page hash, any length of "why" and a detail on a record | every validator now checks their shape and length |
+| Not changed | the leader's quotes are still the leader's choice among on-page passages that give the same reading (they are checked by code on every validator's copy) |
+
+Results: 537 direct-mode tests; mutation check 257 of 257 mutants caught; live runs t8 and s4 on Studio with one leader per
+transaction, every call accepted (one refusal 3 to 1); real-page run l5: 11 of 21 attributions
+recorded with the right main answer (17 in l4 with class agreement), 0 wrong records (1 in l4), 8 readings with no
+agreement, the 3 pages that blame no one refused.
+

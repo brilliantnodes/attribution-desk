@@ -99,7 +99,8 @@ class Run:
             self.flush()
             return r
         fees = S._backoff(lambda: S._fees(c, a, addr, fn, args, 0), "fees")
-        tx = S._backoff(lambda: c.write_contract(address=addr, function_name=fn, args=args, value=0, fees=fees), fn)
+        rot = {} if self.data.get("consensus_max_rotations") is None else {"consensus_max_rotations": self.data["consensus_max_rotations"]}
+        tx = S._backoff(lambda: c.write_contract(address=addr, function_name=fn, args=args, value=0, fees=fees, **rot), fn)
         r = {"id": sid, "fn": fn, "args": [x if not isinstance(x, str) or len(x) < 400 else x[:400] + "..." for x in args], "contract": addr,
              "tx": tx, "status": "SENT", "sent": utc()}
         self.data["rows"].append(r)
@@ -132,7 +133,10 @@ def real(tag, kind="real", files=("eval/real-registry.json", "eval/real-incident
     run = Run(kind, tag, {"desk_sha256": sha_file(DESK), "registry_sha256": sha_file(ROOT / files[0]), "incidents_sha256": sha_file(ROOT / files[1]),
                             "set_sha256": sha_file(ROOT / files[2]),
                             "note": "read_statement on the live official URLs (fetch mode per source from the registry); after a stalled "
-                                    "transaction the remaining readings use a fresh desk with the same code and incidents"})
+                                    "transaction the remaining readings use a fresh desk with the same code and incidents"}
+              | ({} if tag in ("l1", "l2", "l3", "l4", "f1") else
+                 {"consensus_max_rotations": 0,
+                  "note_rotations": "one leader per transaction: a reading the validators reject is not retried with another leader"}))
     run.account("desk")
     state = {"n": 0}
 
@@ -181,7 +185,10 @@ def story(tag):
     country), g01 (Calder blames Varn) and g02 (Orvanda blames Kestria), with both example covers asked after each."""
     import fictional_world as W
     labels = {x["id"]: x for x in json.loads((ROOT / "eval" / "gallery-v2-labels.json").read_text())["items"]}
-    run = Run("story", tag, {"desk_sha256": sha_file(DESK), "cover_sha256": sha_file(COVER), "registry": "PUBLIC_REGISTRY"})
+    head = {"desk_sha256": sha_file(DESK), "cover_sha256": sha_file(COVER), "registry": "PUBLIC_REGISTRY"}
+    if tag not in ("s1", "s2", "s3"):
+        head["consensus_max_rotations"] = 0  # from s4 (17 Dec 2026): one leader per transaction, no hidden retries
+    run = Run("story", tag, head)
     run.account("desk")
     desk = run.deploy("desk", "desk", DESK, [json.dumps(W.PUBLIC_REGISTRY)])
     run.step("create-LANTERN", "desk", desk, "create_incident", ["LANTERN", json.dumps(W.PUBLIC_LANTERN)])
@@ -208,11 +215,21 @@ def story(tag):
 def try_contract(tag):
     """The demo page's contract: the public registry, the Lantern Grid outage and the Harbor Rail outage."""
     import fictional_world as W
-    run = Run("try", tag, {"desk_sha256": sha_file(DESK), "registry": "PUBLIC_REGISTRY"})
+    old_tags = ("t1", "t2", "t3", "t4", "t5", "t6")
+    head = {"desk_sha256": sha_file(DESK), "registry": "PUBLIC_REGISTRY"}
+    if tag not in old_tags:
+        head["consensus_max_rotations"] = 0  # from t7 (17 Dec 2026): one leader per transaction, no hidden retries
+    run = Run("try", tag, head)
     run.account("desk")
     desk = run.deploy("desk", "desk", DESK, [json.dumps(W.PUBLIC_REGISTRY)])
     run.step("create-LANTERN", "desk", desk, "create_incident", ["LANTERN", json.dumps(W.PUBLIC_LANTERN)])
     run.step("create-HARBOR", "desk", desk, "create_incident", ["HARBOR", json.dumps(W.HARBOR)])
+    if tag not in old_tags:
+        # the steward's case (17 Dec 2026): the first read of a statement blaming a state-directed group (g04: Calder says
+        # a group acting at Varn's direction did it). Recorded only if every validator's own reading is STATE_DIRECTED.
+        run.step("read-g04-directed-group", "desk", desk, "read_statement", ["LANTERN", W.SITE + "gov/calder/gallery/g04.html"])
+        run.data["views_after_g04"] = {"status_CAL": S.view(desk, "attribution_status", ["LANTERN", "CAL", 0])}
+        run.flush()
     if tag not in ("t1", "t2", "t3", "t4"):
         # the audit's H2 case on the live contract: an attribution, then a withdrawal that adds "the investigation continues"
         run.step("read-g01", "desk", desk, "read_statement", ["LANTERN", W.SITE + "gov/calder/gallery/g01.html"])
