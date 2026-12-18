@@ -36,13 +36,27 @@ def test_validator_reading_differently_rejects(env, kw):
 
 
 @pytest.mark.parametrize("kw", [{"attribution": "STATE_DIRECTED"}, {"document_type": "LEGAL"}])
-def test_leader_only_fields_do_not_split_consensus(env, kw):
-    """Amendment 1: STATE vs STATE_DIRECTED (one class) and the document type are the leader's reading, not compared."""
-    r, _ld = first(env)
+def test_every_stored_field_must_match_the_validators_own_reading(env, kw):
+    """Steward review (17 Dec 2026): a validator reading STATE_DIRECTED accepted a leader's STATE, so the record could
+    name the wrong party (ATTRIBUTED_TO_STATE instead of ..._STATE_DIRECTED_GROUP). The full verdict, and the document
+    type the record also stores, must now match the validator's own reading."""
+    first(env)
     serve(env, model=ans(**kw))
+    assert env.vm.run_validator() is False
+
+
+def test_state_directed_leader_rejected_by_a_validator_reading_state(env):
+    page = CAL_PAGE.replace("the Varnian State Security Bureau", "Ember Lynx, a group working for the Varnian State Security Bureau,")
+    assert page != CAL_PAGE
+    q = ans()["attribution_quote"].replace("the Varnian State Security Bureau", "Ember Lynx, a group working for the Varnian State Security Bureau,")
+    r = read(env, html=page, model=ans(attribution="STATE_DIRECTED", attribution_quote=q))
+    assert r["decision"] == "RECORD" and r["statement"]["verdict"] == "STATE_DIRECTED", r
+    assert env.c.attribution_status("LANTERN", "CAL", 0)["status"] == "ATTRIBUTED_TO_STATE_DIRECTED_GROUP"
+    leader(env)
+    serve(env, html=page, model=ans(attribution="STATE_DIRECTED", attribution_quote=q))
     assert env.vm.run_validator() is True
-    assert r["statement"]["verdict"] == "STATE" and r["statement"]["doc_type"] == "STATEMENT"
-    assert r["statement"]["canonical"][1] == "STATE_LINKED"
+    serve(env, html=page, model=ans(attribution="STATE", attribution_quote=q))
+    assert env.vm.run_validator() is False
 
 
 def test_validator_seeing_changed_page_rejects(env):

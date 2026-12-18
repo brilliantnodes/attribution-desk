@@ -750,19 +750,22 @@ def check_reading(page_text: str, ans, ctx: dict) -> dict:
             "statement_day": sday, "doc_type": doc}
 
 
-VERDICT_CLASS = {"STATE": "STATE_LINKED", "STATE_DIRECTED": "STATE_LINKED", "CRIMINAL": "CRIMINAL", "DECLINES": "DECLINES"}
+# Every verdict is its own class: a state and a group a state directs are different parties to have blamed (steward review,
+# 17 Dec 2026; amendment 1, which made them one class, is withdrawn).
+VERDICT_CLASS = {"STATE": "STATE", "STATE_DIRECTED": "STATE_DIRECTED", "CRIMINAL": "CRIMINAL", "DECLINES": "DECLINES"}
 
 
 def canonical(r: dict) -> tuple:
-    """What validators compare: a RECORD's government, verdict class, state, incident match, likelihood term, confidence,
-    stated-as, retraction flag and statement day; or REFUSE (any refusal agrees with any refusal). STATE and
-    STATE_DIRECTED are one class here, as both wordings treat "a state, or those acting at its direction or under its
-    control" alike: which of the two, and the document type, are the leader's reading, checked by code against the
-    leader's own answer (leader_holds) but not compared with other validators' readings (amendment 1)."""
+    """What validators compare: a RECORD's government, verdict (STATE and STATE_DIRECTED apart), state, incident match,
+    likelihood term, confidence, stated-as, retraction flag, statement day and document type; or REFUSE (any refusal
+    agrees with any refusal). Every field a record stores is either in this tuple, so each validator's own model must
+    give it, or derived by code from it (status, likelihood band) or from the leader's quotes, which every validator
+    re-checks on its own copy of the page (leader_holds). Nothing is the leader's reading alone (steward review, 17 Dec
+    2026: a validator reading STATE_DIRECTED accepted a leader's STATE)."""
     if r["decision"] != "RECORD":
         return ("REFUSE",)
     return ("RECORD", r["gov"], VERDICT_CLASS[r["verdict"]], r["state"], r["match"], r["likelihood"]["term"], r["confidence"],
-            r["stated_as"], r["retracts"], r["statement_day"])
+            r["stated_as"], r["retracts"], r["statement_day"], r["doc_type"])
 
 
 def canon_json(obj) -> str:
@@ -1304,7 +1307,7 @@ AGREED_BY_CODE = ("gov", "verdict", "state", "match", "likelihood", "confidence"
 
 def leader_holds(text: str, why: str, ctx: dict, leader: dict) -> bool:
     """No model: a RECORD leader's own answer, checked by code on this node's copy of the page, must give exactly the
-    leader's reading, the fields outside the canonical tuple included (verdict sub-type, document type, likelihood band).
+    leader's reading, the likelihood band (derived by code) included.
     A refusing leader has nothing to check here."""
     if leader["decision"] != "RECORD":
         return True
@@ -1617,11 +1620,11 @@ class AttributionDesk(gl.Contract):
                 "negators": list(NEGATORS), "negating_verbs": list(NEGATING_VERBS), "hedge_phrases": list(HEDGE_PHRASES),
                 "negated_attribution": list(NEGATED_ATTRIBUTION),
                 "same_day": ("statements of one day that are not withdrawals apply first and withdrawals last; if they disagree on "
-                             "who is blamed (verdict class or state) the day is CONTESTED and no attribution is in force from it"),
-                "agreement": ("RECORD only if every node's canonical reading is identical (government, verdict class, state, "
-                              "incident match, likelihood term, confidence, stated-as, retraction, statement day) and the leader's "
+                             "who is blamed (verdict or state) the day is CONTESTED and no attribution is in force from it"),
+                "agreement": ("RECORD only if every node's canonical reading is identical (government, verdict, state, "
+                              "incident match, likelihood term, confidence, stated-as, retraction, statement day, document type) and the leader's "
                               "own answer, checked by code on the node's own copy, gives exactly the leader's reading; any refusal "
                               "agrees with any refusal"),
-                "leader_only_fields": ["verdict sub-type (STATE or STATE_DIRECTED within the class STATE_LINKED)", "document type"],
+                "leader_only_fields": [],
                 "scope": ("Records what governments officially said. Never decides who carried out an attack and never decides "
                           "insurance cover; clause logic belongs to the consumer.")}

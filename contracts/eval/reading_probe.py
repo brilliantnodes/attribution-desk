@@ -1,5 +1,5 @@
 # { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
-"""READING PROBE built by tools/make_probe.py from contracts/attribution_desk.py (sha256 7d2bebe07b11aff483cee1fba7344d30539b0e08e6b8a3121f86d86105906ff0).\n\nAttribution Desk: a shared record of what governments have officially said about who was behind a cyber incident.
+"""READING PROBE built by tools/make_probe.py from contracts/attribution_desk.py (sha256 c9aea8cc3535fd4d7e30122bac233da9a89fba8a58f171a914ee1bad61e43502).\n\nAttribution Desk: a shared record of what governments have officially said about who was behind a cyber incident.
 
 Brilliant Nodes, December 2026. A reusable Intelligent Contract primitive. Research only: not legal or insurance
 advice. Test GEN only.
@@ -750,19 +750,22 @@ def check_reading(page_text: str, ans, ctx: dict) -> dict:
             "statement_day": sday, "doc_type": doc}
 
 
-VERDICT_CLASS = {"STATE": "STATE_LINKED", "STATE_DIRECTED": "STATE_LINKED", "CRIMINAL": "CRIMINAL", "DECLINES": "DECLINES"}
+# Every verdict is its own class: a state and a group a state directs are different parties to have blamed (steward review,
+# 17 Dec 2026; amendment 1, which made them one class, is withdrawn).
+VERDICT_CLASS = {"STATE": "STATE", "STATE_DIRECTED": "STATE_DIRECTED", "CRIMINAL": "CRIMINAL", "DECLINES": "DECLINES"}
 
 
 def canonical(r: dict) -> tuple:
-    """What validators compare: a RECORD's government, verdict class, state, incident match, likelihood term, confidence,
-    stated-as, retraction flag and statement day; or REFUSE (any refusal agrees with any refusal). STATE and
-    STATE_DIRECTED are one class here, as both wordings treat "a state, or those acting at its direction or under its
-    control" alike: which of the two, and the document type, are the leader's reading, checked by code against the
-    leader's own answer (leader_holds) but not compared with other validators' readings (amendment 1)."""
+    """What validators compare: a RECORD's government, verdict (STATE and STATE_DIRECTED apart), state, incident match,
+    likelihood term, confidence, stated-as, retraction flag, statement day and document type; or REFUSE (any refusal
+    agrees with any refusal). Every field a record stores is either in this tuple, so each validator's own model must
+    give it, or derived by code from it (status, likelihood band) or from the leader's quotes, which every validator
+    re-checks on its own copy of the page (leader_holds). Nothing is the leader's reading alone (steward review, 17 Dec
+    2026: a validator reading STATE_DIRECTED accepted a leader's STATE)."""
     if r["decision"] != "RECORD":
         return ("REFUSE",)
     return ("RECORD", r["gov"], VERDICT_CLASS[r["verdict"]], r["state"], r["match"], r["likelihood"]["term"], r["confidence"],
-            r["stated_as"], r["retracts"], r["statement_day"])
+            r["stated_as"], r["retracts"], r["statement_day"], r["doc_type"])
 
 
 def canon_json(obj) -> str:
@@ -1304,7 +1307,7 @@ AGREED_BY_CODE = ("gov", "verdict", "state", "match", "likelihood", "confidence"
 
 def leader_holds(text: str, why: str, ctx: dict, leader: dict) -> bool:
     """No model: a RECORD leader's own answer, checked by code on this node's copy of the page, must give exactly the
-    leader's reading, the fields outside the canonical tuple included (verdict sub-type, document type, likelihood band).
+    leader's reading, the likelihood band (derived by code) included.
     A refusing leader has nothing to check here."""
     if leader["decision"] != "RECORD":
         return True
