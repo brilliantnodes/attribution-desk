@@ -19,7 +19,8 @@ officially attributed the incident to a state, under a policy profile chosen at 
     is pending no loss is paid; if that government takes an unreasonable time (here: reasonable_days after the
     incident was first seen, the example's own number), does not or cannot attribute, the insurer must prove
     attribution. The cover pauses on an attribution (PRIMARY_FACTOR), pauses while every location state is silent
-    within reasonable_days (PENDING), and is otherwise NOT_PAUSED (INSURER_MUST_PROVE, which is not the policy paying).
+    within reasonable_days (PENDING; PENDING_CONTESTED when a location state's own statements disagree), and is
+    otherwise NOT_PAUSED (INSURER_MUST_PROVE, which is not the policy paying).
     It pauses during the pending period without checking whether the insurer relies on a reasonable inference.
 
 The cover never decides who attacked and never decides that the exclusion applies: "major detrimental impact", war,
@@ -72,18 +73,29 @@ def decide(profile: str, statuses: dict, first_seen_day: int, today: int, reason
         reason = "STATE_ATTRIBUTION_ON_RECORD" if profile == "LMA5567A_2023" else "PRIMARY_FACTOR"
         return {"decision": "PAUSED", "reason": reason, "by": st, "attributed_state": s["attributed_state"],
                 "words": f"the government of {s['state_name']} says: {s['attributed_state_name']}"}
+    # a location state whose statements disagree (CONTESTED) has spoken, but no attribution of its is in force (steward
+    # simulation 2, 18 Dec 2026: the words must not say it is silent)
+    contested = sorted(st for st, s in statuses.items() if s["status"] == "CONTESTED")
+    names = ", ".join(statuses[st].get("state_name", st) for st in contested)
     if profile == "LMA5567A_2023":
         return {"decision": "NOT_PAUSED", "reason": "NO_STATE_ATTRIBUTION_ON_RECORD", "by": "", "attributed_state": "",
-                "words": "no attribution to a state on record from a government where the computers sit: the exclusion is not triggered by "
-                         "this record; the insurer may still prove it on other evidence"}
-    # a location state is silent if it has no statement, only a described attribution the cover does not accept, or
-    # only contested readings (amendment 4: a page read two ways puts no attribution in force)
+                "words": ("the statements of " + names + " disagree, so none of its attributions is in force; " if contested else "")
+                         + "no attribution to a state on record from a government where the computers sit: the exclusion is not "
+                         "triggered by this record; the insurer may still prove it on other evidence"}
+    # a location state is silent if it has no statement or only a described attribution the cover does not accept; one
+    # whose statements disagree is treated like it until they settle (amendment 4: a page read two ways puts no
+    # attribution in force), within the same reasonable time
     silent = all(s["status"] in ("NO_STATEMENT", "CONTESTED") or s["status"] in STATE_LIKE for s in statuses.values())
     if silent and today - first_seen_day < reasonable_days:
+        left = reasonable_days - (today - first_seen_day)
+        if contested:
+            return {"decision": "PAUSED", "reason": "PENDING_CONTESTED", "by": "", "attributed_state": "",
+                    "words": f"the statements of {names} disagree, so no attribution is in force yet; {left} days left of the reasonable time"}
         return {"decision": "PAUSED", "reason": "PENDING", "by": "", "attributed_state": "",
-                "words": f"no location state has spoken; {reasonable_days - (today - first_seen_day)} days left of the reasonable time"}
+                "words": f"no location state has spoken; {left} days left of the reasonable time"}
     return {"decision": "NOT_PAUSED", "reason": "INSURER_MUST_PROVE", "by": "", "attributed_state": "",
-            "words": "the reasonable time has passed or every location state has spoken without attributing to a state" if silent
+            "words": ("the reasonable time has passed" + (" while the statements of " + names + " disagree" if contested else "")
+                      + " or every location state has spoken without attributing to a state") if silent
             else "a location state has spoken without attributing to a state"}
 
 

@@ -100,7 +100,7 @@ def test_preview_as_of_before_the_statement(w):
 
 
 def test_2023_third_country_or_criminal_does_not_pause(w):
-    lum = CAL_PAGE.replace("Calder Ministry of Foreign Affairs", "Lumen Isles Cyber Directorate")
+    lum = CAL_PAGE.replace("Calder Ministry of Foreign Affairs", "Lumen Isles Cyber Directorate").replace("Government of Calder", "Lumen Isles")
     desk_read(w, html=lum, model=ans(speakers=["LUM"], speaker_quote="Lumen Isles Cyber Directorate"), url=LUM_URL)
     assert w.cover.assess()["decision"] == "NOT_PAUSED"                    # the Lumen Isles are not where the computers sit
     crim = page("<p>The Lantern Grid outage was the work of Copper Wolf, a criminal gang.</p>")
@@ -250,8 +250,9 @@ def test_not_paused_words_and_log_full(w):
 
 
 def test_contested_location_state_does_not_pause(direct_vm, direct_deploy):
-    """Amendment 4: a page read two ways puts no attribution in force; under the 2021 profile the state counts as silent."""
-    for profile, want in (("LMA5567A_2023", ("NOT_PAUSED", "NO_STATE_ATTRIBUTION_ON_RECORD")), ("LMA5567_2021", ("PAUSED", "PENDING"))):
+    """Amendment 4: a page read two ways puts no attribution in force; under the 2021 profile the state is pending as if
+    silent, with its own reason (steward simulation 2, 18 Dec 2026: it has spoken, so the words must not say it has not)."""
+    for profile, want in (("LMA5567A_2023", ("NOT_PAUSED", "NO_STATE_ATTRIBUTION_ON_RECORD")), ("LMA5567_2021", ("PAUSED", "PENDING_CONTESTED"))):
         w = make(direct_vm, direct_deploy, profile=profile, days=60)
         desk_read(w)
         assert w.cover.assess()["decision"] == "PAUSED"

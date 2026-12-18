@@ -192,7 +192,7 @@ def test_cap_exempts_only_retractions(env, mod):
 def test_issued_view_limits_other_governments_by_day(env):
     """Mutant K."""
     read(env)
-    lum = CAL_PAGE.replace("Calder Ministry of Foreign Affairs", "Lumen Isles Cyber Directorate").replace("Published 12 November 2026", "Published 25 November 2026")
+    lum = CAL_PAGE.replace("Calder Ministry of Foreign Affairs", "Lumen Isles Cyber Directorate").replace("Government of Calder", "Lumen Isles").replace("Published 12 November 2026", "Published 25 November 2026")
     read(env, html=lum, model=ans(speakers=["LUM"], speaker_quote="Lumen Isles Cyber Directorate", statement_date="2026-11-25",
                                   date_quote="Published 25 November 2026"), url=LUM_URL)
     early = env.c.attribution_statuses_issued("LANTERN", "2026-11-20")

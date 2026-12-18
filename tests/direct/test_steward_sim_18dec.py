@@ -8,6 +8,7 @@ import pytest
 
 from .common import *  # noqa: F401,F403
 from .common import engine_namespace, CONSUMER
+STATUS = {"STATE": "ATTRIBUTED_TO_STATE", "STATE_DIRECTED": "ATTRIBUTED_TO_STATE_DIRECTED_GROUP", "CRIMINAL": "ATTRIBUTED_TO_CRIMINALS"}
 
 E = engine_namespace()
 
@@ -43,6 +44,8 @@ CORR = {
     "to_criminals": ("The Government of Calder now assesses that the Lantern Grid outage was not the work of the Varnian State "
                      "Security Bureau but of Ashfall, a criminal ransomware group.", "CRIMINAL", ""),
 }
+HEDGED_CORR = ("The Government of Calder now assesses that the Kestrian Military Intelligence Directorate may have carried out the "
+               "Lantern Grid outage, and no longer attributes it to the Varnian State Security Bureau.", "STATE", "KES")
 
 
 def corr(sentence, verdict, state):
@@ -56,11 +59,22 @@ def corr(sentence, verdict, state):
 
 @pytest.mark.parametrize("case", list(CORR))
 def test_correction_naming_the_old_party_cancels_it(env, case):
-    """Before: refused (Q_HEDGED) on every node, so Varn stayed on record. Now code records it as UNSETTLED: the old party
-    is no longer in force (CONTESTED), and nobody is named from a sentence whose negation code cannot scope."""
+    """Before: refused (Q_HEDGED) on every node, so Varn stayed on record. Since steward simulation 2 (18 Dec 2026): a
+    "not X but Y" correction asserts only Y, so Y is recorded and in force."""
     read(env)
     warp(env, 3600)
-    r, s = agreed(env, *corr(*CORR[case]), CORR_URL)
+    sentence, verdict, state = CORR[case]
+    r, s = agreed(env, *corr(sentence, verdict, state), CORR_URL)
+    assert r["decision"] == "RECORD" and r["statement"]["verdict"] == verdict and r["statement"]["state"] == state
+    assert s["status"] == STATUS[verdict] and s["attributed_state"] == state and s["contested_dates"] == []
+
+
+def test_a_correction_code_cannot_read_cancels_the_old_party(env):
+    """A correction that is itself hedged is UNSETTLED: the old party is no longer in force (CONTESTED), and nobody is
+    named from it."""
+    read(env)
+    warp(env, 3600)
+    r, s = agreed(env, *corr(*HEDGED_CORR), CORR_URL)
     assert r["decision"] == "RECORD" and r["statement"]["verdict"] == "UNSETTLED" and r["statement"]["state"] == ""
     assert s["status"] == "CONTESTED" and s["attributed_state"] == "" and s["contested_dates"] == ["2026-11-20"]
     assert cover_2023(s) == "NOT_PAUSED"
@@ -70,7 +84,7 @@ def test_unsettled_reading_agrees_whatever_party_each_reader_names(env):
     """Readers that differ only in who the unreadable correction blames still agree: UNSETTLED names nobody."""
     read(env)
     warp(env, 3600)
-    sentence, verdict, state = CORR["to_another_state"]
+    sentence, verdict, state = HEDGED_CORR
     html, a = corr(sentence, verdict, state)
     read(env, html=html, model=a, url=CORR_URL)
     serve(env, html=html, model=dict(a, attribution="CRIMINAL", state=""))
@@ -80,7 +94,7 @@ def test_unsettled_reading_agrees_whatever_party_each_reader_names(env):
 def test_a_later_attribution_settles_an_unsettled_day(env):
     read(env)
     warp(env, 3600)
-    agreed(env, *corr(*CORR["to_another_state"]), CORR_URL)
+    agreed(env, *corr(*HEDGED_CORR), CORR_URL)
     html = CAL_PAGE.replace("Published 12 November 2026", "Published 24 November 2026").replace(
         "the Varnian State Security Bureau was almost certainly", "the Kestrian Military Intelligence Directorate was almost certainly")
     q = "the Kestrian Military Intelligence Directorate was almost certainly responsible for the Lantern Grid outage"
@@ -158,10 +172,11 @@ KES_ANS = ans(state="KES", statement_date="2026-11-20", date_quote="Published 20
 
 
 def w_page(day, sent=("The Government of Calder withdraws its statement of 12 November 2026 attributing the Lantern Grid outage to "
-                      "the Varnian State Security Bureau.")):
+                      "the Varnian State Security Bureau."), party="VAR", date="2026-11-12"):
     html = page(f"<p>{sent}</p>", title="Withdrawal: Lantern Grid outage statement", issued=f"Published {day} November 2026")
     a = ans(attribution="DECLINES", state="", retracts=True, stated_as="FACT", attribution_quote=sent,
-            incident_quote="the Lantern Grid outage", statement_date=f"2026-11-{day}", date_quote=f"Published {day} November 2026")
+            incident_quote="the Lantern Grid outage", statement_date=f"2026-11-{day}", date_quote=f"Published {day} November 2026",
+            withdrawn_party=party, withdrawn_date=date)
     return html, a
 
 
@@ -184,9 +199,16 @@ def test_withdrawing_the_party_in_force_withdraws_it(env):
 
 def test_a_withdrawal_that_names_nobody_withdraws_what_is_in_force(env):
     agreed(env, CAL_PAGE, CAL_ANS, CAL_URL)
-    agreed(env, KES_HTML, KES_ANS, KES_URL)
-    _r, end = agreed(env, *w_page("24", "The Government of Calder withdraws its attribution of the Lantern Grid outage."), W_URL)
+    _r, end = agreed(env, *w_page("24", "The Government of Calder withdraws its attribution of the Lantern Grid outage.", "", ""), W_URL)
     assert end["status"] == "WITHDRAWN"
+
+
+def test_a_withdrawal_that_names_nobody_after_a_change_of_party_is_contested(env):
+    """Simulation 2, B: which of the two parties it withdraws cannot be told, so neither is left in force as certain."""
+    agreed(env, CAL_PAGE, CAL_ANS, CAL_URL)
+    agreed(env, KES_HTML, KES_ANS, KES_URL)
+    _r, end = agreed(env, *w_page("24", "The Government of Calder withdraws its attribution of the Lantern Grid outage.", "", ""), W_URL)
+    assert end["status"] == "CONTESTED" and end["attributed_state"] == ""
 
 
 def test_withdrawal_of_a_state_does_not_touch_criminals():
@@ -201,7 +223,7 @@ def test_validators_must_agree_on_what_is_withdrawn(env):
     html, a = w_page("24", "The Government of Calder withdraws its attribution of the Lantern Grid outage to the Varnian State "
                      "Security Bureau. It also withdraws its remarks about the Kestrian Military Intelligence Directorate.")
     a = dict(a, attribution_quote="The Government of Calder withdraws its attribution of the Lantern Grid outage to the Varnian "
-                                  "State Security Bureau")
+                                  "State Security Bureau", withdrawn_date="")
     read(env, html=html, model=a, url=W_URL)
     assert leader(env)["withdraws"] == "VAR"
     other = dict(a, attribution_quote="It also withdraws its remarks about the Kestrian Military Intelligence Directorate")

@@ -136,7 +136,7 @@ def test_cooldown_per_incident_and_url(env):
 
 
 def test_government_comes_from_the_url(env):
-    ost_page = CAL_PAGE.replace("Calder Ministry of Foreign Affairs", "Ostmark Foreign Office")
+    ost_page = CAL_PAGE.replace("Calder Ministry of Foreign Affairs", "Ostmark Foreign Office").replace("Government of Calder", "Government of Ostmark")
     r = read(env, html=ost_page, model=ans(speakers=["OST"], speaker_quote="Ostmark Foreign Office"), url=OST_URL)
     assert r["decision"] == "RECORD" and r["statement"]["gov"] == "OST"
     assert r["statement"]["likelihood"] == {"term": "ALMOST_CERTAIN", "scale": "ICD203", "band": [95, 99], "band_text": "95% to 99%"}
@@ -151,7 +151,7 @@ def test_statement_record_fields(env):
     assert s["seq"] == 0 and s["incident"] == "LANTERN" and s["url"] == CAL_URL and s["statement_date"] == "2026-11-12"
     assert s["location_state"] is True and s["doc_type"] == "STATEMENT" and s["read"] == 0 and len(s["leader_page_sha256"]) == 64
     assert s["leader_quotes"]["attribution"].startswith("the Varnian") and s["leader_why"]
-    assert s["canonical"] == ["CAL", "STATE", "VAR", "NAMED", "ALMOST_CERTAIN", "NONE", "ASSESSMENT", False, 20769, "STATEMENT", ""]
+    assert s["canonical"] == ["CAL", "STATE", "VAR", "NAMED", "ALMOST_CERTAIN", "NONE", "ASSESSMENT", False, 20769, "STATEMENT", "", 0]
     assert s["recorded_at"] == minute(DEPLOY) and s["by"].startswith("0x")
     assert env.c.get_reads(0, 5)[0]["statement"] == 0 and env.c.get_incident("LANTERN")["recorded_statements"] == 1
 
@@ -208,7 +208,7 @@ def test_statement_cap_per_government_spares_withdrawals(env, mod):
         assert read(env, html=w, model=wa, url=CAL_URL.replace(".html", "-w.html"))["decision"] == "RECORD"
         assert env.c.attribution_status("LANTERN", "CAL", 0)["status"] == "WITHDRAWN"
         # other governments have their own allowance
-        lum = CAL_PAGE.replace("Calder Ministry of Foreign Affairs", "Lumen Isles Cyber Directorate")
+        lum = CAL_PAGE.replace("Calder Ministry of Foreign Affairs", "Lumen Isles Cyber Directorate").replace("Government of Calder", "Lumen Isles")
         assert read(env, html=lum, model=ans(speakers=["LUM"], speaker_quote="Lumen Isles Cyber Directorate"), url=LUM_URL)["decision"] == "RECORD"
     finally:
         mod.MAX_STATEMENTS_PER_GOV = 50
@@ -259,7 +259,7 @@ def test_status_fields_and_names(env):
 
 def test_statuses_per_location_state_and_others(env):
     read(env)
-    lum_page = CAL_PAGE.replace("Calder Ministry of Foreign Affairs", "Lumen Isles Cyber Directorate")
+    lum_page = CAL_PAGE.replace("Calder Ministry of Foreign Affairs", "Lumen Isles Cyber Directorate").replace("Government of Calder", "Lumen Isles")
     read(env, html=lum_page, model=ans(speakers=["LUM"], speaker_quote="Lumen Isles Cyber Directorate"), url=LUM_URL)
     ss = env.c.attribution_statuses("LANTERN", 0)
     assert set(ss["location_states"]) == {"CAL", "OST"} and set(ss["other_governments"]) == {"LUM"}

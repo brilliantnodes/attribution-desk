@@ -232,7 +232,7 @@ def test_issued_views_go_by_statement_date(env):
     assert env.c.attribution_status("LANTERN", "CAL", minute("2026-11-15T00:00:00Z"))["status"] == "NO_STATEMENT"   # not yet recorded
     ss = env.c.attribution_statuses_issued("LANTERN", "2026-11-15")
     assert ss["location_states"]["CAL"]["status"] == "ATTRIBUTED_TO_STATE" and ss["location_states"]["OST"]["status"] == "NO_STATEMENT"
-    lum = CAL_PAGE.replace("Calder Ministry of Foreign Affairs", "Lumen Isles Cyber Directorate")
+    lum = CAL_PAGE.replace("Calder Ministry of Foreign Affairs", "Lumen Isles Cyber Directorate").replace("Government of Calder", "Lumen Isles")
     read(env, html=lum, model=ans(speakers=["LUM"], speaker_quote="Lumen Isles Cyber Directorate"), url=LUM_URL)
     assert set(env.c.attribution_statuses_issued("LANTERN", "2026-11-15")["other_governments"]) == {"LUM"}
     for bad in ("15/11/2026", "", 5):

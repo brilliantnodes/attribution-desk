@@ -99,12 +99,13 @@ checks. Each validator: re-checks the leader's result shape; fetches the page it
 **leader's answer** against its own copy (no model), which must give exactly the leader's canonical reading (an
 invented quote fails here); then reads the page with its own model and accepts only if its own canonical reading is
 identical. Canonical reading: `(government, verdict, state, match, likelihood term, confidence, stated_as, retracts,
-statement day, document type, withdraws)`. **Steward review, 17 December 2026**: the verdict used to be compared by
+statement day, document type, withdrawn party, withdrawn date)`. **Steward review, 17 December 2026**: the verdict used to be compared by
 class (STATE and STATE_DIRECTED one class, amendment 1), so a validator reading STATE_DIRECTED accepted a leader's STATE
 and the record could name the wrong party (ATTRIBUTED_TO_STATE instead of ..._STATE_DIRECTED_GROUP). Every field the
-record stores is now compared with the validator's own reading: the full verdict, the document type and the parties a
-withdrawal names. The only fields that are the leader's alone are listed by `get_rules` (`leader_only_fields`): the
-leader's explanation text, its page hash, and a refusal's code and detail; none of them reaches a status. Any refusal
+record stores is now compared with the validator's own reading: the full verdict, the document type and what a
+withdrawal withdraws. The only fields that are the leader's alone are listed by `get_rules` (`leader_only_fields`): the
+leader's explanation text, its page hash, a refusal's code and detail, and the code reason of an UNSETTLED correction;
+none of them reaches a status. Any refusal
 agrees with any refusal (asymmetric: recording needs exact agreement, not recording needs only agreement that nothing
 should be recorded). The leader's answer is capped in size (validators reject an oversized one).
 
@@ -169,21 +170,54 @@ every past steward rejection and attacked the fold. The rules it led to:
 * *One party, two wordings.* On one day, an attribution to a state and one to a group directed by that same state blame
   one party: the day is not contested, and the more specific STATE_DIRECTED statement is reported (a press release and
   an advisory of the same day). Different states, or a state and criminals, still contest the day.
-* *A withdrawal withdraws the party it names.* The readers report which parties a withdrawal names (`withdraws`, compared
-  by validators). If an attribution to another party is in force (or to criminals), it stands and the withdrawal is
-  counted in `later_declines_ignored`; a withdrawal that names the party in force, or names nobody, gives WITHDRAWN.
+* *A withdrawal withdraws the party it names.* (Replaced by the second simulation below: the first version took every
+  state named anywhere in the sentence as withdrawn.)
 * *A later "we decline" contests an attribution in force.* A government that, on a later day, says it will not
   attribute the incident (for example a final assessment that names no state) now makes that day CONTESTED instead of
   leaving the attribution in force. After a withdrawal a plain decline still keeps WITHDRAWN.
-* *A correction code cannot scope is UNSETTLED.* A sentence that retracts and re-attributes at once ("was not carried
-  out by X but by Y") used to be refused, which left X on record. Code now records it as UNSETTLED: its day is
-  CONTESTED, nobody is named from it, and it counts as an attribution for a later withdrawal. A later attribution
-  settles it.
+* *A correction code cannot scope is UNSETTLED.* A correction that is itself hedged used to be refused, which left the
+  old party on record. Code now records it as UNSETTLED: its day is CONTESTED, nobody is named from it, and it counts
+  as an attribution for a later withdrawal. A later attribution settles it. (Since the second simulation a clear
+  "not X but Y" correction asserts Y; see below.)
 * *Code backstops.* Q_HEDGED also refuses a sentence with a denying verb anywhere, a condition ("if", "unless",
   "whether"), or a negation followed within seven words by an attributing word ("responsible", "behind", "carried out")
   and the named state; Q_SPEAKER refuses reported speech that names another registered government ("Ostmark said
   that ..."). Text struck through by CSS is dropped like `<del>`. The statement date of an updated page is the date of
   the update when the reading reports the update.
+
+**Steward simulation 2, 18 December 2026.** A second, fresh reviewer attacked the result of the first round. The fold
+itself held (every sequence of up to three statements in every reading order, and 30,000 longer ones), but the rules
+feeding it let ordinary statements leave a withdrawn attribution in force, or erase a newer one. The rules now:
+
+* *The readers say what a withdrawal withdraws.* Two answer fields, `withdrawn_party` (a state's code, CRIMINAL, or "")
+  and `withdrawn_date` (the date of the statement it withdraws, or ""), compared by validators. Code keeps the party
+  only if the withdrawal's own sentence names it (a name that lies inside a longer name of another registry entry, such
+  as "Foreign Office" inside "Federal Foreign Office", does not count) and the date only if the sentence writes it and
+  it is before the withdrawal. What the sentence does not bear out is dropped, never refused: a refused withdrawal
+  would leave the attribution in force. A co-signer, a place or a state ruled out is not a withdrawn party.
+* *A withdrawal takes out only what it names.* A named party, or the parties of the government's statements on the
+  named date, are taken out of the attributions in force: what is left stays in force (one party) or is CONTESTED
+  (several), nothing left gives WITHDRAWN, and a party not in force changes nothing (`later_declines_ignored`). So a
+  withdrawal of the 12 November statement leaves a 20 November attribution to another state in force, and a named
+  withdrawal after a contested day leaves the other party. A withdrawal that names neither gives WITHDRAWN, unless the
+  government has blamed, since its last withdrawal or correction, a party other than the one now in force: then which
+  one it withdraws cannot be told and the position is CONTESTED.
+* *Withdrawals and corrections are never refused for others' words.* The reported-speech rule does not apply to them; a
+  government named with the speaker ("Calder and Ostmark said", "together with Ostmark") is a co-speaker, not reported
+  speech; "partner states", "media reports" are nouns.
+* *"Not X but Y" asserts Y.* When a negated or withdrawn part of a sentence ("was not carried out by X", "no longer
+  attributes it to X") is followed by a contrast ("but", "and now", "instead") whose part names the party recorded,
+  the negated part is left out before the hedge checks; "not by the bureau itself but by a group working for it" is a
+  STATE_DIRECTED attribution to that state. A negated part that names the recorded party is never left out. An
+  accused's own denial ("Kestria, which denies any involvement, was responsible"), "evidence provided by" and "if
+  necessary" no longer hedge the sentence.
+* *Backstops.* "nothing to suggest", "too early to", "speculation", "would attribute ... once", a withdrawal phrase in an
+  attribution sentence, words set off by commas right after a negation ("cannot, after a careful review of ...,
+  attribute"), and a negated CRIMINAL attribution are refused; struck text is dropped in every `text-decoration` form and
+  through `#id` and `tag.class` rules. A technical advisory that only says it makes no attribution is NO_ATTRIBUTION
+  (refused), not a decline.
+* *The example cover.* A CONTESTED location state is pending under the 2021 profile with its own reason
+  (`PENDING_CONTESTED`): its statements disagree, it has not been silent.
 
 Views: `attribution_status(incident, state, as_of)` (reported speech: status, attributed state, match, likelihood
 term/band/scale, confidence, stated_as, statement date, days after first seen, URL, whether the state is a location
@@ -218,7 +252,9 @@ outcomes are PAUSED or NOT_PAUSED, with a reason.
   still within its reasonable time. A withdrawal ends the 2021 pending period like a refusal to attribute, even if the
   government says its investigation continues; a consumer that reads that as "pending again" should treat WITHDRAWN as
   silent. A CONTESTED location state (amendment 4) puts no attribution in force: under the 2023 profile the cover is
-  not paused by it, and under the 2021 profile it counts as silent (still within the reasonable time: pending).
+  not paused by it (the words say its statements disagree), and under the 2021 profile it is pending within the
+  reasonable time with its own reason, `PENDING_CONTESTED` (steward simulation 2: it has spoken, so it is not called
+  silent).
 * `accept_described` chooses whether an attribution that identifies the incident without naming it counts.
 * Bookkeeping only; no money moves. The change log keeps the first 500 changes and then stops logging (stated in the
   result).

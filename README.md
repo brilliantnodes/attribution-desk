@@ -55,8 +55,12 @@ checkable record any contract can query, per affected country.
   in the order the statements were issued, whatever the order in which they were read: an older statement read later
   never overrides a newer one; a withdrawal is honoured, even when it carries the same date as the attribution or the
   government adds that its investigation goes on; once withdrawn, a further withdrawal or a "we will not say who did
-  it" keeps it withdrawn (steward review, 16 December 2026), and only a new attribution replaces it; a withdrawal that
-  names another party than the one in force leaves the one in force standing; a later "we will not say who did it"
+  it" keeps it withdrawn (steward review, 16 December 2026), and only a new attribution replaces it; a withdrawal takes
+  out only the party it names, or the parties of the statement whose date it names (the readers report both, and the
+  code checks them against the withdrawal's own sentence), so a withdrawal of an old statement never erases a newer
+  attribution to someone else; a withdrawal that names neither, after the government changed whom it blames, marks
+  the position **contested**, because which one it withdraws cannot be told (steward simulation 2, 18 December 2026);
+  "was not carried out by X but by Y" is an attribution to Y; a later "we will not say who did it"
   while an attribution is in force marks that day **contested** (steward simulation, 18 December 2026), and a page
   that repeats the attribution in force is never cancelled by a "we decline" of the same day. If one day's statements
   would leave different positions (two pages that blame different parties, one page read two ways, or an attribution

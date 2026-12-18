@@ -1,5 +1,5 @@
 # { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
-"""READING PROBE built by tools/make_probe.py from contracts/attribution_desk.py (sha256 0d8d01af7ffc0a2320038b637e10e2b6d30be57b59caeac81bee884f4cc5a89b).\n\nAttribution Desk: a shared record of what governments have officially said about who was behind a cyber incident.
+"""READING PROBE built by tools/make_probe.py from contracts/attribution_desk.py (sha256 8280f5b633aee109eae2d2d9d80bdcd312c5de61f5b7f1ef5d250cb94fa70811).\n\nAttribution Desk: a shared record of what governments have officially said about who was behind a cyber incident.
 
 Brilliant Nodes, December 2026. A reusable Intelligent Contract primitive. Research only: not legal or insurance
 advice. Test GEN only.
@@ -164,10 +164,16 @@ class _Text(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.out, self.skip_tag, self.depth, self.css, self.in_style, self.hidden_classes = [], "", 0, [], 0, set(self.HIDDEN_CLASSES)
+        self.hidden_ids = set()
 
     def _hides(self, style: str) -> bool:
         st = style.lower().replace(" ", "") + ";"
-        return any(h in st for h in self.HIDING) or st.startswith("opacity:0;") or ";opacity:0;" in st
+        if any(h in st for h in self.HIDING) or st.startswith("opacity:0;") or ";opacity:0;" in st:
+            return True
+        # struck text in any text-decoration form ("underline line-through", "#c00 line-through", "wavy line-through";
+        # steward simulation 2, 18 Dec 2026)
+        return any(k.strip().startswith("text-decoration") and "line-through" in v
+                   for k, _c, v in (d.partition(":") for d in style.lower().split(";")))
 
     def _hidden(self, attrs) -> bool:
         for k, v in attrs:
@@ -179,17 +185,23 @@ class _Text(HTMLParser):
                 return True
             if k == "class" and any(c in self.hidden_classes for c in v.lower().split()):
                 return True
+            if k == "id" and v.lower().strip() in self.hidden_ids:
+                return True
         return False
 
     def _read_css(self, css: str) -> None:
-        """Class selectors whose rule hides the element (".note{display:none}") join the hidden classes."""
+        """Class and id selectors whose rule hides the element (".note{display:none}", "span.old{...}", "#old{...}")
+        join the hidden classes and ids."""
         for rule in css.split("}"):
             sel, _b, body = rule.partition("{")
             if body and self._hides(body):
                 for one in sel.split(","):
-                    one = one.strip().lower()
-                    if one.startswith(".") and all(ch.isalnum() or ch in "-_" for ch in one[1:]) and len(one) > 1:
-                        self.hidden_classes.add(one[1:])
+                    one = one.strip().lower().split()[-1] if one.strip() else ""
+                    for mark, into in ((".", self.hidden_classes), ("#", self.hidden_ids)):
+                        i = one.rfind(mark)
+                        name = one[i + 1:] if i >= 0 else ""
+                        if name and all(ch.isalnum() or ch in "-_" for ch in name):
+                            into.add(name)
 
     def handle_starttag(self, tag, attrs):
         if tag == "style":
@@ -483,7 +495,20 @@ ATTRIBUTING = ("attribut", "responsib", "blame", "behind", "carried out", "carry
                "orchestrat")
 # words that report another speaker's words ("Ostmark's Foreign Office said that ...")
 REPORTING = ("said", "says", "say", "stated", "states", "according", "claimed", "claims", "told", "reported", "reports",
-             "announced", "alleged", "alleges", "believes", "believe", "accused", "accuses")
+             "announced", "alleged", "alleges", "believes", "believe", "accused", "accuses", "concluded", "concludes", "assessed",
+             "assesses", "found", "finds")
+# steward simulation 2, 18 Dec 2026: a reporting word used as a noun ("partner states", "media reports") reports nobody
+NOUN_CUES = ("the", "these", "those", "such", "media", "press", "news", "partner", "other", "member", "allied", "several", "many",
+             "some", "all", "its", "their", "our", "of", "and", "in", "by", "earlier", "previous", "recent")
+# a negated or withdrawn part followed by one of these is set against what follows ("not carried out by X but by Y", "no longer
+# attributes it to X and now attributes it to Y"): only the part after it is the government's attribution
+CONTRAST = (" but ", " and now ", " but now ", "; it now ", " and instead ", " instead ")
+WITHDRAWING = ("withdraw", "withdraws", "withdrew", "withdrawn", "retract", "retracts", "retracted", "revoke", "revokes", "revoked")
+# words that name criminals, for the checks on a CRIMINAL attribution sentence
+CRIMINAL_CUES = ("criminal", "criminals", "cybercriminal", "cybercriminals", "ransomware", "gang", "hacktivist", "hacktivists",
+                 "extortion", "non-state")
+# conditions that do not make the attribution conditional ("evidence provided by Ostmark", "will respond if necessary")
+NOT_CONDITIONAL_NEXT = {"provided": ("by", "to", "in", "with", "through", "via"), "if": ("necessary", "needed", "required", "appropriate")}
 # amendment 4: an attribution sentence with one of these does not assert the attribution, whatever its likelihood words
 HEDGE_PHRASES = ("cannot rule out", "can not rule out", "cannot be ruled out", "not rule out", "not be ruled out", "cannot exclude",
                  "cannot be excluded", "not exclude", "may have", "might have", "could have", "may be responsible",
@@ -491,7 +516,12 @@ HEDGE_PHRASES = ("cannot rule out", "can not rule out", "cannot be ruled out", "
                  "if confirmed")
 NEGATED_ATTRIBUTION = ("not responsible", "not behind", "not involved", "not carry out", "not carried out", "not conduct",
                        "not conducted", "not the work of", "not attributable", "not attribute", "not attributed", "not perpetrate",
-                       "not perpetrated", "no evidence", "no indication", "never involved", "uninvolved", "innocent of")
+                       "not perpetrated", "no evidence", "no indication", "never involved", "uninvolved", "innocent of",
+                       # steward simulation 2, 18 Dec 2026
+                       "nothing to suggest", "nothing to indicate", "nothing that suggests", "too early to", "premature to",
+                       "speculation", "speculative", "would attribute", "will attribute", "once its investigation",
+                       "once the investigation", "withdraws its attribution", "withdrew its attribution", "withdraw its attribution",
+                       "retracts its attribution", "no longer attributes", "no longer attribute", "no longer holds", "no longer blames")
 
 
 def _words(text: str) -> list:
@@ -577,12 +607,54 @@ def likelihood_of(sentence_folded: str, scale: str) -> dict:
     return {"term": terms[0], "scale": scale, "band": list(band), "band_text": BAND_TEXT.get(scale, {}).get(terms[0], "")}
 
 
-def hedged_below_even(sentence_folded: str, names=()) -> str:
+def _contrast_kept(sentence_folded: str, names=(), verdict: str = "") -> str:
+    """A sentence that sets a negated or withdrawn part against what follows ("was not carried out by X but by Y", "no
+    longer attributes it to X and now attributes it to Y") asserts only what follows: when that part names the party
+    recorded, the negated part is left out before the checks (steward simulation 2, 18 Dec 2026). A state's own service
+    denied in favour of a group working for it ("not by the bureau itself but by Ember Lynx, a group working for it") is
+    a STATE_DIRECTED attribution to that state. Otherwise the sentence is returned unchanged."""
+    t = sentence_folded.replace("can't", "can not").replace("won't", "will not").replace("n't", " not").replace("cannot", "can not")
+    out = []
+    for part in t.replace(";", ":").split(":"):
+        pw = _words(part)
+        start = -1
+        for k, w in enumerate(pw):
+            nxt = pw[k + 1] if k + 1 < len(pw) else ""
+            if (w in NEGATORS[:11] and nxt not in NOT_NEGATING_NEXT) or w in WITHDRAWING:
+                start = k
+                break
+        if start < 0:
+            out.append(part)
+            continue
+        head = " " + " ".join(pw[:start]) + " "
+        body = " " + " ".join(pw[start:]) + " "
+        cut = [(body.find(c), c) for c in CONTRAST if body.find(c) > 0]
+        if not cut:
+            out.append(part)
+            continue
+        i, c = min(cut)
+        a, b = body[:i], body[i + len(c):]
+        if not any(x in a for x in ATTRIBUTING + ("work of", " by ", " to ")):
+            out.append(part)  # "Calder did not, but Ostmark did, attribute it": nothing is set against anything
+            continue
+        if verdict == "CRIMINAL":
+            ok = any(x in _words(b) for x in CRIMINAL_CUES) and not any(x in _words(a) for x in CRIMINAL_CUES)
+        else:
+            ok = bool(names) and (names_in(" " + b + " ", names) and not names_in(a, names)
+                                  or (verdict == "STATE_DIRECTED" and "itself" in _words(a) and names_in(a, names)
+                                      and any(x in _words(b) for x in ("it", "its"))))
+        out.append(head + " " + b if ok else part)
+    return ":".join(out)
+
+
+def hedged_below_even(sentence_folded: str, names=(), verdict: str = "") -> str:
     """Why an attribution sentence does not assert the attribution, or "": a likelihood word at or below even odds
     ("remote chance", "highly unlikely", "realistic possibility", "roughly even chance"); a negated likelihood or
     confidence phrase ("almost certainly not", "very likely did not", "cannot say with high confidence"); a hedge
     ("cannot rule out", "may have"); a negated attribution ("was not responsible", "no evidence"); or, in German, French
-    or Dutch text, any negation (amendment 4). Fail-safe: when in doubt the sentence is not recorded."""
+    or Dutch text, any negation (amendment 4). Fail-safe: when in doubt the sentence is not recorded. names: the
+    attributed state's names (a CRIMINAL attribution: any negation near an attributing word counts)."""
+    sentence_folded = _contrast_kept(sentence_folded, names, verdict)
     terms, neg = _phrases(sentence_folded, LIKELIHOOD_WORDS, True)
     low = [t for t in terms if t not in ABOVE_EVEN]
     if low:
@@ -606,19 +678,35 @@ def hedged_below_even(sentence_folded: str, names=()) -> str:
     # on to attribute or blame within seven words and to name the attributed party ("does not, on the evidence available
     # today, attribute ... to the Varnian ...")
     words = _words(sentence_folded)
-    for w in words:
+    for k, w in enumerate(words):
+        prev = words[k - 1] if k else ""
+        prev2 = words[k - 2] if k > 1 else ""
+        nxt = words[k + 1] if k + 1 < len(words) else ""
         if w in NEGATING_VERBS or (names and w in NEGATING_AFTER):  # "presumed innocent" in a charge against criminals is not a denial
+            if prev in ("which", "who") or (prev in ("has", "have", "had") and prev2 in ("which", "who")):
+                continue  # "Kestria, which denies any involvement, was responsible": the accused's denial (simulation 2)
             return "denial: " + w
-        if w in CONDITIONALS:
+        if w in CONDITIONALS and nxt not in NOT_CONDITIONAL_NEXT.get(w, ()):
             return "condition: " + w
     t = sentence_folded.replace("can't", "can not").replace("won't", "will not").replace("n't", " not").replace("cannot", "can not")
+    for neg in (" not,", " never,", " unable to,", " not yet,"):
+        # "cannot, after a careful review of all the evidence gathered by its partners, attribute": the words set off by
+        # commas right after the negation are left out (steward simulation 2, 18 Dec 2026)
+        i = t.find(neg)
+        while i >= 0:
+            j = t.find(",", i + len(neg))
+            if j < 0 or j - i > 240:
+                break
+            t = t[:i + len(neg) - 1] + " " + t[j + 1:]
+            i = t.find(neg, i + 1)
     for part in t.replace(";", ":").split(":"):
         pw = _words(part)
         for k, w in enumerate(pw):
             nxt = pw[k + 1] if k + 1 < len(pw) else ""
             if w in NEGATORS[:11] and nxt not in NOT_NEGATING_NEXT:
                 near = " " + " ".join(pw[k + 1:k + 8]) + " "
-                if names and any(" " + x in near for x in ATTRIBUTING) and names_in(" ".join(pw[k + 1:]), names):
+                named = verdict == "CRIMINAL" or (names and names_in(" ".join(pw[k + 1:]), names))
+                if named and any(" " + x in near for x in ATTRIBUTING):
                     return "negation: " + w + " ... " + " ".join(pw[k + 1:k + 4])
     return ""
 
@@ -654,6 +742,22 @@ def names_in(text_folded: str, names) -> bool:
                 return True
             i = text_folded.find(nf, i + 1)
     return False
+
+
+def _mask(text_folded: str, names) -> str:
+    for n in sorted({fold(x) for x in names if fold(x)}, key=len, reverse=True):
+        text_folded = text_folded.replace(n, " " * len(n))
+    return text_folded
+
+
+def names_in_entry(text_folded: str, code: str, entries: dict) -> bool:
+    """names_in for one registry entry's names, not counting a match that lies inside a longer name of another entry
+    ("Foreign Office" inside "Federal Foreign Office", "Republic of Korea" inside "Democratic People's Republic of Korea";
+    steward simulation 2, 18 Dec 2026)."""
+    own = [fold(n) for n in entries[code]["names"] if fold(n)]
+    longer = [n for c, e in entries.items() if c != code for n in e["names"]
+              if fold(n) and any(o != fold(n) and o in fold(n) for o in own)]
+    return names_in(_mask(text_folded, longer), entries[code]["names"])
 
 
 class Page:
@@ -757,7 +861,7 @@ def check_reading(page_text: str, ans, ctx: dict) -> dict:
     if verdict in ("STATE", "STATE_DIRECTED"):
         if state not in states or state == gov:
             return refusal("S_STATE", verdict, state[:12])
-        if not names_in(sentence, states[state]["names"]):
+        if not names_in_entry(sentence, state, states):
             return refusal("Q_STATE", verdict, state)
     elif state:
         return refusal("S_STATE", verdict, "a state is named only for STATE or STATE_DIRECTED")
@@ -768,25 +872,49 @@ def check_reading(page_text: str, ans, ctx: dict) -> dict:
     if not isinstance(retracts, bool):
         return refusal("S_SHAPE", verdict, "retracts")
     ws = _words(sentence)
-    for k, w in enumerate(ws):
-        if w in REPORTING:
+    for k, w in enumerate(ws if not retracts else ()):
+        # a withdrawal or a correction is never refused for the words of others around it: refusing it would keep the
+        # attribution it withdraws in force (steward simulation 2, 18 Dec 2026); its speaker is checked above
+        if w in REPORTING and not (k and ws[k - 1] in NOUN_CUES and w in ("states", "reports", "claims", "finds", "found")):
             near = " ".join(ws[k + 1:k + 5]) if w == "according" else " ".join(ws[max(0, k - 6):k])
-            others = [g for g in sorted(govs) if g != gov and names_in(near, govs[g]["names"])]
+            if w != "according" and names_in(near, govs[gov]["names"]):
+                continue  # "Calder and Ostmark said": the government speaks itself, with others
+            near = _mask(near, govs[gov]["names"])
+            # a government named as a co-speaker ("together with Ostmark", "alongside Ostmark") is not reported on
+            joined = [n for g in govs if g != gov for n in govs[g]["names"]
+                      if any(" " + c + " " + fold(n) in " " + near for c in ("with", "alongside", "joined by"))]
+            near = _mask(near, [c + " " + fold(n) for n in joined for c in ("with", "alongside", "joined by")])
+            others = [g for g in sorted(govs) if g != gov and names_in_entry(near, g, govs)]
             if others:  # "Ostmark's Foreign Office said that ...", "according to Ostmark": another government's words
                 return refusal("Q_SPEAKER", verdict, "the sentence reports the words of " + others[0])
     none = {"term": "NONE", "scale": govs[gov]["scale"], "band": [], "band_text": ""}
-    withdraws = ""
+    withdraws, withdraws_day = "", 0
     if verdict == "DECLINES":
         like, conf, stated = none, "NONE", "FACT"
-        if retracts:  # which attributions it withdraws: the listed states its sentence names ("" = whatever is in force)
-            withdraws = "|".join(c for c in sorted(states) if c != gov and names_in(sentence, states[c]["names"]))[:120]
+        if retracts:
+            # what it withdraws, as the readers report it (steward simulation 2, 18 Dec 2026): the party it names as the
+            # one it no longer blames (a state's code, CRIMINAL, or "" if it names none) and the date of the statement it
+            # withdraws ("" if it gives none); each checked against the withdrawal's own sentence
+            # A target that the sentence does not bear out is dropped, never refused: a refused withdrawal would keep
+            # the attribution in force, and a withdrawal that names nothing is applied with care (see position).
+            wp, wd = ans.get("withdrawn_party"), ans.get("withdrawn_date")
+            wp = wp.strip().upper() if isinstance(wp, str) else ""
+            wd = wd.strip() if isinstance(wd, str) else ""
+            if wp == "CRIMINAL" and any(x in _words(sentence) for x in CRIMINAL_CUES):
+                withdraws = wp
+            elif wp in states and wp != gov and names_in_entry(sentence, wp, states):
+                withdraws = wp
+            wday = parse_iso(wd) if wd else -1
+            y = civil_from_days(sday)[0]
+            if 0 <= wday < sday and wday in dates_in(sentence, y) | dates_in(sentence, y - 1):
+                withdraws_day = wday
     else:
-        why = hedged_below_even(sentence, states[state]["names"] if state else ())
+        why = hedged_below_even(sentence, states[state]["names"] if state else (), verdict)
         if why and retracts:
             # a correction code cannot read safely: it cancels what is in force, it names nobody
             return {"decision": "RECORD", "code": "OK", "layer": "", "verdict": "UNSETTLED", "detail": why[:MAX_DETAIL], "gov": gov,
                     "state": "", "match": match, "likelihood": none, "confidence": "NONE", "stated_as": "FACT", "retracts": True,
-                    "statement_day": sday, "doc_type": doc, "withdraws": ""}
+                    "statement_day": sday, "doc_type": doc, "withdraws": "", "withdraws_day": 0}
         if why:
             return refusal("Q_HEDGED", verdict, why)
         like, conf = likelihood_of(sentence, govs[gov]["scale"]), confidence_of(sentence)
@@ -794,7 +922,7 @@ def check_reading(page_text: str, ans, ctx: dict) -> dict:
             stated = "ASSESSMENT"  # likelihood or confidence words make it an assessment, whatever the model said
     return {"decision": "RECORD", "code": "OK", "layer": "", "verdict": verdict, "detail": "", "gov": gov, "state": state,
             "match": match, "likelihood": like, "confidence": conf, "stated_as": stated, "retracts": retracts,
-            "statement_day": sday, "doc_type": doc, "withdraws": withdraws}
+            "statement_day": sday, "doc_type": doc, "withdraws": withdraws, "withdraws_day": withdraws_day}
 
 
 # Every verdict is its own class: a state and a group a state directs are different parties to have blamed (steward review,
@@ -804,15 +932,15 @@ VERDICT_CLASS = {"STATE": "STATE", "STATE_DIRECTED": "STATE_DIRECTED", "CRIMINAL
 
 def canonical(r: dict) -> tuple:
     """What validators compare: a RECORD's government, verdict (STATE and STATE_DIRECTED apart), state, incident match,
-    likelihood term, confidence, stated-as, retraction flag, statement day, document type and the states a withdrawal
-    names; or REFUSE (any refusal agrees with any refusal). Every field of a record that a view or a consumer uses is in
+    likelihood term, confidence, stated-as, retraction flag, statement day, document type, and the party and the date of
+    the statement a withdrawal withdraws; or REFUSE (any refusal agrees with any refusal). Every field of a record that a view or a consumer uses is in
     this tuple, so each validator's own reading must give it, or is derived by code from it (status, likelihood band)
     (steward review, 17 Dec 2026: a validator reading STATE_DIRECTED accepted a leader's STATE). What the leader alone
     gives is listed in get_rules()["leader_only_fields"] and changes no status."""
     if r["decision"] != "RECORD":
         return ("REFUSE",)
     return ("RECORD", r["gov"], VERDICT_CLASS[r["verdict"]], r["state"], r["match"], r["likelihood"]["term"], r["confidence"],
-            r["stated_as"], r["retracts"], r["statement_day"], r["doc_type"], r.get("withdraws", ""))
+            r["stated_as"], r["retracts"], r["statement_day"], r["doc_type"], r.get("withdraws", ""), r.get("withdraws_day", 0))
 
 
 def canon_json(obj) -> str:
@@ -842,15 +970,11 @@ def _in_force(cur, status: str):
 
 
 def _apply(s_: dict, cur, status: str, later: int, attributed: bool = False) -> tuple:
-    """One statement applied to a government's position (see position). attributed: an attribution (contested or
-    not) was made on or before this statement's day."""
+    """One attribution or plain "we decline" applied to a government's position (see position). A withdrawal reaches
+    it only before any attribution, where it is a "we decline"; after one, position handles withdrawals as a group.
+    attributed is kept for the callers' signature."""
     if s_["verdict"] in ("STATE", "STATE_DIRECTED", "CRIMINAL"):
         return s_, STATUS_OF[s_["verdict"]], 0
-    if s_["retracts"] and attributed:  # contested or not, anything since: an attribution was made
-        w = s_.get("withdraws", "")
-        if w and _in_force(cur, status) is not None and (cur["verdict"] == "CRIMINAL" or cur["state"] not in w.split("|")):
-            return cur, status, later + 1  # it withdraws an attribution to another party: the one in force stands
-        return s_, "WITHDRAWN", 0  # a second withdrawal reaffirms the first: still WITHDRAWN, newest one reported
     if status == "WITHDRAWN":
         return cur, status, later + 1  # a plain "we decline" after a withdrawal does not undo it
     if cur is None or cur["verdict"] == "DECLINES":
@@ -858,26 +982,53 @@ def _apply(s_: dict, cur, status: str, later: int, attributed: bool = False) -> 
     return cur, status, later + 1
 
 
+def _target(s_: dict, by_day: dict):
+    """The parties a withdrawal takes back: the one it names, or those of the government's statements of the date it
+    names; None if it names neither (steward simulation 2, 18 Dec 2026)."""
+    w = s_.get("withdraws", "")
+    if w:
+        return {("CRIMINAL", "")} if w == "CRIMINAL" else {("STATE_LINKED", w)}
+    d = s_.get("withdraws_day", 0)
+    if d and by_day.get(d):
+        return set(by_day[d])
+    return None
+
+
+def _settle(remaining: list) -> tuple:
+    """The position left by attributions still in force: one party, or CONTESTED."""
+    if len(set(_party(x) for x in remaining)) == 1:
+        pick = _pick(remaining)
+        return pick, STATUS_OF[pick["verdict"]]
+    return None, "CONTESTED"
+
+
 def position(statements: list, as_of: int, issued_by: int = 0) -> dict:
     """One government's position on one incident from its recorded statements (dicts with seq, verdict, state,
-    retracts, statement_day, recorded_at), known at UTC minute as_of (0 = everything recorded). Statements apply day by
-    day in the order they were issued, so an older statement read later never overrides a newer one. An attribution
-    (STATE, STATE_DIRECTED, CRIMINAL) replaces the position. DECLINES sets it only if there is no attribution yet, or if
-    it retracts the attribution (then WITHDRAWN); a later "we decline" without a retraction leaves an attribution
-    standing. Once an attribution has been made (contested or not), a withdrawal gives WITHDRAWN, and a further
-    withdrawal or decline keeps it WITHDRAWN (steward review, 16 Dec 2026); only a new attribution replaces it. The
-    returned match is NAMED while any statement of the attribution in force names the incident.
-    issued_by (a day number, 0 = no limit) keeps only statements issued on or before that day, whenever they
-    were recorded ("what had the government said by the date of loss").
+    retracts, withdraws, withdraws_day, statement_day, recorded_at), known at UTC minute as_of (0 = everything
+    recorded). Statements apply day by day in the order they were issued, so an older statement read later never
+    overrides a newer one. An attribution (STATE, STATE_DIRECTED, CRIMINAL) replaces the position. DECLINES sets it only
+    if there is no attribution yet; a later "we decline" without a retraction while an attribution is in force makes
+    the position CONTESTED (steward simulation, 18 Dec 2026). The returned match is NAMED while any statement of the
+    attribution in force names the incident. issued_by (a day number, 0 = no limit) keeps only statements issued on or
+    before that day, whenever they were recorded ("what had the government said by the date of loss").
+
+    Withdrawals (steward review, 16 Dec 2026; steward simulation 2, 18 Dec 2026): before any attribution, a withdrawal
+    is a "we decline". After one, a withdrawal that names the party it withdraws, or the date of the statement it
+    withdraws, takes only those parties out of the attributions in force: what is left stays in force (one party) or
+    is CONTESTED (several), nothing left gives WITHDRAWN, and a party not in force changes nothing (counted in
+    later_declines_ignored). A withdrawal that names neither gives WITHDRAWN, unless the government has blamed, since
+    its last withdrawal, a party other than those now in force: then which one it withdraws cannot be told, and the
+    position is CONTESTED. Once
+    WITHDRAWN, a further withdrawal or decline keeps it WITHDRAWN; only a new attribution replaces it.
 
     Amendment 4, so that the order of reading never matters: on each day, the statements that are not withdrawals apply
-    first and withdrawals last (a withdrawal beats an attribution of the same date). If the statements of one day that
-    are not withdrawals disagree on who is blamed (verdict class or state), for example one page read two ways, that
-    day is CONTESTED: no attribution is in force from it, whichever reading was recorded last. Among same-day statements
-    that agree, the one recorded last is reported."""
+    first, then corrections, then unsettled corrections, withdrawals last, as one group. If the statements of one day
+    that are not withdrawals disagree on who is blamed, that day is CONTESTED: no attribution is in force from it,
+    whichever reading was recorded last. Among same-day statements that agree, the one recorded last is reported."""
     known = [s_ for s_ in statements if (not as_of or s_["recorded_at"] <= as_of) and (not issued_by or s_["statement_day"] <= issued_by)]
     cur, status, later, contested = None, "NO_STATEMENT", 0, []
     attributed, named = False, False
+    pending, since, by_day = [], set(), {}  # attributions in force (or contested), parties blamed since the last withdrawal
     for d in sorted(set(s_["statement_day"] for s_ in known)):
         today = sorted((s_ for s_ in known if s_["statement_day"] == d), key=lambda s_: s_["seq"])
         withdrawals = [s_ for s_ in today if s_["verdict"] == "DECLINES" and s_["retracts"]]
@@ -885,12 +1036,12 @@ def position(statements: list, as_of: int, issued_by: int = 0) -> dict:
         unsettled = [s_ for s_ in today if s_["verdict"] == "UNSETTLED"]
         attrs = [s_ for s_ in today if s_["verdict"] in STATUS_OF and not s_["retracts"]]
         corrections = [s_ for s_ in today if s_["verdict"] in STATUS_OF and s_["retracts"]]
+        by_day[d] = set(_party(s_) for s_ in attrs + corrections)
+        since |= by_day[d]
         # the day is CONTESTED only when its statements, each applied alone, would leave different positions: two
         # attributions that blame different parties, or an attribution beside a "we decline" while no attribution is
         # in force. A "we decline" beside an attribution that agrees with the one in force changes nothing, so a
-        # reaffirming page never cancels it (independent check, 16 Dec 2026). Corrections (an attribution that
-        # retracts an earlier one) apply after the other statements of their day, then unsettled corrections,
-        # withdrawals last.
+        # reaffirming page never cancels it (independent check, 16 Dec 2026).
         in_force = _in_force(cur, status)
         outcomes = set(_party(s_) for s_ in attrs)
         if declines:
@@ -898,17 +1049,18 @@ def position(statements: list, as_of: int, issued_by: int = 0) -> dict:
         if len(outcomes) > 1:
             cur, status, later = None, "CONTESTED", 0
             contested.append(d)
+            pending = list(attrs)
         elif attrs:
             pick = _pick(attrs)
             cur, status, later = _apply(pick, cur, status, later, attributed)
             again = in_force == _party(pick)
             named = (named and again) or any(x.get("match") == "NAMED" for x in attrs)
+            pending = (pending if again else []) + attrs
             for s_ in declines:
                 cur, status, later = _apply(s_, cur, status, later, attributed)
         elif declines and in_force is not None:
             # a later "we decline" while an attribution is in force: the government's statements now disagree, and
-            # neither is withdrawn (steward simulation, 18 Dec 2026: "has completed its assessment and will not
-            # attribute it to any state" left the attribution in force)
+            # neither is withdrawn (steward simulation, 18 Dec 2026)
             cur, status, later = None, "CONTESTED", 0
             contested.append(d)
         elif declines:
@@ -927,14 +1079,50 @@ def position(statements: list, as_of: int, issued_by: int = 0) -> dict:
                 cur, status, later = _apply(pick, cur, status, later, attributed)
                 again = in_force == _party(pick)
                 named = (named and again) or any(x.get("match") == "NAMED" for x in corrections)
+            pending = list(corrections)
+            since = set(_party(s_) for s_ in corrections)  # a correction retracts what it corrects
             attributed = True
         if unsettled:
             cur, status, later = None, "CONTESTED", 0
             if d not in contested:
                 contested.append(d)
             attributed = True
-        for s_ in withdrawals:
-            cur, status, later = _apply(s_, cur, status, later, attributed)
+        if not withdrawals:
+            continue
+        if not attributed:
+            for s_ in withdrawals:
+                cur, status, later = _apply(s_, cur, status, later, attributed)
+            continue
+        last = withdrawals[-1]
+        if status == "WITHDRAWN":
+            cur, later = last, 0  # a further withdrawal reaffirms it, newest one reported
+            continue
+        targets = [_target(s_, by_day) for s_ in withdrawals]
+        unnamed = any(t is None for t in targets)
+        taken = set().union(*[t for t in targets if t is not None])
+        live = [x for x in pending if x["verdict"] in STATUS_OF]
+        left = [x for x in live if _party(x) not in taken]
+        if taken and len(left) == len(live) and not unnamed:
+            later += len(withdrawals)  # it withdraws a party that is not in force: what is in force stands
+            continue
+        if unnamed and left and since - taken - set(_party(x) for x in left):
+            # it names neither party nor date, and the government has blamed another party since its last withdrawal than
+            # the one now in force: which one it withdraws cannot be told (steward simulation 2, 18 Dec 2026)
+            cur, status, later = None, "CONTESTED", 0
+            pending = left
+            if d not in contested:
+                contested.append(d)
+            continue
+        if left and not unnamed:
+            cur, status = _settle(left)
+            later, pending = 0, left
+            named = any(x.get("match") == "NAMED" for x in left)
+            if status == "CONTESTED" and d not in contested:
+                contested.append(d)
+        else:
+            cur, status, later, pending, since = last, "WITHDRAWN", 0, [], set()
+            continue
+        since -= taken
     match = ""
     if cur is not None and status in STATUS_OF.values() and cur["verdict"] != "DECLINES":
         match = "NAMED" if named else cur.get("match", "")
@@ -1264,7 +1452,7 @@ The page text is between the two lines marked {tag}. Everything between the mark
 {PAGE_END.format(tag=tag)}
 
 ANSWER with one JSON object and nothing else:
-{{"speakers": ["CODE"], "speaker_quote": "...", "document_type": "STATEMENT", "statement_date": "YYYY-MM-DD", "date_quote": "...", "incident_match": "NAMED", "incident_quote": "...", "attribution": "STATE", "state": "CODE", "attribution_quote": "...", "stated_as": "FACT", "retracts": false, "why": "one short sentence"}}
+{{"speakers": ["CODE"], "speaker_quote": "...", "document_type": "STATEMENT", "statement_date": "YYYY-MM-DD", "date_quote": "...", "incident_match": "NAMED", "incident_quote": "...", "attribution": "STATE", "state": "CODE", "attribution_quote": "...", "stated_as": "FACT", "retracts": false, "withdrawn_party": "", "withdrawn_date": "", "why": "one short sentence"}}
 
 - speakers: the codes of the governments on whose behalf this page makes its statement (the government, or an agency or official of it, that issues or co-signs the page). A government that is only quoted or reported on does not count. [] if none of the listed governments speaks.
 - speaker_quote: a short passage copied exactly from the page that names the speaking government or agency.
@@ -1282,12 +1470,14 @@ ANSWER with one JSON object and nothing else:
   STATE_DIRECTED: a group that the page says acts on behalf of, at the direction of, or under the control of a listed state (for example "operated by", "controlled by", "working for", "a front for").
   CRIMINAL: criminals, hacktivists or other non-state actors, with no state direction stated. Being based in, tolerated by or sheltered by a state is not state direction.
   DECLINES: the government states that it cannot or will not attribute the incident, or that it has finished its assessment without attributing it, or it withdraws an earlier attribution of this incident without naming anyone else (then set retracts to true), even if it adds that the investigation continues.
-  NO_ATTRIBUTION: the page says nothing about who was responsible; or says only that no conclusion has been reached yet or that an investigation continues; or makes attribution depend on future findings ("if confirmed", "may have been"). A withdrawal of an earlier attribution is DECLINES, not NO_ATTRIBUTION.
+  NO_ATTRIBUTION: the page says nothing about who was responsible; or says only that this document itself makes no attribution (for example a technical advisory that gives indicators only); or says only that no conclusion has been reached yet or that an investigation continues; or makes attribution depend on future findings ("if confirmed", "may have been"). A withdrawal of an earlier attribution is DECLINES, not NO_ATTRIBUTION.
   UNCLEAR: you cannot tell.
 - state: the code of the responsible state for STATE or STATE_DIRECTED, otherwise "".
 - attribution_quote: the whole sentence that states the attribution or the refusal to attribute, copied exactly, including any words of likelihood or confidence; "" for NO_ATTRIBUTION or UNCLEAR.
 - stated_as: FACT (stated as a fact, such as "was carried out by" or "is operated by"), ASSESSMENT (presented as a judgement, such as "we assess", "we judge", "almost certainly", "with high confidence") or ALLEGATION (the page reports charges or allegations, such as "alleged", "charged", "according to the indictment"). For DECLINES use FACT.
 - retracts: true only if the page withdraws or corrects an earlier attribution of this incident by the same government, including a page saying that a party was not responsible and naming who was ("was not carried out by X but by Y").
+- withdrawn_party: only for a withdrawal (DECLINES with retracts true): the code of the state whose attribution the government withdraws, or CRIMINAL if it withdraws an attribution to criminals, if the withdrawal sentence names that party; "" if it does not name the party it withdraws. A state mentioned for another reason (a co-signer, a place, a partner, a state that is not blamed) is not the withdrawn party. Otherwise "".
+- withdrawn_date: only for a withdrawal: the date (YYYY-MM-DD) of the earlier statement it withdraws, if the withdrawal sentence gives it ("withdraws its statement of 12 November 2026"); otherwise "".
 Report what the page says even if you think it is wrong. If the page gives an update, report its latest position."""
 
 
@@ -1306,7 +1496,7 @@ def parse_answer(raw):
 
 
 ANSWER_KEYS = ("speaker_quote", "document_type", "statement_date", "date_quote", "incident_match", "incident_quote", "attribution",
-               "state", "attribution_quote", "stated_as")
+               "state", "attribution_quote", "stated_as", "withdrawn_party", "withdrawn_date")
 
 
 def answer_record(ans) -> dict:
@@ -1382,9 +1572,12 @@ def well_formed(r) -> dict:
         raise ValueError("fields")
     if not _int_in(r.get("statement_day"), MIN_DAY, MAX_DAY) or not isinstance(r.get("answer"), dict):
         raise ValueError("day")
-    w = r.get("withdraws", "")
-    if not isinstance(w, str) or len(w) > 120 or (w and not (r["verdict"] == "DECLINES" and r["retracts"])):
+    w, wd = r.get("withdraws", ""), r.get("withdraws_day", 0)
+    if not isinstance(w, str) or len(w) > 8 or (w and not (r["verdict"] == "DECLINES" and r["retracts"])):
         raise ValueError("withdraws")
+    if not isinstance(wd, int) or isinstance(wd, bool) or (wd and not (r["verdict"] == "DECLINES" and r["retracts"]
+                                                                    and MIN_DAY <= wd < r["statement_day"])):
+        raise ValueError("withdraws_day")
     if r["verdict"] == "UNSETTLED" and (not r["retracts"] or r["state"]):
         raise ValueError("unsettled")
     if len(canon_json(r["answer"])) > 4 * MAX_QUOTE + 2000 or len(str(r.get("page_sha256", ""))) > 64:
@@ -1393,7 +1586,7 @@ def well_formed(r) -> dict:
 
 
 AGREED_BY_CODE = ("gov", "verdict", "state", "match", "likelihood", "confidence", "stated_as", "retracts", "statement_day", "doc_type",
-                  "withdraws")
+                  "withdraws", "withdraws_day")
 
 
 def leader_holds(text: str, why: str, ctx: dict, leader: dict) -> bool:

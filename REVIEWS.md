@@ -193,7 +193,7 @@ rejected, and found more:
 |---|---|
 | The full-verdict fix made a press release (STATE) and an advisory (STATE_DIRECTED) of the same day, about the same state, CONTESTED | same-day statements that blame one state, directly or through a group it directs, blame one party; the STATE_DIRECTED one is reported |
 | A correction that negates the old party and names a new one in one sentence was refused on every node, so the old party stayed on record | recorded as UNSETTLED: its day is CONTESTED, nobody is named from it; a later attribution settles it |
-| A withdrawal of the old party, after a new attribution, withdrew the new one | readers report which parties a withdrawal names (`withdraws`, compared by validators); one naming another party leaves the attribution in force |
+| A withdrawal of the old party, after a new attribution, withdrew the new one | code took every state named in the withdrawal as withdrawn (replaced in section 6) |
 | A final assessment that "will not attribute it to any state", after an attribution, left the attribution in force | a later plain decline while an attribution is in force makes that day CONTESTED |
 | An updated page took the date of the first version | the prompt asks for the date of the update when the reading reports it |
 | Leader-only fields were not listed; an oversized answer was accepted | `leader_only_fields` in `get_rules`; validators reject an answer over a size cap |
@@ -206,3 +206,25 @@ A first version of the speaker and denial rules would have refused four earlier 
 Justice statement naming a "Korea Expo" front company after "alleges", and "presumed innocent" beside a criminal
 attribution); both rules were narrowed and these shapes are tests.
 
+
+
+## 6. Steward simulation 2 (18 Dec 2026)
+
+A fresh reviewer, given the same material and the first simulation's fixes, found the fold sound (exhaustive over up
+to three statements in every reading order, 30,000 longer random sequences) and rejected the rules that feed it. The
+report and its scripts were kept with the project's review files.
+
+| Finding | Change |
+|---|---|
+| A (High): a withdrawal took every state named in its sentence as withdrawn, so a co-signer ("Calder and Ostmark withdraw"), a place, a state ruled out, or "Foreign Office" inside "Federal Foreign Office" left the withdrawn attribution in force | readers report `withdrawn_party` and `withdrawn_date`, compared by validators; code keeps them only if the sentence bears them out (longer names of other entries masked), else drops them |
+| B (High): a withdrawal of "its statement of 12 November" (or of an advisory naming only the group) withdrew a newer attribution to another state | a date binds the withdrawal to that day's parties; a withdrawal naming neither, after a change of party, is CONTESTED |
+| C (Medium-High): the reported-speech rule refused withdrawals, corrections and joint statements | never applied to withdrawals or corrections; co-speakers and nouns ("partner states") are not reported speech |
+| D (Medium-High): clear corrections became UNSETTLED ("not by the bureau itself but by a group working for it", "which denies any involvement", "evidence provided by", "no longer attributes ... and now attributes") | "not X but Y" asserts Y when Y is the party recorded; an accused's denial, "provided by" and "if necessary" do not hedge |
+| E: a named withdrawal after a contested day withdrew both parties | only the named party is taken out; the other stays in force |
+| F: the 2021 cover example called a contested state silent; a technical advisory's "does not attribute" disclaimer could read as a decline | `PENDING_CONTESTED` with its own words; the prompt makes such a disclaimer NO_ATTRIBUTION |
+| G: an UNSETTLED record's reason was the leader's alone and not listed | listed in `leader_only_fields` |
+| H: backstop gaps (nothing to suggest, too early, speculation, would attribute, words set off by commas, negated CRIMINAL attributions, more CSS strike forms) | refused or dropped |
+| I: try page showed an UNSETTLED record as "criminals"; rules text was stale | fixed |
+
+Tests: `tests/direct/test_steward_sim2_18dec.py` (every case above through the full contract with a validator, plus a
+check that the status never depends on the order of statements recorded).

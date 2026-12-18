@@ -197,7 +197,7 @@ async function send(functionName, args, what) {
   if (a && a.reverted) $("life-note").textContent = `Refused before anyone read it: ${a.reverted}`;
   else if (a && a.decision) {
     const s = a.statement;
-    $("life-note").textContent = s ? `Recorded: ${s.gov in NAMES ? poss(s.gov) : s.gov} government ${s.verdict === "DECLINES" ? (s.retracts ? "withdraws its statement" : "declines to say who did it") : "says: " + (NAMES[s.state] || s.state || "criminals")}${s.likelihood.term !== "NONE" ? " (" + words(s.likelihood.term) + ")" : ""}.` : (EXPLAIN[a.code] || a.code);
+    $("life-note").textContent = s ? `Recorded: ${s.gov in NAMES ? poss(s.gov) : s.gov} government ${s.verdict === "DECLINES" ? (s.retracts ? "withdraws its statement" + (s.withdraws ? " about " + (s.withdraws === "CRIMINAL" ? "criminals" : (NAMES[s.withdraws] || s.withdraws)) : "") : "declines to say who did it") : s.verdict === "UNSETTLED" ? "corrects an earlier statement in words the code cannot read safely, so it names no one" : "says: " + (NAMES[s.state] || s.state || "criminals")}${s.likelihood.term !== "NONE" ? " (" + words(s.likelihood.term) + ")" : ""}.` : (EXPLAIN[a.code] || a.code);
   } else if (a && a.id) $("life-note").textContent = `Incident ${a.id} opened.`;
   else $("life-note").textContent = "Accepted.";
   return a;
@@ -212,7 +212,7 @@ async function myStatus() {
         c.append(el("div", "lamp-h", `${cap(NAMES[g] || g)} · ${grp}`));
         const bt = s.likelihood.band_text || bandText(s.likelihood.scale, s.likelihood.term);
         const txt = { NO_STATEMENT: "No official statement recorded.", DECLINED: "Declines to say who did it.", WITHDRAWN: "Withdrew its statement.", ATTRIBUTED_TO_CRIMINALS: "Says: criminals.",
-          CONTESTED: "Its statements of one day disagree (or one page was read two ways): no one is blamed from that day." }[s.status]
+          CONTESTED: "Its statements disagree, so no one is blamed for now (" + (s.contested_dates || []).join(", ") + ")." }[s.status]
           || `Says: ${s.attributed_state_name}${s.likelihood.term !== "NONE" ? " (" + words(s.likelihood.term) + (bt ? ", " + bt : "") + ")" : ""}, statement of ${s.statement_date}.`;
         c.append(el("div", "lamp-b", txt)); box.append(c);
       }
