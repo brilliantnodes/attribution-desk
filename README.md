@@ -55,11 +55,13 @@ checkable record any contract can query, per affected country.
   in the order the statements were issued, whatever the order in which they were read: an older statement read later
   never overrides a newer one; a withdrawal is honoured, even when it carries the same date as the attribution or the
   government adds that its investigation goes on; once withdrawn, a further withdrawal or a "we will not say who did
-  it" keeps it withdrawn (steward review, 16 December 2026), and only a new attribution replaces it; a later "we will
-  not say who did it" does not erase an earlier attribution, and a page that repeats the attribution in force is never
-  cancelled by a "we decline" of the same day. If one day's statements would leave different positions (two pages that
-  blame different parties, one page read two ways, or an attribution and a decline while nothing is in force), that day
-  is marked **contested** and no attribution is in force from it. A correction (an attribution that retracts an
+  it" keeps it withdrawn (steward review, 16 December 2026), and only a new attribution replaces it; a withdrawal that
+  names another party than the one in force leaves the one in force standing; a later "we will not say who did it"
+  while an attribution is in force marks that day **contested** (steward simulation, 18 December 2026), and a page
+  that repeats the attribution in force is never cancelled by a "we decline" of the same day. If one day's statements
+  would leave different positions (two pages that blame different parties, one page read two ways, or an attribution
+  and a decline while nothing is in force), that day is marked **contested** and no attribution is in force from it;
+  an attribution to a state and one to a group that state directs, on one day, blame one party and are not contested. A correction (an attribution that retracts an
   earlier one) applies after the other statements of its day. The incident counts as **named** while any statement of
   the attribution in force names it. A contract can ask by the date on the statements or by when they were recorded.
 * **Insurance logic lives outside the record.** An example cover

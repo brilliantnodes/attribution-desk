@@ -49,9 +49,12 @@ def test_steward_sequence(direct_vm, direct_deploy):
 def test_reaffirm_beside_a_decline(direct_vm, direct_deploy):
     o = run_steps(direct_vm, direct_deploy, [None, decline("2026-11-20", "20 November 2026", "x1"), reaffirm("2026-11-20", "20 November 2026", "r1"),
                                        decline("2026-11-25", "25 November 2026", "x2")])
-    assert [(x[0], x[1], x[4]) for x in o] == [("ATTRIBUTED_TO_STATE", "NAMED", "PAUSED")] * 4, o
+    # a "we decline" alone on a later day disagrees with the attribution in force: CONTESTED until the same day's
+    # reaffirming page is read (steward simulation, 18 Dec 2026)
+    assert [(x[0], x[4]) for x in o] == [("ATTRIBUTED_TO_STATE", "PAUSED"), ("CONTESTED", "NOT_PAUSED"), ("ATTRIBUTED_TO_STATE", "PAUSED"),
+                                         ("CONTESTED", "NOT_PAUSED")], o
 
 
 def test_without_the_reaffirmation(direct_vm, direct_deploy):
     o = run_steps(direct_vm, direct_deploy, [None, decline("2026-11-20", "20 November 2026", "x1"), decline("2026-11-25", "25 November 2026", "x2")])
-    assert [(x[0], x[4]) for x in o] == [("ATTRIBUTED_TO_STATE", "PAUSED")] * 3, o
+    assert [(x[0], x[4]) for x in o] == [("ATTRIBUTED_TO_STATE", "PAUSED"), ("CONTESTED", "NOT_PAUSED"), ("DECLINED", "NOT_PAUSED")], o

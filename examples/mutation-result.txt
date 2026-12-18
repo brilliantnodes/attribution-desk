@@ -1,4 +1,4 @@
-Mutation run on contracts/attribution_desk.py sha256 7d2bebe07b11aff483cee1fba7344d30539b0e08e6b8a3121f86d86105906ff0 and contracts/examples/cyber_cover.py sha256 d82738100c5a9f38752848c398c88cf5e392af9179b60335aa84b79be539546b
+Mutation run on contracts/attribution_desk.py sha256 858c0cb4fad69f9b544e2757aa7a3f79513158edd387455f22bb1edd47d823a9 and contracts/examples/cyber_cover.py sha256 d82738100c5a9f38752848c398c88cf5e392af9179b60335aa84b79be539546b
 
 caught    1 leap rule drops the 400-year exception
 caught    2 years outside 2000-2100 accepted
@@ -101,142 +101,160 @@ caught   98 likelihood scanned in the quote only
 caught   99 hedge words do not force assessment
 caught  100 scale of the wrong government
 caught  101 canonical ignores the state
-caught  102 canonical ignores the verdict class
-caught  103 canonical ignores the likelihood term
-caught  104 canonical ignores the statement day
-caught  105 canonical ignores the match
-caught  106 criminal and declines in one class
-caught  107 leader check ignores the sub-type and document type
-caught  108 leader check accepts a refusing own answer
-caught  109 fold ignores as_of
-caught  110 as_of strict
-caught  111 fold ignores issued_by
-caught  112 issued_by strict
-caught  113 fold in recording order
-caught  114 later declines override an attribution
-caught  115 retraction ignored
-caught  116 criminal does not replace
-caught  117 generic government names accepted
-caught  118 overlapping sources accepted
-caught  119 overlap only one way
-caught  120 unknown scale accepted
-caught  121 state code may repeat a government
-caught  122 governments not states
-caught  123 generic incident names accepted
-caught  124 future incidents accepted
-caught  125 location states need not be governments
-caught  126 source host by suffix
-caught  127 source path not checked
-caught  128 source prefix need not end with /
-caught  129 queries allowed
-caught  130 dot segments allowed
-caught  131 private hosts allowed
-caught  132 get mode ignores the status
-caught  133 too-long page truncated instead of refused
-caught  134 validator trusts the leader's shape
-caught  135 validator skips the quote check
-caught  136 validator accepts on any RECORD
-caught  137 well_formed: state/verdict pairing unchecked
-caught  138 well_formed: band unchecked
-caught  139 well_formed: refusal codes unchecked
-caught  140 well_formed: likelihood term unchecked
-caught  141 JSON not cut out of surrounding text
-caught  142 duplicates stored
-caught  143 duplicate only at the same address
-caught  144 location_state flag wrong
-caught  145 index loses earlier statements
-caught  146 other governments not listed
-caught  147 refusals always stored
-caught  148 no URL cooldown
-caught  149 no statement cap
-caught  150 cap blocks withdrawals
-caught  151 cap one too high
-caught  152 cooldown key not normalised
-caught  153 address key keeps case
-caught  154 address key keeps a trailing slash
-caught  155 address key decodes reserved characters
-caught  156 address key ignores percent-encoding
-caught  157 address key reads lower-case hex only
-caught  158 incident text not checked for instructions
-caught  159 incident text: tripwire only
-caught  160 incident names not checked for instructions
-caught  161 = allowed in the description
-caught  162 incident text not fenced
-caught  163 withdrawals not counted as DECLINES in the prompt
-caught  164 no creator cap
-caught  165 clock may go backwards
-caught  166 timeline in recording order
-caught  167 status ignores as_of
-caught  168 status ignores issued_by
-caught  169 issued day unchecked
-caught  170 issued status for non-government state allowed
-caught  171 well_formed: band text unchecked
-caught  172 days after first seen wrong
-caught  173 status for non-government state allowed
-caught  174 A: duplicate test ignores the statement day
-caught  175 B: cap counted over every statement, not per government
-caught  176 C: cap exempts every DECLINES instead of every retraction
-caught  177 D: a withdrawal does not reset later declines
-caught  178 D: a plain decline undoes a withdrawal
-caught  179 D: a decline after a withdrawal is not counted
-caught  180 D: a reaffirming withdrawal is not the one reported
-caught  181 D: a withdrawal after a contested day and a decline is a decline
-caught  182 D: an attribution never marks the record attributed
-caught  183 F: a correction never marks the record attributed
-caught  184 D: an agreeing description takes back a named incident
-caught  185 D: named carries over to a different attribution
-caught  186 D: the view ignores the fold's match
-caught  187 F: a decline beside a reaffirming attribution contests it
-caught  188 F: an attribution beside a decline with nothing in force is not contested
-caught  189 F: same-day declines beside an attribution are not counted
-caught  190 F: only the last decline of a day applies
-caught  191 F: corrections ignored
-caught  192 F: disagreeing corrections not contested
-caught  193 F: corrections in recording order with the rest
-caught  194 E: same-day statements in recording order (withdrawal not last, no contest)
-caught  195 F: negation window of six words
-caught  196 G: 'not only' read as a negation
-caught  197 H: 'without' not a negator
-caught  198 I: a comma no longer ends a clause
-caught  199 J: cooldown key drops the host
-caught  200 K: by-date view of other governments not limited by the day
-caught  201 L: incident fence reuses the page's tag
-caught  202 N: hedge check reads only the first likelihood term
-caught  203 O: negated confidence ignored when a likelihood word is present
-caught  204 comma parenthesis not followed
-caught  205 denying verbs not seen
-caught  206 denying verbs only within five words
-caught  207 'uninvolved' after the term not seen
-caught  208 hedge phrases not checked
-caught  209 negated attributions not checked
-caught  210 non-English negation not checked
-caught  211 German negation unknown
-caught  212 contractions not expanded
-caught  213 same-day disagreement not contested
-caught  214 contest ignores the state
-caught  215 contest compares sub-types
-caught  216 same-day agreeing statements: first reported
-caught  217 withdrawal after a contested day is a decline
-caught  218 contested dates not reported
-caught  219 incident names may contain =
-caught  220 declarative creator text accepted
-caught  221 ParametricCyberCover: 2023 profile pauses on criminals
-caught  222 ParametricCyberCover: state-directed groups do not pause
-caught  223 ParametricCyberCover: described always accepted
-caught  224 ParametricCyberCover: 2023 profile gets a pending period
-caught  225 ParametricCyberCover: 2021 pending never ends
-caught  226 ParametricCyberCover: 2021 pending one day longer
-caught  227 ParametricCyberCover: 2021 silent ignores declines
-caught  228 ParametricCyberCover: pins not checked
-caught  229 ParametricCyberCover: registry pin not checked
-caught  230 ParametricCyberCover: cover locations not checked
-caught  231 ParametricCyberCover: preview ignores as_of
-caught  232 ParametricCyberCover: changes not logged
-caught  233 ParametricCyberCover: profile unchecked
-caught  234 ParametricCyberCover: first location in reverse order
-caught  235 ParametricCyberCover: log_full never set
-caught  236 ParametricCyberCover: log grows past its cap
-caught  237 ParametricCyberCover: described attribution not silent under 2021
-caught  238 ParametricCyberCover: contested state not silent under 2021
-caught  239 ParametricCyberCover: not-paused words drop the insurer's other evidence
-239 of 239 mutants caught
+caught  102 STATE_DIRECTED folded into STATE again (amendment 1)
+caught  103 canonical ignores the document type
+caught  104 canonical ignores the verdict class
+caught  105 canonical ignores the likelihood term
+caught  106 canonical ignores the statement day
+caught  107 canonical ignores the match
+caught  108 criminal and declines in one class
+MISSED  109 leader check ignores the sub-type and document type
+caught  110 leader check accepts a refusing own answer
+caught  111 fold ignores as_of
+caught  112 as_of strict
+caught  113 fold ignores issued_by
+caught  114 issued_by strict
+caught  115 fold in recording order
+caught  116 later declines override an attribution
+caught  117 retraction ignored
+caught  118 criminal does not replace
+caught  119 generic government names accepted
+caught  120 overlapping sources accepted
+caught  121 overlap only one way
+caught  122 unknown scale accepted
+caught  123 state code may repeat a government
+caught  124 governments not states
+caught  125 generic incident names accepted
+caught  126 future incidents accepted
+caught  127 location states need not be governments
+caught  128 source host by suffix
+caught  129 source path not checked
+caught  130 source prefix need not end with /
+caught  131 queries allowed
+caught  132 dot segments allowed
+caught  133 private hosts allowed
+caught  134 get mode ignores the status
+caught  135 too-long page truncated instead of refused
+caught  136 validator trusts the leader's shape
+caught  137 validator skips the quote check
+caught  138 validator accepts on any RECORD
+caught  139 well_formed: state/verdict pairing unchecked
+caught  140 well_formed: band unchecked
+caught  141 well_formed: refusal codes unchecked
+caught  142 well_formed: likelihood term unchecked
+caught  143 JSON not cut out of surrounding text
+caught  144 duplicates stored
+caught  145 duplicate only at the same address
+caught  146 location_state flag wrong
+caught  147 index loses earlier statements
+caught  148 other governments not listed
+caught  149 refusals always stored
+caught  150 no URL cooldown
+caught  151 no statement cap
+caught  152 cap blocks withdrawals
+caught  153 cap one too high
+caught  154 cooldown key not normalised
+caught  155 address key keeps case
+caught  156 address key keeps a trailing slash
+caught  157 address key decodes reserved characters
+caught  158 address key ignores percent-encoding
+caught  159 address key reads lower-case hex only
+caught  160 incident text not checked for instructions
+caught  161 incident text: tripwire only
+caught  162 incident names not checked for instructions
+caught  163 = allowed in the description
+caught  164 incident text not fenced
+caught  165 withdrawals not counted as DECLINES in the prompt
+caught  166 no creator cap
+caught  167 clock may go backwards
+caught  168 timeline in recording order
+caught  169 status ignores as_of
+caught  170 status ignores issued_by
+caught  171 issued day unchecked
+caught  172 issued status for non-government state allowed
+caught  173 well_formed: band text unchecked
+caught  174 days after first seen wrong
+caught  175 status for non-government state allowed
+MISSED  176 A: duplicate test ignores the statement day
+caught  177 B: cap counted over every statement, not per government
+caught  178 C: cap exempts every DECLINES instead of every retraction
+MISSED  179 D: a withdrawal does not reset later declines
+caught  180 D: a plain decline undoes a withdrawal
+caught  181 D: a decline after a withdrawal is not counted
+caught  182 D: a reaffirming withdrawal is not the one reported
+caught  183 D: a withdrawal after a contested day and a decline is a decline
+caught  184 D: an attribution never marks the record attributed
+MISSED  185 F: a correction never marks the record attributed
+caught  186 D: an agreeing description takes back a named incident
+caught  187 D: named carries over to a different attribution
+caught  188 D: the view ignores the fold's match
+caught  189 F: a decline beside a reaffirming attribution contests it
+caught  190 F: an attribution beside a decline with nothing in force is not contested
+caught  191 F: same-day declines beside an attribution are not counted
+MISSED  192 F: only the last decline of a day applies
+caught  193 F: corrections ignored
+caught  194 F: disagreeing corrections not contested
+caught  195 F: corrections in recording order with the rest
+caught  196 E: same-day statements in recording order (withdrawal not last, no contest)
+caught  197 F: negation window of six words
+caught  198 G: 'not only' read as a negation
+caught  199 H: 'without' not a negator
+caught  200 I: a comma no longer ends a clause
+caught  201 J: cooldown key drops the host
+caught  202 K: by-date view of other governments not limited by the day
+caught  203 L: incident fence reuses the page's tag
+caught  204 N: hedge check reads only the first likelihood term
+caught  205 O: negated confidence ignored when a likelihood word is present
+caught  206 comma parenthesis not followed
+caught  207 denying verbs not seen
+caught  208 denying verbs only within five words
+caught  209 'uninvolved' after the term not seen
+caught  210 hedge phrases not checked
+caught  211 negated attributions not checked
+caught  212 non-English negation not checked
+caught  213 German negation unknown
+MISSED  214 contractions not expanded
+caught  215 same-day disagreement not contested
+caught  216 contest ignores the state
+caught  217 same-day agreeing statements: first reported
+caught  218 withdrawal after a contested day is a decline
+caught  219 contested dates not reported
+caught  220 incident names may contain =
+caught  221 declarative creator text accepted
+caught  222 18 Dec: STATE and STATE_DIRECTED of one state are different parties again
+caught  223 18 Dec: the plain STATE reading reported over the directed group
+caught  224 18 Dec: a hedged correction refused (old party stays)
+caught  225 18 Dec: unsettled corrections ignored by the fold
+caught  226 18 Dec: unsettled keeps the party the reader named
+caught  227 18 Dec: a withdrawal names nothing
+caught  228 18 Dec: a withdrawal of another party withdraws the one in force
+MISSED  229 18 Dec: a withdrawal of a state withdraws criminals
+caught  230 18 Dec: canonical ignores what a withdrawal names
+caught  231 18 Dec: a later plain decline is ignored again
+caught  232 18 Dec: denials anywhere not refused
+caught  233 18 Dec: conditions not refused
+caught  234 18 Dec: negated attribution across commas not refused
+caught  235 18 Dec: reported words of another government accepted
+caught  236 18 Dec: CSS line-through kept
+caught  237 18 Dec: leader answer size unchecked
+MISSED  238 18 Dec: withdraws allowed on any record
+caught  239 ParametricCyberCover: 2023 profile pauses on criminals
+caught  240 ParametricCyberCover: state-directed groups do not pause
+caught  241 ParametricCyberCover: described always accepted
+caught  242 ParametricCyberCover: 2023 profile gets a pending period
+caught  243 ParametricCyberCover: 2021 pending never ends
+caught  244 ParametricCyberCover: 2021 pending one day longer
+caught  245 ParametricCyberCover: 2021 silent ignores declines
+caught  246 ParametricCyberCover: pins not checked
+caught  247 ParametricCyberCover: registry pin not checked
+caught  248 ParametricCyberCover: cover locations not checked
+caught  249 ParametricCyberCover: preview ignores as_of
+caught  250 ParametricCyberCover: changes not logged
+caught  251 ParametricCyberCover: profile unchecked
+caught  252 ParametricCyberCover: first location in reverse order
+caught  253 ParametricCyberCover: log_full never set
+caught  254 ParametricCyberCover: log grows past its cap
+caught  255 ParametricCyberCover: described attribution not silent under 2021
+caught  256 ParametricCyberCover: contested state not silent under 2021
+caught  257 ParametricCyberCover: not-paused words drop the insurer's other evidence
+249 of 257 mutants caught: missed leader check ignores the sub-type and document type; A: duplicate test ignores the statement day; D: a withdrawal does not reset later declines; F: a correction never marks the record attributed; F: only the last decline of a day applies; contractions not expanded; 18 Dec: a withdrawal of a state withdraws criminals; 18 Dec: withdraws allowed on any record

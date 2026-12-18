@@ -98,12 +98,15 @@ is no `min_band` threshold: neither clause has one.
 checks. Each validator: re-checks the leader's result shape; fetches the page itself; runs the code checks on the
 **leader's answer** against its own copy (no model), which must give exactly the leader's canonical reading (an
 invented quote fails here); then reads the page with its own model and accepts only if its own canonical reading is
-identical. Canonical reading: `(government, verdict class, state, match, likelihood term, confidence, stated_as,
-retracts, statement day)`, where STATE and STATE_DIRECTED are one class (amendment 1: both clause wordings treat a state
-and those acting at its direction or under its control alike). The sub-type and the document type are the leader's
-reading: every validator re-checks by code that the leader's own answer gives exactly the leader's whole record, but
-does not compare them with its own model's reading. Any refusal agrees with any refusal (asymmetric: recording needs
-exact agreement, not recording needs only agreement that nothing should be recorded).
+identical. Canonical reading: `(government, verdict, state, match, likelihood term, confidence, stated_as, retracts,
+statement day, document type, withdraws)`. **Steward review, 17 December 2026**: the verdict used to be compared by
+class (STATE and STATE_DIRECTED one class, amendment 1), so a validator reading STATE_DIRECTED accepted a leader's STATE
+and the record could name the wrong party (ATTRIBUTED_TO_STATE instead of ..._STATE_DIRECTED_GROUP). Every field the
+record stores is now compared with the validator's own reading: the full verdict, the document type and the parties a
+withdrawal names. The only fields that are the leader's alone are listed by `get_rules` (`leader_only_fields`): the
+leader's explanation text, its page hash, and a refusal's code and detail; none of them reaches a status. Any refusal
+agrees with any refusal (asymmetric: recording needs exact agreement, not recording needs only agreement that nothing
+should be recorded). The leader's answer is capped in size (validators reject an oversized one).
 
 The registry is read from storage once per call and passed on (amendment 2): on Studio a second read of a long string
 field in the same call returned corrupted text.
@@ -159,6 +162,28 @@ result does not depend on the order of reading, refusing an identical re-read (N
 position. This replaces the amendment 3 behaviour, in which a same-day withdrawal recorded first could be overtaken and
 the reading recorded last of a page read two ways became the position. Fail-safe choice: a contested page cancels, it
 never decides.
+
+**Steward simulation, 18 December 2026.** Before the 17 December fix was filed again, an independent reviewer was given
+every past steward rejection and attacked the fold. The rules it led to:
+
+* *One party, two wordings.* On one day, an attribution to a state and one to a group directed by that same state blame
+  one party: the day is not contested, and the more specific STATE_DIRECTED statement is reported (a press release and
+  an advisory of the same day). Different states, or a state and criminals, still contest the day.
+* *A withdrawal withdraws the party it names.* The readers report which parties a withdrawal names (`withdraws`, compared
+  by validators). If an attribution to another party is in force (or to criminals), it stands and the withdrawal is
+  counted in `later_declines_ignored`; a withdrawal that names the party in force, or names nobody, gives WITHDRAWN.
+* *A later "we decline" contests an attribution in force.* A government that, on a later day, says it will not
+  attribute the incident (for example a final assessment that names no state) now makes that day CONTESTED instead of
+  leaving the attribution in force. After a withdrawal a plain decline still keeps WITHDRAWN.
+* *A correction code cannot scope is UNSETTLED.* A sentence that retracts and re-attributes at once ("was not carried
+  out by X but by Y") used to be refused, which left X on record. Code now records it as UNSETTLED: its day is
+  CONTESTED, nobody is named from it, and it counts as an attribution for a later withdrawal. A later attribution
+  settles it.
+* *Code backstops.* Q_HEDGED also refuses a sentence with a denying verb anywhere, a condition ("if", "unless",
+  "whether"), or a negation followed within seven words by an attributing word ("responsible", "behind", "carried out")
+  and the named state; Q_SPEAKER refuses reported speech that names another registered government ("Ostmark said
+  that ..."). Text struck through by CSS is dropped like `<del>`. The statement date of an updated page is the date of
+  the update when the reading reports the update.
 
 Views: `attribution_status(incident, state, as_of)` (reported speech: status, attributed state, match, likelihood
 term/band/scale, confidence, stated_as, statement date, days after first seen, URL, whether the state is a location

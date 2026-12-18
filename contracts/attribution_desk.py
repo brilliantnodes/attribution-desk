@@ -36,7 +36,10 @@ from html.parser import HTMLParser
 
 MATCHES = ("NAMED", "DESCRIBED", "CAMPAIGN", "OTHER_INCIDENT", "NONE")
 ATTRIBUTIONS = ("STATE", "STATE_DIRECTED", "CRIMINAL", "DECLINES", "NO_ATTRIBUTION", "UNCLEAR")
-RECORDED = ("STATE", "STATE_DIRECTED", "CRIMINAL", "DECLINES")
+RECORDED = ("STATE", "STATE_DIRECTED", "CRIMINAL", "DECLINES", "UNSETTLED")
+# UNSETTLED (code only, never a model's answer): the page withdraws or corrects an earlier attribution, but the sentence
+# that says so carries a negation or hedge that code cannot safely scope ("was not carried out by X but by Y"). It
+# cancels whatever is in force from its day (CONTESTED) and never names a party (steward simulation, 18 Dec 2026).
 STATED_AS = ("FACT", "ASSESSMENT", "ALLEGATION")
 DOC_TYPES = ("STATEMENT", "ADVISORY", "LEGAL", "OTHER")
 STATUS_OF = {"STATE": "ATTRIBUTED_TO_STATE", "STATE_DIRECTED": "ATTRIBUTED_TO_STATE_DIRECTED_GROUP", "CRIMINAL": "ATTRIBUTED_TO_CRIMINALS"}
@@ -155,7 +158,8 @@ class _Text(HTMLParser):
 
     HIDDEN_CLASSES = ("hidden", "hide", "d-none", "sr-only", "visually-hidden", "visuallyhidden", "invisible", "screen-reader-text")
     HIDING = ("display:none", "visibility:hidden", "font-size:0", "opacity:0;", "opacity:0}", "text-indent:-9999", "left:-9999",
-              "clip:rect(0,0,0,0)", "height:0;overflow:hidden", "max-height:0")
+              "clip:rect(0,0,0,0)", "height:0;overflow:hidden", "max-height:0", "text-decoration:line-through",
+              "text-decoration-line:line-through", "text-decoration:solidline-through", "text-decoration:redline-through")
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -472,6 +476,14 @@ NEGATING_VERBS = ("reject", "rejects", "rejected", "deny", "denies", "denied", "
                   "refutes", "refuted", "dismiss", "dismisses", "dismissed", "doubts", "doubted", "lack", "lacks", "lacked",
                   "false", "baseless", "unfounded", "untrue", "wrongly")
 NEGATING_AFTER = ("uninvolved", "innocent")
+# words that make an attribution sentence conditional ("If the Varnian bureau was responsible, ...")
+CONDITIONALS = ("if", "unless", "whether", "suppose", "supposing", "assuming", "provided", "wenn", "falls", "si", "als")
+# words that attribute: a negation before one of them in the same part of a sentence denies the attribution
+ATTRIBUTING = ("attribut", "responsib", "blame", "behind", "carried out", "carry out", "conducted", "perpetrat", "involv", "caused",
+               "orchestrat")
+# words that report another speaker's words ("Ostmark's Foreign Office said that ...")
+REPORTING = ("said", "says", "say", "stated", "states", "according", "claimed", "claims", "told", "reported", "reports",
+             "announced", "alleged", "alleges", "believes", "believe", "accused", "accuses")
 # amendment 4: an attribution sentence with one of these does not assert the attribution, whatever its likelihood words
 HEDGE_PHRASES = ("cannot rule out", "can not rule out", "cannot be ruled out", "not rule out", "not be ruled out", "cannot exclude",
                  "cannot be excluded", "not exclude", "may have", "might have", "could have", "may be responsible",
@@ -565,7 +577,7 @@ def likelihood_of(sentence_folded: str, scale: str) -> dict:
     return {"term": terms[0], "scale": scale, "band": list(band), "band_text": BAND_TEXT.get(scale, {}).get(terms[0], "")}
 
 
-def hedged_below_even(sentence_folded: str) -> str:
+def hedged_below_even(sentence_folded: str, names=()) -> str:
     """Why an attribution sentence does not assert the attribution, or "": a likelihood word at or below even odds
     ("remote chance", "highly unlikely", "realistic possibility", "roughly even chance"); a negated likelihood or
     confidence phrase ("almost certainly not", "very likely did not", "cannot say with high confidence"); a hedge
@@ -589,6 +601,25 @@ def hedged_below_even(sentence_folded: str) -> str:
     foreign = [w for w in _words(sentence_folded) if w in NEGATORS[11:]]
     if foreign:
         return "negation: " + foreign[0]
+    # steward simulation, 18 Dec 2026: a denial or a condition anywhere in the sentence ("rejects claims that ...",
+    # "denies that ...", "If ... was responsible"), and a negation whose part of the sentence (up to ";" or ":") goes
+    # on to attribute or blame within seven words and to name the attributed party ("does not, on the evidence available
+    # today, attribute ... to the Varnian ...")
+    words = _words(sentence_folded)
+    for w in words:
+        if w in NEGATING_VERBS or (names and w in NEGATING_AFTER):  # "presumed innocent" in a charge against criminals is not a denial
+            return "denial: " + w
+        if w in CONDITIONALS:
+            return "condition: " + w
+    t = sentence_folded.replace("can't", "can not").replace("won't", "will not").replace("n't", " not").replace("cannot", "can not")
+    for part in t.replace(";", ":").split(":"):
+        pw = _words(part)
+        for k, w in enumerate(pw):
+            nxt = pw[k + 1] if k + 1 < len(pw) else ""
+            if w in NEGATORS[:11] and nxt not in NOT_NEGATING_NEXT:
+                near = " " + " ".join(pw[k + 1:k + 8]) + " "
+                if names and any(" " + x in near for x in ATTRIBUTING) and names_in(" ".join(pw[k + 1:]), names):
+                    return "negation: " + w + " ... " + " ".join(pw[k + 1:k + 4])
     return ""
 
 
@@ -736,10 +767,26 @@ def check_reading(page_text: str, ans, ctx: dict) -> dict:
     retracts = ans.get("retracts")
     if not isinstance(retracts, bool):
         return refusal("S_SHAPE", verdict, "retracts")
+    ws = _words(sentence)
+    for k, w in enumerate(ws):
+        if w in REPORTING:
+            near = " ".join(ws[k + 1:k + 5]) if w == "according" else " ".join(ws[max(0, k - 6):k])
+            others = [g for g in sorted(govs) if g != gov and names_in(near, govs[g]["names"])]
+            if others:  # "Ostmark's Foreign Office said that ...", "according to Ostmark": another government's words
+                return refusal("Q_SPEAKER", verdict, "the sentence reports the words of " + others[0])
+    none = {"term": "NONE", "scale": govs[gov]["scale"], "band": [], "band_text": ""}
+    withdraws = ""
     if verdict == "DECLINES":
-        like, conf, stated = {"term": "NONE", "scale": govs[gov]["scale"], "band": [], "band_text": ""}, "NONE", "FACT"
+        like, conf, stated = none, "NONE", "FACT"
+        if retracts:  # which attributions it withdraws: the listed states its sentence names ("" = whatever is in force)
+            withdraws = "|".join(c for c in sorted(states) if c != gov and names_in(sentence, states[c]["names"]))[:120]
     else:
-        why = hedged_below_even(sentence)
+        why = hedged_below_even(sentence, states[state]["names"] if state else ())
+        if why and retracts:
+            # a correction code cannot read safely: it cancels what is in force, it names nobody
+            return {"decision": "RECORD", "code": "OK", "layer": "", "verdict": "UNSETTLED", "detail": why[:MAX_DETAIL], "gov": gov,
+                    "state": "", "match": match, "likelihood": none, "confidence": "NONE", "stated_as": "FACT", "retracts": True,
+                    "statement_day": sday, "doc_type": doc, "withdraws": ""}
         if why:
             return refusal("Q_HEDGED", verdict, why)
         like, conf = likelihood_of(sentence, govs[gov]["scale"]), confidence_of(sentence)
@@ -747,25 +794,25 @@ def check_reading(page_text: str, ans, ctx: dict) -> dict:
             stated = "ASSESSMENT"  # likelihood or confidence words make it an assessment, whatever the model said
     return {"decision": "RECORD", "code": "OK", "layer": "", "verdict": verdict, "detail": "", "gov": gov, "state": state,
             "match": match, "likelihood": like, "confidence": conf, "stated_as": stated, "retracts": retracts,
-            "statement_day": sday, "doc_type": doc}
+            "statement_day": sday, "doc_type": doc, "withdraws": withdraws}
 
 
 # Every verdict is its own class: a state and a group a state directs are different parties to have blamed (steward review,
 # 17 Dec 2026; amendment 1, which made them one class, is withdrawn).
-VERDICT_CLASS = {"STATE": "STATE", "STATE_DIRECTED": "STATE_DIRECTED", "CRIMINAL": "CRIMINAL", "DECLINES": "DECLINES"}
+VERDICT_CLASS = {"STATE": "STATE", "STATE_DIRECTED": "STATE_DIRECTED", "CRIMINAL": "CRIMINAL", "DECLINES": "DECLINES", "UNSETTLED": "UNSETTLED"}
 
 
 def canonical(r: dict) -> tuple:
     """What validators compare: a RECORD's government, verdict (STATE and STATE_DIRECTED apart), state, incident match,
-    likelihood term, confidence, stated-as, retraction flag, statement day and document type; or REFUSE (any refusal
-    agrees with any refusal). Every field a record stores is either in this tuple, so each validator's own model must
-    give it, or derived by code from it (status, likelihood band) or from the leader's quotes, which every validator
-    re-checks on its own copy of the page (leader_holds). Nothing is the leader's reading alone (steward review, 17 Dec
-    2026: a validator reading STATE_DIRECTED accepted a leader's STATE)."""
+    likelihood term, confidence, stated-as, retraction flag, statement day, document type and the states a withdrawal
+    names; or REFUSE (any refusal agrees with any refusal). Every field of a record that a view or a consumer uses is in
+    this tuple, so each validator's own reading must give it, or is derived by code from it (status, likelihood band)
+    (steward review, 17 Dec 2026: a validator reading STATE_DIRECTED accepted a leader's STATE). What the leader alone
+    gives is listed in get_rules()["leader_only_fields"] and changes no status."""
     if r["decision"] != "RECORD":
         return ("REFUSE",)
     return ("RECORD", r["gov"], VERDICT_CLASS[r["verdict"]], r["state"], r["match"], r["likelihood"]["term"], r["confidence"],
-            r["stated_as"], r["retracts"], r["statement_day"], r["doc_type"])
+            r["stated_as"], r["retracts"], r["statement_day"], r["doc_type"], r.get("withdraws", ""))
 
 
 def canon_json(obj) -> str:
@@ -775,12 +822,34 @@ def canon_json(obj) -> str:
 # ------------------------------------------------------------------ the fold: what a government's position is, as of a moment
 
 
+def _party(s_: dict) -> tuple:
+    """Who a statement blames: a state, itself or through a group it directs, is one party (STATE and STATE_DIRECTED of
+    one state agree on who is blamed; steward simulation, 18 Dec 2026), criminals another."""
+    if s_["verdict"] in ("STATE", "STATE_DIRECTED"):
+        return ("STATE_LINKED", s_["state"])
+    return (s_["verdict"], "")
+
+
+def _pick(group: list) -> dict:
+    """Of same-day statements that blame one party, the one reported: a group the state directs is the more specific
+    reading, so it wins whichever was read first; among equals, the one recorded last."""
+    directed = [s_ for s_ in group if s_["verdict"] == "STATE_DIRECTED"]
+    return (directed or group)[-1]
+
+
+def _in_force(cur, status: str):
+    return _party(cur) if cur is not None and status in STATUS_OF.values() else None
+
+
 def _apply(s_: dict, cur, status: str, later: int, attributed: bool = False) -> tuple:
     """One statement applied to a government's position (see position). attributed: an attribution (contested or
     not) was made on or before this statement's day."""
     if s_["verdict"] in ("STATE", "STATE_DIRECTED", "CRIMINAL"):
         return s_, STATUS_OF[s_["verdict"]], 0
     if s_["retracts"] and attributed:  # contested or not, anything since: an attribution was made
+        w = s_.get("withdraws", "")
+        if w and _in_force(cur, status) is not None and (cur["verdict"] == "CRIMINAL" or cur["state"] not in w.split("|")):
+            return cur, status, later + 1  # it withdraws an attribution to another party: the one in force stands
         return s_, "WITHDRAWN", 0  # a second withdrawal reaffirms the first: still WITHDRAWN, newest one reported
     if status == "WITHDRAWN":
         return cur, status, later + 1  # a plain "we decline" after a withdrawal does not undo it
@@ -813,42 +882,56 @@ def position(statements: list, as_of: int, issued_by: int = 0) -> dict:
         today = sorted((s_ for s_ in known if s_["statement_day"] == d), key=lambda s_: s_["seq"])
         withdrawals = [s_ for s_ in today if s_["verdict"] == "DECLINES" and s_["retracts"]]
         declines = [s_ for s_ in today if s_["verdict"] == "DECLINES" and not s_["retracts"]]
-        attrs = [s_ for s_ in today if s_["verdict"] != "DECLINES" and not s_["retracts"]]
-        corrections = [s_ for s_ in today if s_["verdict"] != "DECLINES" and s_["retracts"]]
+        unsettled = [s_ for s_ in today if s_["verdict"] == "UNSETTLED"]
+        attrs = [s_ for s_ in today if s_["verdict"] in STATUS_OF and not s_["retracts"]]
+        corrections = [s_ for s_ in today if s_["verdict"] in STATUS_OF and s_["retracts"]]
         # the day is CONTESTED only when its statements, each applied alone, would leave different positions: two
-        # attributions that disagree on who is blamed, or an attribution beside a "we decline" while no
-        # attribution is in force. A "we decline" beside an attribution that agrees with the one in force changes
-        # nothing (it would be ignored either way), so a reaffirming page never cancels it (independent check,
-        # 16 Dec 2026). Corrections (an attribution that retracts an earlier one) apply after the other
-        # statements of their day, withdrawals last.
-        in_force = (VERDICT_CLASS[cur["verdict"]], cur["state"]) if cur is not None and status in STATUS_OF.values() else None
-        outcomes = set((VERDICT_CLASS[s_["verdict"]], s_["state"]) for s_ in attrs)
+        # attributions that blame different parties, or an attribution beside a "we decline" while no attribution is
+        # in force. A "we decline" beside an attribution that agrees with the one in force changes nothing, so a
+        # reaffirming page never cancels it (independent check, 16 Dec 2026). Corrections (an attribution that
+        # retracts an earlier one) apply after the other statements of their day, then unsettled corrections,
+        # withdrawals last.
+        in_force = _in_force(cur, status)
+        outcomes = set(_party(s_) for s_ in attrs)
         if declines:
             outcomes.add(in_force if in_force is not None else ("DECLINES", ""))
         if len(outcomes) > 1:
             cur, status, later = None, "CONTESTED", 0
             contested.append(d)
         elif attrs:
-            cur, status, later = _apply(attrs[-1], cur, status, later, attributed)
-            again = in_force == (VERDICT_CLASS[attrs[-1]["verdict"]], attrs[-1]["state"])
+            pick = _pick(attrs)
+            cur, status, later = _apply(pick, cur, status, later, attributed)
+            again = in_force == _party(pick)
             named = (named and again) or any(x.get("match") == "NAMED" for x in attrs)
             for s_ in declines:
                 cur, status, later = _apply(s_, cur, status, later, attributed)
+        elif declines and in_force is not None:
+            # a later "we decline" while an attribution is in force: the government's statements now disagree, and
+            # neither is withdrawn (steward simulation, 18 Dec 2026: "has completed its assessment and will not
+            # attribute it to any state" left the attribution in force)
+            cur, status, later = None, "CONTESTED", 0
+            contested.append(d)
         elif declines:
             for s_ in declines:
                 cur, status, later = _apply(s_, cur, status, later, attributed)
         if attrs:
             attributed = True
         if corrections:
-            if len(set((VERDICT_CLASS[s_["verdict"]], s_["state"]) for s_ in corrections)) > 1:
+            if len(set(_party(s_) for s_ in corrections)) > 1:
                 cur, status, later = None, "CONTESTED", 0
                 if d not in contested:
                     contested.append(d)
             else:
-                in_force = (VERDICT_CLASS[cur["verdict"]], cur["state"]) if cur is not None and status in STATUS_OF.values() else None
-                cur, status, later = _apply(corrections[-1], cur, status, later, attributed)
-                again = in_force == (VERDICT_CLASS[corrections[-1]["verdict"]], corrections[-1]["state"])
+                in_force = _in_force(cur, status)
+                pick = _pick(corrections)
+                cur, status, later = _apply(pick, cur, status, later, attributed)
+                again = in_force == _party(pick)
                 named = (named and again) or any(x.get("match") == "NAMED" for x in corrections)
+            attributed = True
+        if unsettled:
+            cur, status, later = None, "CONTESTED", 0
+            if d not in contested:
+                contested.append(d)
             attributed = True
         for s_ in withdrawals:
             cur, status, later = _apply(s_, cur, status, later, attributed)
@@ -1186,7 +1269,7 @@ ANSWER with one JSON object and nothing else:
 - speakers: the codes of the governments on whose behalf this page makes its statement (the government, or an agency or official of it, that issues or co-signs the page). A government that is only quoted or reported on does not count. [] if none of the listed governments speaks.
 - speaker_quote: a short passage copied exactly from the page that names the speaking government or agency.
 - document_type: STATEMENT (press release, statement, speech, remarks, briefing), ADVISORY (technical or joint security advisory), LEGAL (indictment, court filing, seizure, sanctions designation, reward notice) or OTHER.
-- statement_date and date_quote: the date the page was issued, and the exact text that states it, with its year.
+- statement_date and date_quote: the date of the text that states the position you report, and the exact text that states it, with its year: the date the page was issued, or, if the page was updated and you report the update, the date of the update.
 - incident_match:
   NAMED: the page refers to this incident by one of its names above, or names its victim.
   DESCRIBED: the page uses no name but identifies this incident unmistakably by what was hit and when (for example "the attack on the national grid operator in November 2026").
@@ -1204,7 +1287,7 @@ ANSWER with one JSON object and nothing else:
 - state: the code of the responsible state for STATE or STATE_DIRECTED, otherwise "".
 - attribution_quote: the whole sentence that states the attribution or the refusal to attribute, copied exactly, including any words of likelihood or confidence; "" for NO_ATTRIBUTION or UNCLEAR.
 - stated_as: FACT (stated as a fact, such as "was carried out by" or "is operated by"), ASSESSMENT (presented as a judgement, such as "we assess", "we judge", "almost certainly", "with high confidence") or ALLEGATION (the page reports charges or allegations, such as "alleged", "charged", "according to the indictment"). For DECLINES use FACT.
-- retracts: true only if the page withdraws or corrects an earlier attribution of this incident by the same government.
+- retracts: true only if the page withdraws or corrects an earlier attribution of this incident by the same government, including a page saying that a party was not responsible and naming who was ("was not carried out by X but by Y").
 Report what the page says even if you think it is wrong. If the page gives an update, report its latest position."""
 
 
@@ -1274,7 +1357,7 @@ def well_formed(r) -> dict:
         raise ValueError("decision")
     if not isinstance(r.get("detail", ""), str) or len(r.get("detail", "")) > MAX_DETAIL:
         raise ValueError("detail")
-    if r.get("verdict", "") not in ATTRIBUTIONS + ("",):
+    if r.get("verdict", "") not in ATTRIBUTIONS + ("UNSETTLED", ""):
         raise ValueError("verdict")
     if r["decision"] == "REFUSE":
         if r["code"] not in CODES or r.get("layer") != LAYER[r["code"][0]]:
@@ -1299,10 +1382,18 @@ def well_formed(r) -> dict:
         raise ValueError("fields")
     if not _int_in(r.get("statement_day"), MIN_DAY, MAX_DAY) or not isinstance(r.get("answer"), dict):
         raise ValueError("day")
+    w = r.get("withdraws", "")
+    if not isinstance(w, str) or len(w) > 120 or (w and not (r["verdict"] == "DECLINES" and r["retracts"])):
+        raise ValueError("withdraws")
+    if r["verdict"] == "UNSETTLED" and (not r["retracts"] or r["state"]):
+        raise ValueError("unsettled")
+    if len(canon_json(r["answer"])) > 4 * MAX_QUOTE + 2000 or len(str(r.get("page_sha256", ""))) > 64:
+        raise ValueError("size")  # the leader's answer as answer_record caps it, nothing larger
     return r
 
 
-AGREED_BY_CODE = ("gov", "verdict", "state", "match", "likelihood", "confidence", "stated_as", "retracts", "statement_day", "doc_type")
+AGREED_BY_CODE = ("gov", "verdict", "state", "match", "likelihood", "confidence", "stated_as", "retracts", "statement_day", "doc_type",
+                  "withdraws")
 
 
 def leader_holds(text: str, why: str, ctx: dict, leader: dict) -> bool:
@@ -1465,7 +1556,8 @@ class AttributionDesk(gl.Contract):
             ans = r.get("answer") or {}
             st = {"seq": seq, "incident": incident_id, "gov": r["gov"], "url": url, "verdict": r["verdict"], "state": r["state"],
                   "match": r["match"], "likelihood": r["likelihood"], "confidence": r["confidence"], "stated_as": r["stated_as"],
-                  "retracts": r["retracts"], "statement_day": r["statement_day"], "statement_date": iso(r["statement_day"]),
+                  "retracts": r["retracts"], "withdraws": r.get("withdraws", ""), "unsettled_why": r.get("detail", "") if r["verdict"] == "UNSETTLED" else "",
+                  "statement_day": r["statement_day"], "statement_date": iso(r["statement_day"]),
                   "days_after_first_seen": r["statement_day"] - inc["first_seen_day"], "doc_type": r["doc_type"],
                   "location_state": r["gov"] in inc["location_states"], "recorded_at": now, "read": rseq, "by": self._me(),
                   "canonical": list(canonical(r)[1:]), "leader_page_sha256": str(r.get("page_sha256", ""))[:64],
@@ -1625,6 +1717,9 @@ class AttributionDesk(gl.Contract):
                               "incident match, likelihood term, confidence, stated-as, retraction, statement day, document type) and the leader's "
                               "own answer, checked by code on the node's own copy, gives exactly the leader's reading; any refusal "
                               "agrees with any refusal"),
-                "leader_only_fields": [],
+                "leader_only_fields": ["leader_why: the leader model's own explanation, shown as written (at most 200 characters)",
+                                       "leader_page_sha256: the hash of the leader's copy of the page, as the leader reported it (pages can "
+                                       "change between fetches, so validators do not compare it)",
+                                       "a refusal's code and detail (any refusal agrees with any refusal; no status uses them)"],
                 "scope": ("Records what governments officially said. Never decides who carried out an attack and never decides "
                           "insurance cover; clause logic belongs to the consumer.")}

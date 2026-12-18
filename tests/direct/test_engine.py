@@ -173,8 +173,10 @@ def test_position_ordered_by_statement_day_not_recording(E):
     assert E.position(s, 0)["statement"]["seq"] == 0
     s2 = [st(0, "STATE", 12, 100, "VAR"), st(1, "STATE", 12, 200, "KES")]           # same day, different states: contested (amendment 4)
     assert E.position(s2, 0)["status"] == "CONTESTED" and E.position(s2, 0)["statement"] is None
-    s3 = [st(0, "STATE", 12, 100, "VAR"), st(1, "STATE_DIRECTED", 12, 200, "VAR")]  # same day, the state vs a group it directs:
-    assert E.position(s3, 0)["status"] == "CONTESTED" and E.position(s3, 0)["statement"] is None  # different parties (17 Dec)
+    s3 = [st(0, "STATE", 12, 100, "VAR"), st(1, "STATE_DIRECTED", 12, 200, "VAR")]  # same day, the state and a group it directs:
+    for order in (s3, [dict(s3[1], seq=0), dict(s3[0], seq=1)]):                       # one party; the directed group is reported
+        p = E.position(order, 0)
+        assert p["status"] == "ATTRIBUTED_TO_STATE_DIRECTED_GROUP" and p["contested_days"] == [] and p["statement"]["state"] == "VAR", p
     s4 = [st(0, "STATE_DIRECTED", 12, 100, "VAR"), st(1, "STATE_DIRECTED", 12, 200, "VAR")]  # same day, same verdict and state
     assert E.position(s4, 0)["statement"]["seq"] == 1 and E.position(s4, 0)["contested_days"] == []
 
@@ -188,8 +190,9 @@ def test_position_as_of_filters_by_recording(E):
 
 def test_position_declines(E):
     assert E.position([st(0, "DECLINES", 10, 100)], 0)["status"] == "DECLINED"
+    # a later "we decline" while an attribution is in force: the statements disagree (steward simulation, 18 Dec 2026)
     later = E.position([st(0, "STATE", 10, 100, "VAR"), st(1, "DECLINES", 12, 200)], 0)
-    assert later["status"] == "ATTRIBUTED_TO_STATE" and later["later_declines_ignored"] == 1
+    assert later["status"] == "CONTESTED" and later["statement"] is None and later["contested_days"] == [12]
     w = E.position([st(0, "STATE", 10, 100, "VAR"), st(1, "DECLINES", 12, 200, retracts=True)], 0)
     assert w["status"] == "WITHDRAWN" and w["statement"]["seq"] == 1 and w["later_declines_ignored"] == 0
     d2 = E.position([st(0, "DECLINES", 10, 100), st(1, "DECLINES", 12, 200)], 0)
@@ -346,15 +349,17 @@ def test_reaffirming_page_beside_a_same_day_decline(E):
     for order in (s, [s[2], s[1], s[0]], [s[0], s[2], s[1]]):
         p = E.position(order, 0)
         assert p["status"] == "ATTRIBUTED_TO_STATE" and p["match"] == "NAMED" and p["contested_days"] == [], (order, p)
-    assert E.position(s + [st(3, "DECLINES", 25, 400)], 0)["status"] == "ATTRIBUTED_TO_STATE"
-    # without the reaffirming page the decline is ignored the same way
-    assert E.position(s[:2], 0)["status"] == "ATTRIBUTED_TO_STATE"
+    # a "we decline" alone on a later day, while the attribution is in force: the statements disagree (18 Dec 2026)
+    assert E.position(s + [st(3, "DECLINES", 25, 400)], 0)["status"] == "CONTESTED"
+    assert E.position(s[:2], 0)["status"] == "CONTESTED"
     # a different attribution beside a decline, while VAR is in force, is contested
     assert E.position([a, st(1, "DECLINES", 20, 200), st(2, "CRIMINAL", 20, 300)], 0)["status"] == "CONTESTED"
     # nothing in force: still contested
     assert E.position([st(0, "STATE", 12, 100, "VAR"), st(1, "DECLINES", 12, 200)], 0)["status"] == "CONTESTED"
     # each ignored decline is counted
-    assert E.position([a, st(1, "DECLINES", 20, 200), st(2, "DECLINES", 20, 300)], 0)["later_declines_ignored"] == 2
+    assert E.position([a, st(1, "DECLINES", 20, 200), st(2, "DECLINES", 20, 300)], 0)["status"] == "CONTESTED"
+    assert E.position([a, st(1, "DECLINES", 20, 200, retracts=True), st(2, "DECLINES", 21, 300), st(3, "DECLINES", 22, 400)],
+                      0)["later_declines_ignored"] == 2
     assert E.position(s, 0)["later_declines_ignored"] == 1
 
 

@@ -175,3 +175,34 @@ cover end to end. What they found and what changed:
 Results: 504 direct-mode tests (the checks' cases are tests in `test_engine.py`, `test_review_16dec.py` and
 `test_review_16dec_e2e.py`); mutation check 239 of 239 caught (220 desk, 19 cover), 16 of them new for these rules.
 Live check of the steward's case on Studio: `examples/live-try-t6.json`.
+
+
+## 5. Portal steward review (17 Dec 2026) and a steward simulation (18 Dec 2026)
+
+The steward rejected the 16 December resubmission with one case: on a statement blaming a state-directed group, a
+validator reading STATE_DIRECTED accepted a leader's STATE (or the reverse), because the canonical reading compared the
+verdict by class (amendment 1). The record could then say ATTRIBUTED_TO_STATE where the page blames a directed group.
+Fix: every field the record stores is compared with the validator's own reading (the full verdict, the document type,
+the parties a withdrawal names); the fields that are the leader's alone are listed by `get_rules`.
+
+Before filing again, an independent "steward simulation" (a separate Artificial Intelligence Agent given every past
+steward rejection and the portal rules, attacking the contract and the try page) found that the fix would itself be
+rejected, and found more:
+
+| Finding | Change |
+|---|---|
+| The full-verdict fix made a press release (STATE) and an advisory (STATE_DIRECTED) of the same day, about the same state, CONTESTED | same-day statements that blame one state, directly or through a group it directs, blame one party; the STATE_DIRECTED one is reported |
+| A correction that negates the old party and names a new one in one sentence was refused on every node, so the old party stayed on record | recorded as UNSETTLED: its day is CONTESTED, nobody is named from it; a later attribution settles it |
+| A withdrawal of the old party, after a new attribution, withdrew the new one | readers report which parties a withdrawal names (`withdraws`, compared by validators); one naming another party leaves the attribution in force |
+| A final assessment that "will not attribute it to any state", after an attribution, left the attribution in force | a later plain decline while an attribution is in force makes that day CONTESTED |
+| An updated page took the date of the first version | the prompt asks for the date of the update when the reading reports it |
+| Leader-only fields were not listed; an oversized answer was accepted | `leader_only_fields` in `get_rules`; validators reject an answer over a size cap |
+| Text struck through by CSS was read | dropped like `<del>` |
+| Denials ("rejects claims that"), conditions ("if ... was responsible"), "does not, on the evidence available today, attribute ... to" and reported speech ("Ostmark's Foreign Office said that ...") were recorded | Q_HEDGED for a denying verb anywhere, a condition, or a negation followed within seven words by an attributing word and the named state; Q_SPEAKER when another registered government is named just before a reporting word |
+
+The new code rules were re-checked offline on every reading recorded in the earlier Studio runs (178 readings, 12
+records; `eval/records/recheck-steward-sim-18dec.json`): none would now be refused and no government's position changes.
+A first version of the speaker and denial rules would have refused four earlier readings (a real Department of
+Justice statement naming a "Korea Expo" front company after "alleges", and "presumed innocent" beside a criminal
+attribution); both rules were narrowed and these shapes are tests.
+

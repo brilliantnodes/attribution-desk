@@ -17,7 +17,7 @@ def test_honest_answer_records(E, T):
     r = chk(E, T)
     assert r["decision"] == "RECORD" and r["code"] == "OK"
     assert E.canonical(r) == ("RECORD", "CAL", "STATE", "VAR", "NAMED", "ALMOST_CERTAIN", "NONE", "ASSESSMENT", False,
-                              E.parse_iso("2026-11-12"), "STATEMENT")
+                              E.parse_iso("2026-11-12"), "STATEMENT", "")
     assert r["verdict"] == "STATE" and r["doc_type"] == "STATEMENT"
     assert r["likelihood"]["band"] == [95, 100] and r["likelihood"]["scale"] == "PHIA"
 

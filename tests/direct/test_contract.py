@@ -151,7 +151,7 @@ def test_statement_record_fields(env):
     assert s["seq"] == 0 and s["incident"] == "LANTERN" and s["url"] == CAL_URL and s["statement_date"] == "2026-11-12"
     assert s["location_state"] is True and s["doc_type"] == "STATEMENT" and s["read"] == 0 and len(s["leader_page_sha256"]) == 64
     assert s["leader_quotes"]["attribution"].startswith("the Varnian") and s["leader_why"]
-    assert s["canonical"] == ["CAL", "STATE", "VAR", "NAMED", "ALMOST_CERTAIN", "NONE", "ASSESSMENT", False, 20769, "STATEMENT"]
+    assert s["canonical"] == ["CAL", "STATE", "VAR", "NAMED", "ALMOST_CERTAIN", "NONE", "ASSESSMENT", False, 20769, "STATEMENT", ""]
     assert s["recorded_at"] == minute(DEPLOY) and s["by"].startswith("0x")
     assert env.c.get_reads(0, 5)[0]["statement"] == 0 and env.c.get_incident("LANTERN")["recorded_statements"] == 1
 

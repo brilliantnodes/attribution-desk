@@ -116,8 +116,8 @@ def test_withdrawal_resets_later_declines(E):
     """Mutant D."""
     pos = E.position([st(0, "STATE", 10, 100, "VAR"), st(1, "DECLINES", 11, 150), st(2, "DECLINES", 12, 200, retracts=True)], 0)
     assert pos["status"] == "WITHDRAWN" and pos["later_declines_ignored"] == 0
-    pos = E.position([st(0, "STATE", 10, 100, "VAR"), st(1, "DECLINES", 11, 150)], 0)
-    assert pos["later_declines_ignored"] == 1
+    pos = E.position([st(0, "STATE", 10, 100, "VAR"), st(1, "DECLINES", 11, 150, retracts=True), st(2, "DECLINES", 12, 200)], 0)
+    assert pos["status"] == "WITHDRAWN" and pos["later_declines_ignored"] == 1
 
 
 def test_contested_day(E):
