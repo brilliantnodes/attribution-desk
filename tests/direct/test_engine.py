@@ -173,8 +173,11 @@ def test_position_ordered_by_statement_day_not_recording(E):
     assert E.position(s, 0)["statement"]["seq"] == 0
     s2 = [st(0, "STATE", 12, 100, "VAR"), st(1, "STATE", 12, 200, "KES")]           # same day, different states: contested (amendment 4)
     assert E.position(s2, 0)["status"] == "CONTESTED" and E.position(s2, 0)["statement"] is None
-    s3 = [st(0, "STATE", 12, 100, "VAR"), st(1, "STATE_DIRECTED", 12, 200, "VAR")]  # same day, same class and state: the later recorded
-    assert E.position(s3, 0)["statement"]["seq"] == 1 and E.position(s3, 0)["contested_days"] == []
+    s3 = [st(0, "STATE", 12, 100, "VAR"), st(1, "STATE_DIRECTED", 12, 200, "VAR")]  # same day, "a state" vs "a group it directs"
+    p3 = E.position(s3, 0)                                                          # for one state: a sub-type split (17 Dec 2026)
+    assert p3["status"] == "ATTRIBUTED_TO_STATE_OR_STATE_DIRECTED_GROUP" and p3["split_days"] == [12] and p3["contested_days"] == []
+    s4 = [st(0, "STATE", 12, 100, "VAR"), st(1, "STATE", 12, 200, "VAR")]           # same day, same verdict and state: the later recorded
+    assert E.position(s4, 0)["statement"]["seq"] == 1 and E.position(s4, 0)["contested_days"] == []
 
 
 def test_position_as_of_filters_by_recording(E):

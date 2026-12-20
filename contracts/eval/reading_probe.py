@@ -1,5 +1,5 @@
 # { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
-"""READING PROBE built by tools/make_probe.py from contracts/attribution_desk.py (sha256 7d2bebe07b11aff483cee1fba7344d30539b0e08e6b8a3121f86d86105906ff0).\n\nAttribution Desk: a shared record of what governments have officially said about who was behind a cyber incident.
+"""READING PROBE built by tools/make_probe.py from contracts/attribution_desk.py (sha256 d687ac71748e516c78cc22b023119440ad43d3eb85d5fa95c2cae91cdb667115).\n\nAttribution Desk: a shared record of what governments have officially said about who was behind a cyber incident.
 
 Brilliant Nodes, December 2026. A reusable Intelligent Contract primitive. Research only: not legal or insurance
 advice. Test GEN only.
@@ -40,8 +40,13 @@ RECORDED = ("STATE", "STATE_DIRECTED", "CRIMINAL", "DECLINES")
 STATED_AS = ("FACT", "ASSESSMENT", "ALLEGATION")
 DOC_TYPES = ("STATEMENT", "ADVISORY", "LEGAL", "OTHER")
 STATUS_OF = {"STATE": "ATTRIBUTED_TO_STATE", "STATE_DIRECTED": "ATTRIBUTED_TO_STATE_DIRECTED_GROUP", "CRIMINAL": "ATTRIBUTED_TO_CRIMINALS"}
-STATUSES = ("NO_STATEMENT", "ATTRIBUTED_TO_STATE", "ATTRIBUTED_TO_STATE_DIRECTED_GROUP", "ATTRIBUTED_TO_CRIMINALS", "DECLINED", "WITHDRAWN",
-            "CONTESTED")
+# Amendment 5 (17 Dec 2026): agreed readings of one day that blame the same state, some as the state itself and some as
+# a group it directs, give this status: the government blamed that state; the desk does not say which of the two.
+SPLIT_STATUS = "ATTRIBUTED_TO_STATE_OR_STATE_DIRECTED_GROUP"
+IN_FORCE_STATUSES = tuple(STATUS_OF.values()) + (SPLIT_STATUS,)
+STATE_LINKED = ("STATE", "STATE_DIRECTED")
+STATUSES = ("NO_STATEMENT", "ATTRIBUTED_TO_STATE", "ATTRIBUTED_TO_STATE_DIRECTED_GROUP", SPLIT_STATUS, "ATTRIBUTED_TO_CRIMINALS", "DECLINED",
+            "WITHDRAWN", "CONTESTED")
 MIN_DAY = 10957   # 2000-01-01
 MAX_DAY = 47846   # 2100-12-31
 PAGE_CHARS = 90000
@@ -750,19 +755,17 @@ def check_reading(page_text: str, ans, ctx: dict) -> dict:
             "statement_day": sday, "doc_type": doc}
 
 
-VERDICT_CLASS = {"STATE": "STATE_LINKED", "STATE_DIRECTED": "STATE_LINKED", "CRIMINAL": "CRIMINAL", "DECLINES": "DECLINES"}
-
-
 def canonical(r: dict) -> tuple:
-    """What validators compare: a RECORD's government, verdict class, state, incident match, likelihood term, confidence,
-    stated-as, retraction flag and statement day; or REFUSE (any refusal agrees with any refusal). STATE and
-    STATE_DIRECTED are one class here, as both wordings treat "a state, or those acting at its direction or under its
-    control" alike: which of the two, and the document type, are the leader's reading, checked by code against the
-    leader's own answer (leader_holds) but not compared with other validators' readings (amendment 1)."""
+    """What validators compare: a RECORD's government, verdict, state, incident match, likelihood term, confidence,
+    stated-as, retraction flag, statement day and document type; or REFUSE (any refusal agrees with any refusal).
+    Every field a record stores from the reading is compared: STATE and STATE_DIRECTED are different verdicts here, so a
+    validator that reads "a group a state directs" never accepts a leader's "a state" (portal steward, 17 Dec 2026;
+    this replaces amendment 1, which compared only the class and left the sub-type and document type to the leader).
+    The likelihood band, scale and band text follow from the term and the government's registry entry."""
     if r["decision"] != "RECORD":
         return ("REFUSE",)
-    return ("RECORD", r["gov"], VERDICT_CLASS[r["verdict"]], r["state"], r["match"], r["likelihood"]["term"], r["confidence"],
-            r["stated_as"], r["retracts"], r["statement_day"])
+    return ("RECORD", r["gov"], r["verdict"], r["state"], r["match"], r["likelihood"]["term"], r["confidence"],
+            r["stated_as"], r["retracts"], r["statement_day"], r["doc_type"])
 
 
 def canon_json(obj) -> str:
@@ -786,6 +789,23 @@ def _apply(s_: dict, cur, status: str, later: int, attributed: bool = False) -> 
     return cur, status, later + 1
 
 
+def _in_force(cur, status: str):
+    """Who is blamed by the position in force: (verdict, state); a sub-type split counts as ("STATE_LINKED", state)."""
+    if cur is None or status not in IN_FORCE_STATUSES:
+        return None
+    return ("STATE_LINKED", cur["state"]) if status == SPLIT_STATUS else (cur["verdict"], cur["state"])
+
+
+def _sub_type_split(outcomes: set) -> bool:
+    """Outcomes that differ only in "a state" versus "a group a state directs", for one and the same state."""
+    return len(set(st for _v, st in outcomes)) == 1 and all(v in STATE_LINKED + ("STATE_LINKED",) for v, _st in outcomes)
+
+
+def _same_blame(a: tuple, b: tuple) -> bool:
+    """Two (verdict, state) pairs that blame the same party: identical, or the same state with either sub-type."""
+    return a == b or (a[1] == b[1] and bool(a[1]) and a[0] in STATE_LINKED + ("STATE_LINKED",) and b[0] in STATE_LINKED + ("STATE_LINKED",))
+
+
 def position(statements: list, as_of: int, issued_by: int = 0) -> dict:
     """One government's position on one incident from its recorded statements (dicts with seq, verdict, state,
     retracts, statement_day, recorded_at), known at UTC minute as_of (0 = everything recorded). Statements apply day by
@@ -800,11 +820,18 @@ def position(statements: list, as_of: int, issued_by: int = 0) -> dict:
 
     Amendment 4, so that the order of reading never matters: on each day, the statements that are not withdrawals apply
     first and withdrawals last (a withdrawal beats an attribution of the same date). If the statements of one day that
-    are not withdrawals disagree on who is blamed (verdict class or state), for example one page read two ways, that
-    day is CONTESTED: no attribution is in force from it, whichever reading was recorded last. Among same-day statements
-    that agree, the one recorded last is reported."""
+    are not withdrawals disagree on who is blamed (verdict or state), for example one page read two ways, that day is
+    CONTESTED: no attribution is in force from it, whichever reading was recorded last. Among same-day statements
+    that agree, the one recorded last is reported.
+
+    Amendment 5 (portal steward, 17 Dec 2026): the verdict is compared exactly, so "a state" and "a group a state
+    directs" are different readings. If a day's readings differ only in that (same state, some STATE and some
+    STATE_DIRECTED, counting the attribution in force when a "we decline" stands beside them), the status is
+    ATTRIBUTED_TO_STATE_OR_STATE_DIRECTED_GROUP: the government blamed that state, and the desk does not claim which of
+    the two it said; the day is listed in split_days. A later day settles it. A later statement that blames the same
+    state (either sub-type) keeps the incident NAMED like a repeat of the attribution in force."""
     known = [s_ for s_ in statements if (not as_of or s_["recorded_at"] <= as_of) and (not issued_by or s_["statement_day"] <= issued_by)]
-    cur, status, later, contested = None, "NO_STATEMENT", 0, []
+    cur, status, later, contested, split = None, "NO_STATEMENT", 0, [], []
     attributed, named = False, False
     for d in sorted(set(s_["statement_day"] for s_ in known)):
         today = sorted((s_ for s_ in known if s_["statement_day"] == d), key=lambda s_: s_["seq"])
@@ -818,16 +845,21 @@ def position(statements: list, as_of: int, issued_by: int = 0) -> dict:
         # nothing (it would be ignored either way), so a reaffirming page never cancels it (independent check,
         # 16 Dec 2026). Corrections (an attribution that retracts an earlier one) apply after the other
         # statements of their day, withdrawals last.
-        in_force = (VERDICT_CLASS[cur["verdict"]], cur["state"]) if cur is not None and status in STATUS_OF.values() else None
-        outcomes = set((VERDICT_CLASS[s_["verdict"]], s_["state"]) for s_ in attrs)
+        in_force = _in_force(cur, status)
+        outcomes = set((s_["verdict"], s_["state"]) for s_ in attrs)
         if declines:
             outcomes.add(in_force if in_force is not None else ("DECLINES", ""))
-        if len(outcomes) > 1:
+        if len(outcomes) > 1 and _sub_type_split(outcomes):
+            again = in_force is not None and _same_blame(in_force, (attrs[-1]["verdict"], attrs[-1]["state"]))
+            named = (named and again) or any(x.get("match") == "NAMED" for x in attrs)
+            cur, status, later = attrs[-1], SPLIT_STATUS, len(declines)
+            split.append(d)
+        elif len(outcomes) > 1:
             cur, status, later = None, "CONTESTED", 0
             contested.append(d)
         elif attrs:
             cur, status, later = _apply(attrs[-1], cur, status, later, attributed)
-            again = in_force == (VERDICT_CLASS[attrs[-1]["verdict"]], attrs[-1]["state"])
+            again = in_force is not None and _same_blame(in_force, (attrs[-1]["verdict"], attrs[-1]["state"]))
             named = (named and again) or any(x.get("match") == "NAMED" for x in attrs)
             for s_ in declines:
                 cur, status, later = _apply(s_, cur, status, later, attributed)
@@ -837,23 +869,29 @@ def position(statements: list, as_of: int, issued_by: int = 0) -> dict:
         if attrs:
             attributed = True
         if corrections:
-            if len(set((VERDICT_CLASS[s_["verdict"]], s_["state"]) for s_ in corrections)) > 1:
+            fixes = set((s_["verdict"], s_["state"]) for s_ in corrections)
+            in_force = _in_force(cur, status)
+            again = in_force is not None and _same_blame(in_force, (corrections[-1]["verdict"], corrections[-1]["state"]))
+            if len(fixes) > 1 and _sub_type_split(fixes):
+                named = (named and again) or any(x.get("match") == "NAMED" for x in corrections)
+                cur, status, later = corrections[-1], SPLIT_STATUS, 0
+                if d not in split:
+                    split.append(d)
+            elif len(fixes) > 1:
                 cur, status, later = None, "CONTESTED", 0
                 if d not in contested:
                     contested.append(d)
             else:
-                in_force = (VERDICT_CLASS[cur["verdict"]], cur["state"]) if cur is not None and status in STATUS_OF.values() else None
                 cur, status, later = _apply(corrections[-1], cur, status, later, attributed)
-                again = in_force == (VERDICT_CLASS[corrections[-1]["verdict"]], corrections[-1]["state"])
                 named = (named and again) or any(x.get("match") == "NAMED" for x in corrections)
             attributed = True
         for s_ in withdrawals:
             cur, status, later = _apply(s_, cur, status, later, attributed)
     match = ""
-    if cur is not None and status in STATUS_OF.values() and cur["verdict"] != "DECLINES":
+    if cur is not None and status in IN_FORCE_STATUSES and cur["verdict"] != "DECLINES":
         match = "NAMED" if named else cur.get("match", "")
     return {"status": status, "statement": cur, "statements_known": len(known), "later_declines_ignored": later,
-            "contested_days": contested, "match": match}
+            "contested_days": contested, "split_days": [x for x in split if x not in contested], "match": match}
 # ==== attribution_engine: end ====
 
 
@@ -1296,6 +1334,12 @@ def well_formed(r) -> dict:
         raise ValueError("fields")
     if not _int_in(r.get("statement_day"), MIN_DAY, MAX_DAY) or not isinstance(r.get("answer"), dict):
         raise ValueError("day")
+    # what the desk keeps from the leader beside the agreed reading is bounded (independent check, 17 Dec 2026)
+    if r.get("detail", "") or not isinstance(r["answer"].get("why", ""), str) or len(r["answer"].get("why", "")) > 200:
+        raise ValueError("why")
+    ps = r.get("page_sha256", "")
+    if not isinstance(ps, str) or len(ps) != 64 or any(c not in "0123456789abcdef" for c in ps):
+        raise ValueError("page")
     return r
 
 
@@ -1304,8 +1348,8 @@ AGREED_BY_CODE = ("gov", "verdict", "state", "match", "likelihood", "confidence"
 
 def leader_holds(text: str, why: str, ctx: dict, leader: dict) -> bool:
     """No model: a RECORD leader's own answer, checked by code on this node's copy of the page, must give exactly the
-    leader's reading, the fields outside the canonical tuple included (verdict sub-type, document type, likelihood band).
-    A refusing leader has nothing to check here."""
+    leader's reading: every stored field (verdict, document type and likelihood band included), so the leader cannot
+    store anything its own quotes do not give. A refusing leader has nothing to check here."""
     if leader["decision"] != "RECORD":
         return True
     if why:

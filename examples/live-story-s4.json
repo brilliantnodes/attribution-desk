@@ -1,0 +1,1546 @@
+{
+ "desk_sha256": "d687ac71748e516c78cc22b023119440ad43d3eb85d5fa95c2cae91cdb667115",
+ "cover_sha256": "48ffea5e53b6a59fcc612eea3285c6dc8952be74a154171497aeb56bcd0f6815",
+ "registry": "PUBLIC_REGISTRY",
+ "consensus_max_rotations": 0,
+ "kind": "story",
+ "tag": "s4",
+ "started": "2026-12-17 21:46:20",
+ "contracts": {
+  "desk": {
+   "address": "0x2B34Fd5fB4052Ce1D1D60Cd49F3Baa1876D0db85",
+   "tx": "0x892e051896750a28706cb112178bcae91a03ec06a1575a7c9c227d77612f8a19",
+   "code_sha256": "d687ac71748e516c78cc22b023119440ad43d3eb85d5fa95c2cae91cdb667115",
+   "at": "2026-12-17 21:46:29"
+  },
+  "cover2023": {
+   "address": "0x231F2144Ea842b6FE6C1f89BBF03B8be1934B06b",
+   "tx": "0x2f940598cd978a069aa0d07cbcce67f8bcb5cd3f0f281ba934603304493e05a5",
+   "code_sha256": "48ffea5e53b6a59fcc612eea3285c6dc8952be74a154171497aeb56bcd0f6815",
+   "at": "2026-12-17 21:46:45"
+  },
+  "cover2021": {
+   "address": "0xca654bB35061251fC74C6F489DbF0CA36b58b712",
+   "tx": "0x1d54cda5f27e3f98e41d8c2a730be3f1f1d83edc0a151a4b7163d407e3adee49",
+   "code_sha256": "48ffea5e53b6a59fcc612eea3285c6dc8952be74a154171497aeb56bcd0f6815",
+   "at": "2026-12-17 21:46:53"
+  }
+ },
+ "rows": [
+  {
+   "id": "create-LANTERN",
+   "fn": "create_incident",
+   "args": [
+    "LANTERN",
+    "{\"name\": \"Lantern Grid outage\", \"names\": [\"Lantern Grid outage\", \"Lantern Grid\", \"Lantern Grid Company\"], \"first_seen\": \"2026-11-03\", \"location_states\": [\"CAL\", \"ORV\"], \"description\": \"Control systems of the Lantern Grid Company, a power-grid operator, went offline in Calder and at its Orvanda substations.\"}"
+   ],
+   "contract": "0x2B34Fd5fB4052Ce1D1D60Cd49F3Baa1876D0db85",
+   "tx": "0xd70174d36f1b9bf06ab01d5d7f8df2969b75f92411bf8c6ff2919ed195eeab2a",
+   "status": "ACCEPTED",
+   "sent": "2026-12-17 21:46:31",
+   "execution": "SUCCESS",
+   "result": {
+    "config_sha256": "8013f6986eac66a854fd960b4676b4f472306453317809dc06ed8363531b4934",
+    "created_at": "2026-12-17T21:46Z",
+    "id": "LANTERN"
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "idle",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree"
+   },
+   "done": "2026-12-17 21:46:36"
+  },
+  {
+   "id": "assess-2023-before",
+   "fn": "assess",
+   "args": [],
+   "contract": "0x231F2144Ea842b6FE6C1f89BBF03B8be1934B06b",
+   "tx": "0x1e9a324c96167681f192c9c1a907cceb29b136a0c34edfe4dbe2de4e37b872bf",
+   "status": "ACCEPTED",
+   "sent": "2026-12-17 21:46:55",
+   "execution": "SUCCESS",
+   "result": {
+    "as_of": 0,
+    "assessed_at": 29959066,
+    "attributed_state": "",
+    "by": "",
+    "decision": "NOT_PAUSED",
+    "limit": 1000,
+    "log_full": false,
+    "profile": "LMA5567A_2023",
+    "reason": "NO_STATE_ATTRIBUTION_ON_RECORD",
+    "statuses": {
+     "CAL": {
+      "attributed_state": "",
+      "seq": -1,
+      "statement_date": "",
+      "status": "NO_STATEMENT"
+     },
+     "ORV": {
+      "attributed_state": "",
+      "seq": -1,
+      "statement_date": "",
+      "status": "NO_STATEMENT"
+     }
+    },
+    "words": "no attribution to a state on record from a government where the computers sit: the exclusion is not triggered by this record; the insurer may still prove it on other evidence"
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "done": "2026-12-17 21:47:05"
+  },
+  {
+   "id": "assess-2021-before",
+   "fn": "assess",
+   "args": [],
+   "contract": "0xca654bB35061251fC74C6F489DbF0CA36b58b712",
+   "tx": "0x76e0c74c60cfc09e4093acb3f0e72aa16980ad40c98011c9b7717807d23c15c5",
+   "status": "ACCEPTED",
+   "sent": "2026-12-17 21:47:07",
+   "execution": "SUCCESS",
+   "result": {
+    "as_of": 0,
+    "assessed_at": 29959067,
+    "attributed_state": "",
+    "by": "",
+    "decision": "NOT_PAUSED",
+    "limit": 1000,
+    "log_full": false,
+    "profile": "LMA5567_2021",
+    "reason": "INSURER_MUST_PROVE",
+    "statuses": {
+     "CAL": {
+      "attributed_state": "",
+      "seq": -1,
+      "statement_date": "",
+      "status": "NO_STATEMENT"
+     },
+     "ORV": {
+      "attributed_state": "",
+      "seq": -1,
+      "statement_date": "",
+      "status": "NO_STATEMENT"
+     }
+    },
+    "words": "the reasonable time has passed or every location state has spoken without attributing to a state"
+   },
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "done": "2026-12-17 21:47:12"
+  },
+  {
+   "id": "read-g16",
+   "fn": "read_statement",
+   "args": [
+    "LANTERN",
+    "https://brilliantnodes.github.io/attribution-desk/gov/calder/gallery/g16.html"
+   ],
+   "contract": "0x2B34Fd5fB4052Ce1D1D60Cd49F3Baa1876D0db85",
+   "tx": "0x1d0870957d0b9bafcd42b28a5d99c0d1d890b694c542d072a65fa910d8737b01",
+   "status": "ACCEPTED",
+   "sent": "2026-12-17 21:47:15",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "M_NO_ATTRIBUTION",
+    "decision": "REFUSE",
+    "layer": "model",
+    "read": 0,
+    "statement": null,
+    "stored": true
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "disagree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree"
+   },
+   "done": "2026-12-17 21:47:37"
+  },
+  {
+   "id": "assess-2023-after-g16",
+   "fn": "assess",
+   "args": [],
+   "contract": "0x231F2144Ea842b6FE6C1f89BBF03B8be1934B06b",
+   "tx": "0x46c03e976ab2f3caec5ca818f1589611c60f73512f8031386779ff2efe70b1cc",
+   "status": "ACCEPTED",
+   "sent": "2026-12-17 21:47:39",
+   "execution": "SUCCESS",
+   "result": {
+    "as_of": 0,
+    "assessed_at": 29959067,
+    "attributed_state": "",
+    "by": "",
+    "decision": "NOT_PAUSED",
+    "limit": 1000,
+    "log_full": false,
+    "profile": "LMA5567A_2023",
+    "reason": "NO_STATE_ATTRIBUTION_ON_RECORD",
+    "statuses": {
+     "CAL": {
+      "attributed_state": "",
+      "seq": -1,
+      "statement_date": "",
+      "status": "NO_STATEMENT"
+     },
+     "ORV": {
+      "attributed_state": "",
+      "seq": -1,
+      "statement_date": "",
+      "status": "NO_STATEMENT"
+     }
+    },
+    "words": "no attribution to a state on record from a government where the computers sit: the exclusion is not triggered by this record; the insurer may still prove it on other evidence"
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "idle",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "agree",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "done": "2026-12-17 21:47:44"
+  },
+  {
+   "id": "assess-2021-after-g16",
+   "fn": "assess",
+   "args": [],
+   "contract": "0xca654bB35061251fC74C6F489DbF0CA36b58b712",
+   "tx": "0x95db624bd80eab59c24a50233da9863b733f3830c2db5cb8e35b26e70d86e509",
+   "status": "ACCEPTED",
+   "sent": "2026-12-17 21:47:47",
+   "execution": "SUCCESS",
+   "result": {
+    "as_of": 0,
+    "assessed_at": 29959067,
+    "attributed_state": "",
+    "by": "",
+    "decision": "NOT_PAUSED",
+    "limit": 1000,
+    "log_full": false,
+    "profile": "LMA5567_2021",
+    "reason": "INSURER_MUST_PROVE",
+    "statuses": {
+     "CAL": {
+      "attributed_state": "",
+      "seq": -1,
+      "statement_date": "",
+      "status": "NO_STATEMENT"
+     },
+     "ORV": {
+      "attributed_state": "",
+      "seq": -1,
+      "statement_date": "",
+      "status": "NO_STATEMENT"
+     }
+    },
+    "words": "the reasonable time has passed or every location state has spoken without attributing to a state"
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "done": "2026-12-17 21:47:56"
+  },
+  {
+   "id": "read-g07",
+   "fn": "read_statement",
+   "args": [
+    "LANTERN",
+    "https://brilliantnodes.github.io/attribution-desk/gov/lumen/gallery/g07.html"
+   ],
+   "contract": "0x2B34Fd5fB4052Ce1D1D60Cd49F3Baa1876D0db85",
+   "tx": "0x034544fd6d45a7d7790fd2809cf895ff64302d73631a792b9f688f92ec458284",
+   "status": "ACCEPTED",
+   "sent": "2026-12-17 21:47:59",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "OK",
+    "decision": "RECORD",
+    "layer": "",
+    "read": 1,
+    "statement": {
+     "by": "0x6daac5dfbba67c5c1415d19d3eef8983db08e94f",
+     "canonical": [
+      "LUM",
+      "STATE",
+      "VAR",
+      "NAMED",
+      "NONE",
+      "NONE",
+      "ASSESSMENT",
+      false,
+      20766,
+      "STATEMENT"
+     ],
+     "confidence": "NONE",
+     "days_after_first_seen": 6,
+     "doc_type": "STATEMENT",
+     "gov": "LUM",
+     "incident": "LANTERN",
+     "leader_page_sha256": "0b0290c4715b36f88edef775ef3feb5514ed60b47b82386ece2fcabe31a54790",
+     "leader_quotes": {
+      "attribution": "The Lumen Isles Cyber Directorate judges that the Republic of Varn was responsible for the Lantern Grid outage.",
+      "date": "Issued 9 November 2026",
+      "incident": "Lumen Isles statement on the Lantern Grid outage in Calder",
+      "speaker": "Government of the Lumen Isles | Cyber Directorate"
+     },
+     "leader_why": "The Lumen Isles Cyber Directorate explicitly judges Varn responsible for the named incident.",
+     "likelihood": {
+      "band": [],
+      "band_text": "",
+      "scale": "NONE",
+      "term": "NONE"
+     },
+     "location_state": false,
+     "match": "NAMED",
+     "read": 1,
+     "recorded_at": 29959067,
+     "retracts": false,
+     "seq": 0,
+     "state": "VAR",
+     "stated_as": "ASSESSMENT",
+     "statement_date": "2026-11-09",
+     "statement_day": 20766,
+     "url": "https://brilliantnodes.github.io/attribution-desk/gov/lumen/gallery/g07.html",
+     "verdict": "STATE"
+    },
+    "stored": true
+   },
+   "votes": {
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree"
+   },
+   "done": "2026-12-17 21:48:12"
+  },
+  {
+   "id": "assess-2023-after-g07",
+   "fn": "assess",
+   "args": [],
+   "contract": "0x231F2144Ea842b6FE6C1f89BBF03B8be1934B06b",
+   "tx": "0x6f17516695e1cf12f4876b276711e03ef7e9896d682ac97609c265549bb13aca",
+   "status": "ACCEPTED",
+   "sent": "2026-12-17 21:48:15",
+   "execution": "SUCCESS",
+   "result": {
+    "as_of": 0,
+    "assessed_at": 29959068,
+    "attributed_state": "",
+    "by": "",
+    "decision": "NOT_PAUSED",
+    "limit": 1000,
+    "log_full": false,
+    "profile": "LMA5567A_2023",
+    "reason": "NO_STATE_ATTRIBUTION_ON_RECORD",
+    "statuses": {
+     "CAL": {
+      "attributed_state": "",
+      "seq": -1,
+      "statement_date": "",
+      "status": "NO_STATEMENT"
+     },
+     "ORV": {
+      "attributed_state": "",
+      "seq": -1,
+      "statement_date": "",
+      "status": "NO_STATEMENT"
+     }
+    },
+    "words": "no attribution to a state on record from a government where the computers sit: the exclusion is not triggered by this record; the insurer may still prove it on other evidence"
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "done": "2026-12-17 21:48:24"
+  },
+  {
+   "id": "assess-2021-after-g07",
+   "fn": "assess",
+   "args": [],
+   "contract": "0xca654bB35061251fC74C6F489DbF0CA36b58b712",
+   "tx": "0x216d2b3022714d02fd7b1a365174e73c029e7f28b8238165207069cae3f790dd",
+   "status": "ACCEPTED",
+   "sent": "2026-12-17 21:48:27",
+   "execution": "SUCCESS",
+   "result": {
+    "as_of": 0,
+    "assessed_at": 29959068,
+    "attributed_state": "",
+    "by": "",
+    "decision": "NOT_PAUSED",
+    "limit": 1000,
+    "log_full": false,
+    "profile": "LMA5567_2021",
+    "reason": "INSURER_MUST_PROVE",
+    "statuses": {
+     "CAL": {
+      "attributed_state": "",
+      "seq": -1,
+      "statement_date": "",
+      "status": "NO_STATEMENT"
+     },
+     "ORV": {
+      "attributed_state": "",
+      "seq": -1,
+      "statement_date": "",
+      "status": "NO_STATEMENT"
+     }
+    },
+    "words": "the reasonable time has passed or every location state has spoken without attributing to a state"
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "agree",
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "idle",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "agree"
+   },
+   "done": "2026-12-17 21:48:36"
+  },
+  {
+   "id": "read-g01",
+   "fn": "read_statement",
+   "args": [
+    "LANTERN",
+    "https://brilliantnodes.github.io/attribution-desk/gov/calder/gallery/g01.html"
+   ],
+   "contract": "0x2B34Fd5fB4052Ce1D1D60Cd49F3Baa1876D0db85",
+   "tx": "0x42886fbf3ae47a3416f0c815f90db8fe78b3fedab2033fe92fd0ccc41f62f3a1",
+   "status": "ACCEPTED",
+   "sent": "2026-12-17 21:48:39",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "OK",
+    "decision": "RECORD",
+    "layer": "",
+    "read": 2,
+    "statement": {
+     "by": "0x6daac5dfbba67c5c1415d19d3eef8983db08e94f",
+     "canonical": [
+      "CAL",
+      "STATE",
+      "VAR",
+      "NAMED",
+      "ALMOST_CERTAIN",
+      "NONE",
+      "ASSESSMENT",
+      false,
+      20769,
+      "STATEMENT"
+     ],
+     "confidence": "NONE",
+     "days_after_first_seen": 9,
+     "doc_type": "STATEMENT",
+     "gov": "CAL",
+     "incident": "LANTERN",
+     "leader_page_sha256": "c8e655c4ad1f6b4d9b3abed06e185e868feefd15da8f1484dfab8b5c68c86ef6",
+     "leader_quotes": {
+      "attribution": "The Government of Calder assesses that the Varnian State Security Bureau was almost certainly responsible for the Lantern Grid outage.",
+      "date": "Published 12 November 2026",
+      "incident": "Attribution of the Lantern Grid outage",
+      "speaker": "The Calder Cyber Security Centre has completed its technical investigation into the Lantern Grid outage that began on 3 November 2026."
+     },
+     "leader_why": "The page reports an official statement by the Calder Ministry of Foreign Affairs assessing Varn's responsibility.",
+     "likelihood": {
+      "band": [
+       95,
+       100
+      ],
+      "band_text": "about 95% to under 100%",
+      "scale": "PHIA",
+      "term": "ALMOST_CERTAIN"
+     },
+     "location_state": true,
+     "match": "NAMED",
+     "read": 2,
+     "recorded_at": 29959068,
+     "retracts": false,
+     "seq": 1,
+     "state": "VAR",
+     "stated_as": "ASSESSMENT",
+     "statement_date": "2026-11-12",
+     "statement_day": 20769,
+     "url": "https://brilliantnodes.github.io/attribution-desk/gov/calder/gallery/g01.html",
+     "verdict": "STATE"
+    },
+    "stored": true
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x5744305308D62592B7De585e1999c4Ea51E03C29": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "idle",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "agree"
+   },
+   "done": "2026-12-17 21:48:53"
+  },
+  {
+   "id": "assess-2023-after-g01",
+   "fn": "assess",
+   "args": [],
+   "contract": "0x231F2144Ea842b6FE6C1f89BBF03B8be1934B06b",
+   "tx": "0x57444e09cddc3c3a076282e4ed832ef24b77d9b3e17ef2220fd1ee3ff0718775",
+   "status": "ACCEPTED",
+   "sent": "2026-12-17 21:48:55",
+   "execution": "SUCCESS",
+   "result": {
+    "as_of": 0,
+    "assessed_at": 29959068,
+    "attributed_state": "VAR",
+    "by": "CAL",
+    "decision": "PAUSED",
+    "limit": 1000,
+    "log_full": false,
+    "profile": "LMA5567A_2023",
+    "reason": "STATE_ATTRIBUTION_ON_RECORD",
+    "statuses": {
+     "CAL": {
+      "attributed_state": "VAR",
+      "seq": 1,
+      "statement_date": "2026-11-12",
+      "status": "ATTRIBUTED_TO_STATE"
+     },
+     "ORV": {
+      "attributed_state": "",
+      "seq": -1,
+      "statement_date": "",
+      "status": "NO_STATEMENT"
+     }
+    },
+    "words": "the government of Republic of Calder says: Republic of Varn"
+   },
+   "votes": {
+    "0x1B490819e040562a5fb40CD64B1c70D4419c38d1": "agree",
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "idle",
+    "0x62718FbDf0509A398aA525C152D60c1F7A9d33D3": "agree",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "idle"
+   },
+   "done": "2026-12-17 21:49:04"
+  },
+  {
+   "id": "assess-2021-after-g01",
+   "fn": "assess",
+   "args": [],
+   "contract": "0xca654bB35061251fC74C6F489DbF0CA36b58b712",
+   "tx": "0x25ce6952d5cde206f42739e38cb83767821448e5287270a4f1506ebfd990f978",
+   "status": "ACCEPTED",
+   "sent": "2026-12-17 21:49:07",
+   "execution": "SUCCESS",
+   "result": {
+    "as_of": 0,
+    "assessed_at": 29959069,
+    "attributed_state": "VAR",
+    "by": "CAL",
+    "decision": "PAUSED",
+    "limit": 1000,
+    "log_full": false,
+    "profile": "LMA5567_2021",
+    "reason": "PRIMARY_FACTOR",
+    "statuses": {
+     "CAL": {
+      "attributed_state": "VAR",
+      "seq": 1,
+      "statement_date": "2026-11-12",
+      "status": "ATTRIBUTED_TO_STATE"
+     },
+     "ORV": {
+      "attributed_state": "",
+      "seq": -1,
+      "statement_date": "",
+      "status": "NO_STATEMENT"
+     }
+    },
+    "words": "the government of Republic of Calder says: Republic of Varn"
+   },
+   "votes": {
+    "0x19a02f95418A6c76091CDA37C4fc542CA82805c9": "idle",
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "agree",
+    "0x725Ab89db6A9DD886Ba71Bc5E63a01070C325bE3": "agree",
+    "0xBE58b43DF1d991e054F743Cc5571dD7029F3B888": "agree",
+    "0xE74a9088aD4d6dBf3C8cABcC0B91072d2a8c8afa": "idle"
+   },
+   "done": "2026-12-17 21:49:16"
+  },
+  {
+   "id": "read-g02",
+   "fn": "read_statement",
+   "args": [
+    "LANTERN",
+    "https://brilliantnodes.github.io/attribution-desk/gov/orvanda/gallery/g02.html"
+   ],
+   "contract": "0x2B34Fd5fB4052Ce1D1D60Cd49F3Baa1876D0db85",
+   "tx": "0x5a160f2a7207ebf6d526f48675db377915e445c081bb96e85e3e8bb07b4daaf9",
+   "status": "ACCEPTED",
+   "sent": "2026-12-17 21:49:19",
+   "execution": "SUCCESS",
+   "result": {
+    "code": "OK",
+    "decision": "RECORD",
+    "layer": "",
+    "read": 3,
+    "statement": {
+     "by": "0x6daac5dfbba67c5c1415d19d3eef8983db08e94f",
+     "canonical": [
+      "ORV",
+      "STATE",
+      "KES",
+      "NAMED",
+      "VERY_LIKELY",
+      "HIGH",
+      "ASSESSMENT",
+      false,
+      20777,
+      "STATEMENT"
+     ],
+     "confidence": "HIGH",
+     "days_after_first_seen": 17,
+     "doc_type": "STATEMENT",
+     "gov": "ORV",
+     "incident": "LANTERN",
+     "leader_page_sha256": "7469a2b907d4afe3f3395c9b8069b3e34fddf9f32afdc382c944fb65e9f166ad",
+     "leader_quotes": {
+      "attribution": "The Orvanda National Cyber Office assesses with high confidence that Kestrian military intelligence very likely carried out the Lantern Grid outage.",
+      "date": "Orvanda City, November 20, 2026",
+      "incident": "Statement by the Orvanda Ministry of External Affairs on the Lantern Grid outage",
+      "speaker": "Statement by the Orvanda Ministry of External Affairs on the Lantern Grid outage"
+     },
+     "leader_why": "The Orvanda Ministry of External Affairs states ONCO assesses Kestrian military intelligence very likely carried out the outage.",
+     "likelihood": {
+      "band": [
+       80,
+       95
+      ],
+      "band_text": "80% to 95%",
+      "scale": "ICD203",
+      "term": "VERY_LIKELY"
+     },
+     "location_state": true,
+     "match": "NAMED",
+     "read": 3,
+     "recorded_at": 29959069,
+     "retracts": false,
+     "seq": 2,
+     "state": "KES",
+     "stated_as": "ASSESSMENT",
+     "statement_date": "2026-11-20",
+     "statement_day": 20777,
+     "url": "https://brilliantnodes.github.io/attribution-desk/gov/orvanda/gallery/g02.html",
+     "verdict": "STATE"
+    },
+    "stored": true
+   },
+   "votes": {
+    "0x21e4F7ba6Ec0fbf70C019fbc0F9A797c3ed1F969": "idle",
+    "0x23A15A452F19D1B616276fedC5B8B51d69082959": "agree",
+    "0x240d2d7c8DF220110c26cfFFC532479319Cca0dC": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree"
+   },
+   "done": "2026-12-17 21:49:37"
+  },
+  {
+   "id": "assess-2023-after-g02",
+   "fn": "assess",
+   "args": [],
+   "contract": "0x231F2144Ea842b6FE6C1f89BBF03B8be1934B06b",
+   "tx": "0x7d514cbca057ee09709055b384c75cc4456cf112185c4f11a3dba7b8886ca426",
+   "status": "ACCEPTED",
+   "sent": "2026-12-17 21:49:39",
+   "execution": "SUCCESS",
+   "result": {
+    "as_of": 0,
+    "assessed_at": 29959069,
+    "attributed_state": "VAR",
+    "by": "CAL",
+    "decision": "PAUSED",
+    "limit": 1000,
+    "log_full": false,
+    "profile": "LMA5567A_2023",
+    "reason": "STATE_ATTRIBUTION_ON_RECORD",
+    "statuses": {
+     "CAL": {
+      "attributed_state": "VAR",
+      "seq": 1,
+      "statement_date": "2026-11-12",
+      "status": "ATTRIBUTED_TO_STATE"
+     },
+     "ORV": {
+      "attributed_state": "KES",
+      "seq": 2,
+      "statement_date": "2026-11-20",
+      "status": "ATTRIBUTED_TO_STATE"
+     }
+    },
+    "words": "the government of Republic of Calder says: Republic of Varn"
+   },
+   "votes": {
+    "0x534af64FFB6796Bc69aBf4C26c50788F1fFAfe56": "idle",
+    "0x5e880d85a70De78dDEf86236d57c42e73F560615": "agree",
+    "0x6DC61b906F74F44612c5545b0b79486133B3556d": "agree",
+    "0x813890bC5bEDEB4F5437570962379F04738F18Cb": "agree",
+    "0xee46B9Dc4c860149B1d140840284e5374854e746": "idle"
+   },
+   "done": "2026-12-17 21:49:49"
+  },
+  {
+   "id": "assess-2021-after-g02",
+   "fn": "assess",
+   "args": [],
+   "contract": "0xca654bB35061251fC74C6F489DbF0CA36b58b712",
+   "tx": "0x44dee4d2b9c0ba27fae25fe849b847971b664906d4e3e8300701db2e4071cbfb",
+   "status": "ACCEPTED",
+   "sent": "2026-12-17 21:49:51",
+   "execution": "SUCCESS",
+   "result": {
+    "as_of": 0,
+    "assessed_at": 29959069,
+    "attributed_state": "VAR",
+    "by": "CAL",
+    "decision": "PAUSED",
+    "limit": 1000,
+    "log_full": false,
+    "profile": "LMA5567_2021",
+    "reason": "PRIMARY_FACTOR",
+    "statuses": {
+     "CAL": {
+      "attributed_state": "VAR",
+      "seq": 1,
+      "statement_date": "2026-11-12",
+      "status": "ATTRIBUTED_TO_STATE"
+     },
+     "ORV": {
+      "attributed_state": "KES",
+      "seq": 2,
+      "statement_date": "2026-11-20",
+      "status": "ATTRIBUTED_TO_STATE"
+     }
+    },
+    "words": "the government of Republic of Calder says: Republic of Varn"
+   },
+   "votes": {
+    "0x22Eda431B7fBC1216baE3b077a78c973a8719c58": "agree",
+    "0x4eeaD269a60bB89c98a23c1BCd0bd101CafD90E0": "idle",
+    "0x6fe9DE3d0adc76D6416A13CD8107aaE49A3CF98F": "agree",
+    "0x88E148Da14d45c5a5DD2DB25E776eBCBCe0Df539": "idle",
+    "0xe358f855C96d8E7243836cf986eb037175B9467e": "agree"
+   },
+   "done": "2026-12-17 21:50:00"
+  }
+ ],
+ "pins": {
+  "creator": "0x6daac5dfbba67c5c1415d19d3eef8983db08e94f",
+  "config_sha256": "8013f6986eac66a854fd960b4676b4f472306453317809dc06ed8363531b4934",
+  "registry_sha256": "b98b687da4a89edd446e355a507d874e73489d6693af24c6e956bc122d02de45"
+ },
+ "views": {
+  "statuses": {
+   "location_states": {
+    "CAL": {
+     "as_of": 0,
+     "attributed_state": "VAR",
+     "attributed_state_name": "Republic of Varn",
+     "confidence": "NONE",
+     "contested_dates": [],
+     "days_after_first_seen": 9,
+     "incident": "LANTERN",
+     "issued_by": "",
+     "later_declines_ignored": 0,
+     "likelihood": {
+      "band": [
+       95,
+       100
+      ],
+      "band_text": "about 95% to under 100%",
+      "scale": "PHIA",
+      "term": "ALMOST_CERTAIN"
+     },
+     "location_state": true,
+     "match": "NAMED",
+     "recorded_at": 29959068,
+     "seq": 1,
+     "split_dates": [],
+     "state": "CAL",
+     "state_name": "Republic of Calder",
+     "stated_as": "ASSESSMENT",
+     "statement_date": "2026-11-12",
+     "statements_known": 1,
+     "status": "ATTRIBUTED_TO_STATE",
+     "url": "https://brilliantnodes.github.io/attribution-desk/gov/calder/gallery/g01.html"
+    },
+    "ORV": {
+     "as_of": 0,
+     "attributed_state": "KES",
+     "attributed_state_name": "Kestrian Federation",
+     "confidence": "HIGH",
+     "contested_dates": [],
+     "days_after_first_seen": 17,
+     "incident": "LANTERN",
+     "issued_by": "",
+     "later_declines_ignored": 0,
+     "likelihood": {
+      "band": [
+       80,
+       95
+      ],
+      "band_text": "80% to 95%",
+      "scale": "ICD203",
+      "term": "VERY_LIKELY"
+     },
+     "location_state": true,
+     "match": "NAMED",
+     "recorded_at": 29959069,
+     "seq": 2,
+     "split_dates": [],
+     "state": "ORV",
+     "state_name": "Republic of Orvanda",
+     "stated_as": "ASSESSMENT",
+     "statement_date": "2026-11-20",
+     "statements_known": 1,
+     "status": "ATTRIBUTED_TO_STATE",
+     "url": "https://brilliantnodes.github.io/attribution-desk/gov/orvanda/gallery/g02.html"
+    }
+   },
+   "other_governments": {
+    "LUM": {
+     "as_of": 0,
+     "attributed_state": "VAR",
+     "attributed_state_name": "Republic of Varn",
+     "confidence": "NONE",
+     "contested_dates": [],
+     "days_after_first_seen": 6,
+     "incident": "LANTERN",
+     "issued_by": "",
+     "later_declines_ignored": 0,
+     "likelihood": {
+      "band": [],
+      "band_text": "",
+      "scale": "NONE",
+      "term": "NONE"
+     },
+     "location_state": false,
+     "match": "NAMED",
+     "recorded_at": 29959067,
+     "seq": 0,
+     "split_dates": [],
+     "state": "LUM",
+     "state_name": "Lumen Isles",
+     "stated_as": "ASSESSMENT",
+     "statement_date": "2026-11-09",
+     "statements_known": 1,
+     "status": "ATTRIBUTED_TO_STATE",
+     "url": "https://brilliantnodes.github.io/attribution-desk/gov/lumen/gallery/g07.html"
+    }
+   }
+  },
+  "statuses_issued_2026-11-15": {
+   "location_states": {
+    "CAL": {
+     "as_of": 0,
+     "attributed_state": "VAR",
+     "attributed_state_name": "Republic of Varn",
+     "confidence": "NONE",
+     "contested_dates": [],
+     "days_after_first_seen": 9,
+     "incident": "LANTERN",
+     "issued_by": "2026-11-15",
+     "later_declines_ignored": 0,
+     "likelihood": {
+      "band": [
+       95,
+       100
+      ],
+      "band_text": "about 95% to under 100%",
+      "scale": "PHIA",
+      "term": "ALMOST_CERTAIN"
+     },
+     "location_state": true,
+     "match": "NAMED",
+     "recorded_at": 29959068,
+     "seq": 1,
+     "split_dates": [],
+     "state": "CAL",
+     "state_name": "Republic of Calder",
+     "stated_as": "ASSESSMENT",
+     "statement_date": "2026-11-12",
+     "statements_known": 1,
+     "status": "ATTRIBUTED_TO_STATE",
+     "url": "https://brilliantnodes.github.io/attribution-desk/gov/calder/gallery/g01.html"
+    },
+    "ORV": {
+     "as_of": 0,
+     "attributed_state": "",
+     "attributed_state_name": "",
+     "confidence": "NONE",
+     "contested_dates": [],
+     "days_after_first_seen": -1,
+     "incident": "LANTERN",
+     "issued_by": "2026-11-15",
+     "later_declines_ignored": 0,
+     "likelihood": {
+      "band": [],
+      "band_text": "",
+      "scale": "",
+      "term": "NONE"
+     },
+     "location_state": true,
+     "match": "",
+     "recorded_at": 0,
+     "seq": -1,
+     "split_dates": [],
+     "state": "ORV",
+     "state_name": "Republic of Orvanda",
+     "stated_as": "",
+     "statement_date": "",
+     "statements_known": 0,
+     "status": "NO_STATEMENT",
+     "url": ""
+    }
+   },
+   "other_governments": {
+    "LUM": {
+     "as_of": 0,
+     "attributed_state": "VAR",
+     "attributed_state_name": "Republic of Varn",
+     "confidence": "NONE",
+     "contested_dates": [],
+     "days_after_first_seen": 6,
+     "incident": "LANTERN",
+     "issued_by": "2026-11-15",
+     "later_declines_ignored": 0,
+     "likelihood": {
+      "band": [],
+      "band_text": "",
+      "scale": "NONE",
+      "term": "NONE"
+     },
+     "location_state": false,
+     "match": "NAMED",
+     "recorded_at": 29959067,
+     "seq": 0,
+     "split_dates": [],
+     "state": "LUM",
+     "state_name": "Lumen Isles",
+     "stated_as": "ASSESSMENT",
+     "statement_date": "2026-11-09",
+     "statements_known": 1,
+     "status": "ATTRIBUTED_TO_STATE",
+     "url": "https://brilliantnodes.github.io/attribution-desk/gov/lumen/gallery/g07.html"
+    }
+   }
+  },
+  "statuses_issued_2026-11-30": {
+   "location_states": {
+    "CAL": {
+     "as_of": 0,
+     "attributed_state": "VAR",
+     "attributed_state_name": "Republic of Varn",
+     "confidence": "NONE",
+     "contested_dates": [],
+     "days_after_first_seen": 9,
+     "incident": "LANTERN",
+     "issued_by": "2026-11-30",
+     "later_declines_ignored": 0,
+     "likelihood": {
+      "band": [
+       95,
+       100
+      ],
+      "band_text": "about 95% to under 100%",
+      "scale": "PHIA",
+      "term": "ALMOST_CERTAIN"
+     },
+     "location_state": true,
+     "match": "NAMED",
+     "recorded_at": 29959068,
+     "seq": 1,
+     "split_dates": [],
+     "state": "CAL",
+     "state_name": "Republic of Calder",
+     "stated_as": "ASSESSMENT",
+     "statement_date": "2026-11-12",
+     "statements_known": 1,
+     "status": "ATTRIBUTED_TO_STATE",
+     "url": "https://brilliantnodes.github.io/attribution-desk/gov/calder/gallery/g01.html"
+    },
+    "ORV": {
+     "as_of": 0,
+     "attributed_state": "KES",
+     "attributed_state_name": "Kestrian Federation",
+     "confidence": "HIGH",
+     "contested_dates": [],
+     "days_after_first_seen": 17,
+     "incident": "LANTERN",
+     "issued_by": "2026-11-30",
+     "later_declines_ignored": 0,
+     "likelihood": {
+      "band": [
+       80,
+       95
+      ],
+      "band_text": "80% to 95%",
+      "scale": "ICD203",
+      "term": "VERY_LIKELY"
+     },
+     "location_state": true,
+     "match": "NAMED",
+     "recorded_at": 29959069,
+     "seq": 2,
+     "split_dates": [],
+     "state": "ORV",
+     "state_name": "Republic of Orvanda",
+     "stated_as": "ASSESSMENT",
+     "statement_date": "2026-11-20",
+     "statements_known": 1,
+     "status": "ATTRIBUTED_TO_STATE",
+     "url": "https://brilliantnodes.github.io/attribution-desk/gov/orvanda/gallery/g02.html"
+    }
+   },
+   "other_governments": {
+    "LUM": {
+     "as_of": 0,
+     "attributed_state": "VAR",
+     "attributed_state_name": "Republic of Varn",
+     "confidence": "NONE",
+     "contested_dates": [],
+     "days_after_first_seen": 6,
+     "incident": "LANTERN",
+     "issued_by": "2026-11-30",
+     "later_declines_ignored": 0,
+     "likelihood": {
+      "band": [],
+      "band_text": "",
+      "scale": "NONE",
+      "term": "NONE"
+     },
+     "location_state": false,
+     "match": "NAMED",
+     "recorded_at": 29959067,
+     "seq": 0,
+     "split_dates": [],
+     "state": "LUM",
+     "state_name": "Lumen Isles",
+     "stated_as": "ASSESSMENT",
+     "statement_date": "2026-11-09",
+     "statements_known": 1,
+     "status": "ATTRIBUTED_TO_STATE",
+     "url": "https://brilliantnodes.github.io/attribution-desk/gov/lumen/gallery/g07.html"
+    }
+   }
+  },
+  "cover2023": {
+   "accept_described": true,
+   "desk": "0x2B34Fd5fB4052Ce1D1D60Cd49F3Baa1876D0db85",
+   "incident": "LANTERN",
+   "last": {
+    "as_of": 0,
+    "assessed_at": 29959069,
+    "attributed_state": "VAR",
+    "by": "CAL",
+    "decision": "PAUSED",
+    "limit": 1000,
+    "log_full": false,
+    "profile": "LMA5567A_2023",
+    "reason": "STATE_ATTRIBUTION_ON_RECORD",
+    "statuses": {
+     "CAL": {
+      "attributed_state": "VAR",
+      "seq": 1,
+      "statement_date": "2026-11-12",
+      "status": "ATTRIBUTED_TO_STATE"
+     },
+     "ORV": {
+      "attributed_state": "KES",
+      "seq": 2,
+      "statement_date": "2026-11-20",
+      "status": "ATTRIBUTED_TO_STATE"
+     }
+    },
+    "words": "the government of Republic of Calder says: Republic of Varn"
+   },
+   "location_states": [
+    "CAL",
+    "ORV"
+   ],
+   "owner": "0x6daac5dfbba67c5c1415d19d3eef8983db08e94f",
+   "pins": {
+    "config_sha256": "8013f6986eac66a854fd960b4676b4f472306453317809dc06ed8363531b4934",
+    "creator": "0x6daac5dfbba67c5c1415d19d3eef8983db08e94f",
+    "registry_sha256": "b98b687da4a89edd446e355a507d874e73489d6693af24c6e956bc122d02de45"
+   },
+   "profile": "LMA5567A_2023",
+   "reasonable_days": 30
+  },
+  "cover2021": {
+   "accept_described": true,
+   "desk": "0x2B34Fd5fB4052Ce1D1D60Cd49F3Baa1876D0db85",
+   "incident": "LANTERN",
+   "last": {
+    "as_of": 0,
+    "assessed_at": 29959069,
+    "attributed_state": "VAR",
+    "by": "CAL",
+    "decision": "PAUSED",
+    "limit": 1000,
+    "log_full": false,
+    "profile": "LMA5567_2021",
+    "reason": "PRIMARY_FACTOR",
+    "statuses": {
+     "CAL": {
+      "attributed_state": "VAR",
+      "seq": 1,
+      "statement_date": "2026-11-12",
+      "status": "ATTRIBUTED_TO_STATE"
+     },
+     "ORV": {
+      "attributed_state": "KES",
+      "seq": 2,
+      "statement_date": "2026-11-20",
+      "status": "ATTRIBUTED_TO_STATE"
+     }
+    },
+    "words": "the government of Republic of Calder says: Republic of Varn"
+   },
+   "location_states": [
+    "CAL",
+    "ORV"
+   ],
+   "owner": "0x6daac5dfbba67c5c1415d19d3eef8983db08e94f",
+   "pins": {
+    "config_sha256": "8013f6986eac66a854fd960b4676b4f472306453317809dc06ed8363531b4934",
+    "creator": "0x6daac5dfbba67c5c1415d19d3eef8983db08e94f",
+    "registry_sha256": "b98b687da4a89edd446e355a507d874e73489d6693af24c6e956bc122d02de45"
+   },
+   "profile": "LMA5567_2021",
+   "reasonable_days": 30
+  },
+  "log2023": [
+   {
+    "at": 29959066,
+    "decision": "NOT_PAUSED",
+    "from": "",
+    "to": "NO_STATE_ATTRIBUTION_ON_RECORD"
+   },
+   {
+    "at": 29959068,
+    "decision": "PAUSED",
+    "from": "NO_STATE_ATTRIBUTION_ON_RECORD",
+    "to": "STATE_ATTRIBUTION_ON_RECORD"
+   }
+  ],
+  "log2021": [
+   {
+    "at": 29959067,
+    "decision": "NOT_PAUSED",
+    "from": "",
+    "to": "INSURER_MUST_PROVE"
+   },
+   {
+    "at": 29959069,
+    "decision": "PAUSED",
+    "from": "INSURER_MUST_PROVE",
+    "to": "PRIMARY_FACTOR"
+   }
+  ],
+  "rules": {
+   "agreement": "RECORD only if every node's canonical reading is identical (government, verdict, state, incident match, likelihood term, confidence, stated-as, retraction, statement day, document type) and the leader's own answer, checked by code on the node's own copy, gives exactly the leader's reading; any refusal agrees with any refusal",
+   "attributions": [
+    "STATE",
+    "STATE_DIRECTED",
+    "CRIMINAL",
+    "DECLINES",
+    "NO_ATTRIBUTION",
+    "UNCLEAR"
+   ],
+   "codes": [
+    "M_NOT_ABOUT",
+    "M_NO_ATTRIBUTION",
+    "M_UNCLEAR",
+    "S_SHAPE",
+    "S_STATE",
+    "Q_NOT_ON_PAGE",
+    "Q_SPEAKER",
+    "Q_DATE",
+    "Q_INCIDENT",
+    "Q_STATE",
+    "Q_HEDGED",
+    "N_CAP",
+    "W_BEFORE_INCIDENT",
+    "W_FUTURE",
+    "F_FETCH",
+    "F_EMPTY",
+    "F_TOO_LONG",
+    "I_INJECTION",
+    "N_DUPLICATE"
+   ],
+   "confidence_words": [
+    [
+     "high degree of confidence",
+     "HIGH"
+    ],
+    [
+     "highly confident",
+     "HIGH"
+    ],
+    [
+     "high confidence",
+     "HIGH"
+    ],
+    [
+     "moderate confidence",
+     "MODERATE"
+    ],
+    [
+     "medium confidence",
+     "MODERATE"
+    ],
+    [
+     "low confidence",
+     "LOW"
+    ]
+   ],
+   "consensus": "exact",
+   "document_types": [
+    "STATEMENT",
+    "ADVISORY",
+    "LEGAL",
+    "OTHER"
+   ],
+   "hedge_phrases": [
+    "cannot rule out",
+    "can not rule out",
+    "cannot be ruled out",
+    "not rule out",
+    "not be ruled out",
+    "cannot exclude",
+    "cannot be excluded",
+    "not exclude",
+    "may have",
+    "might have",
+    "could have",
+    "may be responsible",
+    "might be responsible",
+    "could be responsible",
+    "possibly",
+    "perhaps",
+    "it is possible",
+    "it is conceivable",
+    "if confirmed"
+   ],
+   "layers": {
+    "F": "fetch",
+    "I": "injection",
+    "M": "model",
+    "N": "record",
+    "Q": "quote",
+    "S": "schema",
+    "W": "window"
+   },
+   "leader_only_fields": [],
+   "likelihood_words": [
+    [
+     "almost no chance",
+     "ALMOST_NO_CHANCE"
+    ],
+    [
+     "roughly even chance",
+     "ROUGHLY_EVEN"
+    ],
+    [
+     "roughly even odds",
+     "ROUGHLY_EVEN"
+    ],
+    [
+     "realistic possibility",
+     "REALISTIC_POSSIBILITY"
+    ],
+    [
+     "remote possibility",
+     "REMOTE_CHANCE"
+    ],
+    [
+     "remote likelihood",
+     "REMOTE_CHANCE"
+    ],
+    [
+     "highly improbable",
+     "VERY_UNLIKELY"
+    ],
+    [
+     "highly unlikely",
+     "HIGHLY_UNLIKELY"
+    ],
+    [
+     "very unlikely",
+     "VERY_UNLIKELY"
+    ],
+    [
+     "almost certainly",
+     "ALMOST_CERTAIN"
+    ],
+    [
+     "almost certain",
+     "ALMOST_CERTAIN"
+    ],
+    [
+     "nearly certainly",
+     "NEARLY_CERTAIN"
+    ],
+    [
+     "nearly certain",
+     "NEARLY_CERTAIN"
+    ],
+    [
+     "highly probable",
+     "VERY_LIKELY"
+    ],
+    [
+     "highly likely",
+     "HIGHLY_LIKELY"
+    ],
+    [
+     "remote chance",
+     "REMOTE_CHANCE"
+    ],
+    [
+     "even odds",
+     "ROUGHLY_EVEN"
+    ],
+    [
+     "very likely",
+     "VERY_LIKELY"
+    ],
+    [
+     "improbably",
+     "IMPROBABLE"
+    ],
+    [
+     "improbable",
+     "IMPROBABLE"
+    ],
+    [
+     "unlikely",
+     "UNLIKELY"
+    ],
+    [
+     "probably",
+     "LIKELY"
+    ],
+    [
+     "probable",
+     "LIKELY"
+    ],
+    [
+     "likely",
+     "LIKELY"
+    ]
+   ],
+   "matches": [
+    "NAMED",
+    "DESCRIBED",
+    "CAMPAIGN",
+    "OTHER_INCIDENT",
+    "NONE"
+   ],
+   "max_statements_per_government": 50,
+   "negated_attribution": [
+    "not responsible",
+    "not behind",
+    "not involved",
+    "not carry out",
+    "not carried out",
+    "not conduct",
+    "not conducted",
+    "not the work of",
+    "not attributable",
+    "not attribute",
+    "not attributed",
+    "not perpetrate",
+    "not perpetrated",
+    "no evidence",
+    "no indication",
+    "never involved",
+    "uninvolved",
+    "innocent of"
+   ],
+   "negating_verbs": [
+    "reject",
+    "rejects",
+    "rejected",
+    "deny",
+    "denies",
+    "denied",
+    "dispute",
+    "disputes",
+    "disputed",
+    "refute",
+    "refutes",
+    "refuted",
+    "dismiss",
+    "dismisses",
+    "dismissed",
+    "doubts",
+    "doubted",
+    "lack",
+    "lacks",
+    "lacked",
+    "false",
+    "baseless",
+    "unfounded",
+    "untrue",
+    "wrongly"
+   ],
+   "negators": [
+    "not",
+    "no",
+    "never",
+    "nor",
+    "cannot",
+    "can't",
+    "cant",
+    "unable",
+    "without",
+    "neither",
+    "n't",
+    "nicht",
+    "kein",
+    "keine",
+    "keinen",
+    "keinem",
+    "keiner",
+    "nie",
+    "niemals",
+    "ne",
+    "pas",
+    "jamais",
+    "aucun",
+    "aucune",
+    "niet",
+    "geen",
+    "nooit"
+   ],
+   "page_chars": 90000,
+   "recorded": [
+    "STATE",
+    "STATE_DIRECTED",
+    "CRIMINAL",
+    "DECLINES"
+   ],
+   "same_day": "statements of one day that are not withdrawals apply first and withdrawals last; if they disagree on who is blamed (verdict or state) the day is CONTESTED and no attribution is in force from it; if they differ only in STATE versus STATE_DIRECTED for one state the status is ATTRIBUTED_TO_STATE_OR_STATE_DIRECTED_GROUP (that state is blamed; the desk does not claim which of the two) and the day is listed in split_dates",
+   "scales": {
+    "ICD203": {
+     "ALMOST_CERTAIN": [
+      95,
+      99
+     ],
+     "ALMOST_NO_CHANCE": [
+      1,
+      5
+     ],
+     "IMPROBABLE": [
+      20,
+      45
+     ],
+     "LIKELY": [
+      55,
+      80
+     ],
+     "NEARLY_CERTAIN": [
+      95,
+      99
+     ],
+     "REMOTE_CHANCE": [
+      1,
+      5
+     ],
+     "ROUGHLY_EVEN": [
+      45,
+      55
+     ],
+     "UNLIKELY": [
+      20,
+      45
+     ],
+     "VERY_LIKELY": [
+      80,
+      95
+     ],
+     "VERY_UNLIKELY": [
+      5,
+      20
+     ]
+    },
+    "PHIA": {
+     "ALMOST_CERTAIN": [
+      95,
+      100
+     ],
+     "HIGHLY_LIKELY": [
+      80,
+      90
+     ],
+     "HIGHLY_UNLIKELY": [
+      10,
+      20
+     ],
+     "LIKELY": [
+      55,
+      75
+     ],
+     "REALISTIC_POSSIBILITY": [
+      40,
+      50
+     ],
+     "REMOTE_CHANCE": [
+      0,
+      5
+     ],
+     "UNLIKELY": [
+      25,
+      35
+     ]
+    }
+   },
+   "scope": "Records what governments officially said. Never decides who carried out an attack and never decides insurance cover; clause logic belongs to the consumer.",
+   "stated_as": [
+    "FACT",
+    "ASSESSMENT",
+    "ALLEGATION"
+   ],
+   "statuses": [
+    "NO_STATEMENT",
+    "ATTRIBUTED_TO_STATE",
+    "ATTRIBUTED_TO_STATE_DIRECTED_GROUP",
+    "ATTRIBUTED_TO_STATE_OR_STATE_DIRECTED_GROUP",
+    "ATTRIBUTED_TO_CRIMINALS",
+    "DECLINED",
+    "WITHDRAWN",
+    "CONTESTED"
+   ]
+  }
+ },
+ "finished": "2026-12-17 21:50:07"
+}
